@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Written by Claude Opus 5.5 for the nand_ucc replicators report.
 """md2html.py REPORT.md OUT.html [--embed] -- render the report as one HTML page.
 With --embed every figs/*.svg is inlined as a data URI, so the page is self-contained."""
 import sys, os, re, base64, markdown

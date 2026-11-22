@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Written by Claude Opus 5.5 for the nand_ucc replicators report.
 """make_figs.py -- all RNDP figures of the replicator report.
 
 Inputs are the seed worlds rebuilt from the repository (see report appendix B):

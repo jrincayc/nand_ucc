@@ -1,7 +1,7 @@
 # Machines That Build Themselves: The Replicators of the nand_ucc Project
 
 *A report on the self-replicating and self-improving machines built in two simulated worlds, RNDW and RNDP.*
-*Written November 2026 from the project's reports and source tree ([github.com/jrincayc/nand_ucc](https://github.com/jrincayc/nand_ucc)). The RNDP board pictures were drawn for this report from worlds rebuilt from that repository (Appendix B).*
+*Written by Claude Opus 5.5 (Anthropic) in November 2026, from the project's reports and source tree ([github.com/jrincayc/nand_ucc](https://github.com/jrincayc/nand_ucc)), and reviewed by Joshua J. Cogliati. The RNDP board pictures were drawn for this report from worlds rebuilt from that repository (Appendix B). Licence: GNU GPL version 2 or later, or CC BY-SA 4.0 (Appendix C).*
 
 ---
 
@@ -130,7 +130,7 @@ RNDW gives routing away. RNDP (spec `RNDP_SPEC.md`, v0.4) exists to **price rout
 * **Tracks are straight horizontal or vertical runs.** Copper in the same cell on the same layer is connected; copper in neighbouring cells is not. A turn is two tracks sharing a corner cell.
 * **To cross without connecting, use the other layer.** A **via** joins the layers at one cell.
 * **Pads are through-hole.** A part's pin is copper on every layer, so any track reaching that cell connects to it.
-* **Copper is permanent**, so nets only ever merge. The one error the world can detect is a merge that would give a net **two drivers** (two outputs). That command is refused and counted as a fault. Every other wrong connection is simply a wrong circuit, as on a real board.
+* **Copper is permanent**, so nets only ever merge. The one error the world can detect is a merge that would give a net **two drivers**: two part outputs, such as two NAND outputs, on one net. (One output driving many inputs is normal.) That command is refused and counted as a fault. Every other wrong connection is simply a wrong circuit, as on a real board.
 * **ROM and RAM parts are optional** and can be switched off from the command line. Both are byte-wide; a RAM part of a address bits is 2 × (a + 9) cells.
 
 The world may *check* a layout but never *find* one. Any routing intelligence has to live in the replicator's own program or data, where it shows up honestly in the ROM image.
@@ -241,7 +241,7 @@ Most of the "fixed point" flips in executed bytes are bits the ISA model ignores
 
 The four survivors are worth a closer look. Each flips one bit in the description stream, which **redirects one wire of the CPU** to a different gate. The changed signals differ from the original on 30–85 % of ticks during a normal generation, yet the CPU still copies itself exactly, because the affected logic is never observable for the instructions the quine executes. They are replicators *for this program*, not necessarily correct CPUs. No mutant in the executed code (34 sampled) replicated.
 
-Two more observations. The arm has no remove command, so a bad parent cannot damage itself; it can only fail to build a working child. And a fair share of X's hardware evidently does nothing for the quine's own instruction stream.
+Two more observations. First, the arm has no remove command, so a bad parent cannot undo anything it has built. It could still change its own circuit by wiring onto one of its own unconnected inputs, for example turning a NAND input that always reads 0 into one that is sometimes 1. Nothing like that was seen in the sample: every failure was a failure to build a working child. Second, a fair share of X's hardware evidently does nothing for the quine's own instruction stream.
 
 ---
 
@@ -450,13 +450,13 @@ The routed layout costs about **41.6 bits per gate** in R2c. A finer pitch does 
 Both passed the full ladder.
 
 * **R2c.**
-  * The builder on the instruction model, an independent ROM decoder and the layout copper all agree.
-  * Built in rndp: 2,108 nets equal to the netlist, 0 problems.
-  * Full quine in rndp over 15 M+ ticks: **QUINE PASS**, with 2,093 parts, 9,867 segments, 2,120 vias and 12,435 ROM bytes identical, 0 faults.
+    * The builder on the instruction model, an independent ROM decoder and the layout copper all agree.
+    * Built in rndp: 2,108 nets equal to the netlist, 0 problems.
+    * Full quine in rndp over 15 M+ ticks: **QUINE PASS**, with 2,093 parts, 9,867 segments, 2,120 vias and 12,435 ROM bytes identical, 0 faults.
 * **R3c.**
-  * Built: 3,034 nets, 0 problems.
-  * Full quine over 45 M ticks at both pitch 6 and pitch 7: QUINE PASS, with 20,468 ROM bytes identical, 0 faults.
-  * The existing CPU tests (lockstep, gate versus RTL, clang cross-check) pass with the 15-bit ROM address.
+    * Built: 3,034 nets, 0 problems.
+    * Full quine over 45 M ticks at both pitch 6 and pitch 7: QUINE PASS, with 20,468 ROM bytes identical, 0 faults.
+    * The existing CPU tests (lockstep, gate versus RTL, clang cross-check) pass with the 15-bit ROM address.
 
 ### 9.3 Re-run for this report
 
@@ -526,14 +526,14 @@ The improver is cheap; placement and routing dominate. Each kernel was compared 
 * **S6: structural replay.** The commands built in rndp give 3,770 NAND, 81 DFF, 3,869 nets, 24,174 segments and 16,708 vias. Every one of the 11,472 gate pins is on the right net: **0 shorts, 0 opens**.
 * **S7: gate-level CPU.** A separate Rust gate simulator ran the 3,770-NAND netlist from reset through the whole program: 987 M ticks, 65 minutes. All **552,115 arm-register writes were identical** to the emulator's, and the final RAM was identical except for 8 bytes where the gate CPU keeps its PC. That is 29.55 ticks per instruction on average.
 * **S8: the real run in rndp.** The parent machine, the improved fixed point placed on an 871 × 785-cell board, ran in rndp from reset with a 1.1 G-tick budget. One container restart was survived by resuming from a checkpoint.
-  * First arm command at tick 774,326,003, last at tick 958,654,234: **69,718 commands, 0 faults**.
-  * The child, 880 cells to the right, had **3,854 parts, 24,174 segments, 16,708 vias and 24,982 ROM bytes identical** to the parent: **QUINE PASS**.
-  * After the 5 `run` wires the child started; it was run for 16 M more ticks with no faults.
-  * The run took about 4.8 hours at 55–60 k ticks/s.
+    * First arm command at tick 774,326,003, last at tick 958,654,234: **69,718 commands, 0 faults**.
+    * The child, 880 cells to the right, had **3,854 parts, 24,174 segments, 16,708 vias and 24,982 ROM bytes identical** to the parent: **QUINE PASS**.
+    * After the 5 `run` wires the child started; it was run for 16 M more ticks with no faults.
+    * The run took about 4.8 hours at 55–60 k ticks/s.
 
 **Limits (from the S8 report).** Only one generation was run; the grandchild would need another ~960 M ticks. The parent was built from the same command stream the child is compared with, so the run shows that the in-world CPU reproduces that stream, while the separate connectivity check (S6) shows the stream is a correct circuit. Only one placement seed and one netlist were tried.
 
-R4 is big because of its RAM part: 256 KiB is 2 million bits. With the RAM counted as gates at about 12 NAND-equivalents per bit, it would be about 26 M gates, so **memory is over 99 %** of a gate-built R4. R4 proves that an in-world designer of this kind *can* be built. It is not small.
+R4 is big because of its RAM part: 256 KiB is 2 million bits. With the RAM counted as gates at about 12 NAND-equivalents per bit, it would be about 26 M gates, so **memory is over 99 %** of a gate-built R4. R4 proves that an in-world designer of this kind *can* be built. It is not small by the standards of this project, although 256 KiB is still tiny next to a modern computer.
 
 ---
 
@@ -555,9 +555,10 @@ The conclusion: minimise irregular logic, maximise regular structure, and prefer
 
 * **The plane.** R5 stores its program as a **token-ring plane**: one row per stored word (10,975 rows), each row a DFF in a ring that passes a single "token" from row to row, a row inverter, and an INV + NAND pair for every 1-bit in the row's 24 columns. Reading the plane means circulating the token; the active row drives the column lines.
 * **The engine.** A small engine of **981 NAND + 77 DFF**, laid out at pitch 9 by the project's router, interprets the rows in two passes:
-  1. it decodes a compressed layout stream to build its own engine;
-  2. it walks the plane again to emit the plane itself, one cell per 1-bit, plus explicit commands for the arm and the long wires.
+    1. it decodes a compressed layout stream to build its own engine;
+    2. it walks the plane again to emit the plane itself, one cell per 1-bit, plus explicit commands for the arm and the long wires.
 * **The copy.** The plane is copied by reading it: the child's plane is built from what the parent's plane says. The child sits 900 cells away.
+* **Reach.** The arm's coordinates are signed 16-bit offsets, so it can only build within −32,768…+32,767 cells of itself. A 44,000-cell plane is longer than that range on one side, so R5's arm sits part-way along the plane: the board runs from −11,644 to +32,615 cells relative to the arm. Long wires then connect the arm to the engine at the far end, and they cost about 3 % of the plane's rows.
 * **E5: encoding weight.** Inverting two dense columns (a command flag set in 96 % of layout words and a track-code bit) saved 15,288 stored 1-bits, **−15.4 %** in the combined count.
 
 | | E4 (first build) | **E5 (final)** |
@@ -581,7 +582,7 @@ The **layout description** is 81 % of the stored 1-bits. R5 stores 218 bits per 
 
 ![Figure 16](figs/fig_r5_overview.svg)
 
-*Figure 16. The whole R5 board, cut into eight pieces so that it fits on a page (drawn for this report). It is a plane 96 cells wide and 44,000 cells tall. The engine block is at the end of the last piece.*
+*Figure 16. The whole R5 board, cut into eight pieces so that it fits on a page (drawn for this report). It is a plane 96 cells wide and 44,000 cells tall. The engine block is at the end of the last piece. The arm sits about a quarter of the way along (in piece 3), so that the whole board stays within the arm's ±32,767-cell reach.*
 
 ![Figure 17](figs/fig_r5_plane.svg)
 
@@ -610,9 +611,9 @@ R6 keeps the Hack-vN-AB CPU and its 16 KiB program and switches both memory part
 
 1. **The core.** R2c's compact core, 2,034 NAND + 56 DFF, re-routed with its ROM and RAM pins moved to the board edge. Its routed paths are stored in ROM, and Huffman-coded to fit.
 2. **A ROM plane built from gates.**
-   * Address decoders are AND chains of 6 NAND + 6 NOT per line.
-   * The plane stores each 1-bit as a small NAND gadget on an OR chain that runs through the whole plane, one chain per output bit; 0-bits are simple pass-through slots.
-   * Every wire is a formula of (strip, column, bit), with no router. Nothing in the plane depends on stored layout data, so the builder emits it by scanning its own program bytes.
+    * Address decoders are AND chains of 6 NAND + 6 NOT per line.
+    * The plane stores each 1-bit as a small NAND gadget on an OR chain that runs through the whole plane, one chain per output bit; 0-bits are simple pass-through slots.
+    * Every wire is a formula of (strip, column, bit), with no router. Nothing in the plane depends on stored layout data, so the builder emits it by scanning its own program bytes.
 3. **A RAM block built from gates.** 128 select lines and **128 copies of one word tile** (50 NAND + 8 DFF), routed once offline and replayed by translation, giving 7,952 NAND + 1,024 DFF. A cycle simulation of 1,500 random reads and writes against a Python model had 0 mismatches.
 
 The builder is a Hack program with a small "glue VM" of templates and offsets. It builds the core from stored paths, then the plane, the RAM block and 46 interface wires by loops. All of it has to fit in the program it is copying: the Hack CPU maps ROM at 16384–32767, so the **image cap is 16 KiB**. Getting there needed Huffman coding of the core's path stream (10,188 → 8,165 bytes plus 255 bytes of tables). The final image is **16,006 bytes (378 bytes spare)**. Huffman coding raised the stored 1-bits by about 7 % (≈ +5 k NAND) but was the only way to fit.
@@ -695,14 +696,14 @@ The project also tried to put the part-using machines on the same scale by prici
 
 ## 14. Limits of what has been shown
 
-* **Upper bounds only.** Every number is the size of one working design. None is shown to be minimal, and the project's lower-bound work (the "designer ladder" and provable-limits notes) is separate and not covered here.
+* **Upper bounds only.** Every number is the size of one working design. None is shown to be minimal, and the project's lower-bound work (the "designer ladder" and provable-limits notes) is separate and not covered here. In terms of von Neumann's question (section 1), these machines approach his complexity threshold only from above. In these two worlds, self-reproduction needs no more than about 2,000 NAND and 56 DFF plus free memory parts (R2), or about 135,000 NAND and 1,080 DFF with none (R6). How far below that the real threshold lies is still open.
 * **Single seeds, single netlists.** Placement and routing variance was measured only in places: R5's layout words varied by up to 8 % over six router seeds, and R4's board area by about ±5 % over nine placement seeds.
 * **Unmeasured or estimated items.**
-  * Y's ticks per generation (estimated).
-  * R5's and R6's full tick-level runs (not done).
-  * R4's grandchild (not run).
-  * The ROM-as-gates prices for R1 and R2 (scaled, not built).
-* **Things the worlds leave out.** Power, clock distribution, wire delay and arm travel time are not modelled. The arm itself is a free primitive in both worlds, and so are DFFs in the sense that their internal structure is not built.
+    * Y's ticks per generation (estimated).
+    * R5's and R6's full tick-level runs (not done).
+    * R4's grandchild (not run).
+    * The ROM-as-gates prices for R1 and R2 (scaled, not built).
+* **Things the worlds leave out.** Power, clock distribution, wire delay and arm travel time are not modelled. The arm itself is a free primitive in both worlds, and so are the NAND gates and DFFs: neither is built from anything smaller, and their internal structure is not modelled.
 * **Self-improvement is narrow.** Y and R4 improve combinational library modules only. Neither improves its improver, its RAM or its DFFs, and R4's "design" is placement and routing of a fixed architecture, not general design.
 
 ---
@@ -760,3 +761,16 @@ Two small repository problems turned up while doing this:
 The R5 router binary (`e4/mrouter/mrouter`) also has to be compiled by hand from `e4/mrouter_main.rs`.
 
 The Y figures (3–6) are copied from `y/writeup/figs/`.
+
+## Appendix C. Authorship and licence
+
+**Authorship.** This report was written by Claude Opus 5.5, an AI model made by Anthropic, working from the repository's documents and code. It also rebuilt the worlds and drew the RNDP figures. Joshua J. Cogliati reviewed the report, and his corrections are included.
+
+The work the report describes was a collaboration between Joshua J. Cogliati and Claude instances, mostly Claude Sonnet 5.5:
+
+* **Joshua J. Cogliati** set the questions, gave the initial guidance and design decisions, and reviewed and spot-checked parts of the work.
+* **Claude instances** contributed most of the ideas and almost all of the coding and testing.
+
+The Y figures (3–6) come from the Y write-up in the repository.
+
+**Licence.** This report, its figures and the scripts that drew them may be distributed and/or modified under the terms of the GNU General Public License as published by the Free Software Foundation, either version 2 of the License or (at your option) any later version, the same terms as the nand_ucc repository. The report text and figures may also, at your option, be distributed under the Creative Commons Attribution-ShareAlike 4.0 International licence (CC BY-SA 4.0), which is often more convenient for documents and for reusing figures.

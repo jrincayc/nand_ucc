@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Written by Claude Opus 5.5 for the nand_ucc replicators report.
 """render.py -- draw RNDP worlds (build files, rndp-state files, or R5 command pickles) as SVG windows or PNG overviews.
 
   load(path, offset=(0,0)) -> World          (parts, segments, vias)

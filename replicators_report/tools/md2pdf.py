@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Written by Claude Opus 5.5 for the nand_ucc replicators report.
 """md2pdf.py REPORT.md OUT.pdf -- two-column print layout of the report, rendered with headless Chromium (playwright).
 Figures and tables with 6 or more columns span both columns; everything else flows in two columns."""
 import sys, os, re, base64, asyncio, markdown
