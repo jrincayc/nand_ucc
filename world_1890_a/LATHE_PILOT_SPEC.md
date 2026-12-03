@@ -1,0 +1,137 @@
+# Lathe pilot: a detailed design of one World_1890-A subsystem (spec v0.4)
+
+Status: decisions of 2026-11-27 applied, including the through-spindle method for the lead screw (section 8). Ready to start once Joshua confirms.
+Planned location: `world_1890_a/` in the nand_ucc repository; the work happens in a new Project.
+Inputs (in nand_ucc): `speculation/least_s_fable.md` (the estimate under test), `speculation/opus_machine_estimation.md` (its parts census, row "Lathe ~60"), `nandgen/REPLICATORS_REPORT.md` (how the project measured description size).
+
+## 1. Purpose
+
+`least_s_fable.md` estimates the heritable information of a World_1890-A replicator at about 2 x 10^6 bits, with a range of 5 x 10^5 to 10^7. The estimate scales from prices that no detailed design supports. This pilot designs one lathe in detail, measures those prices, and says whether the estimate's central value and range survive.
+
+| Quantity under test | Value in the estimate | Where it comes from |
+|---|---|---|
+| Part geometry | 1,000 bits per part type | The fable's adjustment of the report's 300 bits |
+| Process plans | about 1,170 bits per part type (7 x 10^5 over 600 types) | Scaled with part complexity |
+| All costs per part type | about 3,400 bits | Total over the 600-type census |
+| Lathe part types | about 60 | Report census: bed, headstock, spindle, tailstock, carriage, cross slide, lead screw, half nut, change gears, chuck |
+
+## 2. World rules
+
+From World_1890-A, variant A:
+
+- Semi-finished stock: bar and plate cut to length; drill rod and other catalogue ground stock; seamless tube.
+- No foundry. Structures are machined from bar and plate, then bolted, riveted or brazed.
+- Accuracy comes from procedure: three-plate scraping for flatness, the lathe's own lead screw for screws, ground stock as the reference.
+- Power is electric from the shared dynamo/motor design. Automated axes use the shared axis module (lead-screw stage, electromagnetic clutch, ratchet stepper, limit switch, touch probe).
+- Sensing is touch and limit switches.
+
+Added 2026-11-27 (Joshua):
+
+- **Plausibility rule.** Implausibly good luck or accuracy is allowed in variant A; physically impossible things are not. Anything that could happen with very low probability is allowed. Magic is not.
+- **Technology rule.** A design may use technology newer than 1890 if it can be **built from 1890s stock and processes**. Hard limit: nothing later than 1975. Examples allowed if they can be made from 1890s materials:
+  - solid-state diodes (for example point-contact or metal-oxide rectifiers);
+  - parallel magnetic pulse-amplifier logic, as in *Digital Applications of Magnetic Devices* (Albert J. Meyerhoff, ed., 1960). This may be far more reliable than relays made from 1890s stock.
+
+## 3. The requirement: a fully automated lathe cell
+
+Everything is automated. Whatever delivers parts to the lathe will not position them accurately. So the lathe itself must:
+
+1. **Accept** a workpiece placed in a receiving station within **±5 mm** (variant A), orientation known only roughly.
+2. **Locate and grip** it without help: self-centring by the fixture itself (V-blocks, a funnel, end stops, a power-operated self-centring chuck or draw-in collet), confirmed by touch.
+3. **Manipulate** it as the plan needs: re-chuck, reverse end for end, move between chuck and centres, support long work with tailstock or steady rest.
+4. **Machine** it: turning, facing, boring, drilling on the axis, screw cutting, parting off. Tool changes by an indexed turret or tool post.
+5. **Check** the result by touch against references.
+6. **Release** it to an output station in a defined pose, and **clear chips** well enough to keep working.
+
+The census lathe has none of this: no power chuck, turret, stations or sensing. Loading was left to the gantry manipulator (Manipulation group, 110 part types). The pilot therefore also tests whether "about 60 part types" survives full automation.
+
+**Capacity:** at least **18 cm swing and 40 cm between centres**; larger is fine.
+
+**Milling** is a separate machine and is out of scope. The census's dividing-head milling attachment is not part of this pilot.
+
+## 4. Boundary of the subsystem
+
+The lathe cell is everything from "workpiece in the receiving station within ±5 mm" to "finished part presented at the output station".
+
+- **Counted in the lathe:**
+  - frame, spindle and drive, slides;
+  - turret, chuck and its actuator, receiving and output stations, steady rest;
+  - sensors, chip handling, local wiring and switchgear.
+- **Counted once, elsewhere:** the shared axis module and the motor design. The pilot reports how many instances it uses and the bits to configure them, not their geometry.
+- **Not designed:**
+  - the controller hardware;
+  - the delivery gantry;
+  - factory-wide scheduling.
+
+## 5. What gets produced
+
+The aim is that everything in this section together is enough to build, assemble, adjust and run the complete lathe cell. A line marked *shared* is produced and drawn here but costed elsewhere, so it is reported separately from the lathe's own bits.
+
+| Item | Form | Measured as |
+|---|---|---|
+| Part geometry | One parametric **OpenSCAD** script per part type, in a restricted house style (named parameters, shared library modules) | Compressed bits per part type (xz -9), plus raw size and feature count |
+| Part specification | For each part type, a fixed record: material, heat treatment, surface finish, critical dimensions and tolerances | Compressed bits per part type |
+| Standard hardware | Geometry of the bolts, nuts, rivets, pins, keys and springs the lathe uses, as one parametric library | Compressed bits (shared with other subsystems; reported separately) |
+| *Shared* components | Geometry of the axis module, motor, limit switch and touch probe, enough to place them in the assembly | Reported separately, not added to the lathe |
+| Tooling of the cell | Turret tool holders, chuck jaws, steady-rest pads, receiving- and output-station fixtures. Cutting bits are referenced, not drawn | Counted with the lathe |
+| Assembly | One script placing every part instance, with fits and the fastener schedule. Belts, cables and wiring are drawn as approximate routes | Compressed bits |
+| Electrical design | Schematic and wiring list: motors, clutches, steppers, sensors, chuck actuator, interlocks, and the connection to the controller | Compressed bits |
+| Process plans | One plan per part type, fixed structured text format: stock, set-ups, operations, tools, fixtures, checks. Includes the multi-setting plans of section 8 | Compressed bits per plan |
+| Assembly sequence | Ordered steps with tools and checks | Compressed bits |
+| Adjustment and alignment procedures | Scraping the bed and ways, adjusting gibs, setting bearing preload, aligning the tailstock, setting turret index stops, and lapping the lead screw. Each procedure has an acceptance check | Compressed bits, listed separately; this tests the fable's "accuracy from procedure" |
+| Control | **Rough size estimate only, no scripts.** List the cell's operating states, the operations per part and the variant A faults, then cost them per step, calibrated against the replicators' measured builder code | Bits, as a range, with the method shown |
+
+Everything is plain text, so the counts measure information and not file-format overhead.
+
+**Completeness check.** The assembly script must render the whole cell from these files alone: every part, standard part, shared component and tooling item, with flexible items drawn as approximate routes. Every electrical item in the schematic must appear in the assembly, and every part in the assembly must have a geometry script, a specification and a process plan. Shared and standard items have their plans elsewhere.
+
+## 6. Checks
+
+Can be run:
+
+- Every part script renders a valid solid in OpenSCAD.
+- The completeness check of section 5 passes.
+- The assembly has no unintended interference, and the moving axes reach full travel without collision. This is checked at a few positions along each axis.
+- Each process plan uses only stock, tools and fixtures that exist in this world, and every feature of the part is made by some operation.
+- Every turned part the lathe must make for itself fits within its swing and between-centres capacity. Parts longer than the distance between centres, starting with the lead screw, must have a multi-setting plan (section 8).
+
+Cannot be checked: whether tolerances can actually be held, cutting forces, chatter and wear, and whether a 1890s shop could make each part as planned. The report labels these as judgment.
+
+## 7. Risk note
+
+The design stays at the level of one machine cell. There is no factory-wide autonomous control, no full replicator integration, and no control scripts.
+
+## 8. Making the lathe's own lead screw
+
+The fable relies on "self-copying on the lathe for screws", with the lead screw as the lineage's master accuracy reference. A lead screw spans the carriage's travel plus its nut, and the headstock and tailstock add bed length beyond that. So **a lead screw is always longer than its own lathe's distance between centres**.
+
+Two consequences:
+
+- No lathe can cut its own lead screw in one setting between centres, however large it is made.
+- A larger second lathe does not help. It would need a still larger third lathe for its own screw, so the regress never closes.
+
+Closure needs a way to cut a thread longer than the distance between centres:
+
+1. **Through-spindle, multi-setting cutting (adopted 2026-11-27).**
+   - The screw blank passes through a hollow spindle, supported by a steady rest.
+   - The lathe cuts one length of thread, advances the blank, grips it again, and picks up the thread's phase by touch before the next cut.
+   - Added requirement: the spindle bore must exceed the lead-screw diameter, about 25–30 mm for a 20 mm screw.
+   - Added procedure: thread-phase pickup by touch probe.
+   - Errors: each re-grip adds a small phase error. Each length copies the same stretch of the parent's screw, so the parent's errors repeat with that period.
+2. **Sectional lead screw (fallback).**
+   - The screw is made in sections shorter than the distance between centres and joined with aligned couplings.
+   - The sections are matched so the thread runs on across each joint.
+   - This adds part types and a matching procedure.
+
+Either can be followed by **lapping** with a long split nut, which averages local pitch errors, as in Maudslay's and Rowland's master screws. Lapping also limits error growth from generation to generation, which matters because each lead screw is a copy of the parent's.
+
+The capacity stays at 18 cm swing by 40 cm between centres or more. Option 1 adds a spindle-bore requirement, a steady rest and one procedure.
+
+## 9. Knock-on for the estimate itself
+
+The technology rule changes an assumption in `least_s_fable.md`. Its "compute is scarce" check rests on relay contact life (about 10^8–10^9 useful operations per generation) and concludes that plans must be stored rather than searched for. If magnetic logic can be built from 1890s stock, that limit may rise by orders of magnitude. That would affect:
+
+- the control row;
+- the claim that time cannot be traded for stored bits.
+
+The fable should note this. Revisiting it is outside the lathe pilot.
