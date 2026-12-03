@@ -1,0 +1,10 @@
+MAT mild steel ground flat bar
+HT stress relieve after roughing
+FIN ways scraped 8 spots per 25x25; top 1.6; rest 6.3
+CD dovetail bearing faces flat 0.01 over 220
+CD dovetail flanks parallel 0.01 over 220
+CD top parallel to ways 0.02
+CD dovetail angle 60 deg, match carriage by scraping
+CD spigot bore 25 +0.02/0
+CD turret holes position 0.2
+NOTE gib and feed nut are separate part types

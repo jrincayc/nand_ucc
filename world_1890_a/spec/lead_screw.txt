@@ -1,0 +1,8 @@
+MAT drill rod 0.9C d20 ground stock
+HT none (hardening would distort pitch)
+FIN flanks 0.8
+CD pitch error 0.05 over any 300
+CD pitch error 0.01 over any 25
+CD pitch diameter 18 -0.15/-0.05, uniform 0.03
+CD journals 15 -0.02/0, coaxial 0.02
+TH Tr20x4 RH single, 30deg, l520

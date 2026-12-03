@@ -1,0 +1,23 @@
+STOCK bar d95 l330
+SET 1 lathe, chuck on end z324, steady near z20
+ FACE z0; DRILL d12 depth 170; DRILL d25 depth 170; centre-chamfer bore mouth
+SET 2 lathe, reverse, chuck on d95, steady
+ FACE l324; DRILL d12 to meet; DRILL d25 to meet; BORE d26 mouth 30; chamfer mouth
+SET 3 lathe, between centres (bull centres), driver on z0 end
+ TURN rough all diameters +1, rear end to flange
+ HT
+SET 4 lathe, steady, both ends
+ BORE d26 mouth, true to journals, re-cut centre seats
+SET 5 lathe, between centres
+ TURN d45 d42 d40 d39 d35 d33, journals +0.05
+ FACE flange rear; THREAD M39x1.5; THREAD M33x1.5; CHAMF d33 1
+ LAP d45 d40 to size
+SET 6 lathe, between centres reversed
+ TURN d90, register d55; FACE flange front; CHAMF d55 1
+SET 7 dividing/milling
+ SLOT keyseat 8x3 z134 l50; SLOT keyseat 5x2 z285 l24; SLOT index notch 6x4
+SET 8 drill press, indexed
+ DRILL 3x d6.75 pcd72; TAP M8
+CHK d45 d40 d35 d55 by micrometer
+CHK runout d40, register, on centres, touch probe 0.01
+CHK both threads with nuts

@@ -1,0 +1,17 @@
+# Other machines assumed (outside the pilot)
+
+| Machine | Used for | Assumed capability |
+|---|---|---|
+| Shaper | flat faces, slots, dovetails | stroke 300 or more; swivelling tool head |
+| Drill press | drilling, tapping | to 25 dia; positions by indexed table |
+| Dividing head and milling | keyseats, notches, gear teeth | indexing; 620 long work with support |
+| Heat treatment | normalise, stress relieve | 350 long |
+| Surface plates and scrapers | flatness | three-plate method; plate at least 250 long |
+| Hand-type finishing by manipulator | scraping, lapping | touch-guided; not yet designed |
+
+Lead screw: the 620 blank must be held for keyseating.
+
+## Turned parts of other machines that may exceed this lathe (180 swing)
+
+Not designed for, per decision of 2026-12-02. Candidates, not yet checked against any design:
+engine flywheel, large pulleys, dynamo/motor frame, boiler drum or headers, engine cylinder flanges.
