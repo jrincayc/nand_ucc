@@ -1,6 +1,6 @@
 from lib.features import *
 # z = spindle axis, y = up, axis at origin; sits on the headstock base
-wid, drop = 120, 80
+wid, drop = 120, 100
 bush_od = 56
 def make(length):
     p = box(-wid/2, -drop, 0, wid, drop, length).cut(cyl(bush_od, length))

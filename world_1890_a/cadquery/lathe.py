@@ -5,8 +5,13 @@ import assembly
 m = lambda n: importlib.import_module("parts."+n)
 O, X, Y, Z = (0, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1)
 
-def items(zc=-330, c=0, nut_open=False, r_pin=50):
+H = 20                          # centre height added when the turret was designed
+TX, TZ = 66, 27                 # turret axis relative to slide centre
+HOLDERS = ("turning_holder", "probe_holder", "parting_holder", "boring_holder")
+
+def items(zc=-330, c=0, nut_open=False, r_pin=50, station=0):
     out, _ = assembly.items(r_pin)
+    head = set(out)
     bar = m("way_bar").part
     front = bar.translate((40, -180, -700))
     out["bar_front"], out["bar_rear"] = front, front.mirror("YZ")
@@ -45,7 +50,27 @@ def items(zc=-330, c=0, nut_open=False, r_pin=50):
     cam = m("half_nut_cam")
     # slot radius under the pins: 15 closed, 18.5 open
     out["nut_cam"] = at(cam.part.rotate(O, Z, -cam.sweep if nut_open else 0).translate((0, -140, 30)))
+    for k in set(out)-head:
+        out[k] = out[k].translate((0, -H, 0))
+    out.update(turret(zc, c, station))
     return out
+
+def turret(zc, c, station=0):
+    """station: which holder faces the work: 0 turning, 1 probe, 2 parting, 3 boring."""
+    place = lambda p: p.translate((c+TX, -40-H, zc+TZ))
+    spin = lambda p, a: p.rotate(O, Y, a)
+    t = {"t_base": place(m("turret_base").part), "t_post": place(m("turret_post").part),
+         "t_nut": place(m("turret_nut").part.translate((0, 64, 0))),
+         "t_pin": place(m("index_pin").part.translate((30, 8, 0))),
+         "t_lever": place(m("pin_lever").part),
+         "t_body": place(spin(m("turret_body").part, -90*station))}
+    for i, (name, a) in enumerate(zip(HOLDERS, (0, 90, 180, 270))):
+        t[name] = place(spin(m(name).part, a-90*station))
+        if i == 0:                      # referenced cutting bit, for reach and clearance
+            t["bit"] = place(spin(cq.Workplane().box(10, 10, 93, centered=False)
+                                  .translate((-56, 50, -30)), -90*station))
+        t[f"bush{i}"] = place(spin(m("pin_bush").part.translate((30, 22, 0)), a))
+    return t
 
 def overlaps(out, only=None):
     shapes = {k: v.val() for k, v in out.items()}
@@ -84,10 +109,15 @@ def holes(zc=-330):
         h += [("cross_slide", (x, -50, zc)), ("cross_nut", (x, -58, zc))]
     for z in (zc-22, zc+22):
         h += [("saddle", (95, -88, z)), ("xbr_p", (105, -88, z))]
+    h = [(n, (x, y-H, z)) for n, (x, y, z) in h]
+    for dx in (-35, 35):
+        for dz in (-35, 35):
+            h += [("cross_slide", (TX+dx, -45-H, zc+TZ+dz)), ("t_base", (TX+dx, -35-H, zc+TZ+dz))]
     return h
 
 MOVING = {"saddle", "keeper_f", "keeper_r", "way_gib", "cross_slide", "cross_gib", "cross_nut",
-          "cross_screw", "xbr_p", "xbr_n", "apron", "half_p", "half_n", "nut_cam"}
+          "cross_screw", "xbr_p", "xbr_n", "apron", "half_p", "half_n", "nut_cam",
+          "t_base", "t_post", "t_nut", "t_pin", "t_lever", "t_body", "bit", "bush0", "bush1", "bush2", "bush3", *HOLDERS}
 
 if __name__ == "__main__":
     base = items()
@@ -100,7 +130,18 @@ if __name__ == "__main__":
         seen[(a, b)] = v
         print("overlap", a, b, v)
     for zc in (-158, -330, -500):
-        for c in (-60, 0, 60):
+        for c in (-60, 0, 70):
             for opened in (False, True):
                 new = [(a, b, v) for a, b, v in overlaps(items(zc, c, opened), MOVING) if (a, b) not in seen]
                 print(f"zc={zc} c={c} open={opened}: new overlaps {new}")
+    for st in (1, 2, 3):
+        new = [o for o in overlaps(items(-158, 0, station=st), MOVING) if o[:2] not in seen]
+        print(f"station {st} at zc=-158 c=0: new overlaps {new}")
+    work = cq.Solid.makeCylinder(47.5, 370, cq.Vector(0, 0, -450))     # 95 mm stock between centres
+    b = items(-158, 0)["bit"].val().BoundingBox()
+    print(f"bit with saddle at its headstock limit: z to {b.zmax:.1f} (jaw faces -68), x from {b.xmin:.1f}")
+    hit = [k for k in ("cross_slide", "saddle", "bar_front", "t_base") if items(-330, 70)[k].val().intersect(work).Volume() > 0.5]
+    print("95 mm work hits (slide fully out):", hit)
+    t = turret(-330, 0)
+    r = max(math.hypot(p.X-TX, p.Z-(-330+TZ)) for k in ("t_body", *HOLDERS) for p in t[k].val().Vertices())
+    print(f"indexing sweep radius of body and holders: {r:.1f}")
