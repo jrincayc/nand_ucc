@@ -1,6 +1,7 @@
 STOCK BOX 99 -98 -32 12 46 64
 SET 1 shaper
 HOLD vise
+LOCATE raw probe.extents ; SQUARE
 TOOL planing
 BOX 99 -98 -32 1 46 64
 BOX 110 -98 -32 1 46 64
@@ -12,6 +13,7 @@ BOX 99 -75.99 -30 12 22 16
 BOX 99 -75.99 14 12 22 16
 SET 2 drill_press
 HOLD vise
+LOCATE face probe.3points ; edges y z
 TOOL drill5.5 ; drill7.8 ; ream8
 BORE x 100 -88 -22 5.5 10
 BORE x 100 -88 22 5.5 10

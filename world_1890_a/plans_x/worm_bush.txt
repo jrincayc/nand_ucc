@@ -1,6 +1,7 @@
 STOCK ROD z -1 14 20
 SET 1 lathe
 HOLD collet
+LOCATE od collet ; end probe z
 TOOL facing ; drill9.8 ; ream ; turning ; parting
 FACE -1 0
 BORE z 0 0 -1 10.03 20

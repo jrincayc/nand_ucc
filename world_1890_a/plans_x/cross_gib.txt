@@ -1,6 +1,7 @@
 STOCK BOX 0 33 -1 220 18 14
 SET 1 shaper
 HOLD vise tilted
+LOCATE raw probe.extents ; SQUARE
 TOOL planing
 BOX 0 33 -1 220 18 1.05
 BOX 0 33 11.9 220 18 2
@@ -8,6 +9,7 @@ POLY x 0 220 33 -1 34.401 -1 42.518 13 33 13
 POLY x 0 220 51 -1 40.361 -1 48.478 13 51 13
 SET 2 drill_press
 HOLD vise
+LOCATE flank probe.3points ; end x
 TOOL drill5.point
 BORE y 25 43 6 5 3
 BORE y 81.67 43 6 5 3

@@ -1,13 +1,19 @@
 STOCK CYL x -1 0 0 12 41
 SET 1 lathe
 HOLD collet
+LOCATE od collet ; end probe x
 TOOL facing ; drill4.2 ; tap.M5
 FRAME x 0 0 0
 FACE -1 0
+SET 2 lathe
+HOLD collet reversed
+LOCATE od collet ; faced.end probe x
+TOOL facing ; drill4.2 ; tap.M5
 FACE 38 40
 BORE x 28 0 0 4.2 10
-SET 2 mill
+SET 3 mill
 HOLD indexer
+LOCATE od indexer ; end probe x ; angle0 free
 TOOL endmill
 BOX 0 2.975 -6 8 4 12
 BOX 0 -6.975 -6 8 4 12

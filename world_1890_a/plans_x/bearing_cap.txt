@@ -1,6 +1,7 @@
 STOCK BOX -62 -2 -2 124 49 69
 SET 1 shaper
 HOLD vise
+LOCATE raw probe.extents ; SQUARE
 TOOL planing
 BOX -62 -2 -2 2 49 69
 BOX 60 -2 -2 2 49 69
@@ -10,6 +11,7 @@ BOX -62 -2 -2 124 49 2
 BOX -62 -2 65 124 49 2
 SET 2 drill_press
 HOLD vise split down
+LOCATE split probe.3points ; ends x z
 TOOL drill9 ; drill5
 BORE y -45 0 32.5 9 45
 BORE y 45 0 32.5 9 45
@@ -17,5 +19,6 @@ BORE y 0 0 32.5 5 45
 SCRAPE split ref surface_plate spots 8
 SET 3 mill
 HOLD bolted.on.block
+LOCATE bolt.holes seated ; split.line probe ; block.face z
 BORE z 0 0 0 56 65
 CHECK mark matching.block

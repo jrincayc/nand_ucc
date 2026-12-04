@@ -1,11 +1,13 @@
 STOCK CYL z 0 0 -1 10 75
 SET 1 lathe
 HOLD collet
+LOCATE od collet ; end probe z
 TOOL facing
 FACE -1 0
 FACE 72 74
 SET 2 mill
 HOLD indexer
+LOCATE od indexer ; end probe z ; angle0 free
 TOOL endmill
 BOX 2.45 -6 0 4 12 12
 BOX -6.45 -6 0 4 12 12
@@ -18,6 +20,7 @@ POLY x -6 6 1.45 0 3 0 3 1.55
 POLY x -6 6 -1.45 0 -3 0 -3 1.55
 SET 3 drill_press
 HOLD vblock
+LOCATE flat probe angle0 ; end z
 TOOL drill3
 BORE x -5 0 66 3 10
 HT harden tip temper

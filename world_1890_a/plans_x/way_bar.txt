@@ -1,31 +1,33 @@
-STOCK BOX 0 0 0 30 80 970
+STOCK BOX 0 0 0 30 80 1040
 SET 1 drill_press
 HOLD long.support side up
 LOCATE tail.end probe
 TOOL drill8.5 ; cbore14
-BORE x 0 40 45 8.5 30
-BORE x 0 40 55 8.5 30
-BORE x 0 6 390 8.5 30
-BORE x 0 6 410 8.5 30
-BORE x 0 40 605 8.5 30
-BORE x 0 40 615 8.5 30
-BORE x 21 40 45 14 9
-BORE x 21 40 55 14 9
-BORE x 21 6 390 14 9
-BORE x 21 6 410 14 9
-BORE x 21 40 605 14 9
-BORE x 21 40 615 14 9
+BORE x 0 40 115 8.5 30
+BORE x 0 40 125 8.5 30
+BORE x 0 6 460 8.5 30
+BORE x 0 6 480 8.5 30
+BORE x 0 40 675 8.5 30
+BORE x 0 40 685 8.5 30
+BORE x 21 40 115 14 9
+BORE x 21 40 125 14 9
+BORE x 21 6 460 14 9
+BORE x 21 6 480 14 9
+BORE x 21 40 675 14 9
+BORE x 21 40 685 14 9
 SET 2 drill_press
 HOLD long.support top up
+LOCATE side probe.stroke ; end probe z
 TOOL drill8.5
-BOREV 20 80 810 0 -1 0 8.5 22
-BOREV 20 80 900 0 -1 0 8.5 22
+BOREV 20 80 880 0 -1 0 8.5 22
+BOREV 20 80 970 0 -1 0 8.5 22
 SET 3 drill_press
 HOLD upright each.end
+LOCATE end probe ; sides plumb
 TOOL drill6.75 ; tap.M8
 BORE z 15 20 0 6.75 22
 BORE z 15 60 0 6.75 22
-BORE z 15 20 948 6.75 22
-BORE z 15 60 948 6.75 22
+BORE z 15 20 1018 6.75 22
+BORE z 15 60 1018 6.75 22
 SCRAPE top sides ref straightedge stepped overlap spots 8
 CHECK straight 0.01 per 300 ; 0.02 overall ; pair

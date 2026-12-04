@@ -1,18 +1,21 @@
 STOCK ROD z -2 165 35
 SET 1 lathe
 HOLD chuck od
+LOCATE od probe.runout 0.1 ; face
 TOOL facing ; boring ; drill28
 FACE -2 0
 BORE z 0 0 0 55.02 8.2
 BORE z 0 0 0 28 32
 SET 2 lathe
 HOLD mandrel register
+LOCATE register probe.runout 0.02 ; face
 TOOL facing ; turning
 FACE 32 33
 TURN 0 18 160
 TURN 18 32 35.95
 SET 3 drill_press
 HOLD indexer
+LOCATE bore probe axis ; face ; angle0 free
 TOOL drill9 ; cbore14
 AT z 60,180,300 BORE z 36 0 0 9 18
 AT z 60,180,300 BORE z 36 0 9 14 9
@@ -23,6 +26,7 @@ TOOL drill5.8 ; ream6
 BORE z -18 31.18 0 6 10
 SET 4 mill
 HOLD clamped.to.chuck_body
+LOCATE body.bore od probe.coaxial 0.02 ; face
 TOOL boring20.5
 BORE x -15.2 68 25 20.5 30.4
 CHECK register hub runout 0.02

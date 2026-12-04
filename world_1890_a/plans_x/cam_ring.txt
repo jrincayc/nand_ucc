@@ -1,19 +1,29 @@
 STOCK ROD z -1 130 16
 SET 1 lathe
 HOLD chuck
-TOOL facing ; turning ; boring
+LOCATE od probe.runout 0.1 ; face z
+TOOL facing ; boring
 FACE -1 0
-FACE 14 15
-TURN 0 14 124
 BORE z 0 0 0 36 14
+SET 2 lathe
+HOLD chuck reversed
+LOCATE od probe.runout 0.05 ; faced.side probe z
+TOOL facing
+FACE 14 15
+SET 3 lathe
+HOLD mandrel
+LOCATE mandrel ; face z probe
+TOOL turning
+TURN 0 14 124
 HT normalise
-SET 2 mill rotary
+SET 4 mill rotary
 HOLD table bore.centred
 LOCATE bore probe
 TOOL endmill10.05
 AT z 0,120,240 ARCSLOT 18 0 40 10.05 64 152 6 8
-SET 3 dividing_head
+SET 5 dividing_head
 HOLD mandrel
+LOCATE bore indicated ; slot.end probe angle0
 TOOL gear.cutter.m2 swivel 5.7
 AT z 38,44,50,56,62,68,74,80,86,92,98,104,110,116,122,128,134,140 POLY z 0 14 57.6 -1.1 63 -2.6 63 2.6 57.6 1.1
 CHECK pin.radius 3.angles 0.05

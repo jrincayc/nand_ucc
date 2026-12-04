@@ -12,11 +12,11 @@ standard hardware, shared axis module, motor, limit switch and probe are exclude
 | Carriage and slides | 14 | saddle*, apron*, way gib*, keeper*, cross slide*, cross gib*, cross screw*, cross nut*, cross bracket*, way wiper, thread-trim slide, trim base, trim screw, trim nut |
 | Turret | 11 | turret base*, post*, body*, nut*, index pin*, pin bush*, pin lever*, turning holder*, boring holder*, parting holder*, probe holder* |
 | Chuck | 9 | back plate*, cam ring*, body*, jaw*, jaw pin*, worm*, worm bush*, drive key*, split sleeve |
-| Tailstock | 9 | body, base, quill, quill screw, quill nut, centre, clamp plate, clamp bolt (special), offset adjuster |
-| Steady rest | 6 | base, cap, pad, pad screw, hinge pin, clamp |
+| Tailstock and centres | 12 | base*, body*, quill*, quill screw*, quill nut*, rear cap*, quill lock*, tail centre*, headstock centre*, clamp bar*, gib*, driver plate |
+| Steady rest | 4 | base*, frame*, pad*, pad cap* (clamp and gib shared with tailstock) |
 | Stations | 10 | receiving V-block, funnel plate, end stop, station frame, transfer arm, gripper jaw, gripper body, output nest, reversing cradle, long-work support |
 | Chips and coolant | 5 | chip chute, chip auger, auger trough, chip bin, oil drip feed |
 | Electrical and sensing | 7 | terminal board, relay mounting plate, wire duct, sensor bracket, switch dog, solenoid core and frame, interlock cover |
-| **Total** | **104** | |
+| **Total** | **105** | |
 
 Compare: the census row is about 60.

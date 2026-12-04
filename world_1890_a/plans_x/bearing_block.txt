@@ -1,6 +1,7 @@
 STOCK BOX -62 -102 -2 124 104 69
 SET 1 shaper
 HOLD vise
+LOCATE raw probe.extents ; SQUARE
 TOOL planing
 BOX -62 -102 -2 2 104 69
 BOX 60 -102 -2 2 104 69
@@ -11,11 +12,13 @@ BOX -62 -102 65 124 104 2
 HT stress.relieve 600C
 SET 2 drill_press
 HOLD vise top up
+LOCATE top probe.3points ; ends x z
 TOOL drill6.75 ; tap.M8
 BORE y -45 -22 32.5 6.75 22
 BORE y 45 -22 32.5 6.75 22
 SET 3 drill_press
 HOLD vise base up
+LOCATE base probe.3points ; ends x z
 TOOL drill8.5 ; tap.M10
 BORE y -45 -100 12 8.5 20
 BORE y -45 -100 53 8.5 20
@@ -23,12 +26,14 @@ BORE y 45 -100 12 8.5 20
 BORE y 45 -100 53 8.5 20
 SET 4 drill_press
 HOLD vise front up
+LOCATE front probe.3points ; top y ; side x
 TOOL drill4.2 ; tap.M5
 BORE z 54 -10 0 4.2 12
 BORE z 54 10 0 4.2 12
 SCRAPE base split ref surface_plate spots 8
 SET 5 mill
 HOLD base ; cap bolted shim0.5
+LOCATE base on.table probe.3points ; split probe ; ends x
 TOOL boring.head ; line.bar
 BORE z 0 0 0 56 65
 CHECK bore 56 +0.02/0 ; height 100 0.02

@@ -1,12 +1,14 @@
 STOCK BOX -45 -9 -45 90 33 90
 SET 1 lathe
 HOLD 4jaw
+LOCATE block faces indicate ; centre probe
 FRAME y 0 0 0
 TOOL turning ; drill14 ; tap.M16
 TURN -9 0 24.98
 FACE -9 -7.8
 SET 2 shaper
 HOLD vise
+LOCATE spigot probe axis ; face
 TOOL planing
 BOX -45 22 -45 90 2 90
 BOX -45 0 -45 3 22 90
@@ -15,6 +17,7 @@ BOX -42 0 -45 84 22 3
 BOX -42 0 42 84 22 3
 SET 3 drill_press
 HOLD table.clamps
+LOCATE top probe.3points ; spigot axis ; sides
 TOOL drill14 ; drill9.8 ; ream10 ; drill8.5 ; cbore14
 BORE y 0 6 0 14 16
 BORE y 30 1 0 10.02 21
@@ -28,6 +31,7 @@ BORE y 35 13 -35 14 9
 BORE y 35 13 35 14 9
 SET 4 mill
 HOLD vise side up
+LOCATE side probe.3points ; bore14 probe
 TOOL endmill10 ; drill3
 BOX 25 7 -5 17 14 10
 BORE z 38 15.4 -42 3 84

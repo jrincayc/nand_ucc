@@ -1,6 +1,7 @@
 STOCK CYL y 0 -1 0 16 14
 SET 1 lathe
 HOLD collet
+LOCATE od collet ; end probe y
 FRAME y 0 0 0
 TOOL facing ; drill9.8 ; ream10 ; turning ; chamfer ; parting
 FACE -1 0

@@ -1,18 +1,29 @@
 STOCK CYL x -114 0 0 12 247
 SET 1 lathe
 HOLD chuck
+LOCATE od probe.runout 0.1 ; end
 TOOL facing ; centre
 FRAME x 0 0 0
 FACE -114 -112
-FACE 130.9 133
 SET 2 lathe
+HOLD chuck reversed
+LOCATE od probe.runout 0.1 ; faced.end probe z
+TOOL facing ; centre
+FACE 130.9 133
+SET 3 lathe
 HOLD centres ; driver
+LOCATE centres ; end probe z ; driver
 TOOL turning ; thread.tr
 TURN -112 -99.9 8
+SET 4 lathe
+HOLD centres reversed ; driver
+LOCATE centres ; end probe z
+TOOL turning ; thread.tr
 TURN 99.9 130.9 8
 THREAD ext Tr12x3 -99.9 99.9 gears 3:4
-SET 3 mill
+SET 5 mill
 HOLD vblocks
+LOCATE od vblocks ; end.stop probe x
 TOOL endmill
 BOX 118 -1.5 2.5 13 3 3
 CHECK pitch 0.02 over 120 ; fit nut

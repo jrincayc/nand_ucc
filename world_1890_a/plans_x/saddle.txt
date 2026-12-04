@@ -6,6 +6,7 @@ TOOL planing
 BOX -102.5 -64 -92.5 205 0.5 185
 SET 2 shaper
 HOLD vise ; seat y=-64
+LOCATE seat.face down ; top probe.3points
 BOX -102.5 -115.5 -92.5 205 0.5 185
 BOX -102.5 -115 -92.5 2.5 51 185
 BOX 100 -115 -92.5 2.5 51 185
@@ -57,6 +58,8 @@ BORE x -100 -88 22 4.2 14
 BORE x 86 -88 -22 4.2 14
 BORE x 86 -88 22 4.2 14
 SET 6 bench
+HOLD surface_plate
+LOCATE surface_plate marks ; bed.bar blue
 SCRAPE y=-100 ref surface_plate spots 8 ; flat 0.01
 SCRAPE rib.faces ref bed.bar spots 8
 SCRAPE rail.flanks ref cross_slide spots 8 ; parallel 0.01

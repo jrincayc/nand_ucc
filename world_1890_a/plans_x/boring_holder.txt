@@ -1,6 +1,7 @@
 STOCK BOX -66 26 -32 31 52 74
 SET 1 shaper
 HOLD vise
+LOCATE raw probe.extents ; SQUARE
 TOOL planing
 BOX -66 26 -32 2 52 74
 BOX -66 26 -32 31 2 74
@@ -12,6 +13,7 @@ BOX -40 26 -32 5 20.02 74
 BOX -40 55.98 -32 5 21 74
 SET 2 drill_press
 HOLD vise outer.face up
+LOCATE outer.face probe.3points ; edges y z
 TOOL drill8.5 ; cbore14
 BORE x -64 38 -22 8.5 27
 BORE x -64 38 22 8.5 27
@@ -19,11 +21,13 @@ BORE x -64 38 -22 14 9
 BORE x -64 38 22 14 9
 SET 3 drill_press
 HOLD vise top up
+LOCATE top probe.3points ; face x ; edge z
 TOOL drill6.75 ; tap.M8
 BORE y -53 66 -5 6.75 10
 BORE y -53 66 25 6.75 10
 SET 4 lathe
 HOLD on.turret ; boring.bar in.chuck
+LOCATE turret.face seated ; spindle axis known
 TOOL boring.bar
 BORE z -53 60 -30 16.02 70
 CHECK bar.height probe

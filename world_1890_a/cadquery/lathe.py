@@ -13,9 +13,9 @@ def items(zc=-330, c=0, nut_open=False, r_pin=50, station=0):
     out, _ = assembly.items(r_pin)
     head = set(out)
     bar = m("way_bar").part
-    front = bar.translate((40, -180, -700))
+    front = bar.translate((40, -180, -770))
     out["bar_front"], out["bar_rear"] = front, front.mirror("YZ")
-    for n, z in (("front", -712), ("rear", 270)):
+    for n, z in (("front", -782), ("rear", 270)):
         e = m("bed_end_plate")
         out["end_"+n] = e.make(e.variants[n]).translate((0, 0, z))
     out["spacer"] = m("bed_spacer").part.translate((0, 0, -315))
@@ -72,6 +72,34 @@ def turret(zc, c, station=0):
         t[f"bush{i}"] = place(spin(m("pin_bush").part.translate((30, 22, 0)), a))
     return t
 
+def tailstock(tip=-480, ext=168.14):
+    """tip: z of the tail centre point; ext: quill front ahead of the base face (145 to 205)."""
+    zb = tip-ext-(3+8*3**0.5)
+    at = lambda p: p.translate((0, 0, zb))
+    t = {"ts_"+n: at(m("tail_"+n).part) for n in ("base", "body", "screw", "cap", "gib")}
+    qf = zb+ext
+    t["ts_quill"] = m("tail_quill").part.translate((0, 0, qf-160))
+    t["ts_nut"] = m("tail_nut").part.translate((0, 0, qf-160))
+    t["ts_centre"] = m("tail_centre").part.translate((0, 0, qf))
+    t["ts_lock"] = m("tail_lock").part.translate((0, 0, zb+110))
+    c = m("tail_clamp").part.translate((0, 0, zb-65))
+    t["ts_clamp_f"], t["ts_clamp_r"] = c, c.mirror("YZ")
+    return t
+
+def steady(z, d=40):
+    """z: headstock-side face of the steady base; d: work diameter."""
+    at = lambda p: p.translate((0, 0, z))
+    g = m("tail_gib")
+    t = {"sr_base": at(m("steady_base").part), "sr_frame": at(m("steady_frame").part),
+         "sr_gib": at(g.make(g.variants["steady"]))}
+    c = m("tail_clamp").part.translate((0, 0, z-40))
+    t["sr_clamp_f"], t["sr_clamp_r"] = c, c.mirror("YZ")
+    for i, a in enumerate((90, 210, 330)):
+        spin = lambda p: at(p.rotate(O, Z, a))
+        t[f"sr_pad{i}"] = spin(m("steady_pad").part.translate((d/2, 0, 0)))
+        t[f"sr_cap{i}"] = spin(m("steady_cap").part)
+    return t
+
 def overlaps(out, only=None):
     shapes = {k: v.val() for k, v in out.items()}
     boxes = {k: s.BoundingBox() for k, s in shapes.items()}
@@ -98,7 +126,7 @@ def holes(zc=-330):
     for z in (110, 200):
         h += [("bar_front", (60, -110, z)), ("base", (60, -90, z))]
     for y in (-160, -120):
-        h += [("bar_front", (55, y, -690)), ("end_front", (55, y, -706))]
+        h += [("bar_front", (55, y, -760)), ("end_front", (55, y, -776))]
     for z in (zc-70, zc, zc+70):
         h += [("saddle", (83, -90, z)), ("keeper_f", (83, -105, z)),
               ("saddle", (-77, -90, z)), ("keeper_r", (-77, -105, z))]
@@ -129,7 +157,7 @@ if __name__ == "__main__":
     for a, b, v in overlaps(base):
         seen[(a, b)] = v
         print("overlap", a, b, v)
-    for zc in (-158, -330, -500):
+    for zc in (-158, -330, -570):
         for c in (-60, 0, 70):
             for opened in (False, True):
                 new = [(a, b, v) for a, b, v in overlaps(items(zc, c, opened), MOVING) if (a, b) not in seen]
@@ -145,3 +173,27 @@ if __name__ == "__main__":
     t = turret(-330, 0)
     r = max(math.hypot(p.X-TX, p.Z-(-330+TZ)) for k in ("t_body", *HOLDERS) for p in t[k].val().Vertices())
     print(f"indexing sweep radius of body and holders: {r:.1f}")
+
+    def clash(zc, c, extra, station=0):
+        out = items(zc, c, station=station); out.update(extra)
+        return list(overlaps(out, set(extra)))
+    print("head centre point z:", round(m("head_centre").part.val().BoundingBox().zmin, 1))
+    print("tailstock alone and on bed:", clash(-330, 0, tailstock()))
+    # (name, tip, quill extension, saddle z, cross position); bit radius = c + 10
+    for name, tip, ext, zc, c in (
+            ("long work, tool at tail end, d40", -480, 168.14, -570, 10),
+            ("long work, tool at tail end, d95", -480, 168.14, -570, 37.5),
+            ("long work, saddle mid", -480, 168.14, -330, 10),
+            ("short quill, d34 at end", -480, 168.14, -570, 7),
+            ("short quill, d20 at end", -480, 168.14, -570, 0),
+            ("lead screw d20, 40 from end, quill out", -268, 205, -318, 0),
+            ("lead screw d20, 15 from end, quill out", -268, 205, -343, 0)):
+        print(name, clash(zc, c, tailstock(tip, ext)))
+    # the saddle must be wholly tailward of the steady: zc <= z of steady - 130
+    for d, zs, zc, c in ((95, -300, -435, 37.5), (95, -300, -430, 37.5), (95, -300, -570, 37.5),
+                         (46, -330, -465, 13), (46, -330, -570, 13), (20, -243, -378, 0)):
+        print(f"steady d{d} at {zs}, saddle {zc}:", clash(zc, c, steady(zs, d)))
+    bar = items()["bar_front"].val().BoundingBox()
+    print("tailstock base tail face at long work:", round(tailstock()["ts_base"].val().BoundingBox().zmin, 1),
+          "bed bar ends:", round(bar.zmin, 1))
+

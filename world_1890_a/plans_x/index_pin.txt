@@ -1,6 +1,7 @@
 STOCK CYL y 0 0 0 10 25
 SET 1 lathe
 HOLD collet
+LOCATE od collet ; end probe y
 FRAME y 0 0 0
 TOOL grooving ; chamfer ; parting
 TURN 5 10 6

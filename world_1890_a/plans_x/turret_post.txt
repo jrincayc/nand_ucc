@@ -1,6 +1,7 @@
 STOCK CYL y 0 5 0 22 78
 SET 1 lathe
 HOLD centres
+LOCATE centres ; end probe y
 FRAME y 0 0 0
 TOOL facing ; turning ; thread60 ; drill5
 FACE 5 6
@@ -8,6 +9,10 @@ FACE 82 83
 TURN 6 22 14
 TURN 22 64 19.98
 TURN 64 82 16
+SET 2 lathe
+HOLD chuck.soft.jaws end y82 out
+LOCATE od probe.runout 0.02 ; end probe y
+TOOL facing ; turning ; thread60 ; drill5
 BORE y 0 74 0 5 9
 THREAD ext M16 6 22
 THREAD ext M16 64 82

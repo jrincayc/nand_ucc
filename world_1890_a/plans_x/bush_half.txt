@@ -1,6 +1,7 @@
 STOCK ROD z -2 75 80
 SET 1 lathe
 HOLD chuck z40..78
+LOCATE od probe.runout 0.1 ; end z
 TOOL facing ; drill40 ; boring ; turning
 FACE -2 0
 BORE z 0 0 0 45 70
@@ -10,10 +11,12 @@ TOOL parting3
 FACE 70 78
 SET 2 drill_press
 HOLD vblock
+LOCATE od probe.both.sides ; end z
 TOOL drill5
 BORE y 0 -28 37.5 5 56
 SET 3 mill
 HOLD vblock
+LOCATE hole5 probe angle ; od both.sides
 TOOL saw0.5
 BOX -70 -70 0 140 70.25 70
 SCRAPE bore ref spindle spots 8

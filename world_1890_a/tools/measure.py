@@ -37,8 +37,8 @@ for t, _, _, lib in tools:
     print(f"{t}: shared library {len(b)} bytes, {raw_bits(b)} bits; library plus 3 parts together {raw_bits(allb)} bits")
 
 # All CadQuery parts
-allp = sorted(p.stem for p in (root / "cadquery/parts").glob("*.py"))
-print(f"\n## All {len(allp)} CadQuery part types\n")
+allp = sorted(p.stem for p in (root / "cadquery/parts").glob("*.py") if (root / "plans_x" / (p.stem+".txt")).exists())
+print(f"\n## All {len(allp)} CadQuery part types with plans\n")
 print("| Kind | mean, each alone | mean, combined |\n|---|---|---|")
 for kind, d, e in [("geometry", "cadquery/parts", "py"), ("specification", "spec", "txt"),
                    ("process plan", "plans", "txt")]:

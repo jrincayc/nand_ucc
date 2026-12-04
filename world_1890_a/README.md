@@ -101,22 +101,45 @@ not finish in 9 minutes.
 Found while writing the first three: the terse spindle plan left the middle of the bore at 25 mm
 (geometry says 26), and the geometry lacked the centre-seat chamfers the plan relies on. Both fixed.
 
-Measured (MEASUREMENTS.md), bits per part type:
+## Sixth step: locating lines (all 46 parts)
 
-| Expanded plans, 46 parts | bits |
+Every set-up (159) now has HOLD and LOCATE lines; blocks squared from raw stock use one shared
+SQUARE rule. `RULES.md` grew from 3,672 to 6,144 bits.
+
+| Expanded plans, 46 parts | bits per part |
 |---|---|
-| each file alone | 2,356 |
-| compressed together | 1,076 |
+| each file alone | 2,797 |
+| compressed together | 1,220 |
 | assumed in the spec | 1,170 |
 
-The earlier figure of about 1,300 (1.9 times terse, from three complex parts) is replaced.
-Over all parts the ratio is 1.55.
+The shared rules are extra. The LOCATE lines are written, not tried: no one has checked probe access.
 
-1,076 is likely LOW. Of 147 set-ups only 23 have a LOCATE line; the first three plans have them
-nearly throughout, most of the other 43 do not. At a guessed 50 to 150 bits per missing line the
-total would be about 1,200 to 1,500. Shared rules (3,672 bits, once) are extra.
+Writing them showed set-ups that could not be done as written. Split into more set-ups (fixed):
+turning or facing both ends in one holding (drive shaft, cross screw, detent plunger, chuck worm,
+lead screw, half nut), drilling an end held between centres (turret post), turning a whole rim held
+in a chuck (cam ring, half-nut cam). Still open:
 
-Not verified: holding, locating, checking, thread, heat-treatment and scraping lines; tool access;
-set-up order; that the fixtures and cutters named exist (many are not designed). Thread cuts in the
-lead screw reuse the geometry script's thread function, so its thread form is not an independent
-check. Tool paths are not generated, so that cost falls in the control estimate.
+- 22 plans squared a block "in a vise" as one set-up; it takes six holdings (now in RULES.md).
+- Bearing bores: the plan bores one block with its cap; MACHINES.md says both blocks in one pass.
+  Coaxiality is not assured by the plan.
+- Screw brackets are line bored in the assembled bed: an assembly step, not a part step.
+- Way bar ends are drilled with the 1040 bar upright; an ordinary drill press cannot take it.
+- Chuck worm: a blind 5 square socket cannot be shaped without a relief.
+- Spindle bore: drilling 170 from each end of a 330 blank held in the chuck needs, by a hand
+  estimate, about 40 more saddle travel than there is. Drills and drill holding are not modelled.
+
+## Seventh step: tailstock, centres, steady rest (spec v0.9, for review)
+
+View: `cd cadquery; python view.py --tail --zc -450` or `--steady -300 --zc -440`.
+
+- 15 new part types (`tail_*`, `head_centre`, `steady_*`). Geometry only: no spec or plans yet.
+- **Bed bars lengthened 970 to 1040** to keep 45 cm between centres (head point z -29, tail -480).
+- The tailstock barrel overhangs 185 or more from its base, so the saddle can pass under it. Its
+  turret side is flat. It clamps under the bars outside the gap.
+- Checked clear: work d34 and over at the tail end with the quill short; d24 and over with the
+  quill extended 37 more (base moved back the same).
+- Not clear: d20 near the tail centre. The lead screw cannot be threaded within 76 of that end
+  as designed. Its plan also used a bed steady, which the saddle would hit; now a tail centre.
+- Steady rest takes d20 to d95. The saddle must be wholly on the tailstock side (zc <= rest z - 130).
+- Not designed: driver plate and dog, moving and clamping the tailstock and rest automatically,
+  quill screw drive, loading work into the closed rest. No stiffness or alignment analysis.

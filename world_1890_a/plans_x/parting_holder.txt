@@ -1,6 +1,7 @@
 STOCK BOX -62 26 -32 27 52 74
 SET 1 shaper
 HOLD vise
+LOCATE raw probe.extents ; SQUARE
 TOOL planing
 BOX -62 26 -32 2 52 74
 BOX -62 26 -32 27 2 74
@@ -12,6 +13,7 @@ BOX -40 26 -32 5 20.02 74
 BOX -40 55.98 -32 5 21 74
 SET 2 drill_press
 HOLD vise face up
+LOCATE face probe.3points ; edges y z
 TOOL drill8.5 ; cbore14
 BORE x -60 38 -22 8.5 23
 BORE x -60 38 22 8.5 23
@@ -19,10 +21,12 @@ BORE x -60 38 -22 14 9
 BORE x -60 38 22 14 9
 SET 3 mill
 HOLD vise
+LOCATE face probe.3points ; edges y z
 TOOL slitter3
 BOX -60 44 30 20 32 3
 SET 4 drill_press
 HOLD vise side up
+LOCATE side probe.3points ; slit probe
 TOOL drill4.2 ; tap.M5
 BOREV -54 54 40 0 0 -1 4.2 8
 BOREV -45 54 40 0 0 -1 4.2 8

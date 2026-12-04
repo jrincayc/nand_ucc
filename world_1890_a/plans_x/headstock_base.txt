@@ -1,6 +1,7 @@
 STOCK BOX -72 -122 22 144 24 249
 SET 1 shaper
 HOLD vise
+LOCATE raw probe.extents ; SQUARE
 TOOL planing
 BOX -72 -122 22 144 2 249
 BOX -72 -100 22 144 2 249

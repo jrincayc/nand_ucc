@@ -3,7 +3,7 @@
 STOCK drill rod d20 l620
 SET 1 lathe, split sleeve in chuck, blank through spindle, s=65 both ends in turn
  FACE; CENTRE; TURN d15 head l40 (end A); TURN d15 tail l60 (end B)
-SET 2 lathe, end A out, s=200, steady at 175, gears 1:1
+SET 2 lathe, end A out, s=200, tail centre, gears 1:1
  THREAD Tr20x4 A40..A190, all passes, with spring passes
 SET 3 lathe, end A out, s=330, steady
  PICKUP; THREAD A170..A320

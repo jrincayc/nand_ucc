@@ -8,7 +8,7 @@
 | Boring and line boring (on the milling machine) | headstock bearing bores, both blocks in one pass | 280 long line bar; 100 swing radius of work |
 | Rotary milling | cam ring arc slots, gear gashing | table offset from cutter circle; swivelling cutter |
 | Slotting and T-slot cutting | chuck body, worm socket | T-slot 28x6; 5 square socket |
-| Long work (shaper stroke is not enough) | way bars 970: drilling support, hand scraping with a stepped straightedge | 1000 long |
+| Long work (shaper stroke is not enough) | way bars 1040: drilling support, hand scraping with a stepped straightedge | 1000 long |
 | Heat treatment | normalise, stress relieve | 350 long |
 | Surface plates and scrapers | flatness | three-plate method; plate at least 250 long |
 | Hand-type finishing by manipulator | scraping, lapping | touch-guided; not yet designed |

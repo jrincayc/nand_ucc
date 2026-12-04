@@ -1,6 +1,7 @@
 STOCK BOX -42 20 -42 84 46 84
 SET 1 shaper
 HOLD vise
+LOCATE raw probe.extents ; SQUARE
 TOOL planing
 BOX -42 20 -42 84 2 84
 BOX -42 64 -42 84 2 84
@@ -11,19 +12,23 @@ BOX -40 22 40 80 42 2
 HT stress.relieve 600C
 SET 2 lathe
 HOLD 4jaw
+LOCATE sides probe.centre ; face runout 0.05
 TOOL drill ; boring
 BORE y 0 22 0 20.02 42
 SET 3 shaper
 HOLD indexer
+LOCATE bore probe axis ; side indicated
 TOOL slot10
 AT y 0,90,180,270 BOX -40 46 -40 3 10 80
 SET 4 drill_press
 HOLD indexer side up
+LOCATE bore axis ; slot probe angle0
 TOOL drill6.75 ; tap.M8
 AT y 0,90,180,270 BORE x -40 38 -22 6.75 15
 AT y 0,90,180,270 BORE x -40 38 22 6.75 15
 SET 5 drill_press
 HOLD bottom up
+LOCATE top probe.3points ; bore axis ; slot angle0
 TOOL drill13.9 ; bore14
 AT y 0,90,180,270 BORE y 30 22 0 14 10
 SCRAPE faces bottom ref surface_plate spots 8

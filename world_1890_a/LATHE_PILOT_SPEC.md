@@ -1,4 +1,4 @@
-# Lathe pilot: a detailed design of one World_1890-A subsystem (spec v0.8)
+# Lathe pilot: a detailed design of one World_1890-A subsystem (spec v0.9)
 
 Status: started 2026-12-02. Decisions of 2026-11-27 and 2026-12-02 (section 10) applied.
 Location: `world_1890_a/` in the nand_ucc repository.
@@ -165,3 +165,5 @@ Headstock and chuck choices: split bronze bushes in two bearing blocks on a base
 Bed and carriage (v0.7): two 30 x 80 ground flat bars on edge, 970 long, with the lead screw between them; saddle guided on the front bar, held down by keepers. The lead screw (620) covers carriage travel only; a plain drive shaft and coupling carry the drive past the headstock to the change gears. Cam-ring jaw pins moved out 2 mm.
 
 Turret (v0.8): centre height raised 20 mm (swing now 24 cm over the bed, 12 cm over the cross slide). Four-station vertical-axis turret, off centre on the cross slide, indexed by a pin; turning, probe, parting and boring holders. Other machines list now includes power, computer and transfer between machines.
+
+Tailstock and steady rest (v0.9, proposed, for review): way bars lengthened from 970 to 1040 to keep 45 cm between centres; overhanging tailstock barrel so the saddle passes under it; three-pad steady rest. Between-centres turning near the tail end is limited to about 24 mm diameter and over.

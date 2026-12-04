@@ -1,11 +1,13 @@
 STOCK BOX -3 -73 -1 226 146 39
 SET 1 shaper
 HOLD vise
+LOCATE raw probe.extents ; SQUARE
 TOOL planing
 BOX -3 -73 -1 226 146 1
 BOX -3 -73 36 226 146 2
 SET 2 shaper
 HOLD vise edge indicated
+LOCATE face probe.3points ; edge indicated
 BOX -3 -73 -1 3 146 39
 BOX 220 -73 -1 3 146 39
 BOX -3 -73 -1 226 3 39
@@ -35,6 +37,7 @@ BORE z 86 0 29 11 7
 BORE z 134 0 29 11 7
 SET 5 drill_press
 HOLD angle.plate side up
+LOCATE top probe.3points ; dovetail flank angle ; end x
 TOOL drill4.2 ; tap.M5
 BORE y 25 40 6 4.2 30
 BORE y 81.67 40 6 4.2 30
@@ -42,6 +45,7 @@ BORE y 138.34 40 6 4.2 30
 BORE y 195.01 40 6 4.2 30
 SET 6 drill_press
 HOLD angle.plate ends up
+LOCATE top probe.3points ; side y
 BORE x 0 -55 24 4.2 12
 BORE x 0 55 24 4.2 12
 BORE x 208 -55 24 4.2 12

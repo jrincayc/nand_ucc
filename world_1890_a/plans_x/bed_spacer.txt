@@ -1,6 +1,7 @@
 STOCK BOX -42 -182 -1 84 16 32
 SET 1 shaper
 HOLD vise
+LOCATE raw probe.extents ; SQUARE
 TOOL planing
 BOX -42 -182 -1 2.02 16 32
 BOX 39.98 -182 -1 2.02 16 32
@@ -10,6 +11,7 @@ BOX -42 -182 -1 84 16 1
 BOX -42 -182 30 84 16 1
 SET 2 drill_press
 HOLD vise end up
+LOCATE end probe.3points ; sides y z
 TOOL drill6.75 ; tap.M8
 BORE x -40 -174 5 6.75 80
 BORE x -40 -174 25 6.75 80

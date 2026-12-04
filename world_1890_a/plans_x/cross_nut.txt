@@ -1,6 +1,7 @@
 STOCK BOX -31 -73 -16 62 20 32
 SET 1 shaper
 HOLD vise
+LOCATE raw probe.extents ; SQUARE
 TOOL planing
 BOX -31 -73 -16 1 20 32
 BOX 30 -73 -16 1 20 32
@@ -16,6 +17,7 @@ BORE x -30 -63 0 12.1 60
 THREAD int Tr12x3
 SET 3 drill_press
 HOLD vise top up
+LOCATE top probe.3points ; thread.bore pin probe
 TOOL drill5 ; tap.M6
 BORE y -24 -64 0 5 10
 BORE y 24 -64 0 5 10

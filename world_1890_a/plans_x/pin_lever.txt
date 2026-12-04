@@ -1,6 +1,7 @@
 STOCK BOX 24 12 -6 35 7 12
 SET 1 shaper
 HOLD vise
+LOCATE raw probe.extents ; SQUARE
 TOOL planing
 BOX 24 12 -6 1 7 12
 BOX 58 12 -6 1 7 12
@@ -10,10 +11,12 @@ BOX 24 12 -6 35 7 1.2
 BOX 24 12 4.8 35 7 2
 SET 2 mill
 HOLD vise
+LOCATE face probe.3points ; ends x
 TOOL endmill6
 BOX 25 13.1 -3.03 8 4.6 6.06
 SET 3 drill_press
 HOLD vise
+LOCATE face probe.3points ; fork probe x
 TOOL drill3
 BORE z 38 15.4 -4.8 3.02 9.6
 CHECK pin retracts 5

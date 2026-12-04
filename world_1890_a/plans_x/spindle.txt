@@ -59,6 +59,7 @@ LAP 24 94 45 -0.02/0 round 0.01
 LAP 214 262 40 -0.02/0 coaxial 0.01
 SET 6 lathe
 HOLD centres bores ; driver z324
+LOCATE flange.face probe z ; centres
 TOOL turning.left
 TURN 8 24 90
 TURN 0 8 55
