@@ -1,0 +1,6 @@
+STOCK bronze 40x28 l52
+SET 1 shaper: PLANE two halves, tin together
+SET 2 lathe, 4-jaw or faceplate: BORE d15.5; THREAD Tr20x4 internal; FACE to l50
+SET 3 bench: unsolder, dress joint 0.25 each
+SET 4 drill press: DRILL d4 pin
+CHK closes on lead screw without bind

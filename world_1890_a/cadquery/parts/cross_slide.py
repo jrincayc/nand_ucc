@@ -6,7 +6,7 @@ gib_t = 6
 nut_w, nut_d = 30, 10
 spigot_d, spigot_depth = 25, 8
 turret_sq = 90
-nut_pitch = 24
+nut_pitch = 48
 
 part = (box(0, -wid/2, 0, length, wid, ht)
         .cut(dovetail_slot(dt_w, dt_d, dt_ang, length))
@@ -17,7 +17,7 @@ for i in (-1, 1):
     for j in (-1, 1):                                    # turret M8
         part = part.cut(cyl(6.75, 18, (length/2+i*turret_sq/2, j*turret_sq/2, ht-18)))
 for i in (-1, 1):                                        # feed nut M6, counterbored
-    x = length/2+i*nut_pitch/2+60
+    x = length/2+i*nut_pitch/2
     part = part.cut(cyl(6.5, ht, (x, 0, 0))).cut(cyl(11, 7, (x, 0, ht-7)))
 for k in range(4):                                       # gib screws M5
     part = part.cut(cyl(4.2, wid/2-dt_w/2-5, (25+k*56.67, wid/2, dt_d/2), (0, -1, 0)))

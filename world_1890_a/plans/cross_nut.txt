@@ -1,0 +1,5 @@
+STOCK bronze 32x20 l62
+SET 1 shaper: PLANE to 29.5x17.95x60
+SET 2 lathe, on faceplate: DRILL; BORE d9; THREAD Tr12x3 internal
+SET 3 drill press: DRILL TAP 2x M6
+CHK on screw, shake under 0.05

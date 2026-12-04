@@ -1,0 +1,3 @@
+MAT drill rod 0.9C d15
+CD d 15 catalogue ground
+NOTE key 4x2; cross pin d4

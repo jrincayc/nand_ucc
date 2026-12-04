@@ -1,0 +1,5 @@
+STOCK flat 55x65 l68
+SET 1 shaper: PLANE to 52x58x65
+SET 2 milling: MILL pilot boss d23; SLOT half-nut way 26x50.1; pin slots
+SET 3 drill press: DRILL d21 through; DRILL TAP 4x M5
+CHK half nuts slide

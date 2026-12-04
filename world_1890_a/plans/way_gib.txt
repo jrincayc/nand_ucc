@@ -1,0 +1,5 @@
+STOCK flat 8x42 l182
+SET 1 shaper: PLANE to 5.97x40x180
+SET 2 drill press: DRILL 3x dimples d5
+SET 3 bench: SCRAPE bearing face
+CHK even contact

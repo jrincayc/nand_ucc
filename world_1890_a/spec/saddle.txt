@@ -1,0 +1,6 @@
+MAT mild steel plate 52
+HT stress relieve after roughing
+FIN underside, rib, rail scraped
+CD underside flat 0.01
+CD rail flanks parallel 0.01; square to rib face 0.01 over 200
+CD rail top parallel to underside 0.02

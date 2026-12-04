@@ -10,7 +10,7 @@ part = (cyl(od, z1-z0, (0, 0, z0)).cut(cyl(cavity_d, cavity_l, (0, 0, z0)))
         .cut(cyl(12.05, 60, (15.2, worm_r, worm_z), (1, 0, 0))))
 groove = (box(0, -10.02, 44, od, 20.04, 6)
           .union(box(0, -14.02, 38, od, 28.04, 6.02))
-          .union(box(18.8, -5.2, z0+cavity_l, 34.4, 10.4, 6.01)))
+          .union(box(20.8, -5.2, z0+cavity_l, 34.4, 10.4, 6.01)))
 for a in (90, 210, 330):
     part = part.cut(groove.rotate((0, 0, 0), (0, 0, 1), a))
 for a in (0, 180, 240, 300):

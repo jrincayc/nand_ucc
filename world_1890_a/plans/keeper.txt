@@ -1,0 +1,5 @@
+STOCK flat 40x95 l182
+SET 1 shaper: PLANE; step to form lip 15x12
+SET 2 drill press: DRILL TAP 3x M8 top; M5 gib (gib side)
+SET 3 bench: fit lip, shim or SCRAPE to 0.03 under bar
+CHK saddle slides, no lift

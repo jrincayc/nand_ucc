@@ -1,0 +1,5 @@
+STOCK flat 85x50 l22
+SET 1 shaper: PLANE to 79.96x44x19.8
+SET 2 drill press: DRILL TAP 4x M8 ends; d4 oil
+SET 3 milling, mounted between bars: BORE d15 line bar, both brackets
+CHK screw turns freely

@@ -1,0 +1,4 @@
+STOCK flat 12x45 l62
+SET 1 shaper: PLANE; form tongue 28x21.5
+SET 2 drill press: DRILL 2x d5.5; bore d8 drilled with both on saddle, REAM
+CHK screw free over travel

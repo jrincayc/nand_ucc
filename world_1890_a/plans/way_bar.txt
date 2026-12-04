@@ -1,0 +1,5 @@
+STOCK ground flat 30x80 l970
+SET 1 drill press, long support: DRILL 6x d8.5 cbore d14; 2x d8.5 top d22; DRILL TAP 2x M8 each end
+SET 2 bench, on three supports: SCRAPE top, then sides, against straightedge stepped along
+# straightedge: see reference surfaces; check overlaps between steps
+CHK straightness by blue and indicator; the two bars as a pair

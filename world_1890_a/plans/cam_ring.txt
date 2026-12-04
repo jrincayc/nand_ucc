@@ -1,6 +1,6 @@
 STOCK plate d130 x16
 SET 1 lathe: FACE both to 14; BORE d36; TURN od124
 SET 2 milling, rotary table centred 18 off cutter circle, radius 40:
- SLOT 10.05 d8 arc 72 to 160deg; index bore 120deg; repeat 3x
-SET 3 dividing head, cutter swung 5.7deg: GASH 19 teeth module 2
+ SLOT 10.05 d8 arc 64 to 152deg; index bore 120deg; repeat 3x
+SET 3 dividing head, cutter swung 5.7deg: GASH 18 teeth module 2
 CHK pins in slots, radius at 3 ring angles with probe

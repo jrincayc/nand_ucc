@@ -1,6 +1,6 @@
 from lib.features import *
 # x = radial with the inner grip face at x=0, z = chuck axis (z=50 is the body face)
-length, wid, step_x, pin_x = 44, 28, 22, 18
+length, wid, step_x, pin_x = 44, 28, 22, 20
 nose = (cq.Workplane("XY").polyline([(0, -3), (6, -3), (14, -wid/2), (length, -wid/2),
         (length, wid/2), (14, wid/2), (6, 3), (0, 3)]).close().extrude(38).translate((0, 0, 38)))
 shape = (box(0, -10, 44, length, 20, 6.01)

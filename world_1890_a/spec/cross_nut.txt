@@ -1,0 +1,3 @@
+MAT bearing bronze flat
+TH Tr12x3 internal
+CD thread axis parallel to top 0.05

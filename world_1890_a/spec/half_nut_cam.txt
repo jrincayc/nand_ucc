@@ -1,0 +1,3 @@
+MAT mild steel plate
+CD two slots alike 0.05
+CD bore 23.05 +0.03/0

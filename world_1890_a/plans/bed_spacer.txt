@@ -1,0 +1,4 @@
+STOCK flat 85x15 l32
+SET 1 shaper: PLANE to 79.96x12x30
+SET 2 drill press: DRILL TAP M8 both ends
+CHK width by micrometer

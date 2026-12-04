@@ -40,7 +40,7 @@ def items(r_pin):
     return out, turn
 
 if __name__ == "__main__":
-    for r_pin in (24, 36, 48):
+    for r_pin in (26, 38, 50):
         out, turn = items(r_pin)
         shapes = {k: v.val() for k, v in out.items()}
         bad = [k for k, v in out.items() if not v.val().isValid() or len(v.solids().vals()) != 1]

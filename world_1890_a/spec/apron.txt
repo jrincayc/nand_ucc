@@ -1,0 +1,3 @@
+MAT mild steel bar
+CD half-nut slide faces parallel 0.02, square to screw 0.02
+CD pilot 23 concentric to screw 0.05

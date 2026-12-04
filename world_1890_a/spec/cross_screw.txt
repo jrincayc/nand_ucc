@@ -1,0 +1,5 @@
+MAT drill rod 0.9C d12
+CD journals 8 -0.02/0
+CD pitch error 0.02 over 120
+TH Tr12x3 between shoulders
+NOTE flat 3x13 for drive

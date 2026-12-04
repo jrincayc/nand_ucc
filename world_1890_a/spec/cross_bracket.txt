@@ -1,0 +1,3 @@
+MAT mild steel flat
+CD bore 8 +0.02/0
+NOTE two mirrored

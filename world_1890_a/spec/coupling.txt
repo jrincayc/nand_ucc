@@ -1,0 +1,3 @@
+MAT mild steel bar
+CD bore 15.02 +0.02/0, concentric od 0.05
+CD faces square 0.02 (thrust)

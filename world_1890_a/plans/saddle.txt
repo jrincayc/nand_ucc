@@ -1,0 +1,8 @@
+STOCK plate 205x185x52
+SET 1 shaper: PLANE all faces
+SET 2 shaper, underside up: PLANE, leaving rib 12x15
+HT
+SET 3 shaper, top up: PLANE rail 12 high; DOVE flanks 60deg; SLOT channel 30x8.3
+SET 4 drill press: DRILL 4x d6.5 cbore; 6x d8.5 cbore; DRILL TAP 4x M5 ends
+SET 5 bench: SCRAPE underside and rib to bed; rail to cross slide
+CHK rail square to bed: face a disc, indicate

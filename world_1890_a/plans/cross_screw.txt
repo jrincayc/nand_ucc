@@ -1,0 +1,4 @@
+STOCK drill rod d12 l245
+SET 1 lathe, between centres: TURN d8 both ends; THREAD Tr12x3 (gears 3:4)
+SET 2 milling: MILL drive flat
+CHK pitch by probe; fit nut

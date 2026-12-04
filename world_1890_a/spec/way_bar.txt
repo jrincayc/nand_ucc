@@ -1,0 +1,5 @@
+MAT ground flat steel bar 30x80, catalogue
+FIN top and both sides scraped over the working length
+CD top straight 0.01 per 300, 0.02 overall
+CD sides straight 0.01 per 300; pair equal height 0.01
+NOTE front and rear alike

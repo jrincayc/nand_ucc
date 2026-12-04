@@ -1,4 +1,4 @@
-# Lathe pilot: a detailed design of one World_1890-A subsystem (spec v0.6)
+# Lathe pilot: a detailed design of one World_1890-A subsystem (spec v0.7)
 
 Status: started 2026-12-02. Decisions of 2026-11-27 and 2026-12-02 (section 10) applied.
 Location: `world_1890_a/` in the nand_ucc repository.
@@ -161,3 +161,5 @@ Workpiece envelope, accuracy, part-type rule, threads, counting method, capacity
 2026-12-03: 45 cm between centres confirmed. Geometry is written in CadQuery (chosen by default; reversible). The OpenSCAD samples are frozen and out of date. Next step: headstock and chuck, with an assembly interference check.
 
 Headstock and chuck choices: split bronze bushes in two bearing blocks on a base plate; three-jaw chuck with stepped soft jaws, a three-slot cam ring turned by a worm, driven from outside by a key while a detent holds the spindle. No drawtube, so the bore stays clear.
+
+Bed and carriage (v0.7): two 30 x 80 ground flat bars on edge, 970 long, with the lead screw between them; saddle guided on the front bar, held down by keepers. The lead screw (620) covers carriage travel only; a plain drive shaft and coupling carry the drive past the headstock to the change gears. Cam-ring jaw pins moved out 2 mm.

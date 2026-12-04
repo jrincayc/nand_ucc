@@ -1,0 +1,4 @@
+MAT bearing bronze
+TH Tr20x4 internal, cut as a pair, half of one nut
+CD end faces 50 -0.03/0
+NOTE pin d4; two mirrored

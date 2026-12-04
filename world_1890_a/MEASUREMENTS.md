@@ -6,9 +6,9 @@
 | geometry, OpenSCAD | **mean, each file alone** | 730 | 2960 |
 | geometry, OpenSCAD | **mean, combined** | | 2378 |
 | geometry, CadQuery | spindle | 907 | 3216 |
-| geometry, CadQuery | cross_slide | 986 | 3296 |
+| geometry, CadQuery | cross_slide | 983 | 3288 |
 | geometry, CadQuery | lead_screw | 379 | 1792 |
-| geometry, CadQuery | **mean, each file alone** | 757 | 2768 |
+| geometry, CadQuery | **mean, each file alone** | 756 | 2765 |
 | geometry, CadQuery | **mean, combined** | | 2272 |
 | specification | spindle | 373 | 2024 |
 | specification | cross_slide | 388 | 2248 |
@@ -24,12 +24,12 @@
 OpenSCAD: shared library 1366 bytes, 5384 bits; library plus 3 parts together 11384 bits
 CadQuery: shared library 1512 bytes, 5792 bits; library plus 3 parts together 11672 bits
 
-## All 19 CadQuery part types
+## All 35 CadQuery part types
 
 | Kind | mean, each alone | mean, combined |
 |---|---|---|
-| geometry | 2072 | 1106 |
-| specification | 1184 | 580 |
-| process plan | 2000 | 1084 |
+| geometry | 1907 | 886 |
+| specification | 1013 | 427 |
+| process plan | 1751 | 811 |
 
 Assembly script (headstock and chuck): 9840 bits

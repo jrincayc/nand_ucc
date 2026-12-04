@@ -57,3 +57,21 @@ Open: bed interface, belt drive, detent solenoid, drive-key axis mounting, thin 
 (under 1 mm), jaw grip surfaces and their bore-in-place procedure. The 0.02 mm target is unlikely
 from this chuck on re-gripped work; plans should finish between centres or in one gripping.
 Bearing blocks need 200 swing to bore in the lathe, so they are line-bored on the milling machine.
+
+## Third step: cam ring, bed and carriage (spec v0.7)
+
+`cd cadquery; python lathe.py` (several minutes) checks 48 screw-hole points and interference at
+three carriage positions, three cross positions, half nut open and closed. The lead screw is a plain
+20 mm envelope there. Expected overlaps only (preload nuts, worm teeth).
+
+Fixed from earlier steps: cam ring walls (now at least 2 mm); lead screw could not reach the change
+gears (drive shaft and coupling added); cross-slide channel too shallow for a nut (saddle rail now
+carries a matching channel); way-bar bracket holes 5 mm off within this step.
+
+Bed stiffness, rough hand figure: 500 N at mid-span of a 970 simply supported pair deflects about
+0.02 mm. That is the whole accuracy allowance, ignoring torsion and joints.
+
+Open: tool cannot yet reach the jaws (saddle stops 90 mm short of them, so the turret must overhang);
+half-nut cam retention and actuator; axis-module mounts for carriage and cross screw; clutch between
+change gears and axis drive; way wipers and chip guard; counterbores interrupt the sliding faces of
+the way bars.

@@ -3,8 +3,8 @@ import math
 # three identical circular-arc slots move the jaw pins; worm teeth on a sector
 od, bore, thick = 124, 36, 14
 e, R, slot_w, slot_d = 18, 40, 10.05, 8
-phi0, phi1 = 72, 160
-module, sector0, teeth, step = 2, 45, 19, 6
+phi0, phi1 = 64, 152
+module, sector0, teeth, step = 2, 38, 18, 6
 def pt(phi):
     return (e+R*math.cos(math.radians(phi)), R*math.sin(math.radians(phi)))
 def arc_slot():

@@ -1,0 +1,4 @@
+STOCK plate 145x125 t12 or t10
+SET 1 shaper: PLANE edges to 140x120, face
+SET 2 drill press: DRILL 4x d8.5, 2x d11; DRILL REAM d15 rear and front
+CHK fit to bar ends, bars parallel 0.02

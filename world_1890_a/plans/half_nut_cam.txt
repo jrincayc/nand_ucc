@@ -1,0 +1,5 @@
+STOCK plate d52 x8
+SET 1 lathe: FACE to 5; BORE d23.05; TURN d48
+SET 2 milling, rotary: SLOT 2x 4.05 spiral r15 to 18.5 over 60deg
+SET 3 drill press: DRILL d5 radial
+CHK halves move together 3.5
