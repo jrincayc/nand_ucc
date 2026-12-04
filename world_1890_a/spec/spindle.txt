@@ -4,9 +4,8 @@ FIN journals 0.4; register 1.6; rest 3.2
 CD d45 front journal 45 -0.02/0; round 0.01
 CD d40 rear journal 40 -0.02/0; coaxial d45 0.01
 CD register 55 -0.02/0; runout 0.01
-CD flange rear face square to d45 0.01
+CD flange rear face square to d45 0.01; it is the thrust face
 CD bore 26 +0.5/0
 CD d35 gear seat 35 -0.02/0
-TH M39x1.5 z214+50 l18
+TH M39x1.5 z262 l20
 TH M33x1.5 z312 l12
-NOTE provisional until headstock and chuck are designed

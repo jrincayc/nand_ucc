@@ -1,0 +1,5 @@
+STOCK drill rod d12 l40
+SET 1 lathe: FACE both to l38; DRILL TAP M5 end
+SET 2 milling: MILL tip 5.95x8x8
+HT
+CHK in bracket and spindle notch

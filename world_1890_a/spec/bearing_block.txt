@@ -1,0 +1,7 @@
+MAT mild steel flat bar
+HT stress relieve
+FIN bore 1.6; base and split face scraped
+CD bore 56 +0.02/0; both blocks in line 0.01
+CD bore axis to base 80 0.02, front and rear matched 0.01
+CD split face through bore axis 0.1
+NOTE front l65, rear l43

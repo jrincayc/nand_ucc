@@ -1,0 +1,5 @@
+MAT steel 0.45C bar
+HT none on gripping steps; soft jaws, bored in place
+CD tongue fit to T groove 0.02
+CD pin hole 10 -0.02/-0.01; to grip face 18 0.05
+NOTE three alike

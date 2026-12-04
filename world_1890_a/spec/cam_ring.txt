@@ -1,0 +1,7 @@
+MAT steel 0.45C plate
+HT normalise
+FIN slots 1.6
+CD three slots same radius, offset and spacing: pin radius agreement 0.05
+CD bore 36 +0.03/0
+CD slot width 10.05 +0.03/0
+NOTE worm teeth module 2, 19 teeth at 6deg, helix 5.7deg. slot to bore wall under 1

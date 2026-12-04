@@ -1,0 +1,3 @@
+STOCK bronze rod d14 l20
+SET 1 lathe: FACE; DRILL; REAM d10.03; TURN od12; PART l13
+CHK pin gauge

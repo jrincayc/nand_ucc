@@ -1,4 +1,4 @@
-# Lathe pilot: a detailed design of one World_1890-A subsystem (spec v0.5)
+# Lathe pilot: a detailed design of one World_1890-A subsystem (spec v0.6)
 
 Status: started 2026-12-02. Decisions of 2026-11-27 and 2026-12-02 (section 10) applied.
 Location: `world_1890_a/` in the nand_ucc repository.
@@ -79,7 +79,7 @@ The aim is that everything in this section together is enough to build, assemble
 
 | Item | Form | Measured as |
 |---|---|---|
-| Part geometry | One parametric **OpenSCAD** script per part type, in a restricted house style (named parameters, shared library modules) | Bits per part type (see below), plus raw size and feature count |
+| Part geometry | One parametric **CadQuery** script per part type, in a restricted house style (named parameters, shared library modules) | Bits per part type (see below), plus raw size and feature count |
 | Part specification | For each part type, a fixed record: material, heat treatment, surface finish, critical dimensions and tolerances | Bits per part type |
 | Standard hardware | Geometry of the bolts, nuts, rivets, pins, keys and springs the lathe uses, as one parametric library | Bits (shared with other subsystems; reported separately) |
 | *Shared* components | Geometry of the axis module, motor, limit switch and touch probe, enough to place them in the assembly | Reported separately, not added to the lathe |
@@ -101,7 +101,7 @@ Everything is plain text. **Counting method:** comments and blank lines are stri
 
 Can be run:
 
-- Every part script renders a valid solid in OpenSCAD.
+- Every part script builds a single valid solid in CadQuery, with a volume check for swept shapes.
 - The completeness check of section 5 passes.
 - The assembly has no unintended interference, and the moving axes reach full travel without collision. This is checked at a few positions along each axis.
 - Each process plan uses only stock, tools and fixtures that exist in this world, and every feature of the part is made by some operation.
@@ -154,6 +154,10 @@ The technology rule changes an assumption in `least_s_fable.md`. Its "compute is
 
 The fable should note this. Revisiting it is outside the lathe pilot.
 
-## 10. Decisions of 2026-12-02
+## 10. Decisions of 2026-12-02 and 12-03
 
 Workpiece envelope, accuracy, part-type rule, threads, counting method, capacity of other machines and controller scope: as written in sections 3 to 5. First pass: draft part list, file formats and three sample parts (spindle, cross slide, lead screw), then review. Files are delivered to Joshua to commit.
+
+2026-12-03: 45 cm between centres confirmed. Geometry is written in CadQuery (chosen by default; reversible). The OpenSCAD samples are frozen and out of date. Next step: headstock and chuck, with an assembly interference check.
+
+Headstock and chuck choices: split bronze bushes in two bearing blocks on a base plate; three-jaw chuck with stepped soft jaws, a three-slot cam ring turned by a worm, driven from outside by a key while a detent holds the spindle. No drawtube, so the bore stays clear.

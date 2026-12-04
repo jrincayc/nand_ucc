@@ -1,0 +1,5 @@
+MAT mild steel plate 20
+HT stress relieve
+FIN faces scraped
+CD top and bottom flat 0.01, parallel 0.02
+CD hole positions 0.2

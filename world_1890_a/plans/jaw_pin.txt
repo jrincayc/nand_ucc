@@ -1,0 +1,4 @@
+STOCK drill rod d10 l30
+SET 1 lathe, collet: FACE; CHAMF; PART l25.5; CHAMF
+HT
+CHK length

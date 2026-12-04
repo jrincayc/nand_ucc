@@ -1,0 +1,3 @@
+MAT drill rod 0.9C d10
+HT harden tip, temper
+CD square 4.9 -0.05/0

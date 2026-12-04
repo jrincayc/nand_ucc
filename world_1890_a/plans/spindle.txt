@@ -17,7 +17,7 @@ SET 6 lathe, between centres reversed
 SET 7 dividing/milling
  SLOT keyseat 8x3 z134 l50; SLOT keyseat 5x2 z285 l24; SLOT index notch 6x4
 SET 8 drill press, indexed
- DRILL 3x d6.75 pcd72; TAP M8
+ DRILL 3x d6.75 pcd72; TAP M8; DRILL REAM dowel d6 pcd72 at 60deg
 CHK d45 d40 d35 d55 by micrometer
 CHK runout d40, register, on centres, touch probe 0.01
-CHK both threads with nuts
+CHK both threads with nuts; preload nut runs to z263

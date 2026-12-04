@@ -1,0 +1,3 @@
+MAT mild steel bar
+CD bore 42 +0.02/0
+CD rim runout 0.1

@@ -1,0 +1,5 @@
+MAT bearing bronze bar
+FIN bore scraped to journal; flange face 0.8
+CD od 56 +0.02/+0.04; flange thickness 5 0.01
+CD bore front 45, rear 40, fitted to spindle, clearance 0.02
+NOTE made as a pair from one bush, then split

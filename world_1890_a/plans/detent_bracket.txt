@@ -1,0 +1,4 @@
+STOCK flat 15x35x25
+SET 1 shaper: PLANE to 10x30x20.5
+SET 2 drill press: DRILL REAM d12 side; DRILL 2x d5.5
+CHK plunger slides

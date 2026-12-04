@@ -1,0 +1,8 @@
+STOCK bar 32x40 l48
+SET 1 shaper: PLANE block 28x38x44
+SET 2 shaper: PLANE tongue neck 20, flange 28x6, step at x22
+SET 3 milling: MILL nose 60deg flanks
+SET 4 drill press: DRILL REAM d10 d12
+SET 5 bench: SCRAPE tongue to its groove, mark
+CHK slides without shake
+# grip faces are finished by the chuck adjustment procedure, not here

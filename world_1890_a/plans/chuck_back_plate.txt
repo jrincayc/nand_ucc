@@ -1,0 +1,6 @@
+STOCK plate d165 x35
+SET 1 lathe, chuck: FACE back; BORE register d55; DRILL BORE d28
+SET 2 lathe, on register mandrel: FACE; TURN od160, hub d36 l14
+SET 3 drill press, indexed: DRILL 3x d9, cbore d14; 4x d6.5, cbore d11; DRILL REAM dowel d6
+SET 4 milling, with body clamped on: BORE d20.5 worm pocket
+CHK register and hub runout on spindle 0.02

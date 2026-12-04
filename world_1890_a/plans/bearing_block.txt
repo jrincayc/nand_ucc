@@ -1,0 +1,7 @@
+STOCK flat 125x85 l65 or l43
+SET 1 shaper: PLANE all faces to 120x80xL
+SET 2 drill press: DRILL TAP 2x M8 top; 4x M10 base; 2x M5 face
+SET 3 bench: SCRAPE base and split face to plate
+SET 4 milling: bolt cap with 0.5 shim, drill-press the screws tight; ROUGH BORE d55
+SET 5 milling, both blocks and caps bolted on headstock base: BORE d56 line bar, one pass through both
+CHK bore with plug; height with bar on surface plate

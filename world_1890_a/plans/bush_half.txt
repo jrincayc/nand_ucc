@@ -1,0 +1,7 @@
+STOCK bronze bar d75 l80 (rear l58)
+SET 1 lathe, chuck: FACE; DRILL; BORE bore-0.1; TURN od, flange d70; PART at length
+SET 2 lathe, reversed, soft jaws: FACE flange
+SET 3 drill press: DRILL d5 cross holes
+SET 4 milling: SLIT in two on axis, 0.5 saw
+SET 5 bench: SCRAPE bore to spindle with blue, in block with shims
+CHK contact marks over 70 percent; spindle turns freely, no shake by probe 0.02

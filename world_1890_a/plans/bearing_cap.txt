@@ -1,0 +1,6 @@
+STOCK flat 125x50 l65 or l43
+SET 1 shaper: PLANE to 120x44.5xL
+SET 2 drill press: DRILL 2x d9; d5 oil
+SET 3 bench: SCRAPE split face
+# bore: see bearing_block sets 4 and 5
+CHK mark matching block

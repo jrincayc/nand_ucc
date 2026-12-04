@@ -14,7 +14,8 @@ def strip(path):
 def raw_bits(data):
     return 8 * len(lzma.compress(data, format=lzma.FORMAT_RAW, filters=FILT))
 
-names = ["spindle", "cross_slide", "lead_screw"]
+three = ["spindle", "cross_slide", "lead_screw"]
+names = three
 tools = [("OpenSCAD", "parts", "scad", "lib/features.scad"),
          ("CadQuery", "cadquery/parts", "py", "cadquery/lib/features.py")]
 
@@ -34,3 +35,14 @@ for t, _, _, lib in tools:
     b = strip(root / lib)
     allb = b + b"".join(strip(root / d / f"{n}.{e}") for tt, d, e, _ in tools if tt == t for n in names)
     print(f"{t}: shared library {len(b)} bytes, {raw_bits(b)} bits; library plus 3 parts together {raw_bits(allb)} bits")
+
+# All CadQuery parts
+allp = sorted(p.stem for p in (root / "cadquery/parts").glob("*.py"))
+print(f"\n## All {len(allp)} CadQuery part types\n")
+print("| Kind | mean, each alone | mean, combined |\n|---|---|---|")
+for kind, d, e in [("geometry", "cadquery/parts", "py"), ("specification", "spec", "txt"),
+                   ("process plan", "plans", "txt")]:
+    blobs = [strip(root / d / f"{n}.{e}") for n in allp]
+    a, c = sum(map(raw_bits, blobs))//len(allp), raw_bits(b"".join(blobs))//len(allp)
+    print(f"| {kind} | {a} | {c} |")
+print(f"\nAssembly script (headstock and chuck): {raw_bits(strip(root / 'cadquery/assembly.py'))} bits")

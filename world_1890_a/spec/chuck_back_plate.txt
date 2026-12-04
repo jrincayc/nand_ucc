@@ -1,0 +1,5 @@
+MAT mild steel plate
+HT stress relieve
+CD register 55 +0.02/0, depth 8.2
+CD hub 36 -0.05/-0.02, concentric to register 0.02
+CD faces parallel 0.01

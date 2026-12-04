@@ -1,0 +1,6 @@
+STOCK bar d105 l75
+SET 1 lathe, chuck: FACE; DRILL; BORE d42; TURN rim half, crown
+SET 2 lathe, reversed: FACE l70; TURN rim half, crown
+SET 3 shaper, indexed: SLOT keyway 8 d3.3
+SET 4 drill press: DRILL TAP M6 set screw
+CHK fit on spindle

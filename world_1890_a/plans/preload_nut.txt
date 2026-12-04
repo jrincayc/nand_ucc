@@ -1,0 +1,5 @@
+STOCK bar d60 l25
+SET 1 lathe: FACE; DRILL d25; BORE d37.4; THREAD M39x1.5; TURN d56; PART l8
+SET 2 milling: SLOT 4x 6x4
+SET 3 drill press: DRILL TAP M5 radial
+CHK fit on spindle; face runout 0.02

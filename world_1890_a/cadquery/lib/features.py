@@ -21,9 +21,9 @@ def keyseat(d, w, depth, z, l):
     return box(d/2-depth, -w/2, z, depth+1, w, l)
 
 # n holes on a pitch circle, drilled along +z
-def pcd_holes(n, pcd, d, depth, z):
+def pcd_holes(n, pcd, d, depth, z, a0=0):
     return (cq.Workplane().workplane(offset=z)
-            .polarArray(pcd/2, 0, 360, n).circle(d/2).extrude(depth))
+            .polarArray(pcd/2, a0, 360, n).circle(d/2).extrude(depth))
 
 # female dovetail section opening toward -z, running along x
 def dovetail_slot(w, depth, ang, l, y=0):

@@ -1,0 +1,6 @@
+MAT mild steel bar
+HT stress relieve after roughing
+FIN T grooves 1.6, scraped to jaws
+CD T grooves radial 0.03, spaced 120deg 0.03deg
+CD front face flat 0.02, square to bore
+CD cavity d125 concentric 0.1

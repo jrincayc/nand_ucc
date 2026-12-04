@@ -1,0 +1,9 @@
+STOCK bar d165 l40
+SET 1 lathe: FACE back; BORE cavity d125 d14; DRILL BORE d28; TURN od160
+SET 2 lathe, reversed: FACE to 32
+HT
+SET 3 milling, dividing head: SLOT 3x neck 20 d6; T-SLOT 28x6; SLOT pin 10.4
+SET 4 milling: MILL worm entry; DRILL bush bores d12 both sides
+SET 5 drill press: DRILL TAP 4x M6
+# worm pocket: see chuck_back_plate set 4
+CHK groove spacing by pin and probe

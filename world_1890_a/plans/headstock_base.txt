@@ -1,0 +1,5 @@
+STOCK plate 145x250x22
+SET 1 shaper: PLANE both faces to 20; edges to 140x245
+SET 2 drill press: DRILL 12x d11; counterbore 8x d18 d11
+SET 3 bench: SCRAPE both faces
+CHK flatness by blue; parallel by probe

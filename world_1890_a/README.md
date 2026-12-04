@@ -39,3 +39,21 @@ Same three parts, dimensions and parameter names. Geometry bits per part: 2,728 
 Check (`cd cadquery; python check.py`): spindle and cross slide volumes agree with OpenSCAD
 within 0.1 %; the full lead screw is a valid single solid within 0.2 % of the analytic volume.
 Volume and validity checks would not catch every misplaced feature.
+
+## Second step: headstock and chuck (spec v0.6)
+
+16 new part types and a revised spindle, in `cadquery/`. `cd cadquery; python assembly.py` checks
+interference at three jaw openings. Expected overlaps only: preload nuts on the unmodelled thread,
+and ring against worm (teeth are straight approximations of a 5.7 degree helix).
+
+- Jaws: 12 to 60 mm (inner step), 56 to 104 mm (outer step). Chuck extends 68 mm beyond the spindle nose.
+- Fixed: first-pass spindle's preload nut stopped on the journal shoulder.
+- `parts/*.scad` and the OpenSCAD figures describe the first pass only.
+
+Not checked: assembly order and access (reviewed by hand, partly), gripping force, whether the worm
+holds under vibration, jaw repeatability, bearing heating and stiffness.
+
+Open: bed interface, belt drive, detent solenoid, drive-key axis mounting, thin cam-ring wall
+(under 1 mm), jaw grip surfaces and their bore-in-place procedure. The 0.02 mm target is unlikely
+from this chuck on re-gripped work; plans should finish between centres or in one gripping.
+Bearing blocks need 200 swing to bore in the lathe, so they are line-bored on the milling machine.
