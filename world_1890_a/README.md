@@ -29,3 +29,13 @@ without any effort to share structure. The list is a brainstorm.
 - The lead-screw plan depends on a thread-trim slide that is not designed.
 - The lapping nut and split sleeve need geometry and plans.
 - Scraping and lapping assume a touch-guided manipulator that does not exist yet.
+
+## CadQuery comparison (`cadquery/`, CadQuery 2.8.0)
+
+Same three parts, dimensions and parameter names. Geometry bits per part: 2,728 vs 2,960
+(each file alone), 2,242 vs 2,378 (combined). Including each shared library: 11,536 vs
+11,384 for library plus three parts. No difference that matters at this sample size.
+
+Check (`cd cadquery; python check.py`): spindle and cross slide volumes agree with OpenSCAD
+within 0.1 %; the full lead screw is a valid single solid within 0.2 % of the analytic volume.
+Volume and validity checks would not catch every misplaced feature.

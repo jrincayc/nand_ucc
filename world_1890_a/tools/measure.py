@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bits per file: raw, xz -9, raw LZMA2; comments and blank lines stripped."""
+"""Bits per file as raw LZMA2; comments and blank lines stripped."""
 import lzma, re, sys
 from pathlib import Path
 root = Path(__file__).resolve().parent.parent
@@ -15,15 +15,22 @@ def raw_bits(data):
     return 8 * len(lzma.compress(data, format=lzma.FORMAT_RAW, filters=FILT))
 
 names = ["spindle", "cross_slide", "lead_screw"]
-print("| Kind | Part | Raw bytes | xz bits | LZMA2 bits |\n|---|---|---|---|---|")
-for kind, d, ext in [("geometry", "parts", "scad"), ("specification", "spec", "txt"),
-                     ("process plan", "plans", "txt")]:
-    blobs = []
-    for n in names:
-        b = strip(root / d / f"{n}.{ext}")
-        blobs.append(b)
-        print(f"| {kind} | {n} | {len(b)} | {8*len(lzma.compress(b, preset=9))} | {raw_bits(b)} |")
-    print(f"| {kind} | **mean, each file alone** | {sum(map(len,blobs))//3} | | {sum(map(raw_bits,blobs))//3} |")
-    print(f"| {kind} | **mean, combined** | | | {raw_bits(b''.join(blobs))//3} |")
-lib = strip(root / "lib/features.scad")
-print(f"\nShared library (once): {len(lib)} bytes, {raw_bits(lib)} bits")
+tools = [("OpenSCAD", "parts", "scad", "lib/features.scad"),
+         ("CadQuery", "cadquery/parts", "py", "cadquery/lib/features.py")]
+
+def table(rows):
+    print("| Kind | Part | Raw bytes | LZMA2 bits |\n|---|---|---|---|")
+    for kind, d, ext in rows:
+        blobs = [strip(root / d / f"{n}.{ext}") for n in names]
+        for n, b in zip(names, blobs):
+            print(f"| {kind} | {n} | {len(b)} | {raw_bits(b)} |")
+        print(f"| {kind} | **mean, each file alone** | {sum(map(len,blobs))//3} | {sum(map(raw_bits,blobs))//3} |")
+        print(f"| {kind} | **mean, combined** | | {raw_bits(b''.join(blobs))//3} |")
+
+table([(f"geometry, {t}", d, e) for t, d, e, _ in tools]
+      + [("specification", "spec", "txt"), ("process plan", "plans", "txt")])
+print()
+for t, _, _, lib in tools:
+    b = strip(root / lib)
+    allb = b + b"".join(strip(root / d / f"{n}.{e}") for tt, d, e, _ in tools if tt == t for n in names)
+    print(f"{t}: shared library {len(b)} bytes, {raw_bits(b)} bits; library plus 3 parts together {raw_bits(allb)} bits")
