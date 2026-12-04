@@ -1,0 +1,22 @@
+STOCK ROD z -2 30 45
+SET 1 lathe
+HOLD chuck.step1 z30..43
+LOCATE end probe.face z=-2
+TOOL facing
+FACE -2 0
+TOOL turning.right
+TURN 0 40 28
+TOOL drill14.5
+BORE z 0 0 0 14.5 41
+TOOL ream15
+BORE z 0 0 0 15.02 41
+TOOL parting3
+FACE 40 43
+CHECK bore 15.02 +0.02/0 pin.gauge ; faces square 0.02
+SET 2 drill_press
+HOLD vblock od ; end.stop z0
+LOCATE axis probe.od both.sides
+TOOL drill4
+BORE x -14 0 10 4 28
+BORE x -14 0 30 4 28
+CHECK fit drive_shaft ; end.float 0.02

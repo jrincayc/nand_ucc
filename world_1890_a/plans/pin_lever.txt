@@ -1,0 +1,5 @@
+STOCK flat 12x6 l35
+SET 1 shaper: PLANE to 9.6x4.6x33
+SET 2 milling: SLOT fork 6.06x8
+SET 3 drill press: DRILL d3
+CHK pin retracts 5

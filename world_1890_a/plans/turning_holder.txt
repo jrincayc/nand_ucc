@@ -1,0 +1,4 @@
+STOCK flat 22x52 l78
+SET 1 shaper: PLANE; form tongue; SLOT bit seat 10x10
+SET 2 drill press: DRILL 2x d8.5 cbore; DRILL TAP 2x M6
+CHK fit on turret, bit height by probe

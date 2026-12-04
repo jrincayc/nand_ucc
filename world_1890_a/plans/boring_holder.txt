@@ -1,0 +1,5 @@
+STOCK flat 30x52 l74
+SET 1 shaper: PLANE; form tongue
+SET 2 drill press: DRILL 2x d8.5 cbore; DRILL TAP 2x M8
+SET 3 lathe, holder on turret, boring bar in chuck: BORE d16.02 by carriage feed
+CHK bar height by probe

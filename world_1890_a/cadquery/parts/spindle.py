@@ -17,6 +17,8 @@ part = (turned([(register_d, register_l), (flange_d, flange_l), (front_d, front_
         .faces("<Z").edges().chamfer(1)
         .faces(">Z").edges().chamfer(1)
         .cut(cyl(bore_d, total))
+        .faces("<Z").edges(cq.selectors.RadiusNthSelector(0)).chamfer(1)   # centre seats
+        .faces(">Z").edges(cq.selectors.RadiusNthSelector(0)).chamfer(1)
         .cut(keyseat(mid_d, 8, 3, z_mid+40, 50))        # drive pulley
         .cut(keyseat(gear_d, 5, 2, z_gear+3, 24))       # change gear
         .cut(pcd_holes(3, 72, 6.75, flange_l, register_l))  # M8 chuck screws

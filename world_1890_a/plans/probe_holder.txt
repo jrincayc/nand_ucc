@@ -1,0 +1,4 @@
+STOCK flat 22x52 l74
+SET 1 shaper: PLANE; form tongue
+SET 2 drill press: DRILL 2x d8.5 cbore; DRILL REAM d12; DRILL TAP M5
+CHK probe seats

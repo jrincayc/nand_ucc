@@ -1,0 +1,2 @@
+MAT mild steel flat
+NOTE pivot d3 pin; return spring under index pin

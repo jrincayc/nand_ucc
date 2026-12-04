@@ -75,3 +75,33 @@ Open: tool cannot yet reach the jaws (saddle stops 90 mm short of them, so the t
 half-nut cam retention and actuator; axis-module mounts for carriage and cross screw; clutch between
 change gears and axis drive; way wipers and chip guard; counterbores interrupt the sliding faces of
 the way bars.
+
+## Fourth step: turret and tool holders (spec v0.8)
+
+View: `cd cadquery; python view.py` (`--help` for pose, station, cutaway, true thread, STEP, PNG).
+
+Fixed from earlier steps: work over 80 mm would have hit the cross slide (centre height +20 mm);
+a turret at the slide centre could not reach the axis (moved to x176 y-27 on the slide).
+
+- Bit tip: from 50 past the axis to radius 80; reaches the jaw faces with the saddle at -158.
+- Parting station: the idle boring holder overlaps a jaw by 1 mm at -158; limit that station to -159.
+- Index only with the carriage clear: body and holders sweep radius 76, plus tool projections.
+- Only the turning bit is modelled. Probe, parting blade and boring bar are not, so their
+  clearances are unchecked; an idle probe or blade facing the chuck would limit approach.
+- Not designed: index drive, clamp-nut drive, pin-lever actuator, lever motion check, thread-trim slide.
+
+## Fifth step: plan-expansion test
+
+`plans_x/` has expanded plans for spindle, coupling and saddle, with shared `RULES.md`.
+`python tools/verify_plan.py` subtracts each plan's cuts from its stock and compares with the
+geometry: all three now match (0 mm3 either way).
+
+Found by writing them: the terse spindle plan left the middle of the bore at 25 mm (geometry says
+26), and the geometry lacked the centre-seat chamfers the plan relies on. Both fixed.
+
+Expanded plans are about 1.9 times the terse ones. Applying that to the 46-type combined figure
+(692) gives roughly 1,300 bits per part, against 1,170 assumed. Rough: three parts, one writer.
+
+Not verified: holding, locating, checking, thread, heat-treatment and scraping lines; tool access;
+that the fixtures named exist (many are not designed). Tool paths are not generated, so that cost
+falls in the control estimate. The other 43 terse plans have not been checked against geometry.

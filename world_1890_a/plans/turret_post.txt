@@ -1,0 +1,4 @@
+STOCK bar d22 l85
+SET 1 lathe, between centres: TURN d14 l16, d19.98 l42, d16 l18; THREAD M16 both
+SET 2 drill press: DRILL d5 end
+CHK screws into base, shank square 0.02

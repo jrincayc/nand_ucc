@@ -1,0 +1,4 @@
+STOCK drill rod d10 l25
+SET 1 lathe, collet: FACE; TURN neck d6 at 5..10; CHAMF 2; PART l19
+HT
+CHK slides in base

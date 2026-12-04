@@ -1,0 +1,64 @@
+STOCK BOX -102.5 -115.5 -92.5 205 52 185
+SET 1 shaper
+HOLD vise ; seat y=-115.5
+LOCATE top probe.3points
+TOOL planing
+BOX -102.5 -64 -92.5 205 0.5 185
+SET 2 shaper
+HOLD vise ; seat y=-64
+BOX -102.5 -115.5 -92.5 205 0.5 185
+BOX -102.5 -115 -92.5 2.5 51 185
+BOX 100 -115 -92.5 2.5 51 185
+BOX -100 -115 -92.5 200 51 2.5
+BOX -100 -115 90 200 51 2.5
+BOX -100 -115 -90 128 15 180
+BOX 39.98 -115 -90 60.02 15 180
+CHECK rib 28..39.98 probe
+HT stress.relieve 600C furnace.cool
+SET 3 shaper
+HOLD table.clamps ; underside y=-100 on parallels ; rib in table.slot
+LOCATE rib.face probe.along.stroke 0.01
+TOOL planing
+PRISM -100 100 -76 -90 -76 -34.98 -64 -41.9082 -64 -90
+PRISM -100 100 -76 90 -76 34.98 -64 41.9082 -64 90
+TOOL slotting ; dovetail60 head.swivel 30
+BOX -100 -72.2 -15 200 8.2 30
+SET 4 drill_press
+HOLD table.clamps ; underside down ; stop rib
+LOCATE corner x=-100 z=-90 probe
+TOOL drill6.5 ; cbore11
+BORE y -18 -100 -22 6.5 36
+BORE y -18 -100 22 6.5 36
+BORE y 18 -100 -22 6.5 36
+BORE y 18 -100 22 6.5 36
+BORE y -18 -71 -22 11 7
+BORE y -18 -71 22 11 7
+BORE y 18 -71 -22 11 7
+BORE y 18 -71 22 11 7
+TOOL drill8.5 ; cbore14
+BORE y -77 -100 -70 8.5 24
+BORE y -77 -100 0 8.5 24
+BORE y -77 -100 70 8.5 24
+BORE y 83 -100 -70 8.5 24
+BORE y 83 -100 0 8.5 24
+BORE y 83 -100 70 8.5 24
+BORE y -77 -85 -70 14 9
+BORE y -77 -85 0 14 9
+BORE y -77 -85 70 14 9
+BORE y 83 -85 -70 14 9
+BORE y 83 -85 0 14 9
+BORE y 83 -85 70 14 9
+SET 5 drill_press
+HOLD angle.plate ; end x=-100 up, then x=100 up
+LOCATE underside probe
+TOOL drill4.2 ; tap.M5
+BORE x -100 -88 -22 4.2 14
+BORE x -100 -88 22 4.2 14
+BORE x 86 -88 -22 4.2 14
+BORE x 86 -88 22 4.2 14
+SET 6 bench
+SCRAPE y=-100 ref surface_plate spots 8 ; flat 0.01
+SCRAPE rib.faces ref bed.bar spots 8
+SCRAPE rail.flanks ref cross_slide spots 8 ; parallel 0.01
+CHECK rail.top parallel y=-100 0.02
+CHECK rail square.to rib 0.01 per 200 ; face.disc probe

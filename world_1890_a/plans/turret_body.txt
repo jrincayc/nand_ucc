@@ -1,0 +1,8 @@
+STOCK block 85x85x46
+SET 1 shaper: PLANE to 80x80x42
+SET 2 lathe, 4-jaw: BORE d20.02
+SET 3 shaper, indexed: SLOT 4 tongue grooves 10x3
+SET 4 drill press: DRILL TAP 8x M8; DRILL 4x d14 bush bores oversize 0.1
+SET 5 bench: SCRAPE faces and bottom
+# bush positions are set by the turret index adjustment procedure
+CHK faces square by indicator

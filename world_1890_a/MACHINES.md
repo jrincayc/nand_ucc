@@ -15,6 +15,14 @@
 
 Lead screw: the 620 blank must be held for keyseating.
 
+## Also needed, not for making parts directly (2026-12-03)
+
+| Item | Role | State |
+|---|---|---|
+| Source of electrical power | motors, clutches, steppers, solenoids, computer | boiler, engine, dynamo and batteries in the census; loads not yet totalled |
+| Computer | controls every machine | not relay-based; not designed here |
+| Transfer between machines | moves parts and stock between receiving and output stations | gantry in the census; must deliver within +-5 mm. The lathe also needs it for tool holder or chuck jaw changes if automated |
+
 ## Turned parts of other machines that may exceed this lathe (180 swing)
 
 Not designed for, per decision of 2026-12-02. Candidates, not yet checked against any design:

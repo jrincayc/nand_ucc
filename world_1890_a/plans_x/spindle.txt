@@ -1,0 +1,88 @@
+STOCK ROD z -3 95 330
+SET 1 lathe
+HOLD chuck.step2 z327..300 ; steady z20
+LOCATE end probe.face z=-3
+TOOL facing
+FACE -3 0
+TOOL drill12 ; centre.first
+BORE z 0 0 0 12 170
+TOOL drill26
+BORE z 0 0 0 26 170
+TOOL countersink
+CHAM 0 26 1 mouth
+SET 2 lathe
+HOLD chuck.step2 z0..27 ; steady z300
+LOCATE face probe.face z=0
+TOOL facing
+FACE 324 327
+TOOL drill12
+BORE z 0 0 154 12 170
+TOOL drill26
+BORE z 0 0 154 26 170
+TOOL countersink
+CHAM 324 26 1 mouth.end
+SET 3 lathe
+HOLD centres bores ; driver z0
+LOCATE ends probe.face 0 324
+TOOL turning.right
+TURN 24 324 46
+TURN 214 324 41
+TURN 262 324 40
+TURN 282 324 36
+TURN 312 324 34
+TURN 0 24 91
+HT normalise 850C air
+SET 4 lathe
+HOLD chuck.step2 z0..24 ; steady z250
+LOCATE od probe.runout 0.05
+TOOL countersink
+CHECK bore.mouth true 0.02 ; recut centre.seats
+SET 5 lathe
+HOLD centres bores ; driver z0
+LOCATE flange.rear z=24 probe.face
+TOOL turning.right
+TURN 24 94 45.05
+TURN 94 214 42
+TURN 214 262 40.05
+TURN 262 282 39
+TURN 282 312 35
+TURN 312 324 33
+TOOL facing.left
+CHECK face z=24 square 0.01
+TOOL thread60
+THREAD ext M39x1.5 262 282 ; gears 3:8
+THREAD ext M33x1.5 312 324 ; gears 3:8
+TOOL chamfer
+CHAM 324 33 1 up
+TOOL lap.split
+LAP 24 94 45 -0.02/0 round 0.01
+LAP 214 262 40 -0.02/0 coaxial 0.01
+SET 6 lathe
+HOLD centres bores ; driver z324
+TOOL turning.left
+TURN 8 24 90
+TURN 0 8 55
+CHECK d55 -0.02/0 runout 0.01
+CHAM 0 55 1 down
+SET 7 dividing_mill
+HOLD head.chuck z324 ; tail.centre z0
+LOCATE axis probe.od both.sides ; angle0 = +x
+TOOL slotcutter8
+BOX 18 -4 134 4 8 50
+TOOL slotcutter5
+BOX 15.5 -2.5 285 3 5 24
+TOOL slotcutter6
+BOX 41 -3 8 5 6 16
+SET 8 drill_press
+HOLD indexer register ; face z=24 up
+LOCATE angle0 probe.notch
+TOOL drill6.75 ; index 0 120 240
+BORE z 36 0 8 6.75 16
+BORE z -18 31.177 8 6.75 16
+BORE z -18 -31.177 8 6.75 16
+TOOL tap.M8 ; same positions
+TOOL drill5.8 ; ream6 ; index 60
+BORE z 18 31.18 8 6 8
+CHECK d45 d40 d35 d55 micrometer limits.spec
+CHECK runout d40 register on.centres 0.01
+CHECK nut.M39 reaches z263 ; nut.M33 runs

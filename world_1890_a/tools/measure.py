@@ -45,4 +45,24 @@ for kind, d, e in [("geometry", "cadquery/parts", "py"), ("specification", "spec
     blobs = [strip(root / d / f"{n}.{e}") for n in allp]
     a, c = sum(map(raw_bits, blobs))//len(allp), raw_bits(b"".join(blobs))//len(allp)
     print(f"| {kind} | {a} | {c} |")
-print(f"\nAssembly script (headstock and chuck): {raw_bits(strip(root / 'cadquery/assembly.py'))} bits")
+scripts = b"".join(strip(root / "cadquery" / f) for f in ("assembly.py", "lathe.py"))
+print(f"\nAssembly scripts (including their checks): {raw_bits(scripts)} bits")
+libs = b"".join(strip(p) for p in sorted((root / "cadquery/lib").glob("*.py")))
+print(f"CadQuery shared libraries: {raw_bits(libs)} bits")
+
+# Expanded plans: size alone, and added bits given the geometry script
+print("\n## Expanded-plan test\n")
+print("| Part | terse plan | expanded plan | terse, given geometry | expanded, given geometry |\n|---|---|---|---|---|")
+tot = [0]*4
+for n in ("spindle", "coupling", "saddle"):
+    g = strip(root / f"cadquery/parts/{n}.py")
+    t, x = strip(root / f"plans/{n}.txt"), strip(root / f"plans_x/{n}.txt")
+    row = [raw_bits(t), raw_bits(x), raw_bits(g+t)-raw_bits(g), raw_bits(g+x)-raw_bits(g)]
+    tot = [a+b for a, b in zip(tot, row)]
+    print(f"| {n} | " + " | ".join(map(str, row)) + " |")
+print("| **mean** | " + " | ".join(str(v//3) for v in tot) + " |")
+xs = [strip(root / f"plans_x/{n}.txt") for n in ("spindle", "coupling", "saddle")]
+ts = [strip(root / f"plans/{n}.txt") for n in ("spindle", "coupling", "saddle")]
+print(f"\nThree plans compressed together, per plan: terse {raw_bits(b''.join(ts))//3}, expanded {raw_bits(b''.join(xs))//3}")
+rules = "\n".join((root / "plans_x/RULES.md").read_text().splitlines()[1:]).encode()
+print(f"Shared rules (draft): {raw_bits(rules)} bits")

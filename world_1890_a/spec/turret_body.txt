@@ -1,0 +1,6 @@
+MAT steel 0.45C block
+HT stress relieve
+FIN faces and bottom scraped
+CD bore 20.02 +0.01/0 square to bottom 0.01
+CD four faces square to bottom 0.02, 90deg to each other 0.01deg
+CD bush bores on radius 30 at 90deg, position 0.1 before bushing

@@ -1,13 +1,13 @@
 STOCK bar d95 l330
 SET 1 lathe, chuck on end z324, steady near z20
- FACE z0; DRILL d12 depth 170; DRILL d25 depth 170; centre-chamfer bore mouth
+ FACE z0; DRILL d12 depth 170; DRILL d26 depth 170; centre-chamfer bore mouth
 SET 2 lathe, reverse, chuck on d95, steady
- FACE l324; DRILL d12 to meet; DRILL d25 to meet; BORE d26 mouth 30; chamfer mouth
+ FACE l324; DRILL d12 to meet; DRILL d26 to meet; chamfer mouth
 SET 3 lathe, between centres (bull centres), driver on z0 end
  TURN rough all diameters +1, rear end to flange
  HT
 SET 4 lathe, steady, both ends
- BORE d26 mouth, true to journals, re-cut centre seats
+ re-cut centre seats true to journals
 SET 5 lathe, between centres
  TURN d45 d42 d40 d39 d35 d33, journals +0.05
  FACE flange rear; THREAD M39x1.5; THREAD M33x1.5; CHAMF d33 1

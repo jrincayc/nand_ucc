@@ -1,0 +1,7 @@
+STOCK plate 90x90x35
+SET 1 lathe, 4-jaw: FACE; TURN spigot d24.98 l7.8; DRILL TAP M16
+SET 2 shaper: PLANE top to 22, sides 84
+SET 3 drill press: DRILL REAM pin d10.02; DRILL 4x d8.5 cbore d14; DRILL d3 pivot
+SET 4 milling: SLOT lever 10x14
+SET 5 bench: SCRAPE top
+CHK spigot fit in cross slide; top parallel to ways 0.02

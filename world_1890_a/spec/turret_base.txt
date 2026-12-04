@@ -1,0 +1,4 @@
+MAT mild steel plate
+HT stress relieve
+CD top and bottom parallel 0.01
+CD spigot 25 -0.02/0; pin bore 10.02 +0.01/0, square to top 0.01

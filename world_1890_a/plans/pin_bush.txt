@@ -1,0 +1,4 @@
+STOCK drill rod d16 l16
+SET 1 lathe: FACE; DRILL; REAM d10; TURN d14; CHAMF; PART l10
+HT
+CHK pin enters

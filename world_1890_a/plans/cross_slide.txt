@@ -11,7 +11,7 @@ SET 3 shaper, top down
 # 261 diagonal exceeds 180 swing, so the spigot is not bored on the lathe.
 SET 4 drill press, jigless, scribed and indexed
  DRILL spigot d24; REAM d25
- DRILL 4x d6.75 d18; TAP M8
+ DRILL 4x d6.75 d12 about x176 y-27; TAP M8
  DRILL 2x d6.5 through; counterbore d11 d7
  DRILL 4x d4.2 side to gib space; TAP M5
  DRILL 4x d4.2 ends d12; TAP M5

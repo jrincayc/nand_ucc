@@ -1,0 +1,4 @@
+STOCK bar d38 l16
+SET 1 lathe: FACE; DRILL TAP M16; TURN d36; PART l12
+SET 2 milling: SLOT 4x 6
+CHK face runout 0.02

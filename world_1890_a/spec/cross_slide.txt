@@ -6,5 +6,5 @@ CD dovetail flanks parallel 0.01 over 220
 CD top parallel to ways 0.02
 CD dovetail angle 60 deg, match carriage by scraping
 CD spigot bore 25 +0.02/0
-CD turret holes position 0.2
+CD turret holes position 0.2; spigot at x176 y-27
 NOTE gib and feed nut are separate part types
