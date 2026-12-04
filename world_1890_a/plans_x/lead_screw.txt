@@ -1,0 +1,28 @@
+STOCK ROD z 0 20 620
+SET 1 lathe
+HOLD split.sleeve through.spindle s=65
+TOOL facing ; centre ; turning
+TURN 0 40 15
+TURN 560 620 15
+SET 2 lathe
+HOLD end.A out s=200 ; steady 175
+TOOL thread.tr
+THREADCUT 20 4 2.25 40 520
+# cut in windows A40..190, A170..320, then reversed B190..340, B60..210
+SET 3 lathe
+HOLD end.A out s=330 ; steady
+PICKUP probe both.flanks accept 0.005
+SET 4 lathe
+HOLD end.B out s=350 ; steady
+PICKUP probe both.flanks accept 0.005
+SET 5 lathe
+HOLD end.B out s=220 ; steady
+PICKUP probe both.flanks accept 0.005
+SET 6 lathe
+TOOL lap.split
+LAP.THREAD full reverse.ends until torque and pitch pass
+SET 7 mill
+HOLD vblocks
+TOOL endmill5
+BOX 5.5 -2.5 580 3 5 25
+CHECK pitch 0.05 per 300 ; 0.01 per 25 ; joints 0.01

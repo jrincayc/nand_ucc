@@ -1,0 +1,23 @@
+STOCK BOX -42 -164 -1 84 48 22
+SET 1 shaper
+HOLD vise
+TOOL planing
+BOX -42 -164 -1 2.02 48 22
+BOX 39.98 -164 -1 2.02 48 22
+BOX -42 -164 -1 84 2 22
+BOX -42 -118 -1 84 2 22
+BOX -42 -164 -1 84 48 1
+BOX -42 -164 19.8 84 48 2
+SET 2 drill_press
+HOLD vise end up
+TOOL drill6.75 ; tap.M8 ; drill4
+BORE x -40 -140 4.9 6.75 16
+BORE x -40 -140 14.9 6.75 16
+BORE x 24 -140 4.9 6.75 16
+BORE x 24 -140 14.9 6.75 16
+BOREV 0 -118 9.9 0 -1 0 4 22
+SET 3 mill
+HOLD between.bars
+TOOL line.bar
+BORE z 0 -140 0 15.02 19.8
+CHECK screw turns free

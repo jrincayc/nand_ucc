@@ -1,0 +1,10 @@
+STOCK ROD z -1 10 30
+SET 1 lathe
+HOLD collet
+TOOL facing ; chamfer ; parting
+FACE -1 0
+CHAM 0 10 0.5 down
+FACE 25.5 29
+CHAM 25.5 10 0.5 up
+HT harden temper
+CHECK length

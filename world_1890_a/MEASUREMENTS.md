@@ -35,14 +35,18 @@ CadQuery: shared library 1512 bytes, 5792 bits; library plus 3 parts together 12
 Assembly scripts (including their checks): 25520 bits
 CadQuery shared libraries: 6888 bits
 
-## Expanded-plan test
+## Expanded plans (all parts)
 
-| Part | terse plan | expanded plan | terse, given geometry | expanded, given geometry |
+| Set | Plan | mean alone | mean combined | mean given own geometry |
 |---|---|---|---|---|
-| spindle | 4664 | 6936 | 4128 | 6352 |
-| coupling | 1272 | 2520 | 1072 | 2240 |
-| saddle | 2216 | 5696 | 1904 | 5224 |
-| **mean** | 2717 | 5050 | 2368 | 4605 |
+| all 46 | terse | 1639 | 692 | 1385 |
+| all 46 | expanded | 2356 | 1076 | 2058 |
+| first 3 | terse | 2717 | 2274 | 2368 |
+| first 3 | expanded | 5050 | 4181 | 4605 |
+| other 43 | terse | 1564 | 648 | 1317 |
+| other 43 | expanded | 2168 | 944 | 1880 |
 
-Three plans compressed together, per plan: terse 2274, expanded 4181
+All expanded plans, given all geometry scripts: 1049 bits per part
+LOCATE and CHECK lines, first 3, combined: 869 bits per part
+LOCATE and CHECK lines, all 46, combined: 142 bits per part
 Shared rules (draft): 3672 bits

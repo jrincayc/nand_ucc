@@ -50,19 +50,29 @@ print(f"\nAssembly scripts (including their checks): {raw_bits(scripts)} bits")
 libs = b"".join(strip(p) for p in sorted((root / "cadquery/lib").glob("*.py")))
 print(f"CadQuery shared libraries: {raw_bits(libs)} bits")
 
-# Expanded plans: size alone, and added bits given the geometry script
-print("\n## Expanded-plan test\n")
-print("| Part | terse plan | expanded plan | terse, given geometry | expanded, given geometry |\n|---|---|---|---|---|")
-tot = [0]*4
-for n in ("spindle", "coupling", "saddle"):
-    g = strip(root / f"cadquery/parts/{n}.py")
-    t, x = strip(root / f"plans/{n}.txt"), strip(root / f"plans_x/{n}.txt")
-    row = [raw_bits(t), raw_bits(x), raw_bits(g+t)-raw_bits(g), raw_bits(g+x)-raw_bits(g)]
-    tot = [a+b for a, b in zip(tot, row)]
-    print(f"| {n} | " + " | ".join(map(str, row)) + " |")
-print("| **mean** | " + " | ".join(str(v//3) for v in tot) + " |")
-xs = [strip(root / f"plans_x/{n}.txt") for n in ("spindle", "coupling", "saddle")]
-ts = [strip(root / f"plans/{n}.txt") for n in ("spindle", "coupling", "saddle")]
-print(f"\nThree plans compressed together, per plan: terse {raw_bits(b''.join(ts))//3}, expanded {raw_bits(b''.join(xs))//3}")
+# Expanded plans: size alone, combined, and added bits given the geometry script
+print("\n## Expanded plans (all parts)\n")
+first = ("spindle", "coupling", "saddle")      # written first, with LOCATE lines nearly throughout
+G = {n: strip(root / f"cadquery/parts/{n}.py") for n in allp}
+T = {n: strip(root / f"plans/{n}.txt") for n in allp}
+X = {n: strip(root / f"plans_x/{n}.txt") for n in allp}
+def stats(ns, P):
+    alone = sum(raw_bits(P[n]) for n in ns)//len(ns)
+    comb = raw_bits(b"".join(P[n] for n in ns))//len(ns)
+    given = sum(raw_bits(G[n]+P[n])-raw_bits(G[n]) for n in ns)//len(ns)
+    return alone, comb, given
+print("| Set | Plan | mean alone | mean combined | mean given own geometry |\n|---|---|---|---|---|")
+for label, ns in [(f"all {len(allp)}", allp), ("first 3", list(first)),
+                  (f"other {len(allp)-3}", [n for n in allp if n not in first])]:
+    for kind, P in (("terse", T), ("expanded", X)):
+        print(f"| {label} | {kind} | " + " | ".join(map(str, stats(ns, P))) + " |")
+allg = b"".join(G.values()); allx = b"".join(X.values())
+print(f"\nAll expanded plans, given all geometry scripts: {(raw_bits(allg+allx)-raw_bits(allg))//len(allp)} bits per part")
+def without(data, words):
+    return b"\n".join(l for l in data.split(b"\n") if not l.startswith(words))
+bare = {n: without(X[n], (b"LOCATE", b"CHECK")) for n in allp}
+for label, ns in (("first 3", first), (f"all {len(allp)}", allp)):
+    a, b = raw_bits(b"".join(X[n] for n in ns)), raw_bits(b"".join(bare[n] for n in ns))
+    print(f"LOCATE and CHECK lines, {label}, combined: {(a-b)//len(ns)} bits per part")
 rules = "\n".join((root / "plans_x/RULES.md").read_text().splitlines()[1:]).encode()
 print(f"Shared rules (draft): {raw_bits(rules)} bits")

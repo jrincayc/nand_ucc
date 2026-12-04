@@ -1,0 +1,17 @@
+STOCK CYL x -1 0 0 12 41
+SET 1 lathe
+HOLD collet
+TOOL facing ; drill4.2 ; tap.M5
+FRAME x 0 0 0
+FACE -1 0
+FACE 38 40
+BORE x 28 0 0 4.2 10
+SET 2 mill
+HOLD indexer
+TOOL endmill
+BOX 0 2.975 -6 8 4 12
+BOX 0 -6.975 -6 8 4 12
+BOX 0 -6 4 8 12 3
+BOX 0 -6 -7 8 12 3
+HT harden tip 800C oil temper 250C
+CHECK bracket and notch

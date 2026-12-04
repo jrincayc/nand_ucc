@@ -1,0 +1,25 @@
+STOCK BOX -58 26 -32 23 52 74
+SET 1 shaper
+HOLD vise
+TOOL planing
+BOX -58 26 -32 2 52 74
+BOX -58 26 -32 23 2 74
+BOX -58 76 -32 23 2 74
+BOX -58 26 -32 23 52 2
+BOX -58 26 40 23 52 2
+BOX -37.02 26 -32 3 52 74
+BOX -40 26 -32 5 20.02 74
+BOX -40 55.98 -32 5 21 74
+SET 2 drill_press
+HOLD vise face up
+TOOL drill8.5 ; cbore14 ; drill11.8 ; ream12
+BORE x -56 38 -22 8.5 19
+BORE x -56 38 22 8.5 19
+BORE x -56 38 -22 14 9
+BORE x -56 38 22 14 9
+BORE x -56 60 20 12.02 16
+SET 3 drill_press
+HOLD vise top up
+TOOL drill4.2 ; tap.M5
+BOREV -48 76 20 0 -1 0 4.2 12
+CHECK probe seats

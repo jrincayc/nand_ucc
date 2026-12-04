@@ -16,3 +16,7 @@ and compares the result with the geometry script. Other commands are NOT verifie
     THREAD, HT, SCRAPE, CHECK                  process steps with acceptance limits
 
 Passes, feeds, speeds and tool paths come from RULES.md, once for all parts.
+
+Further commands: `FRAME axis ox oy oz` (axis and origin for TURN, FACE, CHAM, PROFILE, CROWN,
+THREADCUT); `AT axis a,b,c OP...` (repeat at angles); `POLY axis t0 t1 u v...`; `BOREV`; `ARCSLOT`;
+`SPIRALSLOT`; `STOCK CYL axis x y z d l`; `CROWN`; `THREADCUT`.

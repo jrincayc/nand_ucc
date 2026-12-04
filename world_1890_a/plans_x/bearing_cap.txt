@@ -1,0 +1,21 @@
+STOCK BOX -62 -2 -2 124 49 69
+SET 1 shaper
+HOLD vise
+TOOL planing
+BOX -62 -2 -2 2 49 69
+BOX 60 -2 -2 2 49 69
+BOX -62 -2 -2 124 2.5 69
+BOX -62 45 -2 124 2 69
+BOX -62 -2 -2 124 49 2
+BOX -62 -2 65 124 49 2
+SET 2 drill_press
+HOLD vise split down
+TOOL drill9 ; drill5
+BORE y -45 0 32.5 9 45
+BORE y 45 0 32.5 9 45
+BORE y 0 0 32.5 5 45
+SCRAPE split ref surface_plate spots 8
+SET 3 mill
+HOLD bolted.on.block
+BORE z 0 0 0 56 65
+CHECK mark matching.block

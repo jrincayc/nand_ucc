@@ -1,0 +1,10 @@
+STOCK CYL y 0 0 0 10 25
+SET 1 lathe
+HOLD collet
+FRAME y 0 0 0
+TOOL grooving ; chamfer ; parting
+TURN 5 10 6
+FACE 19 26
+CHAM 19 10 2 up
+HT harden 800C oil temper 250C
+CHECK slides in base

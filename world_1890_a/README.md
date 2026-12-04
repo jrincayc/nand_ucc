@@ -90,18 +90,33 @@ a turret at the slide centre could not reach the axis (moved to x176 y-27 on the
   clearances are unchecked; an idle probe or blade facing the chuck would limit approach.
 - Not designed: index drive, clamp-nut drive, pin-lever actuator, lever motion check, thread-trim slide.
 
-## Fifth step: plan-expansion test
+## Fifth step: expanded, checkable plans (all 46 parts)
 
-`plans_x/` has expanded plans for spindle, coupling and saddle, with shared `RULES.md`.
-`python tools/verify_plan.py` subtracts each plan's cuts from its stock and compares with the
-geometry: all three now match (0 mm3 either way).
+`plans_x/` has an expanded plan for every part, with shared `RULES.md` and `FORMAT.md`.
+`python tools/verify_plan.py [names]` subtracts each plan's cuts from its stock and compares with
+the geometry. 45 parts match (within 1 mm3; the full run takes several minutes). The lead screw
+was checked with its thread shortened from 520 to 24 mm, because the full-length comparison did
+not finish in 9 minutes.
 
-Found by writing them: the terse spindle plan left the middle of the bore at 25 mm (geometry says
-26), and the geometry lacked the centre-seat chamfers the plan relies on. Both fixed.
+Found while writing the first three: the terse spindle plan left the middle of the bore at 25 mm
+(geometry says 26), and the geometry lacked the centre-seat chamfers the plan relies on. Both fixed.
 
-Expanded plans are about 1.9 times the terse ones. Applying that to the 46-type combined figure
-(692) gives roughly 1,300 bits per part, against 1,170 assumed. Rough: three parts, one writer.
+Measured (MEASUREMENTS.md), bits per part type:
+
+| Expanded plans, 46 parts | bits |
+|---|---|
+| each file alone | 2,356 |
+| compressed together | 1,076 |
+| assumed in the spec | 1,170 |
+
+The earlier figure of about 1,300 (1.9 times terse, from three complex parts) is replaced.
+Over all parts the ratio is 1.55.
+
+1,076 is likely LOW. Of 147 set-ups only 23 have a LOCATE line; the first three plans have them
+nearly throughout, most of the other 43 do not. At a guessed 50 to 150 bits per missing line the
+total would be about 1,200 to 1,500. Shared rules (3,672 bits, once) are extra.
 
 Not verified: holding, locating, checking, thread, heat-treatment and scraping lines; tool access;
-that the fixtures named exist (many are not designed). Tool paths are not generated, so that cost
-falls in the control estimate. The other 43 terse plans have not been checked against geometry.
+set-up order; that the fixtures and cutters named exist (many are not designed). Thread cuts in the
+lead screw reuse the geometry script's thread function, so its thread form is not an independent
+check. Tool paths are not generated, so that cost falls in the control estimate.

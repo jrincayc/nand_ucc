@@ -1,0 +1,22 @@
+STOCK BOX -72 -222 -1 144 124 14
+SET 1 shaper
+HOLD vise
+TOOL planing
+BOX -72 -222 -1 2 124 14
+BOX 70 -222 -1 2 124 14
+BOX -72 -222 -1 144 2 14
+BOX -72 -100 -1 144 2 14
+BOX -72 -222 -1 144 124 1
+BOX -72 -222 12 144 124 1
+SET 2 drill_press
+HOLD table.clamps
+LOCATE edges probe
+TOOL drill8.5 ; drill11 ; drill14.8 ; ream15
+BORE z -55 -160 0 8.5 12
+BORE z -55 -120 0 8.5 12
+BORE z 55 -160 0 8.5 12
+BORE z 55 -120 0 8.5 12
+BORE z -55 -205 0 11 12
+BORE z 55 -205 0 11 12
+BORE z 0 -140 0 15.03 12
+CHECK holes 0.1

@@ -1,0 +1,18 @@
+STOCK ROD z -1 52 8
+SET 1 lathe
+HOLD chuck
+TOOL facing ; boring ; turning
+FACE -1 0
+FACE 5 7
+TURN 0 5 48
+BORE z 0 0 0 23.05 5
+SET 2 mill rotary
+HOLD table bore.centred
+TOOL endmill4.05
+SPIRALSLOT 15 18.5 0 60 4.05 6 5
+SPIRALSLOT 15 18.5 180 60 4.05 6 5
+SET 3 drill_press
+HOLD vblock
+TOOL drill5
+BOREV 0 24 2.5 0 -1 0 5 8
+CHECK halves move 3.5

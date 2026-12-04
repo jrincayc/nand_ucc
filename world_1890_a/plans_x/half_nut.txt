@@ -1,0 +1,20 @@
+STOCK BOX 0 -154 -27 19 28 54
+SET 1 shaper
+HOLD vise
+TOOL planing
+BOX 0 -154 -27 0.25 28 54
+BOX 18 -154 -27 2 28 54
+BOX 0 -154 -27 19 1 54
+BOX 0 -127 -27 19 2 54
+SET 2 lathe
+HOLD faceplate pair.soldered
+TOOL facing ; boring
+BOX 0 -154 -27 19 28 2
+BOX 0 -154 25 19 28 2
+BORE z 0 -140 -25 20.5 50
+THREAD int Tr20x4
+SET 3 drill_press
+HOLD vise
+TOOL drill4
+BORE z 15 -140 13 4 12
+CHECK closes on lead_screw

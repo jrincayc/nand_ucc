@@ -1,0 +1,18 @@
+STOCK BOX 69 -142 -91 8 42 182
+SET 1 shaper
+HOLD vise
+TOOL planing
+BOX 69 -142 -91 1.01 42 182
+BOX 75.98 -142 -91 2 42 182
+BOX 69 -142 -91 8 2 182
+BOX 69 -100.02 -91 8 2 182
+BOX 69 -142 -91 8 42 1
+BOX 69 -142 90 8 42 2
+SET 2 drill_press
+HOLD vise
+TOOL drill5.point
+BOREV 76 -120 -70 -1 0 0 5 2
+BOREV 76 -120 0 -1 0 0 5 2
+BOREV 76 -120 70 -1 0 0 5 2
+SCRAPE face ref bed.bar
+CHECK even contact

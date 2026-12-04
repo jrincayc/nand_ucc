@@ -1,0 +1,19 @@
+STOCK ROD z -2 22 64
+SET 1 lathe
+HOLD chuck
+TOOL facing ; centre ; drill4.8
+FACE -2 0
+FACE 58 62
+SET 2 lathe
+HOLD centres
+TOOL turning ; thread40
+TURN 0 58 20
+TURN 0 14 10
+TURN 44 58 10
+THREADCUT 20 6.2832 4.4 14 30
+SET 3 shaper slotting
+HOLD vise upright
+TOOL square5
+BOX -2.5 -2.5 0 5 5 10
+HT harden 800C oil temper 250C
+CHECK mesh cam_ring ; socket drive_key

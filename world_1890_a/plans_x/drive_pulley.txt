@@ -1,0 +1,19 @@
+STOCK ROD z -2 105 75
+SET 1 lathe
+HOLD chuck.step2
+TOOL facing ; drill ; boring ; turning
+FACE -2 0
+BORE z 0 0 0 42 73
+CROWN 49 50 0 70
+SET 2 lathe
+HOLD chuck bore
+FACE 70 73
+SET 3 shaper slotting
+HOLD table indexed
+TOOL slot8
+BOX 20 -4 0 4.3 8 70
+SET 4 drill_press
+HOLD vblock
+TOOL drill5 ; tap.M6
+BORE y 0 0 15 5 50
+CHECK bore 42 +0.02/0 ; rim runout 0.1

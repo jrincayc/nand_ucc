@@ -1,0 +1,27 @@
+STOCK BOX -2 -16 36 48 32 42
+SET 1 shaper
+HOLD vise
+TOOL planing
+BOX -2 -16 36 2 32 42
+BOX 44 -16 36 2 32 42
+BOX -2 -16 36 48 2 42
+BOX -2 14 36 48 2 42
+BOX -2 -16 36 48 32 2
+BOX -2 -16 76 48 32 2
+SET 2 shaper
+HOLD vise end
+TOOL planing
+BOX 0 -14 44.01 44 4 5.99
+BOX 0 10 44.01 44 4 5.99
+BOX 0 -14 64.01 22 28 11.99
+SET 3 mill
+HOLD vise
+TOOL angle60
+POLY z 38 76 0 3 6 3 14 14 0 14
+POLY z 38 76 0 -3 6 -3 14 -14 0 -14
+SET 4 drill_press
+HOLD vise tongue.up
+TOOL drill9.8 ; ream10
+BORE z 20 0 38 10 12
+SCRAPE tongue ref chuck_body.groove
+CHECK slides no.shake

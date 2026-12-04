@@ -1,0 +1,13 @@
+STOCK CYL y 0 -1 0 16 14
+SET 1 lathe
+HOLD collet
+FRAME y 0 0 0
+TOOL facing ; drill9.8 ; ream10 ; turning ; chamfer ; parting
+FACE -1 0
+BORE y 0 -1 0 10.02 14
+TURN 0 10 14
+CHAM 0 14 0.5 down
+CHAM 0 10.02 0.5 mouth
+FACE 10 13
+HT harden temper
+CHECK pin enters

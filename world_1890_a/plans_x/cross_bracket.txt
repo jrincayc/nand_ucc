@@ -1,0 +1,19 @@
+STOCK BOX 99 -98 -32 12 46 64
+SET 1 shaper
+HOLD vise
+TOOL planing
+BOX 99 -98 -32 1 46 64
+BOX 110 -98 -32 1 46 64
+BOX 99 -98 -32 12 2 64
+BOX 99 -54.5 -32 12 3 64
+BOX 99 -98 -32 12 46 2
+BOX 99 -98 30 12 46 2
+BOX 99 -75.99 -30 12 22 16
+BOX 99 -75.99 14 12 22 16
+SET 2 drill_press
+HOLD vise
+TOOL drill5.5 ; drill7.8 ; ream8
+BORE x 100 -88 -22 5.5 10
+BORE x 100 -88 22 5.5 10
+BORE x 100 -63 0 8.02 10
+CHECK screw free

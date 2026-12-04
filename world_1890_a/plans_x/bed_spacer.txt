@@ -1,0 +1,16 @@
+STOCK BOX -42 -182 -1 84 16 32
+SET 1 shaper
+HOLD vise
+TOOL planing
+BOX -42 -182 -1 2.02 16 32
+BOX 39.98 -182 -1 2.02 16 32
+BOX -42 -182 -1 84 2 32
+BOX -42 -168 -1 84 2 32
+BOX -42 -182 -1 84 16 1
+BOX -42 -182 30 84 16 1
+SET 2 drill_press
+HOLD vise end up
+TOOL drill6.75 ; tap.M8
+BORE x -40 -174 5 6.75 80
+BORE x -40 -174 25 6.75 80
+CHECK width 79.96 -0.02/0

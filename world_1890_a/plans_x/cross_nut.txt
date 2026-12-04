@@ -1,0 +1,22 @@
+STOCK BOX -31 -73 -16 62 20 32
+SET 1 shaper
+HOLD vise
+TOOL planing
+BOX -31 -73 -16 1 20 32
+BOX 30 -73 -16 1 20 32
+BOX -31 -73 -16 62 1 32
+BOX -31 -54.05 -16 62 2 32
+BOX -31 -73 -16 62 20 1.25
+BOX -31 -73 14.75 62 20 2
+SET 2 lathe
+HOLD faceplate
+LOCATE axis probe
+TOOL drill9 ; boring
+BORE x -30 -63 0 12.1 60
+THREAD int Tr12x3
+SET 3 drill_press
+HOLD vise top up
+TOOL drill5 ; tap.M6
+BORE y -24 -64 0 5 10
+BORE y 24 -64 0 5 10
+CHECK shake 0.05

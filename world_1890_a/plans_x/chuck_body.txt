@@ -1,0 +1,31 @@
+STOCK ROD z 16 165 40
+SET 1 lathe
+HOLD chuck od
+TOOL facing ; boring ; turning
+FACE 16 18
+BORE z 0 0 18 125 14
+BORE z 0 0 18 28 32
+TURN 18 50 160
+SET 2 lathe
+HOLD chuck cavity
+FACE 50 56
+HT stress.relieve
+SET 3 mill dividing
+HOLD face.plate index 90,210,330
+LOCATE bore probe
+TOOL endmill20 ; tslot28x6 ; endmill10.4
+AT z 90,210,330 BOX 0 -10.02 44 160 20.04 6
+AT z 90,210,330 BOX 0 -14.02 38 160 28.04 6.02
+AT z 90,210,330 BOX 20.8 -5.2 32 34.4 10.4 6.01
+SET 4 mill
+HOLD angle.plate
+TOOL boring20.5 ; endmill ; drill12
+BORE x -15.2 68 25 20.5 30.4
+BOX -15.2 57.75 18 30.4 20.5 7
+BORE x -75.2 68 25 12.05 60
+BORE x 15.2 68 25 12.05 60
+SET 5 drill_press
+HOLD indexer back.up
+TOOL drill5 ; tap.M6
+AT z 0,180,240,300 BORE z 72 0 18 5 20
+CHECK grooves 120deg 0.03
