@@ -1,0 +1,3 @@
+MAT mild steel bar
+CD bore 15.04 +0.03/0
+TH M5 set screw

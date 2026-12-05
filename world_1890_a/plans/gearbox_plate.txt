@@ -1,0 +1,5 @@
+STOCK plate 12x185x245
+SET 1 shaper: PLANE both faces to 10; outline, tab
+SET 2 milling, both plates clamped: BORE 3x d22
+SET 3 drill press: DRILL d12 idler, 3x d8.5 ties, 2x d8.5 mounts, CBORE d14
+CHK bore centres

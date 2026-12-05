@@ -1,0 +1,17 @@
+STOCK ROD z -14 22 32
+SET 1 lathe
+HOLD chuck
+LOCATE od probe.runout 0.2 ; end
+TOOL facing ; turning ; drill5 ; tap.M6
+FACE 16.09 18
+TURN -1 18 20
+TURN 4 17 15
+BORE z 0 0 4.09 5 12
+SET 2 lathe
+HOLD collet spigot
+LOCATE spigot collet ; collar.face
+TOOL facing ; turning ; thread
+FACE -14 -13
+TURN -14 0 12
+THREAD M12 -13 0
+CHECK spigot 15 -0.01/-0.03

@@ -1,0 +1,4 @@
+STOCK bar 40x45x35
+SET 1 shaper: SQUARE; step out to angle 10 thick
+SET 2 drill press: DRILL 2x d8.5 upright, 2x d8.5 base
+CHK square

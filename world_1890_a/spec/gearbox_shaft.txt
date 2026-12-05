@@ -1,0 +1,4 @@
+MAT drill rod 0.9C d15 ; d25 for spindle drive
+CD d catalogue ground
+CD straight 0.05
+NOTE key 4x2 (d25: 6x3); lengths and keyseats in script variants

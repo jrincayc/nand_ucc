@@ -1,0 +1,4 @@
+MAT medium carbon steel bar
+CD spigot d15 -0.01/-0.03
+CD spigot square to collar face 0.02
+TH M12 rear ; M6 tapped end

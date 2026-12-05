@@ -1,0 +1,3 @@
+STOCK bar d25
+SET 1 lathe: FACE; DRILL; BORE d15.1; TURN d22; PART l24
+CHK length

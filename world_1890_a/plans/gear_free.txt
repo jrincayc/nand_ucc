@@ -1,0 +1,6 @@
+STOCK bar d100 l14
+SET 1 lathe, chuck: FACE; DRILL; BORE d15.04; TURN d97.5
+SET 2 lathe, reversed: FACE l12
+SET 3 dividing head on arbor: GEAR m1.5 z63
+SET 4 drill press, indexed: DRILL 3x d4 pcd40
+CHK bore; tooth thickness

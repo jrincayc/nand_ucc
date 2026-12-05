@@ -1,0 +1,4 @@
+MAT mild steel plate
+CD shaft bores 22 +0.02/0 ; centres +-0.03
+CD faces flat 0.1
+NOTE inner and outer bored clamped together ; outer lacks tab, idler and mounts, has 2 foot holes

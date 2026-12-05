@@ -19,4 +19,5 @@ Passes, feeds, speeds and tool paths come from RULES.md, once for all parts.
 
 Further commands: `FRAME axis ox oy oz` (axis and origin for TURN, FACE, CHAM, PROFILE, CROWN,
 THREADCUT); `AT axis a,b,c OP...` (repeat at angles); `POLY axis t0 t1 u v...`; `BOREV`; `ARCSLOT`;
-`SPIRALSLOT`; `STOCK CYL axis x y z d l`; `CROWN`; `THREADCUT`.
+`SPIRALSLOT`; `STOCK TUBE axis z0 od id length`; `GEAR module teeth z0 width` (form-cut
+every tooth space, one tooth centred on +x); `STOCK CYL axis x y z d l`; `CROWN`; `THREADCUT`.

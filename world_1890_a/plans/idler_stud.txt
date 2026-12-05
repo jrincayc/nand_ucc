@@ -1,0 +1,4 @@
+STOCK bar d22 l32
+SET 1 lathe, chuck: FACE; TURN d20, d15 x12.1; DRILL TAP M6
+SET 2 lathe, reversed: FACE; TURN d12 x13; THREAD M12
+CHK spigot d

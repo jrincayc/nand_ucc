@@ -1,0 +1,5 @@
+STOCK plate 14x250x190
+SET 1 shaper: PLANE both faces to 12; edges
+SET 2 milling, pair clamped: BORE 2x d32
+SET 3 drill press: DRILL 7x d8.5
+CHK bore centres

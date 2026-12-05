@@ -1,0 +1,10 @@
+STOCK ROD z -1 25 35
+SET 1 lathe
+HOLD chuck
+LOCATE od probe.runout 0.2 ; end
+TOOL facing ; drill14 ; boring ; turning ; parting
+FACE -1 0
+BORE z 0 0 -1 15.1 35
+TURN -1 25 22
+FACE 24 34
+CHECK length 24 +-0.05

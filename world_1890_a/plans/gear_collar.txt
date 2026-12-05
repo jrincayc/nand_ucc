@@ -1,0 +1,4 @@
+STOCK bar d30
+SET 1 lathe: FACE; CHAMF; DRILL; BORE; TURN d28; PART l10; CHAMF
+SET 2 drill press: DRILL TAP M5 radial
+CHK fit on shaft

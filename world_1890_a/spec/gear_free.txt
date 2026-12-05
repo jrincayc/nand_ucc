@@ -1,0 +1,6 @@
+MAT medium carbon steel bar; bronze for the idler
+CD bore 15.04 +0.02/0
+CD teeth module 1.5, 20 deg involute, backlash 0.1
+CD pitch circle runout 0.08
+CD pins 3 x d4.02 pcd 40 +-0.1
+NOTE oil bore; idler has no pin holes; sizes in script variants

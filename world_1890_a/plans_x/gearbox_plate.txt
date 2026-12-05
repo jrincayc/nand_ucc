@@ -1,0 +1,29 @@
+STOCK BOX -145 -240 -1 185 245 12
+SET 1 shaper
+HOLD table clamps
+LOCATE raw probe.extents
+TOOL planing
+BOX -145 -240 -1 185 245 1
+BOX -145 -240 10 185 245 1
+BOX -145 -45 0 35 50 10
+BOX -30 -45 0 70 50 10
+SET 2 mill
+HOLD table clamps with mate
+LOCATE face probe.3points ; bottom.edge probe.2points ; side.edge
+TOOL drill ; boring.head
+BORE z -72 -65.5 0 22.02 10
+BORE z -72 -160 0 22.02 10
+BORE z 0 -160 0 22.02 10
+SET 3 drill_press
+HOLD table indexed
+LOCATE bore.S2 probe axis ; bore.S3 probe angle0
+TOOL drill8.5 ; drill12 ; counterbore14
+BORE z -49.24 -18.19 0 12.02 10
+BORE z 25 -60 0 8.5 10
+BORE z -135 -100 0 8.5 10
+BORE z -5 -228 0 8.5 10
+BORE z -55 -140 0 8.5 10
+BORE z -55 -180 0 8.5 10
+BORE z -55 -140 1.5 14 8.5
+BORE z -55 -180 1.5 14 8.5
+CHECK centres S1.S2 94.5 +-0.03 ; S2.S3 72 +-0.03

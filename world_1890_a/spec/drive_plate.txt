@@ -1,0 +1,4 @@
+MAT mild steel plate
+CD bush bores 32 +0.02/0 ; centres 96 +-0.03
+CD faces flat 0.1
+NOTE pair bored clamped together

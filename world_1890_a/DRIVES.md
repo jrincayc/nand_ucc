@@ -58,7 +58,8 @@ option: a motor-driven commutator times the solenoid pulses and relays only gate
 ## Drill grip (open item from the fixes)
 
 A 26 drill needs about 17 N m; two M8 screws on its 16 shank hold about 24. Too little margin.
-Proposed: a flat on the shank under one screw.
+Done as a tooling rule: grind a flat on each large drill shank (16 shank), under one holder screw.
+The drills are bought tools, so no part geometry changes.
 
 ## New part types, rough guess
 

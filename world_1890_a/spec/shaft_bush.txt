@@ -1,0 +1,4 @@
+MAT bronze bar
+CD bore 15.03 +0.02/0
+CD od 22 press fit +0.03/+0.01
+NOTE d25 size for spindle drive; oil

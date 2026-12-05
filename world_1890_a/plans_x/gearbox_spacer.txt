@@ -1,0 +1,12 @@
+STOCK TUBE z -1 16 8.5 188
+SET 1 lathe
+HOLD collet
+LOCATE od collet ; end probe z
+TOOL facing
+FACE -1 0
+SET 2 lathe
+HOLD collet reversed
+LOCATE od collet ; faced.end probe z
+TOOL facing
+FACE 186 187
+CHECK length 186 +-0.05 set 0.03

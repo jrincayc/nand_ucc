@@ -1,0 +1,3 @@
+STOCK tube d16/8.5 l188
+SET 1 lathe, collet: FACE both ends l186
+CHK set equal length

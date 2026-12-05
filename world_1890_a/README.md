@@ -212,3 +212,12 @@ machine. Spindle drive: see DRIVES.md (the first proposal was wrong).
 - Spindle drive: see DRIVES.md. Its jackshaft is 300 behind the spindle on the same bench.
 - Checks cover interference at one carriage position, gear centres and ratios. Not checked: shaft
   deflection, bearing loads, belt grip on the motor pulley, assembly order.
+
+## Twelfth step: specs and plans for the gearbox and drive parts
+
+- 11 part types; all 72 designed types now have a spec, a plan and a checkable plan.
+- New plan commands: `STOCK TUBE`, `GEAR`. `GEAR` uses the same tooth code as the geometry, so the
+  check says nothing about whether the teeth are right.
+- Only each script's default size has a plan; other sizes are assumed to follow it.
+- Fixed: nothing held the idler gear on its stud. Stud tapped M6 for a screw and washer.
+- Drill shank flat added to the shared rules and the other-machines list.

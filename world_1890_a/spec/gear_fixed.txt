@@ -1,0 +1,5 @@
+MAT medium carbon steel bar
+CD bore 15.02 +0.02/0
+CD teeth module 1.5, 20 deg involute, backlash 0.1
+CD pitch circle runout 0.08
+NOTE key 4x2; sizes in script variants; module 2 sizes for spindle drive

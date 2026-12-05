@@ -1,0 +1,3 @@
+MAT mild steel bar
+CD length +-0.05
+NOTE lengths and bores in script variants; set end float 0.1 to 0.3 per shaft

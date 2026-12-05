@@ -4,6 +4,7 @@
   two passes, last one with no added depth.
 - Surface speed with carbon-steel tools: steel 10 m/min, bronze 20 m/min.
 - Drilling: pilot at 0.5 d when d > 12; withdraw every 1 d of depth to clear chips.
+- Drills on 16 shanks above 20 dia: ground flat on the shank, one holder screw bearing on it.
 - Shaper: depth 1.0 rough, 0.1 finish; stroke overruns work by 15 each end.
 - After each set-up change: probe the datum faces, correct offsets, then cut.
 - Before a finishing pass: probe the diameter or face, set depth from the measurement.

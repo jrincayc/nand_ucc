@@ -1,0 +1,17 @@
+STOCK ROD z -1 30 22
+SET 1 lathe
+HOLD chuck
+LOCATE od probe.runout 0.2 ; end
+TOOL facing ; chamfer ; drill14 ; boring ; turning ; parting
+FACE -1 0
+BORE z 0 0 -1 15.04 22
+TURN -1 12 28
+CHAM 0 28 0.5 down
+CHAM 10 28 0.5 up
+FACE 10 21
+SET 2 drill_press
+HOLD vblock
+LOCATE od vblock ; face z ; angle0 free
+TOOL drill4.2 ; tap.M5
+BORE x 0 0 5 4.2 14
+CHECK bore 15.04 +0.03/0

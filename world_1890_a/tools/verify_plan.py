@@ -65,6 +65,10 @@ def removal(w, frame=("z", (0, 0, 0))):
         return [base.rotate(V(0, 0, 0), AXIS[a[0]], float(g)) for g in a[1].split(",")]
     if op in ("TURN", "LAP", "FACE", "CHAM", "PROFILE", "CROWN", "THREADCUT"):
         return turn_to(zop(op, a), frame[0]).translate(V(*frame[1]))
+    if op == "GEAR":                                # module teeth z0 width; one tooth on +x
+        from lib.gear import spur
+        g = spur(n(0), int(a[1]), n(3)).val().translate(V(0, 0, n(2)))
+        return turn_to(cyl("z", (0, 0, n(2)), 400, n(3)).cut(g), frame[0]).translate(V(*frame[1]))
     if op == "POLY":  return poly(a[0], n(1), n(2), [float(v) for v in a[3:]])
     if op == "BOREV": return cq.Solid.makeCylinder(n(6)/2, n(7), V(n(0), n(1), n(2)), V(n(3), n(4), n(5)))
     if op == "ARCSLOT":                             # cx cy radius width deg0 deg1 z0 depth
@@ -108,6 +112,9 @@ def run(name):
                 work = cyl(w[2], (0, 0, float(w[3])), float(w[4]), float(w[5]))
             elif w[1] == "CYL":
                 work = cyl(w[2], tuple(map(float, w[3:6])), float(w[6]), float(w[7]))
+            elif w[1] == "TUBE":                    # axis z0 od id length
+                z0, od, bore, l = map(float, w[3:7])
+                work = cyl(w[2], (0, 0, z0), od, l).cut(cyl(w[2], (0, 0, z0), bore, l))
             else:
                 work = box(*map(float, w[2:8]))
             continue
