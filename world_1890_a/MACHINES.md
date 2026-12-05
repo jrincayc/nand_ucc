@@ -6,9 +6,9 @@
 | Drill press | drilling, tapping | to 25 dia; positions by indexed table |
 | Dividing head and milling | keyseats, notches, gear teeth | indexing; 620 long work with support |
 | Boring and line boring (on the milling machine) | headstock bearing bores, both blocks in one pass | 280 long line bar; 100 swing radius of work |
-| Rotary milling | cam ring arc slots, gear gashing | table offset from cutter circle; swivelling cutter |
+| Rotary milling | cam ring arc slots, gear gashing | table offset from cutter circle; swivelling cutter; 160 swing radius for the steady frame bore |
 | Slotting and T-slot cutting | chuck body, worm socket | T-slot 28x6; 5 square socket |
-| Long work (shaper stroke is not enough) | way bars 1040: drilling support, hand scraping with a stepped straightedge | 1000 long |
+| Long work (shaper stroke is not enough) | way bars 1040: drilling support, drilling and tapping the ends with a horizontal spindle, hand scraping with a stepped straightedge | 1000 long |
 | Heat treatment | normalise, stress relieve | 350 long |
 | Surface plates and scrapers | flatness | three-plate method; plate at least 250 long |
 | Hand-type finishing by manipulator | scraping, lapping | touch-guided; not yet designed |

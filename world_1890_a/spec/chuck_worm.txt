@@ -2,4 +2,5 @@ MAT steel 0.45C bar
 HT harden, temper
 CD journals 10 -0.02/0
 TH worm module 2 single start, lead 6.283, od20
-NOTE socket 5 square l10; wall 1.5 minimum. lead needs 6.283 pitch gear train
+NOTE key slot 5 wide, 5 deep across one end.
+NOTE lead needs 6.283 pitch gear train

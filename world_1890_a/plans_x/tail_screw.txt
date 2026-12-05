@@ -1,0 +1,20 @@
+STOCK ROD z -123 18 205
+SET 1 lathe
+HOLD chuck
+LOCATE od probe.runout 0.1 ; end
+TOOL facing ; centre
+FACE -123 -122
+SET 2 lathe
+HOLD chuck reversed
+LOCATE od probe.runout 0.1 ; faced.end probe z
+TOOL facing ; centre
+FACE 80 82
+SET 3 lathe
+HOLD centres ; driver
+LOCATE centres ; end probe z
+TOOL turning ; thread.tr
+TURN -86 80 12
+TURN -90 -86 16
+TURN -122 -90 8
+THREADCUT 12 3 1.75 -86 166
+CHECK nut runs ; collar faces square 0.01

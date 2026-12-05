@@ -1,0 +1,11 @@
+STOCK ROD z -1 20 34
+SET 1 lathe
+HOLD chuck
+LOCATE od probe.runout 0.1 ; end
+TOOL facing ; drill ; boring ; thread.int ; parting
+FACE -1 0
+BORE z 0 0 0 12.1 30
+THREAD int Tr12x3
+TURN 0 30 16
+FACE 30 33
+CHECK press.fit quill ; screw runs

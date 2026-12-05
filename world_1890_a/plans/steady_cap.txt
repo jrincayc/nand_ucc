@@ -1,0 +1,4 @@
+STOCK flat 30x20 l33
+SET 1 shaper: PLANE 31x28x18; STEP to leave end lug
+SET 2 drill press: DRILL 4x d5.5; TAP M8 in lug
+CHK fits slot

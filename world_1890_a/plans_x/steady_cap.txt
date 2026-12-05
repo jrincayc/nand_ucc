@@ -1,0 +1,32 @@
+STOCK BOX 83 -15 -23 33 30 20
+SET 1 shaper
+HOLD vise
+LOCATE raw probe.extents ; SQUARE
+TOOL planing
+BOX 83 -15 -23 1 30 20
+BOX 115 -15 -23 1 30 20
+BOX 83 -15 -23 33 1 20
+BOX 83 14 -23 33 1 20
+BOX 83 -15 -23 33 30 1
+BOX 83 -15 -4 33 30 1
+SET 2 shaper
+HOLD vise underside up
+LOCATE underside probe.3points ; end x ; sides
+TOOL planing
+BOX 84 -14 -22 24 28 12
+BOX 108 -14 -22 7 8.1 12
+BOX 108 5.9 -22 7 8.1 12
+SET 3 drill_press
+HOLD vise face up
+LOCATE face probe.3points ; edges x y
+TOOL drill5.5
+BORE z 92 -10 -10 5.5 6
+BORE z 92 10 -10 5.5 6
+BORE z 108 -10 -10 5.5 6
+BORE z 108 10 -10 5.5 6
+SET 4 drill_press
+HOLD vise end up
+LOCATE end probe.3points ; face z ; sides
+TOOL drill6.75 ; tap.M8
+BORE x 108 0 -16 6.75 7
+CHECK fits slot

@@ -12,6 +12,7 @@ BOX -37.02 26 -32 3 52 78
 BOX -40 26 -32 5 20.02 78
 BOX -40 55.98 -32 5 21 78
 BOX -56 50 -30 10 10 74
+BOX -56 46 -32 4 30 78
 SET 2 drill_press
 HOLD vise face up
 LOCATE face probe.3points ; edges y z
@@ -24,6 +25,6 @@ SET 3 drill_press
 HOLD vise top up
 LOCATE top probe.3points ; face x ; edge z
 TOOL drill5 ; tap.M6
-BOREV -51 76 5 0 -1 0 5 16
-BOREV -51 76 32 0 -1 0 5 16
+BOREV -48.5 76 15 0 -1 0 5 16
+BOREV -48.5 76 34 0 -1 0 5 16
 CHECK bit height probe

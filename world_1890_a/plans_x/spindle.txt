@@ -1,24 +1,25 @@
 STOCK ROD z -3 95 330
 SET 1 lathe
-HOLD chuck.step2 z327..300 ; steady z20
+# tailstock lifted off the bed
+HOLD chuck.step2 z327..300 ; steady z40 ; drills d16shank proj185 in boring_holder
 LOCATE end probe.face z=-3
 TOOL facing
 FACE -3 0
 TOOL drill12 ; centre.first
-BORE z 0 0 0 12 170
+BORE z 0 0 0 12 165
 TOOL drill26
-BORE z 0 0 0 26 170
+BORE z 0 0 0 26 165
 TOOL countersink
 CHAM 0 26 1 mouth
 SET 2 lathe
-HOLD chuck.step2 z0..27 ; steady z300
+HOLD chuck.step2 z0..27 ; steady z284 ; drills as set 1
 LOCATE face probe.face z=0
 TOOL facing
 FACE 324 327
 TOOL drill12
-BORE z 0 0 154 12 170
+BORE z 0 0 159 12 165
 TOOL drill26
-BORE z 0 0 154 26 170
+BORE z 0 0 159 26 165
 TOOL countersink
 CHAM 324 26 1 mouth.end
 SET 3 lathe

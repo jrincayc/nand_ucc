@@ -1,0 +1,5 @@
+STOCK plate 222x223x22
+SET 1 shaper: PLANE 220x221x20
+SET 2 milling, rotary: BORE d110; MILL 3 radial slots 12x12
+SET 3 drill press: DRILL TAP 12x M5; 2x M8 foot
+CHK pads slide

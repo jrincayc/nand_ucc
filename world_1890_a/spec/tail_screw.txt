@@ -1,0 +1,4 @@
+MAT drill rod 0.9C d16 ground stock
+CD journal 8 -0.02/0
+CD collar 4 -0.02 thick, faces square 0.01
+TH Tr12x3 RH, l166

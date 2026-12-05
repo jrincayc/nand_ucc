@@ -1,0 +1,4 @@
+MAT mild steel bar
+HT none; left soft
+CD shank 25.98 -0.02/0
+NOTE the spindle bore (26 +0.5) does not centre it; after each fitting turn the point true in the spindle

@@ -1,0 +1,17 @@
+STOCK BOX 54 -213 -1 35 14 42
+SET 1 shaper
+HOLD vise
+LOCATE raw probe.extents ; SQUARE
+TOOL planing
+BOX 54 -213 -1 1 14 42
+BOX 88 -213 -1 1 14 42
+BOX 54 -213 -1 35 1 42
+BOX 54 -200 -1 35 1 42
+BOX 54 -213 -1 35 14 1
+BOX 54 -213 40 35 14 1
+SET 2 drill_press
+HOLD vise top up
+LOCATE top probe.3points ; edges x z
+TOOL drill8.5 ; tap.M10
+BORE y 79 -212 20 8.5 12
+CHECK flat

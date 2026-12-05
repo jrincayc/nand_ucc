@@ -1,0 +1,6 @@
+MAT mild steel block
+HT stress relieve after roughing
+FIN base scraped; bore 0.8
+CD bore 22 +0.02/0, round and straight 0.01
+CD bore axis 96 above base face, parallel 0.02 over 100
+NOTE axis height is set by scraping the base to the headstock

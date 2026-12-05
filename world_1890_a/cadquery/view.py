@@ -7,7 +7,7 @@ from cadquery.vis import show
 import lathe
 
 p = argparse.ArgumentParser(description=__doc__)
-p.add_argument("--zc", type=float, default=-330, help="saddle position, -570 to -158")
+p.add_argument("--zc", type=float, default=-330, help="saddle position, -620 to -158")
 p.add_argument("--c", type=float, default=0, help="cross-slide position, -60 to 70")
 p.add_argument("--jaws", type=float, default=50, help="jaw pin radius, 26 to 50")
 p.add_argument("--station", type=int, default=0, choices=range(4),

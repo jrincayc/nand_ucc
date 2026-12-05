@@ -1,0 +1,4 @@
+MAT mild steel flat
+FIN underside, tongue face scraped
+CD underside flat 0.01
+CD top parallel to underside 0.02

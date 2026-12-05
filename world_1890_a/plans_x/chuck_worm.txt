@@ -2,7 +2,7 @@ STOCK ROD z -2 22 64
 SET 1 lathe
 HOLD chuck
 LOCATE od probe.runout 0.1 ; end
-TOOL facing ; centre ; drill4.8
+TOOL facing ; centre
 FACE -2 0
 SET 2 lathe
 HOLD chuck reversed
@@ -17,10 +17,10 @@ TURN 0 58 20
 TURN 0 14 10
 TURN 44 58 10
 THREADCUT 20 6.2832 4.4 14 30
-SET 4 shaper slotting
-HOLD vise upright
-LOCATE centred od ; end probe z
-TOOL square5
-BOX -2.5 -2.5 0 5 5 10
+SET 4 mill
+HOLD vblock upright
+LOCATE centred od ; end probe z ; angle0 free
+TOOL endmill5
+BOX -2.5 -5 0 5 10 5
 HT harden 800C oil temper 250C
-CHECK mesh cam_ring ; socket drive_key
+CHECK mesh cam_ring ; slot drive_key

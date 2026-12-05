@@ -19,7 +19,7 @@ def items(zc=-330, c=0, nut_open=False, r_pin=50, station=0):
         e = m("bed_end_plate")
         out["end_"+n] = e.make(e.variants[n]).translate((0, 0, z))
     out["spacer"] = m("bed_spacer").part.translate((0, 0, -315))
-    for n, z in (("head", -99.9), ("tail", -659.9)):
+    for n, z in (("head", -99.9), ("tail", -679.9)):
         out["bracket_"+n] = m("screw_bracket").part.translate((0, 0, z))
     # 20 mm envelope instead of the true thread: conservative and much faster
     out["lead_screw"] = (assembly.cq.Workplane().add(cq.Solid.makeCylinder(7.5, 40, cq.Vector(0, -140, -100)))
@@ -67,8 +67,8 @@ def turret(zc, c, station=0):
     for i, (name, a) in enumerate(zip(HOLDERS, (0, 90, 180, 270))):
         t[name] = place(spin(m(name).part, a-90*station))
         if i == 0:                      # referenced cutting bit, for reach and clearance
-            t["bit"] = place(spin(cq.Workplane().box(10, 10, 93, centered=False)
-                                  .translate((-56, 50, -30)), -90*station))
+            t["bit"] = place(spin(cq.Workplane().box(10, 10, 55, centered=False)
+                                  .translate((-56, 50, 8)), -90*station))
         t[f"bush{i}"] = place(spin(m("pin_bush").part.translate((30, 22, 0)), a))
     return t
 
@@ -117,7 +117,7 @@ def overlaps(out, only=None):
 # screw axes (point on the axis inside each of the two parts) must be open in both
 def holes(zc=-330):
     h = []
-    for z in (-655, -645):
+    for z in (-675, -665):
         h += [("bar_front", (55, -140, z)), ("bracket_tail", (32, -140, z))]
     for z in (-95, -85):
         h += [("bar_front", (55, -140, z)), ("bracket_head", (32, -140, z))]
@@ -157,7 +157,7 @@ if __name__ == "__main__":
     for a, b, v in overlaps(base):
         seen[(a, b)] = v
         print("overlap", a, b, v)
-    for zc in (-158, -330, -570):
+    for zc in (-158, -330, -620):
         for c in (-60, 0, 70):
             for opened in (False, True):
                 new = [(a, b, v) for a, b, v in overlaps(items(zc, c, opened), MOVING) if (a, b) not in seen]
@@ -184,11 +184,26 @@ if __name__ == "__main__":
             ("long work, tool at tail end, d40", -480, 168.14, -570, 10),
             ("long work, tool at tail end, d95", -480, 168.14, -570, 37.5),
             ("long work, saddle mid", -480, 168.14, -330, 10),
-            ("short quill, d34 at end", -480, 168.14, -570, 7),
-            ("short quill, d20 at end", -480, 168.14, -570, 0),
             ("lead screw d20, 40 from end, quill out", -268, 205, -318, 0),
-            ("lead screw d20, 15 from end, quill out", -268, 205, -343, 0)):
+            ("lead screw thread root, 40 from end", -268, 205, -318, -2.25),
+            ("lead screw thread root, mid", -268, 205, -250, -2.25),
+            ("d20, 16 from end, quill out", -268, 205, -342, 0)):
         print(name, clash(zc, c, tailstock(tip, ext)))
+    # spindle bore: drill (16 shank, 26 body) in the boring holder, tailstock off, steady 40 from the end
+    end = -368.0                                   # free end of the 95 blank, faced
+    cylz = lambda d, z0, l, x=0: cq.Solid.makeCylinder(d/2, l, cq.Vector(x, 0, z0), cq.Vector(0, 0, 1))
+    for what, zc in (("start", -620), ("full depth", -455)):
+        front = zc+TZ+40
+        tip = front+185
+        drill = cylz(16, front-70, 85).fuse(cylz(26, front+15, 170))
+        work = cylz(95, end, -41-end).cut(cylz(26, end, 165))
+        out = items(zc, -13, station=3)
+        sr = steady(-312, 95)
+        out.update(sr)
+        hit = [o for o in overlaps(out, MOVING | set(sr)) if o[0] in MOVING | set(sr) or o[1] in MOVING | set(sr)]
+        on_work = [k for k in MOVING if out[k].val().intersect(work).Volume() > 0.5]
+        drill_hit = [k for k, v in out.items() if k != "boring_holder" and v.val().intersect(drill).Volume() > 0.5]
+        print(f"spindle drilling, {what}: tip {tip:.0f} (end {end:.0f}), overlaps {hit}, on work {on_work}, drill hits {drill_hit}")
     # the saddle must be wholly tailward of the steady: zc <= z of steady - 130
     for d, zs, zc, c in ((95, -300, -435, 37.5), (95, -300, -430, 37.5), (95, -300, -570, 37.5),
                          (46, -330, -465, 13), (46, -330, -570, 13), (20, -243, -378, 0)):

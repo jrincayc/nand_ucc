@@ -1,0 +1,3 @@
+MAT bronze bar 12 square
+CD section 11.98 -0.02/0
+CD nose square to length

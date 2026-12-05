@@ -1,0 +1,4 @@
+MAT mild steel plate 20
+HT stress relieve after roughing
+CD slots 12.02 +0.02/0, radial through the axis 0.05, at 120deg 10'
+CD foot face square to front face 0.02

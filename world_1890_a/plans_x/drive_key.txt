@@ -9,19 +9,15 @@ SET 2 mill
 HOLD indexer
 LOCATE od indexer ; end probe z ; angle0 free
 TOOL endmill
-BOX 2.45 -6 0 4 12 12
-BOX -6.45 -6 0 4 12 12
-BOX -6 2.45 0 12 4 12
-BOX -6 -6.45 0 12 4 12
+BOX 2.45 -6 0 4 12 4.8
+BOX -6.45 -6 0 4 12 4.8
 TOOL angle45
-POLY y -6 6 1.45 0 3 0 3 1.55
-POLY y -6 6 -1.45 0 -3 0 -3 1.55
-POLY x -6 6 1.45 0 3 0 3 1.55
-POLY x -6 6 -1.45 0 -3 0 -3 1.55
+POLY y -6 6 1.45 0 6 0 6 4.55
+POLY y -6 6 -1.45 0 -6 0 -6 4.55
 SET 3 drill_press
 HOLD vblock
 LOCATE flat probe angle0 ; end z
 TOOL drill3
 BORE x -5 0 66 3 10
 HT harden tip temper
-CHECK enters socket offset 0.3
+CHECK enters slot offset 0.3

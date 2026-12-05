@@ -1,4 +1,4 @@
-# Lathe pilot: a detailed design of one World_1890-A subsystem (spec v0.9)
+# Lathe pilot: a detailed design of one World_1890-A subsystem (spec v0.10)
 
 Status: started 2026-12-02. Decisions of 2026-11-27 and 2026-12-02 (section 10) applied.
 Location: `world_1890_a/` in the nand_ucc repository.
@@ -166,4 +166,6 @@ Bed and carriage (v0.7): two 30 x 80 ground flat bars on edge, 970 long, with th
 
 Turret (v0.8): centre height raised 20 mm (swing now 24 cm over the bed, 12 cm over the cross slide). Four-station vertical-axis turret, off centre on the cross slide, indexed by a pin; turning, probe, parting and boring holders. Other machines list now includes power, computer and transfer between machines.
 
-Tailstock and steady rest (v0.9, proposed, for review): way bars lengthened from 970 to 1040 to keep 45 cm between centres; overhanging tailstock barrel so the saddle passes under it; three-pad steady rest. Between-centres turning near the tail end is limited to about 24 mm diameter and over.
+Tailstock and steady rest (v0.9; longer bed accepted 2026-12-03): way bars lengthened from 970 to 1040 to keep 45 cm between centres; overhanging tailstock barrel so the saddle passes under it; three-pad steady rest. Between-centres turning near the tail end is limited to about 24 mm diameter and over (superseded in v0.10).
+
+Fixes (v0.10): turning holder inner face relieved 4 mm with a 55 mm bit, so d20 work and its thread clear the extended tail quill from 40 mm out; chuck worm and drive key use a slot and tongue; saddle travel to 620 (tail screw bracket moved 20 mm); the spindle bore is drilled 165 from each end with 16 mm shank drills projecting 185 from the boring holder, the tailstock lifted off; bearing blocks line bored together; screw brackets bored as parts. In section 8, the lead screw's free end is held by the tail centre, not a steady rest: a bed-mounted rest would hit the saddle during threading.

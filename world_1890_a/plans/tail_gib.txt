@@ -1,0 +1,5 @@
+STOCK flat 8x17 l92
+SET 1 shaper: PLANE 5.98x15 to length
+SET 2 drill press: POINT 2x d5 dimples
+SET 3 bench: SCRAPE face to bar
+CHK even contact

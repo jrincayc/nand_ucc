@@ -1,6 +1,6 @@
 STOCK bar d22 l70
-SET 1 lathe: FACE; CENTRE; DRILL d5 l10
+SET 1 lathe: FACE; CENTRE
 SET 2 lathe, between centres: TURN od20, journals d10; THREAD lead 6.283 (gears 44:28 on the 4 lead gives 6.2857)
-SET 3 shaper, slotting tool: square socket 5
+SET 3 milling: SLOT 5x5 across end
 HT
-CHK mesh with ring; socket with key
+CHK mesh with ring; slot with key

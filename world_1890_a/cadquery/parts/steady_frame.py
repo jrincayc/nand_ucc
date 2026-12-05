@@ -10,5 +10,5 @@ for a in (90, 210, 330):
             x, y = (r*math.cos(math.radians(a))-s*math.sin(math.radians(a)),
                     r*math.sin(math.radians(a))+s*math.cos(math.radians(a)))
             part = part.cut(cyl(4.2, 10, (x, y, -10), (0, 0, -1)))
-for x in (-20, 20):
+for x in (-15, 15):
     part = part.cut(cyl(6.75, 18, (x, -96, -20), (0, 1, 0)))

@@ -1,0 +1,22 @@
+STOCK BOX -41 -136 -91 8 17 92
+SET 1 shaper
+HOLD vise
+LOCATE raw probe.extents ; SQUARE
+TOOL planing
+BOX -41 -136 -91 1.02 17 92
+BOX -34 -136 -91 1 17 92
+BOX -41 -136 -91 8 1 92
+BOX -41 -120 -91 8 1 92
+BOX -41 -136 -91 8 17 1
+BOX -41 -136 0 8 17 1
+SET 2 drill_press
+HOLD vise outer.face up
+LOCATE face probe.3points ; ends z
+TOOL drill5.point
+BOREV -34 -128 -70 -1 0 0 5 2
+BOREV -34 -128 -20 -1 0 0 5 2
+SET 3 bench
+HOLD vise soft.jaws
+LOCATE bed.bar blue
+SCRAPE face ref bed.bar
+CHECK even contact

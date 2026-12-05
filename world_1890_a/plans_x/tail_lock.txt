@@ -1,0 +1,15 @@
+STOCK CYL x -23 0 0 12 16
+SET 1 lathe
+HOLD collet
+LOCATE od collet ; end probe x
+TOOL facing ; turning ; parting
+FRAME x 0 0 0
+FACE -23 -22
+TURN -22 -8 9.9
+FACE -8 -7
+SET 2 mill
+HOLD vblock
+LOCATE od vblock ; faced.end probe x ; angle0 free
+TOOL boring.head22
+BORE z 0 0 -6 22 12
+CHECK bears on quill

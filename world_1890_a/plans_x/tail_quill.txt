@@ -1,0 +1,20 @@
+STOCK ROD z -2 22 164
+SET 1 lathe
+HOLD chuck.step1 ; steady z150
+LOCATE od probe.runout 0.02 ; end probe z
+TOOL facing ; drill ; boring
+FACE 160 162
+BORE z 0 0 135 12.02 25
+SET 2 lathe
+HOLD chuck.step1 reversed ; steady z10
+LOCATE od probe.runout 0.02 ; faced.end probe z
+TOOL facing ; drill13.5 ; boring
+FACE -2 0
+BORE z 0 0 0 13.5 130
+BORE z 0 0 0 16.02 30
+SET 3 mill
+HOLD vblocks
+LOCATE od vblocks ; end probe z ; angle0 free
+TOOL endmill4
+BOX -2.05 9 13 4.1 3 64
+CHECK slides.in.body ; centre runout 0.01

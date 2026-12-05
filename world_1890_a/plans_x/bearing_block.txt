@@ -32,8 +32,8 @@ BORE z 54 -10 0 4.2 12
 BORE z 54 10 0 4.2 12
 SCRAPE base split ref surface_plate spots 8
 SET 5 mill
-HOLD base ; cap bolted shim0.5
+HOLD both blocks+caps shim0.5 bolted on headstock_base ; base on table
 LOCATE base on.table probe.3points ; split probe ; ends x
-TOOL boring.head ; line.bar
+TOOL boring.head ; line.bar through.both
 BORE z 0 0 0 56 65
-CHECK bore 56 +0.02/0 ; height 100 0.02
+CHECK one.pass both ; bore 56 +0.02/0 ; height 100 0.02

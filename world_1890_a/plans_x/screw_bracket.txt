@@ -19,8 +19,8 @@ BORE x 24 -140 4.9 6.75 16
 BORE x 24 -140 14.9 6.75 16
 BOREV 0 -118 9.9 0 -1 0 4 22
 SET 3 mill
-HOLD between.bars
-LOCATE bars straightedge probe ; lead.screw axis from bar.faces
-TOOL line.bar
+HOLD vise on parallels side up
+LOCATE face probe.3points ; end.faces centre x ; top y
+TOOL boring.head
 BORE z 0 -140 0 15.02 19.8
-CHECK screw turns free
+CHECK axis from top and ends 0.03 ; screw turns free at assembly

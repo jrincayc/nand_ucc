@@ -1,0 +1,15 @@
+STOCK ROD z -30 32 72
+SET 1 lathe
+HOLD chuck
+LOCATE od probe.runout 0.1 ; end
+TOOL facing ; turning
+FACE 40 42
+TURN 0.01 40 25.98
+TURN -3 0.01 30
+SET 2 lathe
+HOLD in.spindle.bore ; seat collar on spindle face
+LOCATE spindle face probe ; axis known
+TOOL turning ; x.z.stepped
+TURN -30 -3 30
+PROFILE 15 -3 0 -28.9808 0 -40 25 -40 25 -3
+CHECK point runout 0.01

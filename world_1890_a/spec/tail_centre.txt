@@ -1,0 +1,4 @@
+MAT drill rod 0.9C d18
+HT harden point, temper
+CD shank 12 -0.01/0
+CD point 60 deg, runout to shank 0.01

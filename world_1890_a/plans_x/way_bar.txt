@@ -3,14 +3,14 @@ SET 1 drill_press
 HOLD long.support side up
 LOCATE tail.end probe
 TOOL drill8.5 ; cbore14
-BORE x 0 40 115 8.5 30
-BORE x 0 40 125 8.5 30
+BORE x 0 40 95 8.5 30
+BORE x 0 40 105 8.5 30
 BORE x 0 6 460 8.5 30
 BORE x 0 6 480 8.5 30
 BORE x 0 40 675 8.5 30
 BORE x 0 40 685 8.5 30
-BORE x 21 40 115 14 9
-BORE x 21 40 125 14 9
+BORE x 21 40 95 14 9
+BORE x 21 40 105 14 9
 BORE x 21 6 460 14 9
 BORE x 21 6 480 14 9
 BORE x 21 40 675 14 9
@@ -21,9 +21,9 @@ LOCATE side probe.stroke ; end probe z
 TOOL drill8.5
 BOREV 20 80 880 0 -1 0 8.5 22
 BOREV 20 80 970 0 -1 0 8.5 22
-SET 3 drill_press
-HOLD upright each.end
-LOCATE end probe ; sides plumb
+SET 3 mill horizontal.spindle
+HOLD long.support flat ; each.end
+LOCATE end probe ; side and top probe
 TOOL drill6.75 ; tap.M8
 BORE z 15 20 0 6.75 22
 BORE z 15 60 0 6.75 22

@@ -1,0 +1,21 @@
+STOCK BOX -36 -26 -103 52 52 14
+SET 1 shaper
+HOLD vise
+LOCATE raw probe.extents ; SQUARE
+TOOL planing
+BOX -36 -26 -103 1 52 14
+BOX 15 -26 -103 1 52 14
+BOX -36 -26 -103 52 1 14
+BOX -36 25 -103 52 1 14
+BOX -36 -26 -103 52 52 1
+BOX -36 -26 -90 52 52 1
+SET 2 drill_press
+HOLD vise face up
+LOCATE face probe.3points ; edges x y
+TOOL drill7.8 ; ream8 ; drill5.5
+BORE z 0 0 -102 8.02 12
+BORE z -20 -17 -102 5.5 12
+BORE z -20 17 -102 5.5 12
+BORE z 8 -17 -102 5.5 12
+BORE z 8 17 -102 5.5 12
+CHECK screw turns free

@@ -1,6 +1,6 @@
 STOCK bar d95 l330
-SET 1 lathe, chuck on end z324, steady near z20
- FACE z0; DRILL d12 depth 170; DRILL d26 depth 170; centre-chamfer bore mouth
+SET 1 lathe, chuck on end z324, steady near z40, tailstock off, long drills in boring holder
+ FACE z0; DRILL d12 depth 165; DRILL d26 depth 165; centre-chamfer bore mouth
 SET 2 lathe, reverse, chuck on d95, steady
  FACE l324; DRILL d12 to meet; DRILL d26 to meet; chamfer mouth
 SET 3 lathe, between centres (bull centres), driver on z0 end

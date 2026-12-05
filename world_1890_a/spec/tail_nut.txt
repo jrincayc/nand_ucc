@@ -1,0 +1,4 @@
+MAT bronze bar
+CD od 16 press fit in quill +0.02/+0.01
+TH Tr12x3 internal RH, to fit quill screw
+NOTE pressed into the quill; add a cross pin if it turns

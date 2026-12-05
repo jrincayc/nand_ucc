@@ -143,3 +143,52 @@ View: `cd cadquery; python view.py --tail --zc -450` or `--steady -300 --zc -440
 - Steady rest takes d20 to d95. The saddle must be wholly on the tailstock side (zc <= rest z - 130).
 - Not designed: driver plate and dog, moving and clamping the tailstock and rest automatically,
   quill screw drive, loading work into the closed rest. No stiffness or alignment analysis.
+
+## Eighth step: fixes (spec v0.10)
+
+- Small diameters at the tail end: turning holder relieved 4 mm where the quill passes, bit cut to
+  55 long (38 in the seat), screws moved. With the quill extended (205), d20 and its thread root
+  clear at 40 from the end. At 16 from the end the holder and bit still touch. The bit now overhangs
+  its seat 4 mm sideways; deflection and holding force are not analysed.
+- Chuck worm: square socket replaced by a milled slot; drive key now has a tongue. The key must
+  find the slot (turn under light spring pressure); not designed.
+- Spindle bore: saddle travel 570 to 620 (tail screw bracket and its way-bar holes moved 20).
+  Drills d16 shank projecting 185 from the boring holder, bore depth 165 from each end (was 170),
+  steady 40 from the free end, tailstock lifted off. Clearances checked at start and full depth.
+  Torque of a d26 drill on a screw-held 16 shank is NOT checked. At 620 travel only 25 of the half
+  nut's 54 mm is on the thread. Lifting the tailstock off needs the transfer system (not designed).
+- Bearing blocks: line bored together on the headstock base. Screw brackets: bored as parts from
+  their own faces. Way bar ends: drilled with the bar flat, horizontal spindle (MACHINES.md).
+- Squaring blocks: left as the shared SQUARE rule in RULES.md.
+- The lead screw plan's support problem (steady hit the saddle) is covered by the tail centre.
+
+
+## Ninth step: specs and plans for the tailstock, centres and steady rest
+
+All 61 part types now have geometry, specification, terse plan and checkable plan. The 15 new
+checkable plans match their geometry; `tail_screw` was checked with its thread shortened from 166
+to 24, because the full comparison was killed at the time limit (as for the lead screw).
+
+Design faults found while writing them, now fixed in the geometry:
+- Tail base and steady base: screws inserted from below were blocked by the tongues (screw heads
+  are not modelled, so the interference check did not see it). Screws moved inward.
+- Tail body: the lock plug bore left no room for a thread for its screw. M12 entry added.
+
+Not fixed:
+- Both centres have 60 degree points and this lathe has no taper slide. The plans assume carriage
+  and cross slide stepped together by the controller; nothing in the drive design yet allows
+  coordinated motion (the half nut is driven through change gears).
+- The headstock centre sits in the clearance bore (26 +0.5), so it is left soft and its point
+  turned true in the spindle after each fitting.
+- The steady frame (220 x 221) cannot swing on this lathe: its 110 bore needs the rotary mill with
+  room for about 160 swing radius (MACHINES.md assumed 100).
+- Quill nut is held by press fit alone. Steady pads are held only by their screws.
+
+Bits per part type, compressed together (MEASUREMENTS.md):
+
+| | 46 earlier parts | all 61 | assumed |
+|---|---|---|---|
+| geometry | 795 | 698 | 1,000 |
+| checkable plan | 1,236 | 1,131 | 1,170 |
+
+The shared plan rules (6,144 bits) and libraries (6,888 bits) are extra.

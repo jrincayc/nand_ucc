@@ -1,0 +1,4 @@
+STOCK brass d12 l16
+SET 1 lathe: TURN d9.9; PART l14
+SET 2 milling, rotary: concave end R11
+CHK bears on quill

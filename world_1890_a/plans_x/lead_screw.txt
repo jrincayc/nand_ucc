@@ -11,7 +11,7 @@ TOOL facing ; centre ; turning
 TURN 560 620 15
 SET 3 lathe
 HOLD end.A out s=200 ; tail.centre quill.out
-# a bed steady at 175 would hit the saddle; open: tool clashes within 76 of the tail centre
+# a bed steady at 175 would hit the saddle; tail quill extended; turning_holder bit l55
 LOCATE od sleeve runout 0.02 ; centre seated
 TOOL thread.tr
 THREADCUT 20 4 2.25 40 520

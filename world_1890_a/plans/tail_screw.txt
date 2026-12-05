@@ -1,0 +1,4 @@
+STOCK drill rod d18 l204
+SET 1 lathe: FACE; CENTRE; reverse; FACE; CENTRE
+SET 2 lathe, centres: TURN d16 collar, d12, d8; THREAD Tr12x3
+CHK nut runs freely

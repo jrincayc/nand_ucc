@@ -1,6 +1,6 @@
 STOCK drill rod d10 l76
 SET 1 lathe: FACE to l72
-SET 2 milling, indexed: MILL square 4.9 l12; CHAMF 1
+SET 2 milling, indexed: MILL tongue 4.9 l4.8; CHAMF 1
 SET 3 drill press: DRILL d3 cross pin
 HT
-CHK enters socket from +-0.3 offset
+CHK enters slot from +-0.3 offset

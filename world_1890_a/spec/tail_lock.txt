@@ -1,0 +1,3 @@
+MAT brass rod
+CD d 9.9 -0.05/0
+NOTE end curved to the quill, radius 11

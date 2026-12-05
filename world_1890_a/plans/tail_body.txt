@@ -1,0 +1,6 @@
+STOCK block 52x128 l237
+SET 1 shaper: PLANE 50x126x235; STEP out below the barrel
+SET 2 milling, horizontal spindle: BORE d22 through; CBORE d16.2 depth 4.1
+SET 3 drill press: DRILL TAP 4x M8 base; 4x M5 rear; lock d10, M12; M6 key screw
+SET 4 bench: SCRAPE base to height and line
+CHK bore with plug; height and line to headstock by indicator

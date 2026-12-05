@@ -18,7 +18,7 @@ BORE y 45 0 32.5 9 45
 BORE y 0 0 32.5 5 45
 SCRAPE split ref surface_plate spots 8
 SET 3 mill
-HOLD bolted.on.block
+HOLD on.own.block ; line.bored.with bearing_block set 5
 LOCATE bolt.holes seated ; split.line probe ; block.face z
 BORE z 0 0 0 56 65
 CHECK mark matching.block

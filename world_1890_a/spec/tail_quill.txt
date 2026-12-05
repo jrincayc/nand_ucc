@@ -1,0 +1,5 @@
+MAT drill rod 0.9C d22 ground stock
+HT none
+CD d 22 -0.01/-0.02
+CD centre seat 12.02 +0.02/0 coaxial 0.01
+CD nut seat 16 +0.02/0

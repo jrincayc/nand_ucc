@@ -1,0 +1,16 @@
+STOCK ROD z -26 18 44
+SET 1 lathe
+HOLD collet
+LOCATE od collet ; end probe z
+TOOL facing ; turning
+FACE -26 -25
+TURN -25 0 12
+SET 2 lathe
+HOLD collet.12 reversed
+LOCATE od collet ; shoulder probe z
+TOOL turning ; x.z.stepped
+TURN 0 18 16
+PROFILE 8 3 0 16.8564 0 20 20 20 20 3
+HT harden point 800C oil temper 250C
+LAP.POINT 60deg
+CHECK runout in quill 0.01

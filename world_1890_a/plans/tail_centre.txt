@@ -1,0 +1,5 @@
+STOCK drill rod d18 l45
+SET 1 lathe, collet: TURN shank d12 l25, collar d16
+SET 2 lathe, collet on shank: TURN point 60deg, carriage and cross slide stepped together
+HT; lap point
+CHK runout in quill

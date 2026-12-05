@@ -1,0 +1,4 @@
+STOCK flat 52x52 l14
+SET 1 shaper: PLANE 50x50x12
+SET 2 drill press: DRILL REAM d8; 4x d5.5
+CHK screw turns free

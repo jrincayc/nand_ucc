@@ -1,0 +1,33 @@
+STOCK BOX -111 -97 -31 222 223 22
+SET 1 shaper
+HOLD vise
+LOCATE raw probe.extents ; SQUARE
+TOOL planing
+BOX -111 -97 -31 1 223 22
+BOX 110 -97 -31 1 223 22
+BOX -111 -97 -31 222 1 22
+BOX -111 125 -31 222 1 22
+BOX -111 -97 -31 222 223 1
+BOX -111 -97 -10 222 223 1
+HT stress.relieve 600C
+SET 2 mill rotary
+HOLD table face up ; clamps
+LOCATE face probe.3points ; foot edge ; side x
+TOOL boring.head ; endmill12
+BORE z 0 0 -30 110 20
+AT z 90,210,330 BOX 50 -6.01 -22 130 12.02 12
+SET 3 drill_press
+HOLD table.clamps face up
+LOCATE bore probe centre ; slot90 flank
+TOOL drill4.2 ; tap.M5
+AT z 90,210,330 BORE z 92 -10 -20 4.2 10
+AT z 90,210,330 BORE z 92 10 -20 4.2 10
+AT z 90,210,330 BORE z 108 -10 -20 4.2 10
+AT z 90,210,330 BORE z 108 10 -20 4.2 10
+SET 4 drill_press
+HOLD angle.plate foot up
+LOCATE foot probe.3points ; face z ; side x
+TOOL drill6.75 ; tap.M8
+BORE y -15 -96 -20 6.75 18
+BORE y 15 -96 -20 6.75 18
+CHECK slots 120deg ; foot square 0.02

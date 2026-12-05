@@ -1,0 +1,4 @@
+STOCK drill rod d22 l163
+SET 1 lathe, collet+steady: FACE; DRILL d12; REAM seat; reverse; FACE; DRILL d13.5 l130; BORE d16 l30
+SET 2 milling: SLOT 4x2 l64
+CHK fits body bore, centre runout 0.01

@@ -1,0 +1,55 @@
+STOCK BOX -36 -97 -91 52 128 237
+SET 1 shaper
+HOLD vise
+LOCATE raw probe.extents ; SQUARE
+TOOL planing
+BOX -36 -97 -91 1 128 237
+BOX 15 -97 -91 1 128 237
+BOX -36 -97 -91 52 1 237
+BOX -36 30 -91 52 1 237
+BOX -36 -97 -91 52 128 1
+BOX -36 -97 145 52 128 1
+SET 2 shaper
+HOLD vise side up
+LOCATE side probe.3points ; base edge ; end z
+TOOL planing
+BOX -35 -96 0 50 56 145
+HT stress.relieve 600C
+SET 3 mill horizontal.spindle
+HOLD angle.plate base down
+LOCATE base probe.3points ; side x ; end z
+TOOL drill ; line.bar ; boring.head
+BORE z 0 0 -90 22 235
+BORE z 0 0 -90 16.2 4.1
+SET 4 drill_press
+HOLD vise base up
+LOCATE base probe.3points ; bore plug x ; end z
+TOOL drill6.75 ; tap.M8
+BORE y -13 -96 -70 6.75 14
+BORE y -13 -96 -20 6.75 14
+BORE y 6 -96 -70 6.75 14
+BORE y 6 -96 -20 6.75 14
+SET 5 drill_press
+HOLD vise rear up
+LOCATE end probe.3points ; bore centre
+TOOL drill4.2 ; tap.M5
+BORE z -20 -17 -90 4.2 12
+BORE z -20 17 -90 4.2 12
+BORE z 8 -17 -90 4.2 12
+BORE z 8 17 -90 4.2 12
+SET 6 drill_press
+HOLD vise side up
+LOCATE side probe.3points ; base edge ; end z
+TOOL drill10 ; drill10.25 ; tap.M12
+BORE x -35 0 110 10 25
+BORE x -35 0 110 10.25 12
+SET 7 drill_press
+HOLD vise top up
+LOCATE top probe.3points ; side x ; end z
+TOOL drill5 ; tap.M6
+BOREV 0 30 60 0 -1 0 5 20
+SET 8 bench
+HOLD surface_plate
+LOCATE headstock axis test.bar
+SCRAPE base ref surface_plate spots 8
+CHECK bore 22 plug ; line to headstock 0.02

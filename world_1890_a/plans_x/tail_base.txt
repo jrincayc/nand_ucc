@@ -1,0 +1,56 @@
+STOCK BOX -90 -137 -92 180 54 94
+SET 1 shaper
+HOLD vise
+LOCATE raw probe.extents ; SQUARE
+TOOL planing
+BOX -90 -137 -92 2 54 94
+BOX 88 -137 -92 2 54 94
+BOX -90 -137 -92 180 54 2
+BOX -90 -137 0 180 54 2
+BOX -90 -84 -92 180 1 94
+BOX -90 -137 -92 180 2 94
+HT stress.relieve 600C
+SET 2 shaper
+HOLD vise top up
+LOCATE top probe.3points ; side y
+TOOL planing
+BOX -88 -96 -90 41 12 90
+BOX -37 -96 -90 54 12 90
+BOX 27 -96 -90 61 12 90
+SET 3 shaper
+HOLD vise underside up
+LOCATE underside probe.3points ; side y
+TOOL planing
+BOX -88 -135 -90 54 15 90
+BOX -24 -135 -90 52 15 90
+BOX 39.98 -135 -90 48.02 15 90
+SET 4 drill_press
+HOLD angle.plate underside up
+LOCATE tongue.face probe ; end z ; underside
+TOOL drill10.5 ; cbore17
+BORE y -13 -120 -70 10.5 24
+BORE y -13 -120 -20 10.5 24
+BORE y 6 -120 -70 10.5 24
+BORE y 6 -120 -20 10.5 24
+BORE y -13 -120 -70 17 10
+BORE y -13 -120 -20 17 10
+BORE y 6 -120 -70 17 10
+BORE y 6 -120 -20 17 10
+BORE y -79 -120 -45 10.5 24
+BORE y 79 -120 -45 10.5 24
+SET 5 drill_press
+HOLD angle.plate side up
+LOCATE underside probe ; end z
+TOOL drill5 ; tap.M6
+BORE x -47 -90 -70 5 10
+BORE x -47 -90 -20 5 10
+BOREV 27 -90 -70 -1 0 0 5 10
+BOREV 27 -90 -20 -1 0 0 5 10
+BOREV -24 -128 -70 -1 0 0 5 10
+BOREV -24 -128 -20 -1 0 0 5 10
+SET 6 bench
+HOLD surface_plate
+LOCATE bed.bar blue
+SCRAPE underside ref surface_plate spots 8
+SCRAPE tongue.face ref bed.bar spots 8
+CHECK slides no.rock

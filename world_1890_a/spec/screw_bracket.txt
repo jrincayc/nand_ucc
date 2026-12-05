@@ -1,5 +1,5 @@
 MAT mild steel flat
 FIN bore 0.8
 CD width 79.96 -0.02/0
-CD bore 15 +0.02/0, both brackets in line 0.02
+CD bore 15 +0.02/0, axis from top and end faces 0.03
 NOTE head and tail alike; add bronze liner if wear shows

@@ -1,0 +1,4 @@
+STOCK bar d32 l73
+SET 1 lathe: TURN shank d25.98 l40, collar d30
+SET 2 lathe, in spindle bore: TURN point 60deg, carriage and cross slide stepped together
+CHK point runout

@@ -1,0 +1,4 @@
+STOCK flat 35x14 l42
+SET 1 shaper: PLANE 33x12x40
+SET 2 drill press: DRILL TAP M10
+CHK clamps

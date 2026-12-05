@@ -1,0 +1,3 @@
+STOCK bronze 14x14 l62
+SET 1 shaper: PLANE 11.98x11.98x60; CHAMF nose 2
+CHK slides in slot

@@ -1,0 +1,5 @@
+STOCK flat 180x44 l42
+SET 1 shaper: PLANE 176 wide; STEP underside to leave 2 tongues
+SET 2 drill press: DRILL 2x d8.5 cbore from below; 2x d10.5 clamp; TAP M6 gib
+SET 3 bench: SCRAPE to the bed bars
+CHK slides on bed

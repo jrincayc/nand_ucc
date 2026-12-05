@@ -1,0 +1,3 @@
+STOCK bronze d20 l34
+SET 1 lathe: FACE; DRILL; BORE minor; THREAD int Tr12x3; TURN d16; PART l30
+CHK fits quill screw
