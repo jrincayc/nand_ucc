@@ -1,0 +1,4 @@
+MAT medium carbon steel bar
+CD height above plate 23.46 +-0.03, matched to cones
+CD top square to spigot 0.03
+NOTE dock size larger

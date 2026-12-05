@@ -1,0 +1,24 @@
+STOCK BOX -181 -141 -16 362 282 17
+SET 1 shaper
+HOLD table clamps
+LOCATE raw probe.extents
+TOOL planing
+BOX -181 -141 -16 1 282 17
+BOX 180 -141 -16 1 282 17
+BOX -181 -141 -16 362 1 17
+BOX -181 140 -16 362 1 17
+BOX -181 -141 -16 362 282 1
+BOX -181 -141 0 362 282 1
+SET 2 drill_press
+HOLD table indexed
+LOCATE face probe.3points ; side probe.2points ; end
+TOOL drill13 ; drill15.5 ; reamer16
+BORE z -150 -110 -15 16 15
+BORE z -150 110 -15 16 15
+BORE z 150 0 -15 16 15
+BORE z 0 0 -15 16 15
+BORE z -90 -120 -15 13 15
+BORE z -90 120 -15 13 15
+BORE z 90 -120 -15 13 15
+BORE z 90 120 -15 13 15
+CHECK positions +-0.1

@@ -14,9 +14,10 @@ standard hardware, shared axis module, motor, limit switch and probe are exclude
 | Chuck | 9 | back plate*, cam ring*, body*, jaw*, jaw pin*, worm*, worm bush*, drive key*, split sleeve |
 | Tailstock and centres | 12 | base*, body*, quill*, quill screw*, quill nut*, rear cap*, quill lock*, tail centre*, headstock centre*, clamp bar*, gib*, driver plate |
 | Steady rest | 4 | base*, frame*, pad*, pad cap* (clamp and gib shared with tailstock) |
-| Stations | 10 | receiving V-block, funnel plate, end stop, station frame, transfer arm, gripper jaw, gripper body, output nest, reversing cradle, long-work support |
+| Stations and dock | 9 | v block*, seat cone*, seat pad*, cradle plate*, station plate*, dock plate*, pull stud*, dock support, long-work support |
 | Chips and coolant | 5 | chip chute, chip auger, auger trough, chip bin, oil drip feed |
 | Electrical and sensing | 7 | terminal board, relay mounting plate, wire duct, sensor bracket, switch dog, solenoid core and frame, interlock cover |
-| **Total** | **111** | |
+| **Total** | **110** | |
 
 Compare: the census row is about 60.
+The transfer arm and its gripper moved to the shared transfer system (2026-12-04) and are not counted here.

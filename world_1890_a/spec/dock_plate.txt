@@ -1,0 +1,3 @@
+MAT mild steel plate
+CD post and stud holes 16 press +0/-0.02 ; positions +-0.1
+CD faces flat 0.1

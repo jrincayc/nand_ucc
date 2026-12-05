@@ -1,0 +1,3 @@
+STOCK bar d34 l87
+SET 1 lathe, between chuck and centre: TURN d32, d20, d16 x35; THREAD M16; CHAMF head 4
+CHK no cracks after hardening

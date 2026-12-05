@@ -1,0 +1,4 @@
+MAT mild steel plate
+CD underside flat 0.2
+CD seat hole and slot positions +-0.2 ; edges sharp, deburred only
+NOTE short size in script variants

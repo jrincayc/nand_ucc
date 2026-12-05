@@ -16,6 +16,7 @@ p.add_argument("--tail", type=float, nargs="?", const=-480, metavar="Z", help="a
 p.add_argument("--steady", type=float, metavar="Z", help="add the steady rest at Z (put the saddle at Z-130 or less)")
 p.add_argument("--gearbox", action="store_true", help="add the thread gearbox")
 p.add_argument("--drive", action="store_true", help="add the spindle drive")
+p.add_argument("--stations", action="store_true", help="add the stations, cradles and dock")
 p.add_argument("--open", action="store_true", help="open the half nut")
 p.add_argument("--cutaway", action="store_true", help="remove the half with positive x")
 p.add_argument("--true-thread", action="store_true", help="real lead screw thread (slow)")
@@ -30,6 +31,9 @@ if a.gearbox:
 if a.drive:
     import spindle_drive
     parts.update(spindle_drive.items())
+if a.stations:
+    import stations
+    parts.update(stations.items())
 if a.tail is not None:
     parts.update(lathe.tailstock(a.tail))
     parts["head_centre"] = lathe.m("head_centre").part

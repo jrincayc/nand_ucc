@@ -1,0 +1,5 @@
+STOCK plate 14x200x340
+SET 1 shaper: PLANE both faces to 12; edges
+SET 2 drill press: DRILL seat d16, slot ends 2x d16, 4x d8.5, CBORE d14 underside
+SET 3 shaper slotting: open slot sides
+CHK sits on a station without rock

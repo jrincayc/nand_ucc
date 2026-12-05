@@ -1,0 +1,4 @@
+MAT mild steel plate 20
+CD vee 90 deg, symmetric about holes +-0.2
+CD pairs matched in height 0.1
+TH 2 x M8 tapped base

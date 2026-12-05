@@ -1,0 +1,4 @@
+STOCK plate 17x360x280
+SET 1 shaper: PLANE both faces to 15; edges
+SET 2 drill press: DRILL REAM 3x d16 posts, stud hole d16; DRILL 4x d13
+CHK post positions

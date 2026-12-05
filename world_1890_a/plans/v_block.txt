@@ -1,0 +1,5 @@
+STOCK plate 22x182x102
+SET 1 shaper: SQUARE to 180x100x20
+SET 2 shaper, swivelled head, pair clamped: PLANE vee 90 deg; SLOT relief 4
+SET 3 drill press: DRILL TAP 2x M8 base
+CHK pair height over a test bar

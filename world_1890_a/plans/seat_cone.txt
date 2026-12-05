@@ -1,0 +1,4 @@
+STOCK bar d22 l50
+SET 1 lathe: TURN spigot d10 x12, body d20; TURN cone 30 half angle to tip d3
+SET 2 bench: HARDEN cone
+CHK cone seats evenly in a gauge hole

@@ -1,0 +1,24 @@
+STOCK BOX -91 -1 -1 182 102 22
+SET 1 shaper
+HOLD vise
+LOCATE raw probe.extents ; SQUARE
+TOOL planing
+BOX -91 -1 -1 1 102 22
+BOX 90 -1 -1 1 102 22
+BOX -91 -1 -1 182 1 22
+BOX -91 100 -1 182 1 22
+BOX -91 -1 -1 182 102 1
+BOX -91 -1 20 182 102 1
+SET 2 shaper
+HOLD vise with mate
+LOCATE base probe.2points ; side ; face
+TOOL swivel.planing ; slotting4
+POLY z 0 20 0 15 85 100 -85 100
+BOX -2 12 0 4 6 20
+SET 3 drill_press
+HOLD vise base.up
+LOCATE base probe.3points ; side ; face
+TOOL drill6.75 ; tap.M8
+BORE y -70 0 10 6.75 14
+BORE y 70 0 10 6.75 14
+CHECK pair height 0.1

@@ -1,0 +1,3 @@
+STOCK bar d22 l37
+SET 1 lathe: TURN spigot d10 x12; FACE to height; PART
+CHK height

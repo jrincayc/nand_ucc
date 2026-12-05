@@ -45,7 +45,7 @@ for kind, d, e in [("geometry", "cadquery/parts", "py"), ("specification", "spec
     blobs = [strip(root / d / f"{n}.{e}") for n in allp]
     a, c = sum(map(raw_bits, blobs))//len(allp), raw_bits(b"".join(blobs))//len(allp)
     print(f"| {kind} | {a} | {c} |")
-scripts = b"".join(strip(root / "cadquery" / f) for f in ("assembly.py", "lathe.py", "gearbox.py", "spindle_drive.py"))
+scripts = b"".join(strip(root / "cadquery" / f) for f in ("assembly.py", "lathe.py", "gearbox.py", "spindle_drive.py", "stations.py"))
 print(f"\nAssembly scripts (including their checks): {raw_bits(scripts)} bits")
 libs = b"".join(strip(p) for p in sorted((root / "cadquery/lib").glob("*.py")))
 print(f"CadQuery shared libraries: {raw_bits(libs)} bits")

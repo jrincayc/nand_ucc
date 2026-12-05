@@ -24,6 +24,10 @@ Lead screw: the 620 blank must be held for keyseating.
 | Computer | controls every machine | not relay-based; not designed here |
 | Transfer between machines | moves parts and stock; loads chucks | rail cars on panel track with a transfer arm, 50 kg limit (2026-12-04); not yet designed |
 
+Required of the transfer system by the lathe (2026-12-04): cars carry the same two cones and flat as
+a station; the arm places work in the chuck and between centres, turns it end for end, and its base
+sits on the dock (two cones, flat, central pull stud) within the capture range of 10 mm each way.
+
 ## Turned parts of other machines that may exceed this lathe (240 swing)
 
 Not designed for, per decision of 2026-12-02. Candidates, not yet checked against any design:

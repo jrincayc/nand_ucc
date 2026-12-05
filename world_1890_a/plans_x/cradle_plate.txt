@@ -1,0 +1,32 @@
+STOCK BOX -101 -171 -1 202 342 14
+SET 1 shaper
+HOLD table clamps
+LOCATE raw probe.extents
+TOOL planing
+BOX -101 -171 -1 1 342 14
+BOX 100 -171 -1 1 342 14
+BOX -101 -171 -1 202 1 14
+BOX -101 170 -1 202 1 14
+BOX -101 -171 -1 202 342 1
+BOX -101 -171 12 202 342 1
+SET 2 drill_press
+HOLD table indexed underside.up
+LOCATE face probe.3points ; side probe.2points ; end
+TOOL drill8.5 ; drill16 ; counterbore14
+BORE z -60 -150 0 16 12
+BORE z -60 147 0 16 12
+BORE z -60 153 0 16 12
+BORE z -70 -120 0 8.5 12
+BORE z -70 -120 0 14 8.5
+BORE z -70 120 0 8.5 12
+BORE z -70 120 0 14 8.5
+BORE z 70 -120 0 8.5 12
+BORE z 70 -120 0 14 8.5
+BORE z 70 120 0 8.5 12
+BORE z 70 120 0 14 8.5
+SET 3 shaper slotting
+HOLD table
+LOCATE slot.ends probe
+TOOL slotting
+BOX -68 147 0 16 6 12
+CHECK seats on station no rock

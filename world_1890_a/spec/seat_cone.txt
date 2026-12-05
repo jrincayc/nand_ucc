@@ -1,0 +1,6 @@
+MAT medium carbon steel bar
+HT harden cone, temper
+CD cone 60 deg included +-15 min
+CD cone axis to spigot 0.05
+CD spigot press fit +0.03/+0.01
+NOTE dock size larger

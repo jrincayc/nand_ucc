@@ -221,3 +221,17 @@ machine. Spindle drive: see DRIVES.md (the first proposal was wrong).
 - Only each script's default size has a plan; other sizes are assumed to follow it.
 - Fixed: nothing held the idler gear on its stud. Stud tapped M6 for a screw and washer.
 - Drill shank flat added to the shared rules and the other-machines list.
+
+## Thirteenth step: cradles, stations and arm dock (for review)
+
+`cd cadquery; python stations.py` (checks) or `python view.py --stations`.
+
+- A receiving or output station is a plate with two 60 degree cones and a flat. A cradle seats on
+  them (capture 6.5 mm each way) and carries work in two vee blocks. Long and short sizes.
+- Vees take 8 to 95 bars; the short cradle takes a 230 x 45 disc standing.
+- The dock is the same arrangement, larger, with a central stud for the arm to latch down on.
+- 7 part types, each with spec, plan and checkable plan.
+- Weak points: discs and off-centre loads tip easily (below); work is not held down in the vees or
+  turned to a known angle; dock position is provisional and its support is not drawn; no arm exists
+  to check reach; nothing senses that a cradle has seated; chips can lodge on the seats.
+- Tipping: a standing 230 disc on the short cradle tips off its seats at about 9 degrees.
