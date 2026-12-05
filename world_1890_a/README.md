@@ -192,3 +192,12 @@ Bits per part type, compressed together (MEASUREMENTS.md):
 | checkable plan | 1,236 | 1,131 | 1,170 |
 
 The shared plan rules (6,144 bits) and libraries (6,888 bits) are extra.
+
+## Tenth step: thread gearbox (geometry only, for review)
+
+`cd cadquery; python gearbox.py` (checks) or `python view.py --gearbox`.
+Seven new part types; drive shaft lengthened to 566 with two clutch keyseats (plans updated).
+No interference with the lathe in the one position drawn; centre distances match the teeth.
+Not designed: gear collars (nothing locates the gears or shafts axially yet), clutch-to-gear drive
+pins and wiring, lubrication, guard, bearing check. Gears need involute form cutters on the milling
+machine. Spindle drive: see DRIVES.md (the first proposal was wrong).

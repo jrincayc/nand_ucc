@@ -4,7 +4,7 @@
 |---|---|---|
 | Shaper | flat faces, slots, dovetails | stroke 300 or more; swivelling tool head |
 | Drill press | drilling, tapping | to 25 dia; positions by indexed table |
-| Dividing head and milling | keyseats, notches, gear teeth | indexing; 620 long work with support |
+| Dividing head and milling | keyseats, notches, gear teeth (involute form cutters) | indexing; 620 long work with support |
 | Boring and line boring (on the milling machine) | headstock bearing bores, both blocks in one pass | 280 long line bar; 100 swing radius of work |
 | Rotary milling | cam ring arc slots, gear gashing | table offset from cutter circle; swivelling cutter; 160 swing radius for the steady frame bore |
 | Slotting and T-slot cutting | chuck body, worm socket | T-slot 28x6; 5 square socket |

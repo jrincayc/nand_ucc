@@ -14,6 +14,7 @@ p.add_argument("--station", type=int, default=0, choices=range(4),
                help="turret: 0 turning, 1 probe, 2 parting, 3 boring")
 p.add_argument("--tail", type=float, nargs="?", const=-480, metavar="Z", help="add the tailstock, centre point at Z")
 p.add_argument("--steady", type=float, metavar="Z", help="add the steady rest at Z (put the saddle at Z-130 or less)")
+p.add_argument("--gearbox", action="store_true", help="add the thread gearbox")
 p.add_argument("--open", action="store_true", help="open the half nut")
 p.add_argument("--cutaway", action="store_true", help="remove the half with positive x")
 p.add_argument("--true-thread", action="store_true", help="real lead screw thread (slow)")
@@ -22,6 +23,9 @@ p.add_argument("--png", metavar="FILE", help="write a picture instead of opening
 a = p.parse_args()
 
 parts = lathe.items(a.zc, a.c, a.open, a.jaws, a.station)
+if a.gearbox:
+    import gearbox
+    parts.update(gearbox.items())
 if a.tail is not None:
     parts.update(lathe.tailstock(a.tail))
     parts["head_centre"] = lathe.m("head_centre").part

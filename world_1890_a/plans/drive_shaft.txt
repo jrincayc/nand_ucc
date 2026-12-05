@@ -1,5 +1,5 @@
 STOCK drill rod d15 l375
 SET 1 lathe: FACE to l372; CHAMF
-SET 2 milling: SLOT 4x2 l24
+SET 2 milling: SLOT 2x 4x2 l20
 SET 3 drill press: DRILL d4 cross, drill with coupling at assembly
 CHK straight 0.05
