@@ -201,3 +201,14 @@ No interference with the lathe in the one position drawn; centre distances match
 Not designed: gear collars (nothing locates the gears or shafts axially yet), clutch-to-gear drive
 pins and wiring, lubrication, guard, bearing check. Gears need involute form cutters on the milling
 machine. Spindle drive: see DRIVES.md (the first proposal was wrong).
+
+## Eleventh step: spindle drive, gear location, gearbox foot (geometry only, for review)
+
+`cd cadquery; python spindle_drive.py` (checks) or `python view.py --gearbox --drive`.
+
+- Four new part types: gear spacer, gear collar, plate foot, drive plate.
+- Gearbox: sleeves hold the gears endways, collar pairs locate the shafts, one foot under the outer
+  plate. The two input-side shafts are 10 longer.
+- Spindle drive: see DRIVES.md. Its jackshaft is 300 behind the spindle on the same bench.
+- Checks cover interference at one carriage position, gear centres and ratios. Not checked: shaft
+  deflection, bearing loads, belt grip on the motor pulley, assembly order.

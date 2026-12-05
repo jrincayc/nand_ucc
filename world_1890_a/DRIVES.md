@@ -1,19 +1,19 @@
-# Drive train: proposal for review (nothing here is drawn yet)
+# Drive train
 
 Numbers: `python tools/drives.py`. Every input marked ASSUMED there is a guess to be checked.
 
-## Spindle (corrected; awaiting decision)
+## Spindle
 
-The first version was wrong: a motor with a 3:1 speed range and two ratios 4:1 apart does not give
-12:1. It leaves a gap, and contiguous ranges reach only 9:1.
+33 to 300 rpm, accepted 2026-12-04, and drawn: `cadquery/spindle_drive.py`.
 
-Proposed instead: two ratios 3:1 apart, giving 33 to 300 rpm. This stays within carbon tool steel
-speeds at all diameters to 95 (small work is merely slower), matches the 300 rpm at which the
-stepper can still feed 0.1 mm per turn, and adds no parts. The alternative, 15 to 400 rpm, needs a
-second two-ratio stage.
+motor (ASSUMED 500 to 1500 rpm) - belt 45:225 - countershaft - gears 48:48 or 24:72 (module 2,
+20 wide) - jackshaft - flat belt 100:100 - spindle. Two toothed electromagnetic clutches on the
+jackshaft give 100 to 300 and 33 to 100 rpm.
 
-The 100 mm spindle pulley passes about 21 to 35 N m, so cuts are limited at large diameters
-(decided 2026-12-04).
+- The clutches must hold about 35 N m. The 60 x 20 envelope and that capacity are both ASSUMED.
+- Gear tooth load is about 490 N; strength and wear are not properly analysed.
+- The 225 pulley is limited by the lathe's own 240 swing, and is held on an arbor to turn it.
+- Not designed: motor and its mount, belt tensioning (both belts), guards, lubrication.
 
 ## Lead screw: three drives, one at a time
 
@@ -38,11 +38,6 @@ envelope 60 x 20 ASSUMED). Module 1.5, 20 degree.
 
 The drive shaft turns the same way as the spindle.
 
-## Thread-trim slide
-
-Still needed. With the blank gripped and the train engaged, the carriage cannot be shifted by a
-fraction of a pitch.
-
 ## Cross slide and shaped turning
 
 Stepper on the cross screw, 0.005 mm radial per step. With the stepper on the lead screw the
@@ -53,6 +48,12 @@ steps within 0.01, then lapped). This settles the missing taper slide.
 
 Still needed. With the blank gripped and the train engaged, the carriage cannot be shifted by a
 fraction of a pitch, and a clutch that could would be able to slip during a cut.
+
+## Stepping rate with relays
+
+50 steps/s is 20 ms a step. Relays commonly take several ms to tens of ms to operate (from memory;
+not checked against 1890s hardware), so a step that waits on a chain of relays may not fit. One
+option: a motor-driven commutator times the solenoid pulses and relays only gate them.
 
 ## Drill grip (open item from the fixes)
 

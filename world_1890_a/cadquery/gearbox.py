@@ -52,6 +52,25 @@ def items():
         out[f"tie{i}"] = sp.make(sp.variants["tie"]).translate((*p, 310))
     for i, p in enumerate(mounts):
         out[f"mount{i}"] = sp.make(sp.variants["mount"]).translate((*p, 280))
+    col = m("gear_collar").make()
+    for n, p, zs in (("s1", S1, (486, 508)), ("s2", S2, (486, 508)), ("s3", S3, (288, 310))):
+        for i, z in enumerate(zs):
+            out[f"collar_{n}_{i}"] = col.translate((*p, z))
+    # sleeves fill whatever is left between the inner faces of the plates
+    free = [(z, z+32) for _, _, z in A]
+    used = {"s1": (S1, [(z, z+12) for *_, z in A+B] + [(486, 496)]),
+            "s2": (S2, free + [(z, z+12) for *_, z in B] + [(486, 496)]),
+            "s3": (S3, [(310, 320)] + [(z, z+32) for *_, z in B])}
+    sl = m("gear_spacer")
+    for n, (p, taken) in used.items():
+        z = 310
+        for i, (lo, hi) in enumerate(sorted(taken)+[(496, 496)]):
+            if lo-z > 0.01:
+                out[f"sleeve_{n}_{i}"] = sl.make(lo-z).translate((*p, z))
+            z = hi
+    out["sleeve_in"] = sl.make(2).translate((*S1, 296))
+    foot = m("plate_foot").part
+    out["foot"] = foot.translate((-36, -240, 506))
     return out
 
 if __name__ == "__main__":

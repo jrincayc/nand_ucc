@@ -12,6 +12,9 @@ def make(inner):
         p = p.cut(cyl(12.02, t, (*IDLER, 0)))
     for x, y in (S1, S2, S3):
         p = p.cut(cyl(22.02, t, (x, y, 0)))
+    if not inner:
+        for y in (-220, -204):
+            p = p.cut(cyl(8.5, t, (-36, y, 0)))
     for x, y in ties:
         p = p.cut(cyl(8.5, t, (x, y, 0)))
     if inner:
