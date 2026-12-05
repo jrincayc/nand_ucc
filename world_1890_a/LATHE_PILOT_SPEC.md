@@ -1,4 +1,4 @@
-# Lathe pilot: a detailed design of one World_1890-A subsystem (spec v0.11)
+# Lathe pilot: a detailed design of one World_1890-A subsystem (spec v0.12)
 
 Status: started 2026-12-02. Decisions of 2026-11-27 and 2026-12-02 (section 10) applied.
 Location: `world_1890_a/` in the nand_ucc repository.
@@ -68,8 +68,10 @@ The lathe cell is everything from "workpiece in the receiving station within ±5
 - **Counted once, elsewhere:** the shared axis module and the motor design. The pilot reports how many instances it uses and the bits to configure them, not their geometry.
 - **Not designed:**
   - the controller hardware (expected to be something other than relays, for speed and life);
-  - the delivery gantry;
+  - the transfer system: track, cars and transfer arm (section 10);
   - factory-wide scheduling.
+
+**Loading (2026-12-04):** the shared transfer arm loads and unloads the chuck. This replaces the requirement that the lathe move work from its receiving station to the chuck itself. The arm is not counted in the lathe's parts; its use at the lathe is reported separately, with control and docking.
 
 Local switchgear and interlocks use relays. The electrical design states the signal levels at the interface to the controller.
 
@@ -171,3 +173,5 @@ Tailstock and steady rest (v0.9; longer bed accepted 2026-12-03): way bars lengt
 Fixes (v0.10): turning holder inner face relieved 4 mm with a 55 mm bit, so d20 work and its thread clear the extended tail quill from 40 mm out; chuck worm and drive key use a slot and tongue; saddle travel to 620 (tail screw bracket moved 20 mm); the spindle bore is drilled 165 from each end with 16 mm shank drills projecting 185 from the boring holder, the tailstock lifted off; bearing blocks line bored together; screw brackets bored as parts. In section 8, the lead screw's free end is held by the tail centre, not a steady rest: a bed-mounted rest would hit the saddle during threading.
 
 Drive train decisions (2026-12-04): fixed thread gearbox with ratios selected by toothed electromagnetic clutches, no change gears; cuts at large diameters are limited rather than enlarging the spindle drive; carbon tool steel cutting speeds; shared axis module stepping rate 50 steps/s. Lead screw driven by the gearbox, a stepper (0.01 mm per step) or a rapid drive from the motor. Spindle speed range 33 to 300 rpm (accepted 2026-12-04).
+
+Transfer decisions (2026-12-04): rail cars on track made of ready-made panels; the transfer arm loads the chucks; loads limited to 50 kg. Track is extended either with flat cars whose data lines plug into one another (add a flat car, move the dumb car, add a panel, repeat) or by wiring every panel; either is acceptable, not yet chosen. Proposed, not yet confirmed: cars without logic that dock at work positions; work carried in cradles that seat on cones. Open: arm reach and accuracy at the chuck; whether anything over 50 kg must be moved.

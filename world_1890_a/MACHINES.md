@@ -22,7 +22,7 @@ Lead screw: the 620 blank must be held for keyseating.
 |---|---|---|
 | Source of electrical power | motors, clutches, steppers, solenoids, computer | boiler, engine, dynamo and batteries in the census; loads not yet totalled |
 | Computer | controls every machine | not relay-based; not designed here |
-| Transfer between machines | moves parts and stock between receiving and output stations | gantry in the census; must deliver within +-5 mm. The lathe also needs it for tool holder or chuck jaw changes if automated |
+| Transfer between machines | moves parts and stock; loads chucks | rail cars on panel track with a transfer arm, 50 kg limit (2026-12-04); not yet designed |
 
 ## Turned parts of other machines that may exceed this lathe (240 swing)
 
