@@ -6,3 +6,4 @@ CD pitch error 0.01 over any 25
 CD pitch diameter 18 -0.15/-0.05, uniform 0.03
 CD journals 15 -0.02/0, coaxial 0.02
 TH Tr20x4 RH single, 30deg, l520
+NOTE head l60; cross pin d4 to coupling, drilled at assembly

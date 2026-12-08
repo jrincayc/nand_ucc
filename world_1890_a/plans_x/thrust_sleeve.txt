@@ -1,0 +1,22 @@
+STOCK ROD z -1 32 52
+SET 1 lathe
+HOLD chuck.step2
+LOCATE od probe.runout 0.2 ; end
+TOOL facing ; drill14.5 ; ream15 ; turning ; thread ; parting3
+BORE z 0 0 -1 15.03 52
+TURN 0 38.5 30
+TURN 26 38.5 24
+FACE 38.5 41.5
+THREAD M30x1 0 26
+FACE 41.5 51
+SET 2 lathe
+HOLD mandrel bore
+LOCATE bore mandrel ; neck.end probe z
+TOOL facing
+FACE -1 0
+SET 3 shaper slotting
+HOLD vblock
+LOCATE od vblock ; end probe z ; angle0 free
+TOOL slot4
+BOX 10 -2 26 3 4 12.5
+CHECK faces square 0.01 ; thread fit

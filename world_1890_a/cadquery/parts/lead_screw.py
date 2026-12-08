@@ -1,6 +1,6 @@
 from lib.features import *
 pitch, major, depth = 4, 20, 2.25
-head_l, head_d = 40, 15
+head_l, head_d = 60, 15
 thread_l = 520
 tail_l, tail_d = 60, 15
 z_tail = head_l+thread_l

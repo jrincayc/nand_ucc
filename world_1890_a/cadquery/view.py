@@ -17,6 +17,7 @@ p.add_argument("--steady", type=float, metavar="Z", help="add the steady rest at
 p.add_argument("--gearbox", action="store_true", help="add the thread gearbox")
 p.add_argument("--drive", action="store_true", help="add the spindle drive")
 p.add_argument("--stations", action="store_true", help="add the stations, cradles and dock")
+p.add_argument("--shift", type=float, default=0, help="lead screw endways shift, -2 to 2")
 p.add_argument("--open", action="store_true", help="open the half nut")
 p.add_argument("--cutaway", action="store_true", help="remove the half with positive x")
 p.add_argument("--true-thread", action="store_true", help="real lead screw thread (slow)")
@@ -24,7 +25,7 @@ p.add_argument("--step", metavar="FILE", help="write a STEP file instead of open
 p.add_argument("--png", metavar="FILE", help="write a picture instead of opening a window")
 a = p.parse_args()
 
-parts = lathe.items(a.zc, a.c, a.open, a.jaws, a.station)
+parts = lathe.items(a.zc, a.c, a.open, a.jaws, a.station, a.shift)
 if a.gearbox:
     import gearbox
     parts.update(gearbox.items())
@@ -41,7 +42,7 @@ if a.steady is not None:
     parts.update(lathe.steady(a.steady))
 if a.true_thread:
     from parts.lead_screw import part
-    parts["lead_screw"] = part.rotate((0, 0, 0), (1, 0, 0), 180).translate((0, -140-lathe.H, -60))
+    parts["lead_screw"] = part.rotate((0, 0, 0), (1, 0, 0), 180).translate((0, -140-lathe.H, -43+a.shift))
 if a.cutaway:
     cut = cq.Workplane().box(400, 500, 1200, centered=False).translate((0, -300, -800))
     parts = {k: v.cut(cut) for k, v in parts.items()}

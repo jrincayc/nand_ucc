@@ -1,4 +1,4 @@
-# Lathe pilot: a detailed design of one World_1890-A subsystem (spec v0.12)
+# Lathe pilot: a detailed design of one World_1890-A subsystem (spec v0.13)
 
 Status: started 2026-12-02. Decisions of 2026-11-27 and 2026-12-02 (section 10) applied.
 Location: `world_1890_a/` in the nand_ucc repository.
@@ -142,10 +142,10 @@ Either can be followed by **lapping** with a long split nut, which averages loca
 Found in the first design pass (v0.5):
 
 - Advancing the blank alone is not enough: the cut thread projects further from the chuck at each step. The sample plan reverses the blank once and cuts from both ends, with up to 35 cm projecting. This is why capacity rose to 45 cm between centres.
-- Phase pickup needs a way to shift the tool axially relative to the carriage: a thread-trim slide on the tool post.
+- Phase pickup needs a way to shift the tool along the thread. Done (2026-12-04) by shifting the lead screw endways with a threaded thrust sleeve in the head screw bracket, in place of the thread-trim slide first proposed.
 - A through bore for the screw leaves little room for a chuck drawtube, so the chuck should be actuated from outside the bore.
 
-The capacity stays at 18 cm swing. Option 1 adds a spindle-bore requirement, a steady rest, a trim slide and one procedure.
+The capacity stays at 18 cm swing. Option 1 adds a spindle-bore requirement, a steady rest, the thrust sleeve and one procedure.
 
 ## 9. Knock-on for the estimate itself
 
@@ -174,4 +174,6 @@ Fixes (v0.10): turning holder inner face relieved 4 mm with a 55 mm bit, so d20 
 
 Drive train decisions (2026-12-04): fixed thread gearbox with ratios selected by toothed electromagnetic clutches, no change gears; cuts at large diameters are limited rather than enlarging the spindle drive; carbon tool steel cutting speeds; shared axis module stepping rate 50 steps/s. Lead screw driven by the gearbox, a stepper (0.01 mm per step) or a rapid drive from the motor. Spindle speed range 33 to 300 rpm (accepted 2026-12-04).
 
-Transfer decisions (2026-12-04): rail cars on track made of ready-made panels; the transfer arm loads the chucks; loads limited to 50 kg. Track is extended either with flat cars whose data lines plug into one another (add a flat car, move the dumb car, add a panel, repeat) or by wiring every panel; either is acceptable, not yet chosen. Proposed, not yet confirmed: cars without logic that dock at work positions; work carried in cradles that seat on cones. Open: arm reach and accuracy at the chuck; whether anything over 50 kg must be moved.
+Transfer decisions (2026-12-04): rail cars on track made of ready-made panels; the transfer arm loads the chucks; loads limited to 50 kg. Track is extended either with flat cars whose data lines plug into one another (add a flat car, move the dumb car, add a panel, repeat) or by wiring every panel; either is acceptable, not yet chosen. Confirmed: cars without logic that dock at work positions; work carried in cradles that seat on cones. Open: arm reach and accuracy at the chuck; whether anything over 50 kg must be moved.
+
+Thread pickup (2026-12-04): shift the lead screw with a thrust sleeve (no room for a slide under the turret without raising the centres). The coupling now slides on the drive shaft. Lead screw 640 (head journal 60).

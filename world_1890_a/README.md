@@ -235,3 +235,14 @@ machine. Spindle drive: see DRIVES.md (the first proposal was wrong).
   turned to a known angle; dock position is provisional and its support is not drawn; no arm exists
   to check reach; nothing senses that a cradle has seated; chips can lodge on the seats.
 - Tipping: a standing 230 disc on the short cradle tips off its seats at about 9 degrees.
+
+## Fourteenth step: thread pickup by shifting the lead screw (for review)
+
+- New part: thrust sleeve. Changed: head screw bracket (tapped, pad screw), lead screw (head 60,
+  total 640), coupling (pinned to screw, slides on shaft), drive shaft (546). Two more gear sizes.
+- `python view.py --shift 2`. `lathe.py` checks interference at shifts -2, 0 and 2.
+- Not designed: the pinion's shaft, motor mount and reduction. Space for a motor of about 56
+  diameter below the coupling is ASSUMED to be enough.
+- Weak points: pickup accuracy depends on the pad screw removing all play in an M30x1 thread, and
+  on that thread being cut well; friction from the screw's thrust faces tries to turn the sleeve,
+  held only by the pad drag and the stepper. Neither is analysed.

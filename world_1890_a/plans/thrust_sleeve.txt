@@ -1,0 +1,5 @@
+STOCK bronze d32 l45
+SET 1 lathe: FACE; DRILL; REAM d15; TURN d30, d24 x12.5; THREAD M30x1; PART l38.5
+SET 2 lathe, mandrel: FACE tail end
+SET 3 shaper: SLOT 4x2 neck
+CHK end faces; thread fit in bracket

@@ -1,4 +1,5 @@
 STOCK bar d30 l45
 SET 1 lathe: FACE; DRILL; REAM d15; TURN d28; PART l40; FACE
-SET 2 drill press: DRILL 2x d4 with shaft and screw in place
-CHK no end float beyond 0.02
+SET 2 drill press: DRILL d4 with screw in place
+SET 3 shaper slotting: SLOT keyway 4x2 half length
+CHK screw end float 0 ; shaft slides freely

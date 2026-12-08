@@ -9,7 +9,7 @@ H = 20                          # centre height added when the turret was design
 TX, TZ = 66, 27                 # turret axis relative to slide centre
 HOLDERS = ("turning_holder", "probe_holder", "parting_holder", "boring_holder")
 
-def items(zc=-330, c=0, nut_open=False, r_pin=50, station=0):
+def items(zc=-330, c=0, nut_open=False, r_pin=50, station=0, shift=0):
     out, _ = assembly.items(r_pin)
     head = set(out)
     bar = m("way_bar").part
@@ -20,14 +20,19 @@ def items(zc=-330, c=0, nut_open=False, r_pin=50, station=0):
         out["end_"+n] = e.make(e.variants[n]).translate((0, 0, z))
     out["spacer"] = m("bed_spacer").part.translate((0, 0, -315))
     for n, z in (("head", -99.9), ("tail", -679.9)):
-        out["bracket_"+n] = m("screw_bracket").part.translate((0, 0, z))
+        b = m("screw_bracket")
+        out["bracket_"+n] = b.make(*b.variants[n]).translate((0, 0, z))
     # 20 mm envelope instead of the true thread: conservative and much faster
-    out["lead_screw"] = (assembly.cq.Workplane().add(cq.Solid.makeCylinder(7.5, 40, cq.Vector(0, -140, -100)))
-        .union(cq.Workplane().add(cq.Solid.makeCylinder(10, 520, cq.Vector(0, -140, -620))))
-        .union(cq.Workplane().add(cq.Solid.makeCylinder(7.5, 60, cq.Vector(0, -140, -680)))))
-    out["coupling"] = m("coupling").part.translate((0, -140, -80))
-    out["drive_shaft"] = m("drive_shaft").part.translate((0, -140, -60))
-
+    seg = lambda d, z0, l: cq.Workplane().add(cq.Solid.makeCylinder(d/2, l, cq.Vector(0, -140, z0+shift)))
+    out["lead_screw"] = seg(15, -103, 60).union(seg(20, -623, 520)).union(seg(15, -683, 60))
+    out["thrust_sleeve"] = m("thrust_sleeve").part.translate((0, -140, -103+shift))
+    g = m("gear_fixed")                 # sleeve gear and the pinion that turns it
+    from lib.gear import spur
+    turn = -90+180+(360/36)*(0.5+((-90/(360/28)) % 1))
+    out["sleeve_gear"] = g.make(*g.variants["sleeve"]).translate((0, -140, -77+shift))
+    out["sleeve_pinion"] = g.make(*g.variants["sleeve_pinion"]).rotate(O, Z, turn).translate((0, -188, -77))
+    out["coupling"] = m("coupling").part.translate((0, -140, -64.5+shift))
+    out["drive_shaft"] = m("drive_shaft").part.translate((0, -140, -40))
     at = lambda p: p.translate((0, 0, zc))
     out["saddle"] = at(m("saddle").part)
     k = m("keeper")
@@ -177,6 +182,9 @@ if __name__ == "__main__":
     def clash(zc, c, extra, station=0):
         out = items(zc, c, station=station); out.update(extra)
         return list(overlaps(out, set(extra)))
+    screw = {"lead_screw", "thrust_sleeve", "sleeve_gear", "sleeve_pinion", "coupling", "drive_shaft"}
+    for sh in (-2, 0, 2):
+        print(f"screw shifted {sh}: overlaps", [o for o in overlaps(items(-158, 0, shift=sh), screw) if o[:2] not in seen])
     print("head centre point z:", round(m("head_centre").part.val().BoundingBox().zmin, 1))
     print("tailstock alone and on bed:", clash(-330, 0, tailstock()))
     # (name, tip, quill extension, saddle z, cross position); bit radius = c + 10

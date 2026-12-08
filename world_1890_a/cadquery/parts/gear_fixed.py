@@ -8,5 +8,6 @@ def make(z, bore=15.02, key=4, m=m, width=width):
             .cut(box(bore/2-1, -key/2, 0, 1+key/2, key, width)))
 variants = {"spindle": (40, 35.02, 5), "input": (40,), "a63": (63,), "a54": (54,), "a77": (77,),
             "b48": (48,), "b32": (32,),
+            "sleeve": (28, 24.02, 4), "sleeve_pinion": (36, 10.02, 3),
             "d48": (48, 25.02, 6, 2, 20), "d24": (24, 25.02, 6, 2, 20)}
 part = make(*variants["input"])

@@ -18,5 +18,9 @@ HOLD vblock od ; end.stop z0
 LOCATE axis probe.od both.sides
 TOOL drill4
 BORE x -14 0 10 4 28
-BORE x -14 0 30 4 28
+SET 3 shaper slotting
+HOLD table
+LOCATE pin.hole probe angle0 ; end face z
+TOOL slot4
+BOX 6.51 -2 21 3 4 19
 CHECK fit drive_shaft ; end.float 0.02

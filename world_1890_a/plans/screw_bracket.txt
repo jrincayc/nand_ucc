@@ -1,5 +1,6 @@
 STOCK flat 85x50 l22
 SET 1 shaper: PLANE to 79.96x44x19.8
 SET 2 drill press: DRILL TAP 4x M8 ends; d4 oil
-SET 3 milling, BORE d15, axis from top and end faces
-CHK screw turns freely
+SET 3 milling, BORE d15 (head: bore, TAP M30x1), axis from top and end faces
+SET 4 drill press, head only: DRILL TAP M8 from below
+CHK screw turns freely ; sleeve without end play

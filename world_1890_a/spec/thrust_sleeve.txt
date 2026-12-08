@@ -1,0 +1,5 @@
+MAT bronze bar
+TH M30x1 external, fit close to head bracket
+CD bore 15.03 +0.02/0, concentric thread 0.03
+CD end faces square 0.01 (thrust)
+NOTE key 4x2 on neck for gear

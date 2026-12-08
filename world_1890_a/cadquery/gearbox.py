@@ -37,7 +37,7 @@ def items():
     sh = m("gearbox_shaft")
     out["shaft1"] = sh.make(*sh.variants["input"]).translate((*S1, 282))
     out["shaft2"] = sh.make(*sh.variants["middle"]).translate((*S2, 300))
-    out["drive_shaft"] = m("drive_shaft").part.translate((0, -160, -60))
+    out["drive_shaft"] = m("drive_shaft").part.translate((0, -160, -40))
     pl = m("gearbox_plate")
     out["plate_a"] = pl.make(True).translate((0, 0, 300))
     out["plate_b"] = pl.make(False).translate((0, 0, 496))

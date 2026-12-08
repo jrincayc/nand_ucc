@@ -7,46 +7,46 @@
 | geometry, OpenSCAD | **mean, combined** | | 2378 |
 | geometry, CadQuery | spindle | 1053 | 3488 |
 | geometry, CadQuery | cross_slide | 1029 | 3448 |
-| geometry, CadQuery | lead_screw | 379 | 1792 |
-| geometry, CadQuery | **mean, each file alone** | 820 | 2909 |
-| geometry, CadQuery | **mean, combined** | | 2413 |
+| geometry, CadQuery | lead_screw | 379 | 1784 |
+| geometry, CadQuery | **mean, each file alone** | 820 | 2906 |
+| geometry, CadQuery | **mean, combined** | | 2410 |
 | specification | spindle | 373 | 2024 |
 | specification | cross_slide | 409 | 2352 |
-| specification | lead_screw | 273 | 1720 |
-| specification | **mean, each file alone** | 351 | 2032 |
-| specification | **mean, combined** | | 1640 |
+| specification | lead_screw | 334 | 2096 |
+| specification | **mean, each file alone** | 372 | 2157 |
+| specification | **mean, combined** | | 1741 |
 | process plan | spindle | 1068 | 4880 |
 | process plan | cross_slide | 775 | 3952 |
-| process plan | lead_screw | 816 | 3904 |
-| process plan | **mean, each file alone** | 886 | 4245 |
-| process plan | **mean, combined** | | 3474 |
+| process plan | lead_screw | 818 | 3800 |
+| process plan | **mean, each file alone** | 887 | 4210 |
+| process plan | **mean, combined** | | 3464 |
 
 OpenSCAD: shared library 1366 bytes, 5384 bits; library plus 3 parts together 11384 bits
-CadQuery: shared library 1512 bytes, 5792 bits; library plus 3 parts together 12048 bits
+CadQuery: shared library 1512 bytes, 5792 bits; library plus 3 parts together 12040 bits
 
-## All 79 CadQuery part types with plans
+## All 80 CadQuery part types with plans
 
 | Kind | mean, each alone | mean, combined |
 |---|---|---|
-| geometry | 1707 | 693 |
-| specification | 958 | 338 |
-| process plan | 1456 | 541 |
+| geometry | 1719 | 706 |
+| specification | 979 | 350 |
+| process plan | 1460 | 540 |
 
-Assembly scripts (including their checks): 58968 bits
+Assembly scripts (including their checks): 60328 bits
 CadQuery shared libraries: 9360 bits
 
 ## Expanded plans (all parts)
 
 | Set | Plan | mean alone | mean combined | mean given own geometry |
 |---|---|---|---|---|
-| all 79 | terse | 1456 | 541 | 1218 |
-| all 79 | expanded | 2590 | 1010 | 2290 |
-| first 3 | terse | 2789 | 2349 | 2448 |
-| first 3 | expanded | 5248 | 4373 | 4802 |
-| other 76 | terse | 1403 | 509 | 1170 |
-| other 76 | expanded | 2485 | 934 | 2191 |
+| all 80 | terse | 1460 | 540 | 1220 |
+| all 80 | expanded | 2595 | 1009 | 2293 |
+| first 3 | terse | 2885 | 2416 | 2536 |
+| first 3 | expanded | 5394 | 4469 | 4944 |
+| other 77 | terse | 1405 | 510 | 1169 |
+| other 77 | expanded | 2486 | 932 | 2190 |
 
-All expanded plans, given all geometry scripts: 992 bits per part
-LOCATE and CHECK lines, first 3, combined: 960 bits per part
-LOCATE and CHECK lines, all 79, combined: 222 bits per part
+All expanded plans, given all geometry scripts: 991 bits per part
+LOCATE and CHECK lines, first 3, combined: 997 bits per part
+LOCATE and CHECK lines, all 80, combined: 222 bits per part
 Shared rules (draft): 6544 bits

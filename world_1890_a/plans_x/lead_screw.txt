@@ -1,23 +1,23 @@
-STOCK ROD z 0 20 620
+STOCK ROD z 0 20 640
 SET 1 lathe
-HOLD split.sleeve through.spindle s=65
+HOLD split.sleeve through.spindle s=85
 LOCATE od probe.runout 0.1 ; end probe z
 TOOL facing ; centre ; turning
-TURN 0 40 15
+TURN 0 60 15
 SET 2 lathe
 HOLD split.sleeve reversed s=65
 LOCATE od sleeve runout 0.05 ; end probe z
 TOOL facing ; centre ; turning
-TURN 560 620 15
+TURN 580 640 15
 SET 3 lathe
-HOLD end.A out s=200 ; tail.centre quill.out
+HOLD end.A out s=220 ; tail.centre quill.out
 # a bed steady at 175 would hit the saddle; tail quill extended; turning_holder bit l55
 LOCATE od sleeve runout 0.02 ; centre seated
 TOOL thread.tr
-THREADCUT 20 4 2.25 40 520
-# cut in windows A40..190, A170..320, then reversed B190..340, B60..210
+THREADCUT 20 4 2.25 60 520
+# cut in windows A60..210, A190..340, then reversed B190..340, B60..210
 SET 4 lathe
-HOLD end.A out s=330 ; steady
+HOLD end.A out s=350 ; steady
 LOCATE thread flank probe phase ; runout 0.02
 PICKUP probe both.flanks accept 0.005
 SET 5 lathe
@@ -37,5 +37,5 @@ SET 8 mill
 HOLD vblocks
 LOCATE journal vblocks ; end probe x ; angle0 free
 TOOL endmill5
-BOX 5.5 -2.5 580 3 5 25
+BOX 5.5 -2.5 600 3 5 25
 CHECK pitch 0.05 per 300 ; 0.01 per 25 ; joints 0.01

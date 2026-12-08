@@ -1,25 +1,25 @@
 # Window: thread is cut from 10 to 160 beyond the chuck face.
 # s = distance from the outer end of the blank to the chuck face.
-STOCK drill rod d20 l620
-SET 1 lathe, split sleeve in chuck, blank through spindle, s=65 both ends in turn
- FACE; CENTRE; TURN d15 head l40 (end A); TURN d15 tail l60 (end B)
-SET 2 lathe, end A out, s=200, tail centre, gears 1:1
- THREAD Tr20x4 A40..A190, all passes, with spring passes
-SET 3 lathe, end A out, s=330, steady
- PICKUP; THREAD A170..A320
+STOCK drill rod d20 l640
+SET 1 lathe, split sleeve in chuck, blank through spindle, s=85 (end A), 65 (end B)
+ FACE; CENTRE; TURN d15 head l60 (end A); TURN d15 tail l60 (end B)
+SET 2 lathe, end A out, s=220, tail centre, gears 1:1
+ THREAD Tr20x4 A60..A210, all passes, with spring passes
+SET 3 lathe, end A out, s=350, steady
+ PICKUP; THREAD A190..A340
 # After reversal the first window must overlap thread already cut (B300..B580).
 SET 4 lathe, end B out, s=350, steady
  PICKUP; THREAD B190..B340
 SET 5 lathe, end B out, s=220, steady
  PICKUP; THREAD B60..B210
-# PICKUP (needs the thread-trim slide)
+# PICKUP (thrust sleeve in the head bracket shifts the screw, and so the carriage)
 #  spindle to index notch; carriage to nominal start on lead screw
 #  probe both flanks of an existing groove in the 20 overlap; centre = mean
-#  move trim slide by (centre - nominal); re-probe, accept within 0.005
+#  turn thrust sleeve to shift by (centre - nominal); re-probe, accept within 0.005
 SET 6 lathe, long split lap nut, support by steady
  LAP full length, reversing nut end for end, until torque and pitch checks pass
 SET 7 dividing/milling
  SLOT key 5x2 tail l25
 CHK pitch over 25 and 300 by probe against parent screw and length bar
 CHK pitch diameter with 3 wires every 50
-CHK each joint A180 B320 B200: step under 0.01
+CHK each joint A200 B320 B200: step under 0.01

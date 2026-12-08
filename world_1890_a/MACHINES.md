@@ -5,7 +5,7 @@
 | Shaper | flat faces, slots, dovetails | stroke 300 or more; swivelling tool head |
 | Drill press | drilling, tapping | to 25 dia; positions by indexed table |
 | Tool grinder | flat on drill shanks, form cutters and turning bits | touch-guided; not yet designed |
-| Dividing head and milling | keyseats, notches, gear teeth (involute form cutters) | indexing; 620 long work with support |
+| Dividing head and milling | keyseats, notches, gear teeth (involute form cutters) | indexing; 640 long work with support |
 | Boring and line boring (on the milling machine) | headstock bearing bores, both blocks in one pass | 280 long line bar; 100 swing radius of work |
 | Rotary milling | cam ring arc slots, gear gashing | table offset from cutter circle; swivelling cutter; 160 swing radius for the steady frame bore |
 | Slotting and T-slot cutting | chuck body, worm socket | T-slot 28x6; 5 square socket |
@@ -14,7 +14,7 @@
 | Surface plates and scrapers | flatness | three-plate method; plate at least 250 long |
 | Hand-type finishing by manipulator | scraping, lapping | touch-guided; not yet designed |
 
-Lead screw: the 620 blank must be held for keyseating.
+Lead screw: the 640 blank must be held for keyseating.
 
 ## Also needed, not for making parts directly (2026-12-03)
 

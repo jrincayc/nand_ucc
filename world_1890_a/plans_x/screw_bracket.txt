@@ -22,5 +22,11 @@ SET 3 mill
 HOLD vise on parallels side up
 LOCATE face probe.3points ; end.faces centre x ; top y
 TOOL boring.head
-BORE z 0 -140 0 15.02 19.8
-CHECK axis from top and ends 0.03 ; screw turns free at assembly
+BORE z 0 -140 0 30 19.8
+THREAD M30x1 0 19.8
+SET 4 drill_press
+HOLD vise bottom up
+LOCATE bottom.face probe.3points ; end ; side
+TOOL drill6.75 ; tap.M8
+BOREV 0 -162 9.9 0 1 0 6.75 9
+CHECK axis from top and ends 0.03 ; sleeve turns without end play

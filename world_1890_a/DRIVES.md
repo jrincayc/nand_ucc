@@ -44,10 +44,12 @@ Stepper on the cross screw, 0.005 mm radial per step. With the stepper on the le
 controller can step both together, which turns the 60 degree centre points (about 52 s a pass,
 steps within 0.01, then lapped). This settles the missing taper slide.
 
-## Thread-trim slide
+## Thread pickup
 
-Still needed. With the blank gripped and the train engaged, the carriage cannot be shifted by a
-fraction of a pitch, and a clutch that could would be able to slip during a cut.
+The lead screw is shifted endways, up to 2 either way, by an M30x1 sleeve in the head bracket,
+turned through gears 28:36. A bronze-tipped screw presses the sleeve sideways to take up thread
+play. 0.005 of shift is 1.8 degrees of sleeve, 1.4 degrees at the pinion: the stepper needs a
+reduction (about 4:1 or more, depending on its step), not yet designed. Nor is its mount.
 
 ## Stepping rate with relays
 
