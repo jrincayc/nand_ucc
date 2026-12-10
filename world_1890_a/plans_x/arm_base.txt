@@ -1,25 +1,31 @@
-STOCK BOX -181 -141 -1 362 282 42
+STOCK BOX -197 -311 -1 538 622 42
 SET 1 shaper
 HOLD table clamps
 LOCATE raw probe.extents
 TOOL planing
-BOX -181 -141 -1 1 282 42
-BOX 180 -141 -1 1 282 42
-BOX -181 -141 -1 362 1 42
-BOX -181 140 -1 362 1 42
-BOX -181 -141 -1 362 282 1
-BOX -181 -141 40 362 282 1
+BOX -197 -311 -1 538 622 1
+BOX -197 -311 40 538 622 1
+SET 2 bandsaw
+HOLD table clamps
+LOCATE scribed outline
+TOOL band.blade
+KEEP 0 30 -17.28846688 -90 -144.00333056 -309.63909705 -195.97446572 -279.65574984 -70 -61.30000925 -70 61.30000925 -195.97446572 279.65574984 -144.00333056 309.63909705 -46.13462072 140 70 140 70 30 340 30 340 -30 70 -30 70 -90
+KEEP 30 40 -70 -90 70 -90 70 140 -70 140
+SET 3 shaper
+HOLD table clamps
+LOCATE face probe ; side probe.2points
+TOOL planing
 BOX -31.5 -70 22 63 170 18
-SET 2 drill_press
+SET 4 drill_press
 HOLD table indexed
 LOCATE face probe.3points ; side probe.2points ; end
 TOOL drill23 ; reamer24 ; boring.head ; drill12
-BORE z -150 -110 0 24 20
-BORE z -150 110 0 24 20
+BORE z -150 -260 0 24 20
+BORE z -150 260 0 24 20
 BORE z 0 0 0 44 40
 BORE y 0 100 31 12.5 40
 CHECK positions +-0.1
-SET 3 bench
+SET 5 bench
 HOLD surface plate
 LOCATE seating face
 SCRAPE seating face flat 0.05

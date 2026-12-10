@@ -1,3 +1,4 @@
 MAT mild steel plate
-CD post and stud holes 16 press +0/-0.02 ; positions +-0.1
+CD post and stud holes 16 press +0/-0.02 ; positions +-0.1 ; seats on a 300 radius circle +-0.1
 CD faces flat 0.1
+NOTE 13.8 kg; three spokes 60 x 30 so the stud sits 150 from every edge

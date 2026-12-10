@@ -44,3 +44,8 @@ def trap_thread(d, p, h, l):
              .translate((0, 0, -p)))
     core = cyl(d-2*h, l+4*p, (0, 0, -2*p)).rotate((0, 0, 0), (0, 0, 1), 37)  # avoid seam clash
     return core.union(ridge).intersect(box(-d, -d, 0, 2*d, 2*d, l))
+
+# flat bar of width w and height h from z0, running from the origin to (sx, sy) and extra beyond it
+def bar(sx, sy, w, h, z0, extra=0):
+    return (box(0, -w/2, z0, math.hypot(sx, sy)+extra, w, h)
+            .rotate((0, 0, 0), (0, 0, 1), math.degrees(math.atan2(sy, sx))))

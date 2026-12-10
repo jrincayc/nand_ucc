@@ -43,13 +43,16 @@ def arm_dock(shift=0):
 def to_lathe(p, x, y, z):
     return p.rotate((0, 0, 0), (1, 0, 0), -90).translate((x, y, z))
 
-def items(v="long"):
+def items(v="long", arm=True):
     out = {}
     for n, (x, z) in PLACE.items():
         for k, p in station(v).items():
             out[f"{n}_{k}"] = to_lathe(p, x, BENCH+12, z)
     for k, p in dock().items():
         out["dock_"+k] = to_lathe(p, DOCK[0], BENCH+15, DOCK[1])
+    if arm:
+        for k, p in arm_dock().items():
+            out["dock_"+k] = to_lathe(p, DOCK[0], BENCH+15, DOCK[1])
     return out
 
 if __name__ == "__main__":
@@ -86,3 +89,11 @@ if __name__ == "__main__":
         print("  stud head to slide:", round(k["stud"].val().distance(a["arm_slide"].val()), 3),
               "; slide to base floor:", round(a["arm_slide"].val().distance(a["arm_base"].val()), 3))
     a = arm_dock(0)
+    full = lathe.items()
+    import gearbox, spindle_drive
+    full.update(gearbox.items()); full.update(spindle_drive.items())
+    st = items()
+    full.update(st)
+    print("overlaps with lathe and drives (arm half docked):", [o for o in lathe.overlaps(full, set(st)) if o[:2] != ("dock_arm_slide", "dock_arm_screw")])
+    bb = lambda k: [round(v) for v in (st[k].val().BoundingBox().xmin, st[k].val().BoundingBox().xmax, st[k].val().BoundingBox().zmin, st[k].val().BoundingBox().zmax)]
+    print("dock plate x, z extent in the lathe frame:", bb("dock_plate"), "; station plates:", bb("in_plate"), bb("out_plate"))

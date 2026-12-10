@@ -268,9 +268,11 @@ machine. Spindle drive: see DRIVES.md (the first proposal was wrong).
 - `TECH_GAPS.md`: 23 items not standard in 1890, ranked by likely impact on the bit estimate. Part-type counts in it are guesses.
 - `ARM.md`: what the lathe asks of the transfer arm, reach from the dock (0.4 to 0.9 m), three concepts, and a first choice of cylindrical with first-pass loads. Nothing drawn yet.
 
-## Seventeenth step: arm dock half (for review)
+## Seventeenth step: arm dock half and a new dock footprint (for review)
 
 - New parts: arm base, latch slide, latch screw (specs, plans, checkable plans). Changed: pull stud
-  dock variant (neck 60); `stations.py` checks the arm half on the dock (seating gaps, latch shifts).
-- Finding: the dock's three seats leave only 52 mm of lever to the stud, so the arm's 0.55 kN.m needs
-  an 8 to 11 kN stud load. See ARM.md section 7 for loads and weak points.
+  dock variant (neck 60); dock plate (now a three-spoke plate, seats on a 300 mm circle); `stations.py`
+  checks the arm half on the dock (seating gaps, latch shifts, overlaps with the lathe); `verify_plan.py`
+  has a new `KEEP` command for sawn outlines.
+- Finding and fix: the first dock plate left 52 mm of lever to the stud, needing 8 to 11 kN at the
+  stud; the spider footprint has 150 mm all round and needs 3.7 kN at most. See ARM.md section 7.

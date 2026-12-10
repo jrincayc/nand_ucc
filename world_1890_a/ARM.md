@@ -1,4 +1,4 @@
-# Transfer arm: requirements and first concept (v0.3, 2026-12-10, for review)
+# Transfer arm: requirements and first concept (v0.4, 2026-12-10, for review)
 
 Register item G3 (TECH_GAPS.md). Nothing here is drawn yet; this is the requirements list and a choice of concept. Numbers are first-pass hand calculations, not checked in CadQuery.
 
@@ -42,7 +42,7 @@ So the arm needs a horizontal reach of about 0.4 to 0.9 m and a vertical range f
 
 - Moment at the dock with 50 kg at 0.9 m: about 440 N.m for the load plus about 110 N.m for a 25 kg boom, about 0.55 kN.m.
 - Boom of 120 x 120 x 8 box section (steel plate): tip deflection about 0.08 mm under 50 kg and about 0.015 mm under its own weight, at 0.9 m. Bending is not the problem; slide play and the turntable bearing will be.
-- Dock hold-down: the pull stud must resist the overturning moment. At a footprint of 0.4 m, edge force is about 1.4 kN plus the weight of the arm; stud and cones need checking for that.
+- Dock hold-down: the pull stud must resist the overturning moment. With the three-spoke footprint (seats on a 300 mm circle, 150 mm lever to every edge) the stud tension is at most about 3.7 kN; see section 7.
 - Positioning accuracy needed: cones and chuck jaws tolerate several mm; centres and bolts need touch search to about 1 mm; nothing needs 0.1 mm absolute.
 
 ## 5. Decisions and remaining questions
@@ -61,40 +61,42 @@ Consequences and open points:
 
 ## 6. Weak points
 
-- Nothing is drawn or checked. The dock support is not designed, so the 0.55 kN.m hold-down is an assumption.
+- Only the dock half is drawn (section 7). The turntable, column, boom and wrist are not; the dock support is not designed, so the 0.55 kN.m hold-down is an assumption.
 - Touch search of 12 square sockets and M16 studs is untested: stud latching needs a compliant spreader; failure to latch has no recovery path yet.
 - Dropped work, a jammed cradle or a missed seat has no handling.
 - Accuracy depends on slide play and backlash, not on beam stiffness.
 
-## 7. First geometry: the dock half (2026-12-10)
+## 7. First geometry: the dock half (2026-12-10; footprint redesigned the same day)
 
-Three new part types, each with specification, plan and checkable plan (verified): `arm_base`, `latch_slide`, `latch_screw`. Changed: `pull_stud` dock variant (neck 60, so the head underside is 60 above the dock plate). `python stations.py` checks them on the dock.
+Three new part types, each with specification, plan and checkable plan (all verified): `arm_base`, `latch_slide`, `latch_screw`. Changed: `pull_stud` dock variant (neck 60, so the head underside is 60 above the dock plate); `dock_plate` (redesigned); `verify_plan.py` gained `KEEP` (sawing an outline). `python stations.py` checks it all on the dock.
 
-- **arm_base**: 360 x 280 x 40 plate, 29.7 kg. Underside seats on the two dock cones (blind d24 holes, line contact) and the flat. Stud bore d44. A 63 x 170 pocket in the top, floor at 22, holds the slide; the screw bore runs along y through the end wall.
-- **latch_slide**: hardened wedge, 7.8 thick at the flat, roof falls 3 degrees; keyhole slot (22 wide, d36 hole) so the stud head passes when the slide is 25 mm back; nut block with Tr12x3.
+**Footprint redesign.** The first version kept the old 360 x 280 dock plate, whose three seats left only 52 mm of lever from the stud to the nearest tipping edge, so the arm's 0.55 kN.m needed an 8 to 11 kN stud load. Joshua allowed redesign, so both halves are now three-spoke plates. The seats sit on a circle of 300 mm radius at 120 degrees (an equilateral triangle, 520 mm sides), so the stud is 150 mm from every edge in every direction. Dock plate: 60 x 30 spokes, 13.8 kg. Arm base: hub 140 x 230 x 40 plus 60 x 30 spokes, 18.3 kg (was 29.7). The pad (flat) is on the +x side, away from the lathe, so no spoke reaches the stations.
+
+- **arm_base**: seats on the two dock cones (blind d24 holes, line contact) and the flat; stud bore d44; pocket (floor at 22) for the slide; screw bore along y through the hub end wall.
+- **latch_slide**: hardened wedge, 7.8 thick at the flat, roof falls 3 degrees; keyhole slot (22 wide, d36 hole) so the head passes when the slide is 25 mm back; nut block with Tr12x3.
 - **latch_screw**: Tr12x3 screw along y, collar on the pocket wall, stub for the drive.
-- Checks: seating gaps 0.000 at both cones and the flat; no overlaps with the dock for the slide latched, open and half way (thread overlap of slide and screw is expected); stud head clears the open slide by 2.1 mm and touches the latched slide.
+- Checks: seating gaps 0.000 at both cones and the flat; no overlaps with the dock or with the lathe, stations and drives (dock plate now spans x 524 to 1060, z -700 to -80 in the lathe frame, station plates end at x 450); latched, half-way and open slide all clear (slide-and-screw thread overlap expected); head clears the open slide by 2.1 mm and touches the latched one.
 
-### Loads (first pass, hand calculation, arm weight is a guess)
+### Loads (first pass, hand calculation; arm weight W is a guess)
 
-The three seats form a triangle with the stud near its middle. Distance from the stud to the two long edges is only 51.6 mm (150 mm to the short edge). Tipping over a long edge with 0.55 kN.m (50 kg at 0.9 m plus boom) needs, with the arm weight W acting over the stud:
+With a 150 mm lever, tipping with 0.55 kN.m needs a stud tension of 3.7 kN minus the weight of the arm over the stud:
 
-| Arm weight W | Stud tension | Screw force to latch | Screw torque (mu 0.15) |
+| Arm weight W | Stud tension | Latch screw force | Screw torque (mu 0.15) |
 |---|---|---|---|
-| 0 | 10.7 kN | 3.9 kN | 9.5 N.m |
-| 2.5 kN (250 kg, guess) | 8.2 kN | 3.0 kN | 7.3 N.m |
-| 4.0 kN (400 kg, guess) | 6.7 kN | 2.4 kN | 5.9 N.m |
+| 0 (worst case) | 3.7 kN | 1.3 kN | 3.3 N.m |
+| 1.5 kN | 2.2 kN | 0.8 kN | 1.9 N.m |
+| 2.5 kN (250 kg) | 1.2 kN | 0.4 kN | 1.0 N.m |
+| 3.7 kN or more | none | none | none |
 
-Neck stress about 26 MPa, M16 spigot root about 57 MPa, head bearing about 58 MPa at 2.5 kN weight. The wedge self-locks (3 degrees against a friction angle of 8.5 degrees on each face); release needs about 2 kN.
+So the design case is 3.7 kN and 3.3 N.m (before: 8 to 11 kN and 7 to 9.5 N.m). Neck stress 12 MPa, M16 root 25 MPa. Spoke bending about 33 MPa (dock, with posts under the seats) and about 41 MPa (arm base) at the design case. The wedge self-locks (3 degrees against a friction angle of 8.5 degrees on each face); release needs about 0.9 kN.
 
-### Findings and weak points
+### Weak points
 
-1. **The dock footprint is the real limit.** A lever of 52 mm turns 0.55 kN.m into an 8 to 11 kN stud load. It works on paper but leaves little margin. Better: move the stud or add hold-down points, or take the load on a wider footprint (outriggers or a larger dock). This changes the dock plate and the station layout, so it needs a decision.
-2. **Dock plate bending.** 8 kN at the centre of a 15 mm plate held at four posts bends it about 0.2 mm and 70 MPa (rough). The dock support is still not designed.
-3. **The wedge is nominal only.** The latch touches at zero gap; real preload is an interference of about 0.1 mm taken up elastically. The head bears on a crescent on one side of the keyhole, so the load is off centre. The slide also bridges over the d44 bore, and the nut block walls are only 3 mm thick.
-4. **Screw thrust on engaging** (3 kN, towards the pocket) is taken at the stub end, where a collar or pinion is not yet designed. The integral collar only resists release.
-5. **The slide is not retained** against lifting when the arm is off the dock. No cover is drawn.
-6. **Weight.** The base is 29.7 kg before lightening.
-7. Drive of the latch screw (about 7 N.m) and the sensing of latched or open: not designed.
+1. **The wedge is nominal only.** The latch touches at zero gap; real preload is an interference of about 0.1 mm taken up elastically. The head bears on a crescent on one side of the keyhole, so the load is off centre. The slide also bridges over the d44 bore, and the nut block walls are only 3 mm thick.
+2. **Engage thrust** (now about 1.3 kN, towards the pocket) is taken at the stub end, where a collar or pinion is not yet designed. The integral collar only resists release.
+3. **The slide is not retained** against lifting when the arm is off the dock. No cover is drawn.
+4. **The dock support is still not designed.** The dock plate needs posts under the seats; the hold-down posts are drilled but the frame is not drawn.
+5. **Footprint cost.** The dock now needs a clear area of about 540 x 620 mm per machine, and the stud and seat coordinates changed, so any later station layout must respect that.
+6. The latch drive (about 3.3 N.m), and sensing of latched or open, are not designed.
 
 Next: the turntable ring and column on this base, which also fixes the arm weight.

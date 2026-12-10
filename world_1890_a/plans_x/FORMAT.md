@@ -18,6 +18,6 @@ and compares the result with the geometry script. Other commands are NOT verifie
 Passes, feeds, speeds and tool paths come from RULES.md, once for all parts.
 
 Further commands: `FRAME axis ox oy oz` (axis and origin for TURN, FACE, CHAM, PROFILE, CROWN,
-THREADCUT); `AT axis a,b,c OP...` (repeat at angles); `POLY axis t0 t1 u v...`; `BOREV`; `ARCSLOT`;
+THREADCUT); `AT axis a,b,c OP...` (repeat at angles); `POLY axis t0 t1 u v...`; `KEEP z0 z1 u v...` (sawing an outline: remove everything outside the polygon in x-y, between z0 and z1); `BOREV`; `ARCSLOT`;
 `SPIRALSLOT`; `STOCK TUBE axis z0 od id length`; `GEAR module teeth z0 width` (form-cut
 every tooth space, one tooth centred on +x); `STOCK CYL axis x y z d l`; `CROWN`; `THREADCUT`.
