@@ -1,0 +1,2 @@
+MAT steel
+CD bore 40 +0.05/0; od 120 brazed fit

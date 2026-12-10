@@ -1,0 +1,2 @@
+MAT steel
+CD roll bore d50 +0.03/0 at x80; M12 tapped holes y +-40 z +-60 in the slab face

@@ -1,0 +1,3 @@
+STOCK rod d161 l30
+SET 1 lathe: FACE; TURN d160
+SET 2 drill press: drill and tap 8 x M12

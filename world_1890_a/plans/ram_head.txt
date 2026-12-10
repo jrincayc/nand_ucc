@@ -1,0 +1,4 @@
+STOCK plate 142x162x37
+SET 1 shaper: plane 140x160x35
+SET 2 lathe: TURN spigot d120 x15
+SET 3 drill press: 4 x d13

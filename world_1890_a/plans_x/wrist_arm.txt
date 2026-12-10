@@ -1,0 +1,22 @@
+STOCK BOX -1 -51 -241 132 102 282
+SET 1 shaper
+HOLD table clamps
+LOCATE raw probe.extents
+TOOL planing
+BOX -1 -51 -241 1 102 282
+BOX 130 -51 -241 1 102 282
+BOX -1 -51 -241 132 1 282
+BOX -1 50 -241 132 1 282
+BOX -1 -51 -241 132 102 1
+BOX -1 -51 40 132 102 1
+BOX 30 -51 -200 101 102 240
+SET 2 drill_press
+HOLD table indexed
+LOCATE face probe.3points ; side probe.2points
+TOOL boring.head ; drill10.2 ; tap.M12
+BORE z 80 0 -240 50 40
+BORE x 0 -40 -60 10.2 20
+BORE x 0 -40 60 10.2 20
+BORE x 0 40 -60 10.2 20
+BORE x 0 40 60 10.2 20
+CHECK bore 50 +0.03/0

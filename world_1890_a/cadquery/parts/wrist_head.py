@@ -1,0 +1,11 @@
+# Wrist head: disc under the pin flange; the tool plate (gripper) bolts underneath. z=0 on the underside.
+from lib.features import *
+
+r, g = 35*math.sqrt(0.5), 65*math.sqrt(0.5)
+part = cyl(160, 30)
+for x in (-r, r):
+    for y in (-r, r):
+        part = part.cut(cyl(10.2, 20, (x, y, 10)))             # M12 up into the pin flange
+for x in (-g, g):
+    for y in (-g, g):
+        part = part.cut(cyl(10.2, 20, (x, y, 0)))              # M12 for the tool plate

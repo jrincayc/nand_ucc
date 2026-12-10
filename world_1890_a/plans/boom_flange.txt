@@ -1,0 +1,3 @@
+STOCK plate 202x202x22
+SET 1 shaper: plane to 200x200x20
+SET 2 drill press: counterbore d170x10; bore d16.1; drill 4 x d13

@@ -1,0 +1,2 @@
+STOCK rod d121 l21
+SET 1 lathe: FACE to 20; TURN d120; BORE d40

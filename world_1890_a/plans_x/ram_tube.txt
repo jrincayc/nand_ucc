@@ -1,0 +1,8 @@
+STOCK CYL x 0 0 0 140 470
+SET 1 shaper
+HOLD vee.blocks
+LOCATE od probe.top
+TOOL planing
+BORE x 0 0 0 120 470
+BOX 90 -6 64 380 12 10
+CHECK slot 12 +0.1/0

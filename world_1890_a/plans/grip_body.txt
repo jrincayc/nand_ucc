@@ -1,0 +1,3 @@
+STOCK block 362x122x42
+SET 1 shaper: plane to 360x120x40; cut channel 340x60x25 from below
+SET 2 drill press: 2 x d16.1; drill and tap 4 x M12

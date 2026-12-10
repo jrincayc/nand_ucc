@@ -1,0 +1,2 @@
+MAT steel
+CD end-wall holes d16.1 at z12.5; channel 60 wide, 25 high; 4 x M12 on pcd130 on top

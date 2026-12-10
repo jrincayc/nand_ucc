@@ -1,0 +1,2 @@
+STOCK tube od140 id120 l470
+SET 1 shaper: FACE ends; plane the slot 12 wide

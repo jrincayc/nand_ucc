@@ -291,3 +291,12 @@ machine. Spindle drive: see DRIVES.md (the first proposal was wrong).
   plans). `arm.py` places and checks the column (overlaps at three lift heights, rod bending); `stations.py`
   now puts the whole arm stack on the dock. `python view.py --dock` shows it.
 - Boom, wrist, drives, limit switches and slip rings are not designed. See ARM.md section 9.
+
+20. Boom and wrist (ARM.md section 10): eight new part types (`boom_flange`, `boom_tube`, `ram_tube`, `ram_foot`,
+    `ram_head`, `wrist_arm`, `wrist_pin`, `wrist_head`) plus variants of `col_bush` and `lift_screw`; `arm.py`
+    places the boom and wrist and checks reach, overlaps and weight. Stations moved to x720, z+210 and z-990.
+    The tool plate, drives and slip rings are not designed.
+
+21. Cradle gripper (ARM.md section 11): `grip_body`, `grip_screw`, `grip_jaw` (variants bar and disc); `python
+    gripper.py` checks it on both cradles. Tool changer, spreader beam, nut driver, key turner, rotation drives,
+    slip rings, dock support frame and rail car are not designed yet.

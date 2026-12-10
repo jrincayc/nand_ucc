@@ -1,0 +1,3 @@
+STOCK block 52x58x192
+SET 1 shaper: plane L shape
+SET 2 drill press: bore d20.1 nut

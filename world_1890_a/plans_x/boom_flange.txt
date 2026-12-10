@@ -1,0 +1,22 @@
+STOCK BOX 19 -101 -101 22 202 202
+SET 1 shaper
+HOLD table clamps
+LOCATE raw probe.extents
+TOOL planing
+BOX 19 -101 -101 1 202 202
+BOX 40 -101 -101 1 202 202
+BOX 19 -101 -101 22 1 202
+BOX 19 100 -101 22 1 202
+BOX 19 -101 -101 22 202 1
+BOX 19 -101 100 22 202 1
+SET 2 drill_press
+HOLD table indexed
+LOCATE face probe.3points ; side probe.2points
+TOOL boring.head ; drill13
+BORE x 30 0 0 170 10
+BORE x 20 0 0 16.1 20
+BORE x 20 -50 -40 13 20
+BORE x 20 -50 40 13 20
+BORE x 20 50 -40 13 20
+BORE x 20 50 40 13 20
+CHECK bore spacing +-0.05

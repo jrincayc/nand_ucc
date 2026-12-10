@@ -4,7 +4,7 @@ import cadquery as cq
 import lathe
 m = lambda n: importlib.import_module("parts."+n)
 BENCH = -240
-PLACE = {"in": (350, -200), "out": (350, -590)}     # x, z of each station
+PLACE = {"in": (720, 210), "out": (720, -990)}      # x, z of each station: 600 from the dock, the arm's nearest reach
 DOCK = (720, -390)                                  # provisional: the arm is not designed
 
 def station(v="long"):
@@ -33,7 +33,7 @@ def dock():
     out["pad"] = pad.make(*pad.variants["dock"]).translate((*d.seats[2], 0))
     return out
 
-def arm_dock(shift=0, lift=0):
+def arm_dock(shift=0, lift=0, ext=0):
     """arm half of the dock in the dock frame: shift 0 = latched, -25 = latch open."""
     z0 = m("seat_pad").make(*m("seat_pad").variants["dock"]).val().BoundingBox().zmax
     out = {"arm_base": m("arm_base").part.translate((0, 0, z0)),
@@ -44,7 +44,9 @@ def arm_dock(shift=0, lift=0):
             "arm_table": m("turn_table").part.translate((0, 0, z0+61.5)),
             "arm_pin": m("turn_pin").part.translate((0, 0, z0+60))}
     import arm
-    for k, p in arm.column(lift).items():
+    col = arm.column(lift)
+    col.update(arm.boom(lift, ext))
+    for k, p in col.items():
         out[k] = p.translate((0, 0, z0+91.5))                  # column frame sits on the table top
     return out
 

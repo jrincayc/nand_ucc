@@ -1,0 +1,2 @@
+MAT steel plate 20
+CD bolt holes d13 at y +-50 z +-40; counterbore d170x10; screw hole d16.1

@@ -1,2 +1,3 @@
 MAT phosphor bronze tube
 CD bore 50 +0.03/0 after pressing ; length 200 +-0.1
+VARIANTS boom (OD150 ID140 l60, key rib 6 high inside), wrist (OD50 ID40 l40), ram (OD150 ID140 l60 no rib). Not plan-verified separately: same steps as column variant, other dimensions.

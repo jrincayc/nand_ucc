@@ -1,0 +1,2 @@
+MAT steel; right and left jaws are mirrors
+CD nut bore d20.1 (Tr20x4); variants: bar (leg drop 166), disc (leg drop 329)

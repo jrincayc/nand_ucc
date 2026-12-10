@@ -8,7 +8,7 @@ Scales. Bits impact: how much it could add to the estimate (H = comparable to th
 |---|---|---|---|---|---|---|---|---|
 | G1 | Controller (magnetic logic) | Control | none; 1950s | cores of tape-wound alloy or ferrite, fine insulated wire, winding machine, diodes | 100+ (cores, drivers, memory) | H | H | no (scope: rough control only) |
 | G2 | Program storage and copying | Control | cards (1890) and tape exist | punched card or tape reader, duplicating punch; about 10^6 bits means 10^3+ cards | 10-20 | M | L | no |
-| G3 | Transfer arm | Handling | none | cylindrical arm on a rail car (decided 2026-12-10) from shared axis modules; touch search; slip rings for power | 40-80 | H | M | partly (ARM.md v0.6: 14 part types of about 40-80) |
+| G3 | Transfer arm | Handling | none | cylindrical arm on a rail car (decided 2026-12-10) from shared axis modules; touch search; slip rings for power | 40-80 | H | M | partly (ARM.md v0.8: 25 part types of about 40-80) |
 | G4 | Rail cars and panel track, power and data on rails | Handling | electric rail yes; data on rails no | frequency split (low pass power, high pass signal), docking cones | 20-40 | M | M | no |
 | G5 | Track extension into new ground, site work | Handling | civil work yes; automated no | flat cars with plug-in data line, padstones | 10-20 | M | M | no |
 | G6 | Wiring: cutting, stripping, termination, routing | Electrical | by hand | wire machines, soldering, harness fixtures | 30-60 (incl. connectors, terminals) | H | M | no (schematic only planned) |

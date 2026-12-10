@@ -1,6 +1,6 @@
-# Transfer arm: requirements and first concept (v0.6, 2026-12-10, for review)
+# Transfer arm: requirements and first concept (v0.8, 2026-12-09, for review)
 
-Register item G3 (TECH_GAPS.md). Sections 1 to 6 are the requirements and the choice of concept; sections 7 and later record the geometry drawn so far (dock half, turntable). Loads are first-pass hand calculations; geometry is checked in CadQuery.
+Register item G3 (TECH_GAPS.md). Sections 1 to 6 are the requirements and the choice of concept; sections 7 and later record the geometry drawn so far (dock half, turntable, column, boom and wrist). Loads are first-pass hand calculations; geometry is checked in CadQuery.
 
 ## 1. What the lathe asks of the arm
 
@@ -18,7 +18,7 @@ Register item G3 (TECH_GAPS.md). Sections 1 to 6 are the requirements and the ch
 
 | Target | Distance from dock, mm |
 |---|---|
-| stations in / out | 416 / 421 |
+| stations in / out | 600 / 600 (moved from 416 / 421 so the boom can retract to its shortest reach; see section 10) |
 | steady stud (about z-300) | 651 |
 | far tailstock bolts (z-755) | 738 |
 | head centre | 805 |
@@ -140,4 +140,47 @@ Seven new part types, each with specification, plan and checkable plan (all veri
 6. **Carriage mass** 22.8 kg and the plates are solid; lightening is possible.
 7. **Power and signal for the carriage and boom** (slip rings, then a cable chain up the column) not designed.
 
-Next: the radial boom and the wrist on the carriage, which also fixes the final arm weight.
+Next: the radial boom and the wrist on the carriage (section 10).
+
+## 10. Radial boom and wrist (2026-12-10)
+
+Eight new part types, each with specification, plan and checkable plan (all verified): `boom_flange`, `boom_tube`, `ram_tube`, `ram_foot`, `ram_head`, `wrist_arm`, `wrist_pin`, `wrist_head`. Three existing types gained variants rather than new scripts: `col_bush` (boom bush with a key rib, ram bush, wrist bush) and `lift_screw` (boom screw); `lift_nut` is reused for the ram. The variants are checked only through the geometry run, not through their own plans. The arm now has 22 part types (bespoke counting; standard hardware excluded). `arm.py` places everything and checks it.
+
+- **Boom.** A fixed seamless tube (OD 170, ID 150, 500 long) brazed into a plate flange that bolts to the carriage face on 20 mm spacers. Inside it a telescoping ram: seamless tube (OD 140, ID 120, 470 long), a rear plug carrying a Tr20x4 flanged nut, a front plate on which the wrist arm bolts. A Tr20x4 screw (430 long) runs inside the ram from a journal in the boom flange; turning it moves the ram. Anti-rotation: a key rib inside the front bush runs in a slot cut on top of the ram tube. A second bush on the ram's rear end supports it inside the tube. Stroke 320.
+- **Reach.** Wrist roll axis from the table axis 610 mm retracted to 930 mm extended. Design range was 600 to 920; tip is 10 mm longer than planned because the ram head is thicker than first sketched. Minimum overlap of ram in tube is 150 mm at full stroke.
+- **Stations moved** from x 350 to x 720 at z +210 and -990 (600 mm from the dock, where the boom is at its shortest reach). This changes the layout of the first lathe design: station plates now span x 620 to 820 in the lathe frame, z 40 to 380 and -1160 to -820. No overlaps with the lathe or drives.
+- **Wrist.** An L-shaped steel arm bolts to the ram head with four M12; the roll axis is 80 mm ahead of the head and 240 below the boom axis. A roll pin (flange, d40 journal, M30 end) runs in a bronze bush; the wrist head (d160 x 30) bolts under the pin flange and carries the tool plate (not drawn) on a 130 pcd.
+- **Height range.** The underside of the wrist head is 130 mm below the table top with the carriage at the bottom and 280 mm above it at the top, so 8 mm below to 402 mm above the dock plate top. The gripper hangs under that; the gripper thickness comes out of the lower end and nothing has been checked against the bench or the steady rest studs yet.
+- **Checks (arm.py).** Valid single solids; no overlaps at lift 0 and 410 with the boom retracted or fully extended, nor at lift 205 with ext 160; no overlaps with the dock, lathe, stations or drives (docked, lift 0, ext 0).
+- **Mass.** Column plus boom and wrist 123.9 kg (boom side about 64.5 kg). Whole arm on the dock: base and latch 18.8, turntable 16.3, column and boom 123.9: **159 kg (1.56 kN)**.
+- **Moment (full reach, boom pointing forward).** Own weight of column, boom and wrist 301 N.m, 50 kg payload at 930 mm 456 N.m: **757 N.m about the table axis**, up from the 550 N.m design value. Stud tension with the 150 mm lever: 757/0.15 - 1.56 kN = 3.5 kN, inside the earlier worst case of 3.7 kN. Latch screw about 1.3 kN, 3.2 N.m. Rod load is not recomputed; scaled from the 0.55 kN.m design it would be about 1.9 kN per rod, bending about 26 MPa and tip droop about 0.9 mm (estimate, not calculated).
+
+### Weak points
+
+1. **Tip stiffness not calculated.** Boom tube deflection at 930 mm (tube bending plus bush clearance), screw wind-up and rod bending are all estimates; the tip droop is likely to be 1 mm or more. Touch search is meant to absorb it, but it has not been shown.
+2. **The ram has bushes only at its two ends** (bronze, 0.5 mm clearance assumed). The key rib and slot carry the roll torque; no calculation yet.
+3. **The 430 mm boom screw** has a thread length of 384 mm and a collar; its drive (shared axis module) and thrust bearing are not designed; the flange hole takes a journal only.
+4. **Brazed joints** (tube into the flange counterbore, plugs into the tubes) need a fit and a furnace or torch process; neither is planned yet.
+5. **Station relocation** is my change, not yet confirmed by Joshua. If it is not wanted, the boom needs another way to retract further or the column must move.
+6. **The wrist roll drive, roll limits and the tool plate (gripper, spreader beam, nut driver)** are not designed.
+7. **Height margin at both ends of the lift** is tight (see above).
+8. No power or signal path to the wrist; no limit switches on the boom.
+
+## 11. Cradle gripper (2026-12-09)
+
+Decisions (Joshua, 2026-12-09): the wrist takes its tools through a **tool changer** (one latch coupling on the wrist, tools waiting in stands), and cradles are lifted by **hook jaws on their edges** (no change to the cradle). This step draws the gripper only; the coupling, stands, spreader beam, nut driver and key turner are still to come. Three new part types, each with specification, plan and checkable plan (verified): `grip_body`, `grip_screw`, `grip_jaw` (variants bar and disc). `cadquery/gripper.py` places the gripper on a cradle and checks it.
+
+- **Principle.** A body with a channel open at the bottom carries a two-hand Tr20x4 screw (right-hand thread one side, left-hand the other). Each jaw has a nut block in the channel, a leg hanging down outside the cradle and a lip (12 thick, 20 long) that slides under the plate edge. Turning the screw closes both jaws together, which also centres the cradle. Lip top is 2 mm below the cradle underside when open; lifting the gripper 2 mm picks the cradle off the cones (lift 15 to clear the cone tips; checked).
+- **Why the legs are long.** The body must pass over the work lying in the vees (the vees stand 100 above the cradle), so legs drop 166 mm (bar variant: work to d95) or 329 mm (disc variant: d230 discs). Body bottom to cradle top is 140 and 303 mm.
+- **Why the short cradle is gripped by its ends.** A d230 disc is wider (230) than the cradle (200) and the jaws on the sides collide with it. The short cradle is therefore gripped at its y ends (140 apart, gripper turned 90 degrees), clear of the disc and the cones. The long cradle is gripped at its sides. The same parts serve both: the jaw lips are 56 wide and miss the cones and pad.
+- **Checks (gripper.py).** Open (33 mm travel) 14 mm of clearance to the cradle; at engagement 2 mm; no overlaps with cradle, vees, work, station plate, cones or pad for long/d95 work, short/d230 disc and short/d95 bar; lifted 15 the jaws clear the station by 11 mm (long) or 22 mm (short). Gripper mass 14.0 kg (bar) or 16.9 kg (disc): with cradle and work 44 kg (long, d95 x 370) and 37.5 kg (short, d230), inside the 50 kg limit.
+- **Height needed (the coupling is not drawn, so I assume 60 mm for it).** Wrist head underside at the stations: about 273 above the dock plate top (bar) and 436 (disc); at the chuck centre (y +225): 383 (bar) and 450 (disc). The wrist reaches 402. So **the disc cradle does not fit by 34 to 48 mm**, and the bar at the chuck has 19 mm to spare. Options: lengthen the lift travel by about 70 mm (rods 705 to 775, screw 755 to 825), or shorten the disc legs by holding discs lower in a different cradle. Not decided.
+
+### Weak points
+
+1. Height range as above.
+2. Legs are 20 x 56 mm and up to 329 long hanging from a channel: stiffness and swing of the load are not calculated; the jaws should be checked for tipping of the load about the lip edge.
+3. The screw is held by one collar; thrust at the other end is carried by a nut (standard hardware, not drawn). Thread zone 65 to 164 each side; the plain d20 shape stands for it.
+4. The screw drive (shared axis module on the 10 mm stub) and jaw position sensing are not designed. No force control: closing depends on touch search.
+5. The gripper body bolts on the 130 pcd pattern; the tool-changer adapter between it and the wrist head is not drawn.
+6. Lip engagement is 19 mm with the cradle at nominal position; the capture is plus or minus 14 mm of open travel, not tested against the station positioning error.

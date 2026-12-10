@@ -1,0 +1,2 @@
+STOCK tube od170 id150 l500
+SET 1 lathe: FACE to 500

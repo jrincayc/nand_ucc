@@ -1,0 +1,7 @@
+STOCK CYL x 0 0 0 120 20
+SET 1 lathe
+HOLD chuck
+LOCATE od probe.runout 0.1
+TOOL boring
+BORE x 0 0 0 40 20
+CHECK bore 40 +0.05/0

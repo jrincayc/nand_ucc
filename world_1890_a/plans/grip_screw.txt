@@ -1,0 +1,2 @@
+STOCK rod d35 l385
+SET 1 lathe: TURN stub, journals, collar, shank; chase both threads

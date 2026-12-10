@@ -1,0 +1,2 @@
+MAT steel
+CD d160x30; 4 x M12 at pcd70 from top (depth 20), 4 x M12 at pcd130 from bottom

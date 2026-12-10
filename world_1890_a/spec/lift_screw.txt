@@ -3,3 +3,4 @@ CD journals 16 -0.02/0 ; collar face square 0.02
 CD pitch error 0.05 over 300
 TH Tr20x4, 190..685
 NOTE 755 long: cut by the multi-setting plan of section 8, like the lathe's lead screw; stub d10 for the shared axis module
+VARIANT boom: stub d10x20, journal d16x20, collar d34x6, Tr20 thread d20x384. Lathe, same steps; not plan-verified separately.

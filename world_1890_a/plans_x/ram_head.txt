@@ -1,0 +1,25 @@
+STOCK BOX -16 -71 -81 37 142 162
+SET 1 shaper
+HOLD table clamps
+LOCATE raw probe.extents
+TOOL planing
+BOX -16 -71 -81 1 142 162
+BOX 20 -71 -81 1 142 162
+BOX -16 -71 -81 38 1 162
+BOX -16 70 -81 38 1 162
+BOX -16 -71 -81 38 142 1
+BOX -16 -71 80 38 142 1
+SET 2 lathe
+HOLD chuck.4jaw
+LOCATE face probe.runout
+TOOL turning
+FRAME x 0 0 0
+TURN -15 0 120
+SET 3 drill_press
+HOLD table indexed
+LOCATE face probe.3points
+TOOL drill13
+BORE x 0 -40 -60 13 20
+BORE x 0 -40 60 13 20
+BORE x 0 40 -60 13 20
+BORE x 0 40 60 13 20
