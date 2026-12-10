@@ -1,0 +1,3 @@
+STOCK drill rod d50 l705
+SET 1 saw: CUT to length; FACE ends square
+CHK length

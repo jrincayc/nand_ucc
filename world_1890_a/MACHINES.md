@@ -39,3 +39,5 @@ drive, reaching clamp bolts at x +-79 (tailstock) and +-125 (steady); a way to l
 the tailstock and steady by touch search along the bars. Masses: tailstock about 12.3 kg, steady about 9.4 kg.
 
 Arm parts of d230 (turntable deck and table, 2026-12-10): inside the 240 swing over the bed, but the swing over the cross slide is 120, so turning them with the turret is not yet checked.
+
+Arm lift screw (2026-12-10): Tr20x4, 755 long, so it needs the multi-setting plan like the lathe's own lead screw. The arm's guide rods (d50, 705) are ground stock cut to length.

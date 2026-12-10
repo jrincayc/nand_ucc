@@ -1,0 +1,3 @@
+STOCK bronze bar d62x62
+SET 1 lathe, chuck: FACE; TURN d60 flange and d40 body; BORE d20.1; THREAD Tr20x4
+CHK fit on the screw

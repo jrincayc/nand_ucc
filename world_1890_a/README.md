@@ -284,3 +284,10 @@ machine. Spindle drive: see DRIVES.md (the first proposal was wrong).
 - `stations.py` checks the turntable stack on the arm base and the dock. Rotation drive, angle sensing
   and slip rings are not designed; see ARM.md section 8.
 - View the arm dock close up with `python view.py --dock` (or `--stations` for the whole cell).
+
+## Nineteenth step: arm lift column (for review)
+
+- New parts: column base, top plate, rod, bush, carriage, lift nut, lift screw (specs, plans, checkable
+  plans). `arm.py` places and checks the column (overlaps at three lift heights, rod bending); `stations.py`
+  now puts the whole arm stack on the dock. `python view.py --dock` shows it.
+- Boom, wrist, drives, limit switches and slip rings are not designed. See ARM.md section 9.

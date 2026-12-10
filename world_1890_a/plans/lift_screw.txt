@@ -1,0 +1,3 @@
+STOCK drill rod d36 l757
+SET 1 lathe, multi-setting through the spindle: TURN journals, shank, collar and stub; THREAD Tr20x4 in lengths, phase picked up by touch
+CHK pitch by probe; fit nut

@@ -1,0 +1,3 @@
+MAT mild steel plate
+CD faces flat 0.1 ; sockets 50 +0.05/0 on the rod centres +-0.05 ; screw hole 16.1
+NOTE 2.9 kg

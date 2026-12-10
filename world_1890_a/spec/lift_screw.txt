@@ -1,0 +1,5 @@
+MAT drill rod 0.9C d36
+CD journals 16 -0.02/0 ; collar face square 0.02
+CD pitch error 0.05 over 300
+TH Tr20x4, 190..685
+NOTE 755 long: cut by the multi-setting plan of section 8, like the lathe's lead screw; stub d10 for the shared axis module

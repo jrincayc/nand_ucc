@@ -1,0 +1,4 @@
+STOCK plate 202x82x272
+SET 1 shaper: PLANE all faces to 80x270x200
+SET 2 drill press: BORE 2x d60 and d40 through, bores together on the rod centres; DRILL and TAP 4x M12 on the front face
+CHK bore spacing

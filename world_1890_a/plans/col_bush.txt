@@ -1,0 +1,3 @@
+STOCK bronze tube od61 id49 l202
+SET 1 lathe, chuck: FACE to 200; TURN d60; BORE d50
+CHK bore after pressing

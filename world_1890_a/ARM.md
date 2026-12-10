@@ -1,4 +1,4 @@
-# Transfer arm: requirements and first concept (v0.5, 2026-12-10, for review)
+# Transfer arm: requirements and first concept (v0.6, 2026-12-10, for review)
 
 Register item G3 (TECH_GAPS.md). Sections 1 to 6 are the requirements and the choice of concept; sections 7 and later record the geometry drawn so far (dock half, turntable). Loads are first-pass hand calculations; geometry is checked in CadQuery.
 
@@ -120,4 +120,24 @@ Four new part types, each with specification, plan and checkable plan (verified)
 4. **The preload nut** has no locking drawn. The preload sets friction and uplift margin, and nothing measures it.
 5. **Power and signal across the turntable** (slip rings) still not designed; the central pin is the natural axis for a ring stack.
 
-Next: the lift column on the table.
+## 9. Lift column (2026-12-10)
+
+Seven new part types, each with specification, plan and checkable plan (all verified): `col_base`, `col_top`, `col_rod`, `col_bush`, `col_carriage`, `lift_nut`, `lift_screw`. `arm.py` places the column on the table and checks it; `stations.py` puts the whole arm stack on the dock. The arm now has 14 part types.
+
+- **Layout.** A column bolted to the table top: base plate (220 x 220 x 25, six of the table's eight M12 holes; the other two clash with the rod sockets; a d100 hole clears the pivot pin end), two d50 ground rods 160 apart, a top plate, a Tr20x4 lift screw between the rods, and a carriage (80 x 270 x 200) on bronze bushes. The carriage hangs from a flanged nut on the screw. The boom bracket bolts on the carriage's +x face with four M12. Rods are ground stock cut to length (705), clamped in sockets by M10 set screws, so no rod needs turning.
+- **Travel.** 410 mm, carriage bottom from z 55 to 465 above the table top. That covers the reach needed from the dock (bench to the steady-rest studs) if the wrist drops about 250 mm below the boom; the wrist is not yet drawn. At full lift the carriage top is 30 mm under the top plate.
+- **Checks.** No overlaps at lift 0, 205 and 410; no overlaps with the rest of the dock, lathe, stations and drives. Mass of the column 59.4 kg.
+- **Weight so far:** base and latch 18.8 kg, turntable 16.3 kg, column 59.4 kg: 94.5 kg (0.93 kN). Boom, wrist and drives are still to come; my guess for the whole arm is about 150 kg, which keeps the stud tension near 2.4 kN. The turning part so far is 69.5 kg. The column's centre of mass is 52 mm behind the axis (away from the boom), which cancels about 30 N.m of the boom moment when the boom points forward and adds the same when it points backward.
+- **Rods (hand calculation).** With the 0.55 kN.m boom moment and 200 mm between the carriage ends, each rod takes 1.4 kN at each end of the carriage. Bending stress 19 MPa, tilt at mid stroke 0.63 mrad, which is about 0.6 mm at the tip of a 0.9 m boom.
+
+### Weak points
+
+1. **Boom droop** of about 0.6 mm from rod bending is small but real; add the slide play of the boom and wrist and it will grow. Touch search should absorb it.
+2. **The 755 mm lift screw** needs the multi-setting plan of section 8 of the spec, like the lathe's lead screw, and has to be made before the arm is complete. A shorter stroke would shorten it.
+3. **No drive, no limit switches, no home position.** The stub of the screw (d10) is meant for the shared axis module; nothing is designed. The nut carries the whole weight, so a broken nut drops the carriage; no safety nut or brake.
+4. **Lubrication and wear:** bronze on ground steel with no oil path drawn.
+5. **Slack in the rod sockets.** Rods are held by M10 set screws only; I have not checked the stiffness of that joint (it counts as pinned in the calculation).
+6. **Carriage mass** 22.8 kg and the plates are solid; lightening is possible.
+7. **Power and signal for the carriage and boom** (slip rings, then a cable chain up the column) not designed.
+
+Next: the radial boom and the wrist on the carriage, which also fixes the final arm weight.

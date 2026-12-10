@@ -1,0 +1,4 @@
+STOCK plate 22x87x222
+SET 1 shaper: PLANE both faces to 20; edges
+SET 2 drill press: BORE 2x d50 blind 15 from below; BORE d16.1 through; DRILL and TAP 2x M10 from the edge
+CHK socket positions

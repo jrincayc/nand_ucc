@@ -1,0 +1,12 @@
+STOCK ROD z -1 61 62
+SET 1 lathe
+HOLD chuck
+LOCATE od probe.runout 0.1 ; end
+TOOL facing ; turning ; boring ; thread.tr
+FACE -1 0
+FACE 60 61
+TURN 0 48 40
+TURN 48 60 60
+BORE z 0 0 0 20.1 60
+THREAD int Tr20x4
+CHECK fit on the screw

@@ -1,0 +1,3 @@
+MAT mild steel plate
+CD faces flat 0.1 ; bolt holes 13 positions +-0.1 ; rod sockets 50 +0.05/0 on the rod centres +-0.05
+NOTE 9.5 kg; the table's two M12 holes at 135 degrees are left unused, they clash with the rod sockets

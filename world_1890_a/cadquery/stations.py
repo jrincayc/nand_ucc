@@ -33,16 +33,20 @@ def dock():
     out["pad"] = pad.make(*pad.variants["dock"]).translate((*d.seats[2], 0))
     return out
 
-def arm_dock(shift=0):
+def arm_dock(shift=0, lift=0):
     """arm half of the dock in the dock frame: shift 0 = latched, -25 = latch open."""
     z0 = m("seat_pad").make(*m("seat_pad").variants["dock"]).val().BoundingBox().zmax
-    return {"arm_base": m("arm_base").part.translate((0, 0, z0)),
+    out = {"arm_base": m("arm_base").part.translate((0, 0, z0)),
             "arm_slide": m("latch_slide").part.translate((0, shift, z0+22)),
             "arm_screw": m("latch_screw").part.translate((0, 0, z0+31)),
             "arm_deck": m("turn_deck").part.translate((0, 0, z0+40)),
             "arm_ring": m("turn_ring").part.translate((0, 0, z0+58.5)),
             "arm_table": m("turn_table").part.translate((0, 0, z0+61.5)),
             "arm_pin": m("turn_pin").part.translate((0, 0, z0+60))}
+    import arm
+    for k, p in arm.column(lift).items():
+        out[k] = p.translate((0, 0, z0+91.5))                  # column frame sits on the table top
+    return out
 
 def to_lathe(p, x, y, z):
     return p.rotate((0, 0, 0), (1, 0, 0), -90).translate((x, y, z))

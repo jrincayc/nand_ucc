@@ -1,0 +1,3 @@
+MAT mild steel plate
+CD bush bores 60 +0.02/0 on the rod centres +-0.03, parallel to each other 0.03 over 200 ; nut bore 40 H7
+NOTE 22.8 kg; boom bracket bolts M12 on the +x face
