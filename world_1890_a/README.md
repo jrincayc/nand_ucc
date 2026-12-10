@@ -262,3 +262,8 @@ machine. Spindle drive: see DRIVES.md (the first proposal was wrong).
   against axial thrust; no sensing of clamp state; position found by touch; bolt thread length
   about 26 mm in the clamp bar not checked; steady-variant clamp bar plan not verified; no arm
   exists to test reach and accuracy.
+
+## Sixteenth step: technology-gap register and arm requirements (for review)
+
+- `TECH_GAPS.md`: 23 items not standard in 1890, ranked by likely impact on the bit estimate. Part-type counts in it are guesses.
+- `ARM.md`: what the lathe asks of the transfer arm, reach from the dock (0.4 to 0.9 m), three concepts, and a first choice of cylindrical with first-pass loads. Nothing drawn yet.
