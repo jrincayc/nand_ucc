@@ -1,0 +1,29 @@
+STOCK BOX -31 -41 -1 62 137 20
+SET 1 shaper
+HOLD vise
+LOCATE raw probe.extents ; SQUARE
+TOOL planing
+BOX -31 -41 -1 1 137 20
+BOX 30 -41 -1 1 137 20
+BOX -31 -41 -1 62 1 20
+BOX -31 95 -1 62 1 20
+BOX -31 -41 -1 62 137 1
+BOX -31 -41 18 62 137 1
+PRISM -31 31 -41 18 -41 7.8 -4 7.8 70 3.9218243 70 18
+SET 2 drill_press
+HOLD vise on edge
+LOCATE slot probe ; end
+TOOL drill ; endmill ; boring.head
+BOX -11 0 -1 22 25 20
+BORE z 0 0 -1 22 20
+BORE z 0 25 -1 36 20
+SET 3 lathe
+HOLD faceplate
+LOCATE axis probe
+TOOL drill9 ; boring
+BORE y 0 70 9 12.1 26
+THREAD int Tr12x3
+SET 4 bench
+HT harden temper
+SCRAPE bottom flat 0.02
+CHECK flat 7.8 -0.02/0 ; angle 3 +-0.1 ; screw runs free

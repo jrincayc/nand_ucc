@@ -1,0 +1,5 @@
+STOCK tool steel plate 20x62x137
+SET 1 shaper: PLANE to 18 and 60 wide; roof 3 deg from y=-4 to y=70; keyhole slot 22 wide and d22 and d36 holes
+SET 2 lathe, faceplate: BORE d12.1 along y 26 deep; THREAD Tr12x3
+SET 3 bench: HT harden temper; LAP bottom and flat
+CHK flat 7.8 and 3 deg; screw runs free

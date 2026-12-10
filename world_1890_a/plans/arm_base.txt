@@ -1,0 +1,5 @@
+STOCK plate 42x362x282
+SET 1 shaper: PLANE both faces to 40; edges; pocket 63x170 to floor 22
+SET 2 drill press: DRILL 2x d24 blind 20 from below; BORE d44; DRILL d12.5 through the wall along y (plate on edge)
+SET 3 bench: SCRAPE seating face
+CHK seats on the dock cones with no gap

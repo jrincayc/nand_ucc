@@ -1,0 +1,5 @@
+MAT drill rod 0.9C d19
+CD journal 12 shank -0.02/0 ; collar face square to axis 0.02
+CD pitch error 0.02 over 56
+TH Tr12x3 y 40..96
+NOTE thrust on engaging is taken at the stub end (collar or pinion not yet designed)

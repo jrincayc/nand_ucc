@@ -267,3 +267,10 @@ machine. Spindle drive: see DRIVES.md (the first proposal was wrong).
 
 - `TECH_GAPS.md`: 23 items not standard in 1890, ranked by likely impact on the bit estimate. Part-type counts in it are guesses.
 - `ARM.md`: what the lathe asks of the transfer arm, reach from the dock (0.4 to 0.9 m), three concepts, and a first choice of cylindrical with first-pass loads. Nothing drawn yet.
+
+## Seventeenth step: arm dock half (for review)
+
+- New parts: arm base, latch slide, latch screw (specs, plans, checkable plans). Changed: pull stud
+  dock variant (neck 60); `stations.py` checks the arm half on the dock (seating gaps, latch shifts).
+- Finding: the dock's three seats leave only 52 mm of lever to the stud, so the arm's 0.55 kN.m needs
+  an 8 to 11 kN stud load. See ARM.md section 7 for loads and weak points.

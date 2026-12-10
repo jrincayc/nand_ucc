@@ -1,0 +1,4 @@
+MAT mild steel plate
+CD cone seat holes 24 +0.05/0, position +-0.1 ; stud bore 44 free ; screw bore 12.5 on the pocket centreline +-0.1
+CD seating face flat 0.05 (scraped) ; pocket floor parallel to it 0.05
+NOTE 29.7 kg; the three-seat footprint has only 52 mm of lever to the stud (see ARM.md)

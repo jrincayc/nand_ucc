@@ -26,11 +26,19 @@ def station(v="long"):
 def dock():
     d = m("dock_plate")
     cone, pad = m("seat_cone"), m("seat_pad")
-    out = {"plate": d.part, "stud": m("pull_stud").part}
+    stud = m("pull_stud")
+    out = {"plate": d.part, "stud": stud.make(*stud.variants["dock"])}
     for i, p in enumerate(d.seats[:2]):
         out[f"cone{i}"] = cone.make(*cone.variants["dock"]).translate((*p, 0))
     out["pad"] = pad.make(*pad.variants["dock"]).translate((*d.seats[2], 0))
     return out
+
+def arm_dock(shift=0):
+    """arm half of the dock in the dock frame: shift 0 = latched, -25 = latch open."""
+    z0 = m("seat_pad").make(*m("seat_pad").variants["dock"]).val().BoundingBox().zmax
+    return {"arm_base": m("arm_base").part.translate((0, 0, z0)),
+            "arm_slide": m("latch_slide").part.translate((0, shift, z0+22)),
+            "arm_screw": m("latch_screw").part.translate((0, 0, z0+31))}
 
 def to_lathe(p, x, y, z):
     return p.rotate((0, 0, 0), (1, 0, 0), -90).translate((x, y, z))
@@ -69,15 +77,12 @@ if __name__ == "__main__":
         print(f"{v} cradle {kg:.1f} kg")
     c = m("seat_cone").make.__defaults__
     print("capture, mm each way:", (cradle.hole-c[1])/2)
-    k = dock()                        # stand-in for the arm half: a plate with d24 holes
-    arm = cq.Workplane().box(360, 280, 12, centered=(True, True, False)).translate((0, 0, 30.196))
-    for x, y in m("dock_plate").seats[:2]+[(0, 0)]:
-        arm = arm.cut(cq.Workplane().add(cq.Solid.makeCylinder(12 if x else 22, 80, cq.Vector(x, y, 0))))
-    print("dock gaps to arm plate (cone0, cone1, pad):",
-          [round(arm.val().distance(k[n].val()), 3) for n in ("cone0", "cone1", "pad")])
-    full = lathe.items()
-    import gearbox, spindle_drive
-    full.update(gearbox.items()); full.update(spindle_drive.items())
-    st = items()
-    full.update(st)
-    print("overlaps with lathe and drives:", list(lathe.overlaps(full, set(st))))
+    k, a = dock(), arm_dock()
+    print("dock gaps to arm base (cone0, cone1, pad):", [round(a["arm_base"].val().distance(k[n].val()), 3) for n in ("cone0", "cone1", "pad")])
+    for sh in (0, -25, -12):
+        a = arm_dock(sh)
+        both = dict(k); both.update(a)
+        print("arm on dock, latch shift", sh, "overlaps:", list(lathe.overlaps(both)))
+        print("  stud head to slide:", round(k["stud"].val().distance(a["arm_slide"].val()), 3),
+              "; slide to base floor:", round(a["arm_slide"].val().distance(a["arm_base"].val()), 3))
+    a = arm_dock(0)

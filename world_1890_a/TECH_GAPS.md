@@ -1,4 +1,4 @@
-# Technology-gap register (v0.1, 2026-12-10)
+# Technology-gap register (v0.3, 2026-12-10)
 
 Things the World_1890-A replicator needs that were not standard in 1890. Part-type counts are rough GUESSES for ranking only. "Path" asks: is there a way to build it from 1890s stock and processes (rule of 2026-11-27, nothing later than 1975)?
 
@@ -8,11 +8,11 @@ Scales. Bits impact: how much it could add to the estimate (H = comparable to th
 |---|---|---|---|---|---|---|---|---|
 | G1 | Controller (magnetic logic) | Control | none; 1950s | cores of tape-wound alloy or ferrite, fine insulated wire, winding machine, diodes | 100+ (cores, drivers, memory) | H | H | no (scope: rough control only) |
 | G2 | Program storage and copying | Control | cards (1890) and tape exist | punched card or tape reader, duplicating punch; about 10^6 bits means 10^3+ cards | 10-20 | M | L | no |
-| G3 | Transfer arm | Handling | none | Cartesian or articulated arm from shared axis modules; touch search | 40-80 | H | M | no (ARM.md started) |
+| G3 | Transfer arm | Handling | none | cylindrical arm on a rail car (decided 2026-12-10) from shared axis modules; touch search; slip rings for power | 40-80 | H | M | partly (ARM.md v0.3: 3 part types of about 40-80) |
 | G4 | Rail cars and panel track, power and data on rails | Handling | electric rail yes; data on rails no | frequency split (low pass power, high pass signal), docking cones | 20-40 | M | M | no |
 | G5 | Track extension into new ground, site work | Handling | civil work yes; automated no | flat cars with plug-in data line, padstones | 10-20 | M | M | no |
 | G6 | Wiring: cutting, stripping, termination, routing | Electrical | by hand | wire machines, soldering, harness fixtures | 30-60 (incl. connectors, terminals) | H | M | no (schematic only planned) |
-| G7 | Insulated wire, varnish, shellac, mica | Materials | cotton and silk covering yes | stock or process unclear in the world rules | 10-20 | M | M | no |
+| G7 | Varnish, shellac, mica, insulating tape (insulated wire itself is stock, Joshua 2026-12-10) | Materials | yes | stock or small process; treat as stock unless told otherwise | 0-5 | L | L | no |
 | G8 | Heat treatment line with temperature control | Process | by eye and hand | furnace, thermocouple (1886), quench, arm handling | 15-30 | M | M | no |
 | G9 | Automated scraping (flat, ways) | Process | hand skill | arm with marking and scraper, touch or optical-flat reading | 10-20 | M | H | no (procedures listed only) |
 | G10 | Lapping of lead screws and ways | Process | hand | split lap nut, abrasive handling, in-process measurement | 5-10 | M | M | no |
@@ -34,7 +34,7 @@ Scales. Bits impact: how much it could add to the estimate (H = comparable to th
 
 1. G3 arm and G13 other machines: everything else waits on them. Arm first (ARM.md).
 2. G1 controller with G2 storage: touches every machine. Needs a decision on how far to design it, since the pilot scope says rough control only.
-3. G6 wiring with G7 wire: likely the largest uncounted block after the above.
+3. G6 wiring (wire itself is stock, so the cost is cutting, stripping, termination and routing): likely the largest uncounted block after the above.
 4. G22 assembly and G9 scraping: the procedures the fable says replace accuracy.
 5. G8 heat treatment, G11/G12 metrology.
 
