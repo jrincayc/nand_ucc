@@ -1,0 +1,4 @@
+STOCK bar d22 l130
+SET 1 lathe: FACE; TURN d10, head d20; THREAD M10; CHAMF head
+SET 2 milling: SLOT 12 square socket l8
+CHK thread fit in clamp bar

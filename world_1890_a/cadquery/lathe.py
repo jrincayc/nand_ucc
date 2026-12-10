@@ -89,6 +89,16 @@ def tailstock(tip=-480, ext=168.14):
     t["ts_lock"] = m("tail_lock").part.translate((0, 0, zb+110))
     c = m("tail_clamp").part.translate((0, 0, zb-65))
     t["ts_clamp_f"], t["ts_clamp_r"] = c, c.mirror("YZ")
+    t.update(arm_fittings(zb, ((79, -45), (-79, -45)), ((-62, -96, -12), (48, -96, -12)), 20))
+    return t
+
+def arm_fittings(z, bolts, studs, spigot):
+    """clamp bolts (driven by the arm) and lift studs (latched by it), on a base at z."""
+    up = lambda p, x, y, zz: p.rotate(O, X, -90).translate((x, y, zz))
+    t = {f"bolt{i}": up(m("clamp_bolt").part, x, -96, z+zz) for i, (x, zz) in enumerate(bolts)}
+    stud = m("pull_stud")
+    for i, (x, y, zz) in enumerate(studs):
+        t[f"stud{i}"] = up(stud.make(spigot), x, y, z+zz)
     return t
 
 def steady(z, d=40):
@@ -97,8 +107,10 @@ def steady(z, d=40):
     g = m("tail_gib")
     t = {"sr_base": at(m("steady_base").part), "sr_frame": at(m("steady_frame").part),
          "sr_gib": at(g.make(g.variants["steady"]))}
-    c = m("tail_clamp").part.translate((0, 0, z-40))
+    cl = m("tail_clamp")
+    c = cl.make(*cl.variants["steady"]).translate((0, 0, z-40))
     t["sr_clamp_f"], t["sr_clamp_r"] = c, c.mirror("YZ")
+    t.update({"sr_"+k: v for k, v in arm_fittings(z, ((125, -20), (-125, -20)), ((-75, 125, -20), (75, 125, -20)), 35).items()})
     for i, a in enumerate((90, 210, 330)):
         spin = lambda p: at(p.rotate(O, Z, a))
         t[f"sr_pad{i}"] = spin(m("steady_pad").part.translate((d/2, 0, 0)))
@@ -116,8 +128,13 @@ def overlaps(out, only=None):
                 or A.zmin > B.zmax or B.zmin > A.zmax):
             continue
         v = shapes[a].intersect(shapes[b]).Volume()
-        if v > 0.5:
+        if v > 0.5 and not (v < 1700 and threaded(a, b)):
             yield a, b, round(v, 1)
+
+HOSTS = ("ts_base", "sr_frame", "ts_clamp_f", "ts_clamp_r", "sr_clamp_f", "sr_clamp_r")
+def threaded(a, b):
+    """a clamp bolt or lift stud in its tapped hole: threads are modelled plain, so they overlap."""
+    return any(("stud" in p or "bolt" in p) and q in HOSTS for p, q in ((a, b), (b, a)))
 
 # screw axes (point on the axis inside each of the two parts) must be open in both
 def holes(zc=-330):

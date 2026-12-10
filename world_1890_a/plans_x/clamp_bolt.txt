@@ -1,0 +1,17 @@
+STOCK ROD z -117 22 128
+SET 1 lathe
+HOLD chuck.step1
+LOCATE od probe.runout 0.2 ; end probe z
+TOOL facing ; turning ; thread ; chamfer
+FACE -117 -116
+TURN -116 0 10
+TURN 0 10 20
+FACE 10 11
+CHAM 10 20 1 up
+THREAD M10 -116 -90
+SET 2 mill
+HOLD vblocks head up
+LOCATE od vblocks ; end probe z ; angle0 free
+TOOL endmill10
+BOX -6 -6 2 12 12 8
+CHECK thread fit in clamp bar

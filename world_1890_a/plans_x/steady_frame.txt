@@ -31,3 +31,9 @@ TOOL drill6.75 ; tap.M8
 BORE y -15 -96 -20 6.75 18
 BORE y 15 -96 -20 6.75 18
 CHECK slots 120deg ; foot square 0.02
+SET 5 drill_press
+HOLD angle.plate top up
+LOCATE foot probe.3points ; face z ; side x
+TOOL drill14 ; tap.M16
+BOREV -75 125 -20 0 -1 0 14 36
+BOREV 75 125 -20 0 -1 0 14 36

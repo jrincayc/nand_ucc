@@ -1,2 +1,4 @@
 MAT mild steel flat
 CD top face flat 0.05
+TH M10 tapped
+NOTE steady size longer, bolt at x125

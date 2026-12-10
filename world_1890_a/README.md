@@ -246,3 +246,19 @@ machine. Spindle drive: see DRIVES.md (the first proposal was wrong).
 - Weak points: pickup accuracy depends on the pad screw removing all play in an M30x1 thread, and
   on that thread being cut well; friction from the screw's thrust faces tries to turn the sleeve,
   held only by the pad drag and the stepper. Neither is analysed.
+
+## Fifteenth step: arm-driven clamping and lift studs (for review)
+
+- Decision (Joshua, 2026-12-09): the transfer arm moves the tailstock and steady rest, and they
+  clamp anywhere along the bars (continuous clamping).
+- New part: clamp bolt (M10, 12 square socket, driven from above by the arm's torque nut driver,
+  about 10 N.m = 5 kN preload). Changed: clamp bar (steady variant), pull stud (frame and base
+  variants), tail base (two M16 lift holes), steady base (width 270, clamp holes at x +-125),
+  steady frame (two M16 lift holes). `lathe.py` has `arm_fittings()`; thread overlaps (bolts and
+  studs in tapped holes) are filtered from the interference output.
+- Needs from the arm: a spreader beam that latches two studs, a nut driver reaching bolts at
+  x +-79 (tailstock) and +-125 (steady), and a way to find the bolts.
+- Weak points: friction hold is only about 1.5 kN per tailstock (mu 0.15 assumed, not measured)
+  against axial thrust; no sensing of clamp state; position found by touch; bolt thread length
+  about 26 mm in the clamp bar not checked; steady-variant clamp bar plan not verified; no arm
+  exists to test reach and accuracy.

@@ -1,4 +1,4 @@
-# Lathe pilot: a detailed design of one World_1890-A subsystem (spec v0.13)
+# Lathe pilot: a detailed design of one World_1890-A subsystem (spec v0.14)
 
 Status: started 2026-12-02. Decisions of 2026-11-27 and 2026-12-02 (section 10) applied.
 Location: `world_1890_a/` in the nand_ucc repository.
@@ -177,3 +177,5 @@ Drive train decisions (2026-12-04): fixed thread gearbox with ratios selected by
 Transfer decisions (2026-12-04): rail cars on track made of ready-made panels; the transfer arm loads the chucks; loads limited to 50 kg. Track is extended either with flat cars whose data lines plug into one another (add a flat car, move the dumb car, add a panel, repeat) or by wiring every panel; either is acceptable, not yet chosen. Confirmed: cars without logic that dock at work positions; work carried in cradles that seat on cones. Open: arm reach and accuracy at the chuck; whether anything over 50 kg must be moved.
 
 Thread pickup (2026-12-04): shift the lead screw with a thrust sleeve (no room for a slide under the turret without raising the centres). The coupling now slides on the drive shaft. Lead screw 640 (head journal 60).
+
+Clamping (2026-12-09): the tailstock and steady rest are moved by the transfer arm (lift studs, no wiring on them) and clamped anywhere along the bars by arm-driven M10 bolts into clamp bars under the way bars (continuous clamping; agreed by Joshua). Friction hold about 1.5 kN per tailstock (assumed mu 0.15). Open: arm reach, finding the bolts, clamp sensing.

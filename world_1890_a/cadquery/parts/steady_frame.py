@@ -12,3 +12,5 @@ for a in (90, 210, 330):
             part = part.cut(cyl(4.2, 10, (x, y, -10), (0, 0, -1)))
 for x in (-15, 15):
     part = part.cut(cyl(6.75, 18, (x, -96, -20), (0, 1, 0)))
+for x in (-75, 75):                                              # M16 lift studs
+    part = part.cut(cyl(14, 36, (x, 125, -20), (0, -1, 0)))

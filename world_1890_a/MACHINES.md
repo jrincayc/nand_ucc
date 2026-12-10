@@ -32,3 +32,8 @@ sits on the dock (two cones, flat, central pull stud) within the capture range o
 
 Not designed for, per decision of 2026-12-02. Candidates, not yet checked against any design:
 engine flywheel, large pulleys, dynamo/motor frame, boiler drum or headers, engine cylinder flanges.
+
+Required of the transfer arm for the tailstock and steady rest (2026-12-09): a spreader beam latching two lift
+studs (M16, on the tail base top and on the steady frame top); a torque nut driver, 10 N.m, 12 square
+drive, reaching clamp bolts at x +-79 (tailstock) and +-125 (steady); a way to locate the bolt heads; placing
+the tailstock and steady by touch search along the bars. Masses: tailstock about 12.3 kg, steady about 9.4 kg.

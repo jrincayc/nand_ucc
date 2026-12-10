@@ -41,13 +41,15 @@ BORE y 79 -120 -45 10.5 24
 SET 5 drill_press
 HOLD angle.plate side up
 LOCATE underside probe ; end z
-TOOL drill5 ; tap.M6
+TOOL drill5 ; tap.M6 ; drill14 ; tap.M16
 BORE x -47 -90 -70 5 10
 BORE x -47 -90 -20 5 10
 BOREV 27 -90 -70 -1 0 0 5 10
 BOREV 27 -90 -20 -1 0 0 5 10
 BOREV -24 -128 -70 -1 0 0 5 10
 BOREV -24 -128 -20 -1 0 0 5 10
+BOREV -62 -96 -12 0 -1 0 14 20
+BOREV 48 -96 -12 0 -1 0 14 20
 SET 6 bench
 HOLD surface_plate
 LOCATE bed.bar blue
