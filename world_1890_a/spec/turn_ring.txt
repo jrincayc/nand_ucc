@@ -1,0 +1,3 @@
+MAT phosphor bronze plate
+CD thickness 3 +-0.02 ; flat 0.02
+NOTE seated in the deck groove, 1.5 proud; wears, replaceable

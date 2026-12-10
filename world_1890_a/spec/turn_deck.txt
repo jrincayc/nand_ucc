@@ -1,0 +1,4 @@
+MAT mild steel plate
+CD faces flat 0.05 ; groove 210/170 x 1.5 deep ; bolt holes +-0.1
+CD top face parallel to the underside 0.05
+NOTE 6.2 kg; bronze ring sits 1.5 proud

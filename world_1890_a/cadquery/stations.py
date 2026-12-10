@@ -38,7 +38,11 @@ def arm_dock(shift=0):
     z0 = m("seat_pad").make(*m("seat_pad").variants["dock"]).val().BoundingBox().zmax
     return {"arm_base": m("arm_base").part.translate((0, 0, z0)),
             "arm_slide": m("latch_slide").part.translate((0, shift, z0+22)),
-            "arm_screw": m("latch_screw").part.translate((0, 0, z0+31))}
+            "arm_screw": m("latch_screw").part.translate((0, 0, z0+31)),
+            "arm_deck": m("turn_deck").part.translate((0, 0, z0+40)),
+            "arm_ring": m("turn_ring").part.translate((0, 0, z0+58.5)),
+            "arm_table": m("turn_table").part.translate((0, 0, z0+61.5)),
+            "arm_pin": m("turn_pin").part.translate((0, 0, z0+60))}
 
 def to_lathe(p, x, y, z):
     return p.rotate((0, 0, 0), (1, 0, 0), -90).translate((x, y, z))
@@ -89,6 +93,10 @@ if __name__ == "__main__":
         print("  stud head to slide:", round(k["stud"].val().distance(a["arm_slide"].val()), 3),
               "; slide to base floor:", round(a["arm_slide"].val().distance(a["arm_base"].val()), 3))
     a = arm_dock(0)
+    d = lambda p, q: round(a[p].val().distance(a[q].val()), 3)
+    print("turntable gaps: deck to hub", d("arm_deck", "arm_base"), "; ring to table", d("arm_ring", "arm_table"),
+          "; table to deck", d("arm_table", "arm_deck"), "; slide to deck", d("arm_slide", "arm_deck"),
+          "; pin to table", d("arm_pin", "arm_table"))
     full = lathe.items()
     import gearbox, spindle_drive
     full.update(gearbox.items()); full.update(spindle_drive.items())

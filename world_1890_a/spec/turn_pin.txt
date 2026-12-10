@@ -1,0 +1,5 @@
+MAT medium carbon steel bar
+HT normalise
+CD journal d60 -0.02/0 ; flange underside square to the journal 0.02
+TH M36 40 long
+NOTE preload nut and washer are standard hardware

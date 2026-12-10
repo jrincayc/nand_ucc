@@ -1,0 +1,4 @@
+MAT mild steel plate
+CD bore d60 +0.03/0 ; underside flat 0.05 ; top parallel to underside 0.05
+CD counterbore 94 x 14 ; 8 M12 holes on 180 pcd +-0.1
+NOTE 8.6 kg; lift column bolts on top; ring gear for the drive not yet cut

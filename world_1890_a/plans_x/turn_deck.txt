@@ -1,0 +1,24 @@
+STOCK ROD z -1 232 22
+SET 1 lathe
+HOLD faceplate
+LOCATE od probe.runout 0.1 ; face probe z
+TOOL facing ; turning ; grooving
+FACE -1 0
+FACE 20 21
+TURN 0 20 230
+PROFILE 85 18.5 105 18.5 105 21 85 21
+SET 2 drill_press
+HOLD table indexed
+LOCATE face probe.3points ; od probe.2points
+TOOL drill13 ; drill10.2 ; tap.M12
+BORE z -50 -60 0 13 20
+BORE z -50 0 0 13 20
+BORE z -50 60 0 13 20
+BORE z 50 -60 0 13 20
+BORE z 50 0 0 13 20
+BORE z 50 60 0 13 20
+BORE z -21.21320344 -21.21320344 5 10.2 15
+BORE z -21.21320344 21.21320344 5 10.2 15
+BORE z 21.21320344 -21.21320344 5 10.2 15
+BORE z 21.21320344 21.21320344 5 10.2 15
+CHECK positions +-0.1 ; flat

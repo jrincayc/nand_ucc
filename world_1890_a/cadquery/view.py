@@ -17,6 +17,7 @@ p.add_argument("--steady", type=float, metavar="Z", help="add the steady rest at
 p.add_argument("--gearbox", action="store_true", help="add the thread gearbox")
 p.add_argument("--drive", action="store_true", help="add the spindle drive")
 p.add_argument("--stations", action="store_true", help="add the stations, cradles and dock")
+p.add_argument("--dock", action="store_true", help="show only the arm dock: dock plate, arm base, latch and turntable (close-up)")
 p.add_argument("--shift", type=float, default=0, help="lead screw endways shift, -2 to 2")
 p.add_argument("--open", action="store_true", help="open the half nut")
 p.add_argument("--cutaway", action="store_true", help="remove the half with positive x")
@@ -35,6 +36,9 @@ if a.drive:
 if a.stations:
     import stations
     parts.update(stations.items())
+if a.dock:
+    import stations
+    parts = {k: v for k, v in stations.items().items() if k.startswith("dock_")}
 if a.tail is not None:
     parts.update(lathe.tailstock(a.tail))
     parts["head_centre"] = lathe.m("head_centre").part

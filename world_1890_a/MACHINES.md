@@ -37,3 +37,5 @@ Required of the transfer arm for the tailstock and steady rest (2026-12-09): a s
 studs (M16, on the tail base top and on the steady frame top); a torque nut driver, 10 N.m, 12 square
 drive, reaching clamp bolts at x +-79 (tailstock) and +-125 (steady); a way to locate the bolt heads; placing
 the tailstock and steady by touch search along the bars. Masses: tailstock about 12.3 kg, steady about 9.4 kg.
+
+Arm parts of d230 (turntable deck and table, 2026-12-10): inside the 240 swing over the bed, but the swing over the cross slide is 120, so turning them with the turret is not yet checked.

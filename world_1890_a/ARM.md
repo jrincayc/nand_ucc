@@ -1,6 +1,6 @@
-# Transfer arm: requirements and first concept (v0.4, 2026-12-10, for review)
+# Transfer arm: requirements and first concept (v0.5, 2026-12-10, for review)
 
-Register item G3 (TECH_GAPS.md). Nothing here is drawn yet; this is the requirements list and a choice of concept. Numbers are first-pass hand calculations, not checked in CadQuery.
+Register item G3 (TECH_GAPS.md). Sections 1 to 6 are the requirements and the choice of concept; sections 7 and later record the geometry drawn so far (dock half, turntable). Loads are first-pass hand calculations; geometry is checked in CadQuery.
 
 ## 1. What the lathe asks of the arm
 
@@ -94,9 +94,30 @@ So the design case is 3.7 kN and 3.3 N.m (before: 8 to 11 kN and 7 to 9.5 N.m). 
 
 1. **The wedge is nominal only.** The latch touches at zero gap; real preload is an interference of about 0.1 mm taken up elastically. The head bears on a crescent on one side of the keyhole, so the load is off centre. The slide also bridges over the d44 bore, and the nut block walls are only 3 mm thick.
 2. **Engage thrust** (now about 1.3 kN, towards the pocket) is taken at the stub end, where a collar or pinion is not yet designed. The integral collar only resists release.
-3. **The slide is not retained** against lifting when the arm is off the dock. No cover is drawn.
+3. ~~The slide is not retained against lifting~~: fixed in section 8, the turntable deck covers the pocket with 0.2 mm clearance.
 4. **The dock support is still not designed.** The dock plate needs posts under the seats; the hold-down posts are drilled but the frame is not drawn.
 5. **Footprint cost.** The dock now needs a clear area of about 540 x 620 mm per machine, and the stud and seat coordinates changed, so any later station layout must respect that.
 6. The latch drive (about 3.3 N.m), and sensing of latched or open, are not designed.
 
-Next: the turntable ring and column on this base, which also fixes the arm weight.
+## 8. Turntable (2026-12-10)
+
+Four new part types, each with specification, plan and checkable plan (verified): `turn_deck`, `turn_ring`, `turn_pin`, `turn_table`. Changed: `arm_base` (six M12 holes in the hub top), `latch_slide` (block 17.8 high so the deck clears it by 0.2 mm). `python stations.py` places them on the arm base.
+
+- **turn_deck**: d230 x 20 disc bolted to the hub top with six M12 bolts at x +-50. It covers the slide pocket, so it also retains the slide. A groove (210/170 x 1.5) takes the bronze ring.
+- **turn_ring**: phosphor bronze thrust ring, 3 thick, 1.5 proud of the groove. Wears; replaceable.
+- **turn_pin**: pivot pin; d90 flange bolted to the deck (four M12), d60 journal through the table, M36 end for the preload nut. Nut and washer are standard hardware.
+- **turn_table**: d230 x 30 disc (8.6 kg) riding on the ring, bore d60, counterbore over the pin flange, eight M12 holes on a 180 pcd for the lift column.
+- Mass so far: arm base 18.2, deck 6.2, ring 0.3, pin 1.3, table 8.6: about 35 kg. The column, boom and lift gear are still to come; a total of about 150 kg (1.5 kN) is my guess, which gives a stud tension of about 2.2 kN.
+- Checks: deck on the hub 0.0 gap; ring to table 0.0; table clear of the deck by 1.5; slide to deck 0.2; pin in the table bore 0.0 (fit); no overlaps with the dock, lathe, stations or drives.
+- Loads (hand calculation): tipping about the ring edge (r 105) with 0.55 kN.m needs 5.2 kN less the weight over the pin; M36 stress about 7 MPa; the four pin flange bolts about 1.3 kN each; the six deck bolts about 3.7 kN each in the worst direction (M12 is far above this). Bronze ring pressure is a few MPa.
+- **Friction to turn**: with the arm weight on the ring and mu 0.1, about 35 N.m (at 3.5 kN) and about 130 N.m if the pin is preloaded to 10 kN. Set the preload light.
+
+### Weak points
+
+1. **The rotation drive is not designed.** The table has no teeth or worm; a drive of 35 to 130 N.m at low speed is needed, and no angle sensing exists (position by touch).
+2. **Whether the lathe can make the d230 parts is not checked.** The swing over the bed is 240, but only 120 over the cross slide, so facing and turning a d230 disc with the turret needs a check.
+3. **Plain bronze on steel** with no lubrication path drawn; chips can lodge in the groove.
+4. **The preload nut** has no locking drawn. The preload sets friction and uplift margin, and nothing measures it.
+5. **Power and signal across the turntable** (slip rings) still not designed; the central pin is the natural axis for a ring stack.
+
+Next: the lift column on the table.

@@ -1,0 +1,4 @@
+STOCK bar d91x73
+SET 1 lathe, chuck and centre: TURN d90 flange 12, d60 journal 18.5, d36 40; THREAD M36
+SET 2 drill press: DRILL 4x d13 in the flange
+CHK journal diameter

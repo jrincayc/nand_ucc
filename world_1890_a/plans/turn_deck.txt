@@ -1,0 +1,4 @@
+STOCK disc d232x22
+SET 1 lathe, faceplate: FACE both sides to 20; TURN d230; cut groove 210/170 x 1.5
+SET 2 drill press: DRILL 6x d13 through; DRILL and TAP 4x M12 15 deep
+CHK flat; hole positions

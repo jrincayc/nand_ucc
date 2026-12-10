@@ -1,0 +1,10 @@
+STOCK CYL z 0 0 -1 211 5
+SET 1 lathe
+HOLD faceplate
+LOCATE od probe.runout 0.1 ; face probe z
+TOOL facing ; turning ; boring
+FACE -1 0
+FACE 3 4
+TURN 0 3 210
+BORE z 0 0 0 170 3
+CHECK thickness 3 +-0.02

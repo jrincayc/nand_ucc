@@ -1,0 +1,4 @@
+STOCK disc d232x32
+SET 1 lathe, faceplate: FACE to 30; TURN d230; BORE d60; BORE d94 14 deep
+SET 2 drill press: DRILL and TAP 8x M12 20 deep on 180 pcd
+CHK bore diameter; flat

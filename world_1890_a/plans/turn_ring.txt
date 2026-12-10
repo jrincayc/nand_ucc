@@ -1,0 +1,3 @@
+STOCK bronze plate 5x212x212
+SET 1 lathe, faceplate: FACE to 3; TURN d210; BORE d170
+CHK thickness

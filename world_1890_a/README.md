@@ -276,3 +276,11 @@ machine. Spindle drive: see DRIVES.md (the first proposal was wrong).
   has a new `KEEP` command for sawn outlines.
 - Finding and fix: the first dock plate left 52 mm of lever to the stud, needing 8 to 11 kN at the
   stud; the spider footprint has 150 mm all round and needs 3.7 kN at most. See ARM.md section 7.
+
+## Eighteenth step: arm turntable (for review)
+
+- New parts: turn deck, turn ring, turn pin, turn table (specs, plans, checkable plans). Changed: arm base
+  (six M12 holes), latch slide (17.8 block). The deck covers the slide pocket, which retains the slide.
+- `stations.py` checks the turntable stack on the arm base and the dock. Rotation drive, angle sensing
+  and slip rings are not designed; see ARM.md section 8.
+- View the arm dock close up with `python view.py --dock` (or `--stations` for the whole cell).

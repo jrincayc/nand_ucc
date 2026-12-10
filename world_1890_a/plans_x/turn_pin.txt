@@ -1,0 +1,20 @@
+STOCK ROD z -1 91 72.5
+SET 1 lathe
+HOLD chuck centre
+LOCATE od probe.runout 0.1 ; end
+TOOL facing ; turning ; thread
+FACE -1 0
+FACE 70.5 71.5
+TURN 0 12 90
+TURN 12 30.5 60
+TURN 30.5 70.5 36
+THREAD M36 30.5 70.5
+SET 2 drill_press
+HOLD table indexed
+LOCATE flange face probe ; od probe.2points
+TOOL drill13
+BORE z -21.21320344 -21.21320344 0 13 12
+BORE z -21.21320344 21.21320344 0 13 12
+BORE z 21.21320344 -21.21320344 0 13 12
+BORE z 21.21320344 21.21320344 0 13 12
+CHECK journal 60 -0.02/0

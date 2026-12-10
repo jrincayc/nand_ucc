@@ -19,11 +19,17 @@ BOX -31.5 -70 22 63 170 18
 SET 4 drill_press
 HOLD table indexed
 LOCATE face probe.3points ; side probe.2points ; end
-TOOL drill23 ; reamer24 ; boring.head ; drill12
+TOOL drill23 ; reamer24 ; boring.head ; drill12 ; drill10.2 ; tap.M12
 BORE z -150 -260 0 24 20
 BORE z -150 260 0 24 20
 BORE z 0 0 0 44 40
 BORE y 0 100 31 12.5 40
+BORE z -50 -60 20 10.2 20
+BORE z -50 0 20 10.2 20
+BORE z -50 60 20 10.2 20
+BORE z 50 -60 20 10.2 20
+BORE z 50 0 20 10.2 20
+BORE z 50 60 20 10.2 20
 CHECK positions +-0.1
 SET 5 bench
 HOLD surface plate
