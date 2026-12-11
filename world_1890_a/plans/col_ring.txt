@@ -1,0 +1,2 @@
+STOCK tube od49 id35 l6
+SET 1 lathe: TURN d48; BORE d36; drill and tap M4

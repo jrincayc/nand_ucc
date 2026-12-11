@@ -9,3 +9,4 @@ for x in (-r, r):
 for x in (-g, g):
     for y in (-g, g):
         part = part.cut(cyl(10.2, 20, (x, y, 0)))              # M12 for the tool plate
+part = part.cut(cyl(10, 30, (0, 0, 0)))                       # wire hole from the tool coupling to the pin bore

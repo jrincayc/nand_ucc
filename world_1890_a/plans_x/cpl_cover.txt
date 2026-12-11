@@ -28,3 +28,5 @@ HOLD table clamps
 LOCATE face probe
 TOOL planing
 BOX -60 115 0 120 25 8
+BOX -10 -5 0 20 125 8
+BORE z 0 0 0 10 20

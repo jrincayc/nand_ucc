@@ -1,0 +1,9 @@
+STOCK TUBE z 0 49 35 6
+SET 1 lathe
+HOLD chuck
+LOCATE od probe.runout 0.1
+TOOL turning ; boring
+TURN 0 6 48
+BORE z 0 0 0 36 6
+BORE x 18 0 3 3.3 6
+CHECK fit on sleeve

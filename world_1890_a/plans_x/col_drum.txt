@@ -1,0 +1,19 @@
+STOCK TUBE z 0 201 159 90
+SET 1 lathe
+HOLD chuck.4jaw
+LOCATE od probe.runout 0.1
+TOOL turning ; boring
+TURN 0 90 200
+BORE z 0 0 0 160 90
+SET 2 drill_press
+HOLD table indexed
+LOCATE face probe.3points
+TOOL drill13 ; drill9
+BORE z 90 0 0 13 90
+BORE z 63.63961030 63.63961030 0 13 90
+BORE z 63.63961030 -63.63961030 0 13 90
+BORE z 0 90 0 13 90
+BORE z 0 -90 0 13 90
+BORE z -90 0 0 13 90
+BORE x 79 -10 62 9 25
+BORE x 79 10 62 9 25

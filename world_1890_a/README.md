@@ -307,3 +307,7 @@ machine. Spindle drive: see DRIVES.md (the first proposal was wrong).
 23. Electrical paths (ARM.md section 13): tool-coupling contacts drawn and checked (`ins_bush`, `cpl_pin`,
     `cpl_post`; `cpl_hub`, `cpl_cover`, `grip_body` changed). The other five joints (dock, turntable, column,
     boom, wrist) are architecture only. Axis module envelope added to the gripper.
+
+24. Collector (ARM.md section 14): `col_sleeve`, `col_ring`, `col_spacer`, `brush_bar`, `col_drum` and the changed pins,
+    wrist head and arm, cover and deck; `python collector.py` is the stack builder, placed by `arm.py` (wrist)
+    and `stations.py` (turntable, drum raises the column 90 mm).

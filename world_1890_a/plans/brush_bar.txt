@@ -1,0 +1,3 @@
+STOCK block 26x30x47
+SET 1 shaper: plane
+SET 2 drill press: bores, mounting holes (not verified for the turn variant)

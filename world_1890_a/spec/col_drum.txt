@@ -1,0 +1,2 @@
+MAT steel tube
+CD OD 200 ID 160 90 high; six d13 bolt holes at r90; two d9 wall holes for the brush bar

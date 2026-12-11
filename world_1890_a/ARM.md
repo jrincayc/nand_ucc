@@ -1,4 +1,4 @@
-# Transfer arm: requirements and first concept (v1.0, 2026-12-10, for review)
+# Transfer arm: requirements and first concept (v1.1, 2026-12-11, for review)
 
 Register item G3 (TECH_GAPS.md). Sections 1 to 6 are the requirements and the choice of concept; sections 7 and later record the geometry drawn so far (dock half, turntable, column, boom and wrist). Loads are first-pass hand calculations; geometry is checked in CadQuery.
 
@@ -213,10 +213,10 @@ Decisions (Joshua, 2026-12-09): the wrist takes its tools through a **tool chang
 | Joint | Moves | Contact | Status |
 |---|---|---|---|
 | Dock plate to arm base | latch (clamped) | four spring pins on the dock side onto posts, as at the tool coupling | **not drawn** (same parts, to place) |
-| Turntable | unlimited rotation | collector rings on the stationary pivot pin, carbon brushes on the table; wires up a d8 hole at radius 24 in the pin | **not drawn** |
+| Turntable | unlimited rotation | collector rings on the stationary pivot pin, carbon brushes on the drum under the column; wires up the pin's centre bore | **drawn (section 14)** |
 | Column carriage | 500 mm lift | two conductor bars on the column, a spring shoe on the carriage | **not drawn** |
 | Boom ram | 320 mm | conductor strips inside the boom tube, shoes on the ram | **not drawn** |
-| Wrist roll | +-180 degrees | small collector on the roll pin, hollow pin | **not drawn** |
+| Wrist roll | +-180 degrees | the same collector on the roll pin, brushes on the wrist arm; wires down the pin's centre bore | **drawn (section 14)** |
 | Tool coupling | latch (clamped) | four spring pins in the hub onto four posts on the gripper | **drawn and checked** |
 
 **Drawn: tool coupling contacts.** Three new part types, each with specification, plan and checkable plan (verified): `ins_bush` (hard rubber or fibre sleeve, variants hub 40 and post 66), `cpl_pin` (brass pin d6, 51 long) and `cpl_post` (brass post d6, 72.2 long). Changed: `cpl_hub` (four d12 sleeve bores through, at hub x -51, -38, 38, 51, y 125), `cpl_cover` (wire channel 120 x 25 x 8 under the cover, open at the hub end), `grip_body` (four d12 holes through at body x -125, y -51, -38, 38, 51, outside the screw channel); `coupling.py` places them. Spring and terminal screw are stock.
@@ -235,3 +235,24 @@ Decisions (Joshua, 2026-12-09): the wrist takes its tools through a **tool chang
 5. The collector at the turntable has a hard fit: the pivot pin end is already used by the preload nut.
 6. Safety: the pins carry power with the tool uncoupled; no shroud.
 7. The axis module envelope is a guess.
+
+## 14. Collector (2026-12-11)
+
+One collector design is used at the wrist roll pin and at the turntable pivot pin (I had planned two sizes; both pins end in the same d30 stub, so one size serves). Five new part types, each with specification, plan and checkable plan (all verified): `col_sleeve`, `col_ring`, `col_spacer`, `brush_bar` (variants wrist and turn) and `col_drum`. Changed (plans verified): `wrist_pin`, `turn_pin`, `wrist_head`, `wrist_arm`, `cpl_cover`, `turn_deck`. `collector.py` builds the stack; `arm.py` and `stations.py` place it.
+
+- **Stack:** a d30 pin end carries a hard rubber or fibre sleeve (OD36 ID30, 39 long), four brass rings (OD48 ID36, 6 wide) separated by five insulating washers (3 thick), clamped by a stock M30 nut (not drawn). Ring pitch 9. Each ring has an M4 terminal hole; the sleeve has four radial wire holes 90 degrees apart, so the four rings are wired at four angles.
+- **Wires in:** both pins are bored d10 along the axis, with four radial d5 holes to the ring heights. At the wrist the wires come from the tool coupling: cover channel (20 x 8, from the pin sleeves at y 125 inwards), a d10 hole up through the cover and the wrist head, then the pin bore. At the turntable the wires come from the dock side: a groove (20 x 8) in the deck underside from the deck edge to the centre and a d10 hole up to the pin bore. The groove lies over the slide (slide top 0.2 below the deck underside, groove above), the stud head is below it.
+- **Brushes:** carbon brushes (stock) and springs in four d10 bores in an insulating bar; the bar's tip is 2 mm off the ring surface, brush protrusion bridges it. Wrist bar: 24 long, on the foot top beside the roll axis, bolted up from below through two d9 holes (counterbored) in the foot. Turntable bar: 54 long, inside the drum wall, bolted through two d9 holes in the wall, its mount face follows the drum radius.
+- **Turntable drum:** the pivot pin's stack (41 to 80 above the table top) does not fit under the column base, which is 55 above the table top at lift 0. So a steel drum (OD200 ID160, 90 high, 7.4 kg) now sits between the table and the column base, and **the whole column and boom are 90 mm higher** (`stations.DRUM`). The six column bolts pass through the drum wall. Wrist heights relative to the dock plate top become 82 to 582 (were 8 below to 492 above); needed 303 to 481, so the lift travel could be cut by up to about 90 (back to about 410) if the mass is wanted; not changed.
+- **Checks:** all new and changed parts valid single solids, plans verify; sleeves fit the pin ends (0.0 gap), stack 2.0 above the pin shoulder, bar tip to ring 2.3 mm at both joints; no overlaps with the rest of the arm at the 8 poses of section 12; no overlaps of the arm on the dock with the lathe, stations and drives.
+- **Mass:** drum 7.4, collectors about 0.5 each, bars 0.2 each; arm total on the dock with the tool about 204 kg (2.0 kN); stud tension about 5.0 kN at full reach (unchanged in effect: the drum is on the axis).
+
+### Weak points
+
+1. Brush wear, brush pressure (spring stock, not drawn), ring wear and oil: no life estimate. Carbon brushes were standard on 1890s generators, but at 5 A per ring on a slow-turning pin the film conditions are unknown.
+2. The carrier signal over a ring and brush contact has contact noise; it needs a receiver design (G1).
+3. Brush leads and the wires beyond the brush bars (to the column, boom and the drive modules at the turntable and wrist) are not drawn.
+4. The stationary supply wires to the groove in the deck come from the dock contact pins, which are not drawn (the arm base hub has no pin bores yet and the dock plate no posts).
+5. Four wires fill the d10 bore; stripping and placing the leads through radial holes at four angles is a hand job with no process plan.
+6. The 90 mm drum raises the boom; tipping about the dock seats is a little worse for horizontal loads (centre of mass higher), not checked.
+7. Insulation of the drum from the table: the drum is steel on steel; the brush bar insulates the brushes, so the drum and column are at earth: the earth circuit E must use the frame, not a ring (one ring is spare).

@@ -10,3 +10,4 @@ for x in (-r, r):
     for y in (-r, r):
         part = part.cut(cyl(13, 20, (x, y, 0)))                # wrist bolts pass through
 part = part.cut(box(-60, 115, 0, 120, 25, 8))                   # wire channel under the cover, open at the end y=140
+part = part.cut(box(-10, -5, 0, 20, 125, 8)).cut(cyl(10, 20, (0, 0, 0)))   # wires inward to the centre, then up to the wrist head

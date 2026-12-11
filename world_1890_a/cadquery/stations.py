@@ -7,6 +7,8 @@ BENCH = -240
 PLACE = {"in": (720, 210), "out": (720, -990)}      # x, z of each station: 600 from the dock, the arm's nearest reach
 DOCK = (720, -390)                                  # provisional: the arm is not designed
 
+DRUM = 90                                           # height of the collector drum under the column
+
 def station(v="long"):
     """station and cradle in the plate frame: x across, y along, z up from the station face."""
     plate, cradle = m("station_plate"), m("cradle_plate")
@@ -47,7 +49,13 @@ def arm_dock(shift=0, lift=0, ext=0):
     col = arm.column(lift)
     col.update(arm.boom(lift, ext))
     for k, p in col.items():
-        out[k] = p.translate((0, 0, z0+91.5))                  # column frame sits on the table top
+        out[k] = p.translate((0, 0, z0+91.5+DRUM))             # column frame sits on the drum, DRUM above the table top
+    import collector
+    out["arm_drum"] = m("col_drum").part.translate((0, 0, z0+91.5))
+    for k, p in collector.stack(0).items():
+        out["turn_"+k] = p.translate((0, 0, z0+91.5+41))
+    bar = m("brush_bar")
+    out["turn_brush_bar"] = bar.make(*bar.variants["turn"]).translate((26, 0, z0+91.5+40))
     return out
 
 def to_lathe(p, x, y, z):

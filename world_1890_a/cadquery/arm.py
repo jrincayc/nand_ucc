@@ -39,6 +39,10 @@ def boom(lift=0, ext=0):
            "wrist_bush": mv(bush.make(*bush.variants["wrist"]), xa+80, 0, -240),
            "wrist_pin": mv(m("wrist_pin").part, xa+80, 0, -255),
            "wrist_head": mv(m("wrist_head").part, xa+80, 0, -285)}
+    import collector
+    for k, p in collector.stack(0).items():                # collector stack on the roll pin end, bottom 57 above the flange underside
+        out["wrist_"+k] = mv(p, xa+80, 0, -255+57)
+    out["wrist_brush_bar"] = mv(m("brush_bar").part.rotate((0, 0, 0), (0, 0, 1), 180), xa+54, 0, -200)
     return out
 
 def tool(lift=0, ext=0, roll=0, variant="bar", jaws=0):
