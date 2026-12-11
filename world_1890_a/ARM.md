@@ -1,4 +1,4 @@
-# Transfer arm: requirements and first concept (v1.9, 2026-12-11, for review)
+# Transfer arm: requirements and first concept (v1.10, 2026-12-11, for review)
 
 Register item G3 (TECH_GAPS.md). Sections 1 to 6 are the requirements and the choice of concept; sections 7 and later record the geometry drawn so far (dock half, turntable, column, boom and wrist). Loads are first-pass hand calculations; geometry is checked in CadQuery. Rule (Joshua, 2026-12-10): World_1890-A may ignore wear, coolant, swarf and contamination, so these are not listed as weak points from section 16 on.
 
@@ -435,3 +435,27 @@ Seven new part types, each with specification, plan and checkable plan (verified
 6. **The conductor strip is 1500 long, the rail 1500**: the shoe leaves the strip at the track ends; the car's park limits are not set.
 7. **Side frames are plain bars with bushes in bores 35 across a 60 bar** (wall 12.5 beside the bearing); no oil path.
 8. **A 3.4 kN car on 40 mm treads** needs the bench to carry it; the bench is not designed and no bench loading is stated.
+
+## 23. Latch recheck at the new stud tension (2026-12-11)
+
+Sections 7 and 12 sized the dock latch for 3.7 kN (later 4.9 kN) of stud tension. With the modules, ring gear, car-borne dock and the 38 kg tool (sections 20 to 22) the full-reach case is 1156 N.m about the table axis and 2.44 kN of arm weight over the stud: tension 1156/0.15 - 2440 = **5.3 kN**. Same hand method as section 7, scaled (screw force 0.35 of the stud tension, the wedge self-locking at 3 degrees against a friction angle of 8.5):
+
+| Item | At 3.7 kN (section 7) | At 5.3 kN |
+|---|---|---|
+| Latch screw force (Tr12x3) | 1.3 kN | 1.9 kN |
+| Screw torque (mu 0.15) | 3.3 N.m | 4.7 N.m |
+| Wedge release force | 0.9 kN | 1.3 kN |
+| Stud neck stress (d16 neck) | 12 MPa | 17 MPa |
+| M16 root stress | 25 MPa | 34 MPa |
+| Spoke bending, dock plate | 33 MPa | 47 MPa |
+| Spoke bending, arm base | 41 MPa | 59 MPa |
+| Screw root (about d8.5): compression 33 MPa, torsion 39 MPa | | combined about 74 MPa |
+
+All are below mild-steel yield (about 250 MPa), so the latch **works with the present geometry**; no part changes. The margin that shrank is the spoke bending (59 MPa) and the torque at the module (4.7 N.m against an assumed 10). The tool-side latch carries only the tool and payload moment (about 0.5 kN stud load, section 12), not the 5.3 kN, so its figures stand.
+
+### Weak points
+
+1. The 5.3 kN is the full-reach, 50 kg case with the hooks holding the car; at a station pick-up (840 N.m) tension is 3.2 kN.
+2. Wedge preload is still nominal (section 7, weak point 1); a 0.1 mm interference taken up elastically is assumed.
+3. Spoke bending is hand-calculated for a straight beam; the real spoke has holes (posts, contacts) near the root.
+4. Latch torque rests on the assumed module (10 N.m, section 21).

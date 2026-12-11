@@ -338,3 +338,5 @@ machine. Spindle drive: see DRIVES.md (the first proposal was wrong).
 
 32. Rail car and track (ARM.md section 22): `car_beam`, `car_tie`, `car_post`, `car_axle`, `car_wheel`, `car_rail`, `park_hook`;
     `python car.py` checks it; `stations.items()` places it; the outer two tool stands moved out to radii 800 and 900.
+
+33. Latch recheck at 5.3 kN stud tension (ARM.md section 23): hand calculation, no geometry change.
