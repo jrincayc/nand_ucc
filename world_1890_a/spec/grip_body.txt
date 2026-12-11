@@ -1,2 +1,2 @@
-MAT steel
-CD end-wall holes d16.1 at z12.5; channel 60 wide, 25 high; 4 x M12 on pcd130 on top
+MAT medium carbon steel; body of the cradle gripper
+CD end-wall holes d16.1 at z12.5; channel 60 wide, 25 high; tool seats: spigot holes d16x15 at (-80,-50),(80,-50),(0,50); M16 tapped d14x15 at the centre

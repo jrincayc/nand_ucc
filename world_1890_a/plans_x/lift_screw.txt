@@ -1,14 +1,14 @@
-STOCK ROD z -1 36 757
+STOCK ROD z -1 36 847
 SET 1 lathe
 HOLD chuck ; steady
 LOCATE od probe.runout 0.1 ; end
 TOOL facing ; turning ; thread.tr
 FACE -1 0
-FACE 755 756
+FACE 845 846
 TURN 0 20 16
-TURN 20 685 20
-TURN 710 716 34
-TURN 716 755 10
-TURN 685 710 16
-THREAD ext Tr20x4 190 685 multi-setting
+TURN 20 775 20
+TURN 800 806 34
+TURN 806 845 10
+TURN 775 800 16
+THREAD ext Tr20x4 190 775 multi-setting
 CHECK pitch 0.05 over 300 ; fit nut

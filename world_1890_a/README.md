@@ -300,3 +300,10 @@ machine. Spindle drive: see DRIVES.md (the first proposal was wrong).
 21. Cradle gripper (ARM.md section 11): `grip_body`, `grip_screw`, `grip_jaw` (variants bar and disc); `python
     gripper.py` checks it on both cradles. Tool changer, spreader beam, nut driver, key turner, rotation drives,
     slip rings, dock support frame and rail car are not designed yet.
+
+22. Lift travel 500 and tool changer (ARM.md section 12): `cpl_hub`, `cpl_cover`; `grip_body` now carries the tool
+    half; `python coupling.py` checks it; `arm.py` places the tool and checks it at several poses.
+
+23. Electrical paths (ARM.md section 13): tool-coupling contacts drawn and checked (`ins_bush`, `cpl_pin`,
+    `cpl_post`; `cpl_hub`, `cpl_cover`, `grip_body` changed). The other five joints (dock, turntable, column,
+    boom, wrist) are architecture only. Axis module envelope added to the gripper.

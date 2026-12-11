@@ -1,4 +1,4 @@
-# Transfer arm: requirements and first concept (v0.8, 2026-12-09, for review)
+# Transfer arm: requirements and first concept (v1.0, 2026-12-10, for review)
 
 Register item G3 (TECH_GAPS.md). Sections 1 to 6 are the requirements and the choice of concept; sections 7 and later record the geometry drawn so far (dock half, turntable, column, boom and wrist). Loads are first-pass hand calculations; geometry is checked in CadQuery.
 
@@ -174,7 +174,7 @@ Decisions (Joshua, 2026-12-09): the wrist takes its tools through a **tool chang
 - **Why the legs are long.** The body must pass over the work lying in the vees (the vees stand 100 above the cradle), so legs drop 166 mm (bar variant: work to d95) or 329 mm (disc variant: d230 discs). Body bottom to cradle top is 140 and 303 mm.
 - **Why the short cradle is gripped by its ends.** A d230 disc is wider (230) than the cradle (200) and the jaws on the sides collide with it. The short cradle is therefore gripped at its y ends (140 apart, gripper turned 90 degrees), clear of the disc and the cones. The long cradle is gripped at its sides. The same parts serve both: the jaw lips are 56 wide and miss the cones and pad.
 - **Checks (gripper.py).** Open (33 mm travel) 14 mm of clearance to the cradle; at engagement 2 mm; no overlaps with cradle, vees, work, station plate, cones or pad for long/d95 work, short/d230 disc and short/d95 bar; lifted 15 the jaws clear the station by 11 mm (long) or 22 mm (short). Gripper mass 14.0 kg (bar) or 16.9 kg (disc): with cradle and work 44 kg (long, d95 x 370) and 37.5 kg (short, d230), inside the 50 kg limit.
-- **Height needed (the coupling is not drawn, so I assume 60 mm for it).** Wrist head underside at the stations: about 273 above the dock plate top (bar) and 436 (disc); at the chuck centre (y +225): 383 (bar) and 450 (disc). The wrist reaches 402. So **the disc cradle does not fit by 34 to 48 mm**, and the bar at the chuck has 19 mm to spare. Options: lengthen the lift travel by about 70 mm (rods 705 to 775, screw 755 to 825), or shorten the disc legs by holding discs lower in a different cradle. Not decided.
+- **Height needed (first estimate, superseded by section 12; it assumed a 60 mm coupling).** Wrist head underside at the stations: about 273 above the dock plate top (bar) and 436 (disc); at the chuck centre (y +225): 383 (bar) and 450 (disc). The wrist reaches 402. So **the disc cradle does not fit by 34 to 48 mm**, and the bar at the chuck has 19 mm to spare. Options: lengthen the lift travel by about 70 mm (rods 705 to 775, screw 755 to 825), or shorten the disc legs by holding discs lower in a different cradle. Not decided.
 
 ### Weak points
 
@@ -184,3 +184,54 @@ Decisions (Joshua, 2026-12-09): the wrist takes its tools through a **tool chang
 4. The screw drive (shared axis module on the 10 mm stub) and jaw position sensing are not designed. No force control: closing depends on touch search.
 5. The gripper body bolts on the 130 pcd pattern; the tool-changer adapter between it and the wrist head is not drawn.
 6. Lip engagement is 19 mm with the cradle at nominal position; the capture is plus or minus 14 mm of open travel, not tested against the station positioning error.
+
+## 12. Lift travel and tool changer (2026-12-10)
+
+**Lift travel lengthened** (Joshua, 2026-12-10) from 410 to 500 mm in two steps (480, then 500 when the real coupling height came out): rods 795 long (was 705), lift screw 845 (was 755), top plate at z 785. Plans for `col_rod` and `lift_screw` changed and verify; column mass now 62.4 kg. The wrist head underside now reaches 8 mm below to 492 mm above the dock plate top.
+
+**Tool changer.** Two new part types, each with specification, plan and checkable plan (verified): `cpl_hub` and `cpl_cover`. The rest is reused: `latch_slide`, `latch_screw`, `seat_cone` (dock variant) and new variants `seat_pad` tool (d20) and `pull_stud` tool (spigot 15, neck 60). `grip_body` changed: its top now carries the tool half (two cone spigot holes, one flat, M16 tapped hole), so the tool half is built into the gripper body and no separate tool plate is needed. Specifically, the gripper body top has the three seats and the stud; the wrist half is hub, cover, slide and screw.
+
+- **Wrist half:** a 140 x 230 x 40 hub with the same pocket, stud bore and screw bore as the dock's arm base, so the wedge slide and latch screw are reused unchanged; a 20 mm cover retains the slide (0.2 clearance) and carries the wrist bolts (four M12 through hub and cover into the wrist head's tapped holes). Seats on a smaller triangle: cones at (-50, +-80), flat at (50, 0) in hub coordinates (gripper turned 90 degrees under it, so the 230 length runs along the gripper).
+- **Checks (coupling.py, arm.py):** seating gaps 0.000 at both cones and the flat; latched, half-open and open slide as at the dock (only the slide/screw thread overlap; stud head to slide 0.004 latched, 2.1 open); no overlaps of the whole arm with gripper at lift 0, 240, 500, ext 0, 160, 320 and roll 0, 45, 90. Tool-changer stack under the wrist head: cover 20, hub 40, gap 30.2, gripper body 40: 130 mm.
+- **Mass:** wrist half 13.3 kg; gripper (bar variant) 14.0 kg; the tool change adds up to 28.1 kg under the wrist. Whole arm now about 190 kg (1.86 kN).
+- **Moment, full reach, with the tool and 50 kg load:** own weight 299 N.m + load 456 + tool 256 = about 1.01 kN.m. Stud tension at the 150 mm lever 1.01/0.15 - 1.86 = **4.9 kN** (before: 3.5), which is above the 3.7 kN worst case used so far: latch screw about 1.8 kN, 4.5 N.m. Rod load about 2.5 kN, bending about 35 MPa, tip droop about 1.1 mm (estimates scaled from the 0.55 kN.m case). Neck stress would be about 16 MPa, M16 root 33 MPa; fine, but the latch drive and the weak points of section 7 now carry 35 % more.
+- **Height needed with the real stack (wrist head underside above the dock plate top):** stations: 303 mm (bar) and 466 (disc cradle). Chuck centre height: 413 (bar) and 481 (disc). Available 8 below to 492: the disc cradle at the chuck has 11 mm to spare; everything else more.
+
+### Weak points
+
+1. **Tool side moments are small, lever is short.** The tool seats form a smaller triangle with about 31 to 37 mm from stud to the nearest tipping edge. A misaligned grip or an acceleration of 1 m/s^2 on 50 kg at 0.5 m gives about 25 N.m, which is 0.8 kN at the stud; a load off-centre by 50 mm adds the same. Fine for the neck, but the cones then see lateral force through line contact.
+2. **No rotary drive for the tool and no electrical path.** The gripper screw stub (d10 at the +x end) needs a shared axis module on the tool, and that needs power and signal across the coupling. Spring contacts in the hub underside are not drawn. Alternative: carry a drive on the wrist and a dog coupling through the stud bore.
+3. **Tool stands** (to leave and take tools) are not designed: pad and cones on a stand plate, latch-open sensing, and the arm's route to them.
+4. **Roll torque** passes through the coupling: cones in d24 holes (line contact) and the pad; no calculation for the torque of swinging a 50 kg load.
+5. **Mass:** the tool change adds 28 kg at the tip; the column now moves 63 kg of boom load more than the first estimate.
+6. **Only one tool (gripper) exists.** Spreader beam, nut driver and key turner still to be drawn; their heights and weights may exceed the gripper's.
+
+## 13. Electrical paths (2026-12-10)
+
+**Principle** (follows the 2026-12-10 decision that trailing cables are out): no conductor flexes. Every joint passes current through sliding contacts, in the manner of 1890s collector rings and crane trolley conductors. Four circuits run end to end: P1 and P2 (power with the signal carrier on top, the rail-car scheme), E (earth and shield) and S (a spare for tool identity or latch sensing). Assumed 5 A per circuit; not calculated.
+
+| Joint | Moves | Contact | Status |
+|---|---|---|---|
+| Dock plate to arm base | latch (clamped) | four spring pins on the dock side onto posts, as at the tool coupling | **not drawn** (same parts, to place) |
+| Turntable | unlimited rotation | collector rings on the stationary pivot pin, carbon brushes on the table; wires up a d8 hole at radius 24 in the pin | **not drawn** |
+| Column carriage | 500 mm lift | two conductor bars on the column, a spring shoe on the carriage | **not drawn** |
+| Boom ram | 320 mm | conductor strips inside the boom tube, shoes on the ram | **not drawn** |
+| Wrist roll | +-180 degrees | small collector on the roll pin, hollow pin | **not drawn** |
+| Tool coupling | latch (clamped) | four spring pins in the hub onto four posts on the gripper | **drawn and checked** |
+
+**Drawn: tool coupling contacts.** Three new part types, each with specification, plan and checkable plan (verified): `ins_bush` (hard rubber or fibre sleeve, variants hub 40 and post 66), `cpl_pin` (brass pin d6, 51 long) and `cpl_post` (brass post d6, 72.2 long). Changed: `cpl_hub` (four d12 sleeve bores through, at hub x -51, -38, 38, 51, y 125), `cpl_cover` (wire channel 120 x 25 x 8 under the cover, open at the hub end), `grip_body` (four d12 holes through at body x -125, y -51, -38, 38, 51, outside the screw channel); `coupling.py` places them. Spring and terminal screw are stock.
+
+- Pin tip protrudes 4 mm below the hub underside, travel 6; with the hub on its seats the tips touch the post tops with 0.0 gap; sleeves clear the cover by 1.0 mm. No overlaps at the 8 arm poses of section 12.
+- The wires leave the cover channel at the hub end and go up outside the wrist; where they go next (the wrist collector) is not drawn.
+
+**Axis module on the gripper.** The shared axis module (lead-screw stage, clutch, ratchet stepper, limit switch) has no geometry yet. I put an envelope for it on the gripper's screw stub: a 100 x 80 x 80 box on the +x end (ASSUMED). It fits at the stations and at all arm poses (no overlaps), adds 5 kg (envelope volume as steel, so a rough upper figure). Tool mass under the wrist is now about 33 kg; moment at full reach about 1.06 kN.m; stud tension about 5.1 kN.
+
+### Weak points
+
+1. Most of the path is architecture, not geometry: five of the six joints.
+2. Sliding contacts at 5 A on dirty steel and oil: wear, arcing and noise are unknown. The carrier signal over sliding contacts is untested here; the 1890s lacked the receivers anyway (G1).
+3. Spring pins must hold contact with the cones seated to 0.1 mm; with 6 mm travel they should, but the pin sleeves can be damaged when a tool is dropped on its stand.
+4. Four wires through the cover channel and the wrist head: the route from the channel to the wrist pin has no space allocated yet.
+5. The collector at the turntable has a hard fit: the pivot pin end is already used by the preload nut.
+6. Safety: the pins carry power with the tool uncoupled; no shroud.
+7. The axis module envelope is a guess.

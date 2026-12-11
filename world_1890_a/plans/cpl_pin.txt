@@ -1,0 +1,2 @@
+STOCK brass rod d6 l51
+SET 1 saw: cut to length

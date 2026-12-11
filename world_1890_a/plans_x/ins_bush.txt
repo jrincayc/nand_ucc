@@ -1,0 +1,8 @@
+STOCK TUBE z 0 13 5.5 40
+SET 1 lathe
+HOLD chuck
+LOCATE od probe.runout 0.1
+TOOL turning ; boring
+TURN 0 40 12
+BORE z 0 0 0 6.2 40
+CHECK fit in hub bore

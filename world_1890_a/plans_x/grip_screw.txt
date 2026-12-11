@@ -5,7 +5,7 @@ LOCATE od probe.runout 0.1
 TOOL turning ; thread.chasing
 TURN 0 25 10
 TURN 25 35 16
-TURN 35 41 34
+TURN 35 41 24
 TURN 41 375 20
 TURN 375 385 16
 CHECK thread Tr20x4 fit gauge

@@ -1,0 +1,6 @@
+STOCK ROD z 0 6 72.2
+SET 1 saw
+HOLD vise
+LOCATE end.stop
+TOOL band.blade
+CHECK length 72.2 +-0.2

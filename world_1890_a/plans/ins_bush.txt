@@ -1,0 +1,2 @@
+STOCK tube od13 id5.5 l40
+SET 1 lathe: TURN d12; BORE d6.2 to length

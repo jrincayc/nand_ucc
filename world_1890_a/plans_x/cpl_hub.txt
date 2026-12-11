@@ -1,0 +1,40 @@
+STOCK BOX -71 -91 -1 142 232 42
+SET 1 shaper
+HOLD table clamps
+LOCATE raw probe.extents
+TOOL planing
+BOX -71 -91 -1 1 232 42
+BOX 70 -91 -1 1 232 42
+BOX -71 -91 -1 142 1 42
+BOX -71 140 -1 142 1 42
+BOX -71 -91 -1 142 232 1
+BOX -71 -91 40 142 232 1
+BOX -31.5 -70 22 63 170 18
+SET 2 drill_press
+HOLD table indexed
+LOCATE face probe.3points ; side probe.2points ; end
+TOOL drill23 ; reamer24 ; boring.head ; drill12 ; drill10.2 ; tap.M12 ; drill13
+BORE z -50 -80 0 24 20
+BORE z -50 80 0 24 20
+BORE z 0 0 0 44 40
+BORE y 0 100 31 12.5 40
+BORE z -50 -60 20 10.2 20
+BORE z -50 0 20 10.2 20
+BORE z -50 60 20 10.2 20
+BORE z 50 -60 20 10.2 20
+BORE z 50 0 20 10.2 20
+BORE z 50 60 20 10.2 20
+BORE z 45.96194078 45.96194078 0 13 40
+BORE z 45.96194078 -45.96194078 0 13 40
+BORE z -45.96194078 45.96194078 0 13 40
+BORE z -45.96194078 -45.96194078 0 13 40
+BORE z -51 125 0 12 40
+BORE z -38 125 0 12 40
+BORE z 38 125 0 12 40
+BORE z 51 125 0 12 40
+CHECK positions +-0.1
+SET 3 bench
+HOLD surface plate
+LOCATE seating face
+SCRAPE seating face flat 0.05
+CHECK seats on the tool cones

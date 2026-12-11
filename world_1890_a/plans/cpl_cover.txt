@@ -1,0 +1,3 @@
+STOCK plate 142x232x22
+SET 1 shaper: plane to 140x230x20
+SET 2 drill press: 10 x d13

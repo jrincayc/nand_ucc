@@ -2,13 +2,13 @@
 import importlib, math
 import cadquery as cq
 m = lambda n: importlib.import_module("parts."+n)
-TRAVEL = 410
+TRAVEL = 500
 
 def column(lift=0):
-    """lift 0..410: carriage bottom at z = 55 + lift."""
+    """lift 0..500: carriage bottom at z = 55 + lift."""
     zc = 55+lift
     out = {"col_base": m("col_base").part,
-           "col_top": m("col_top").part.translate((0, 0, 695)),
+           "col_top": m("col_top").part.translate((0, 0, 785)),
            "lift_screw": m("lift_screw").part.translate((-60, 0, 5)),
            "lift_nut": m("lift_nut").part.translate((-60, 0, zc+152)),
            "col_carriage": m("col_carriage").part.translate((0, 0, zc))}
@@ -41,6 +41,20 @@ def boom(lift=0, ext=0):
            "wrist_head": mv(m("wrist_head").part, xa+80, 0, -285)}
     return out
 
+def tool(lift=0, ext=0, roll=0, variant="bar", jaws=0):
+    """tool changer and cradle gripper under the wrist head; roll = wrist roll in degrees about the wrist axis."""
+    import coupling, gripper
+    zc = 55+lift+100
+    w, z0 = coupling.wrist_half()
+    t = coupling.tool_half()
+    g = gripper.gripper(0, jaws, variant)
+    body = m("grip_body").part
+    out = dict(w); out.update(t); out.update(g)
+    zt = -285-(z0+60)                                   # gripper frame z=0 relative to the boom axis
+    xa = 60+ext+490
+    return {k: p.rotate((0, 0, 0), (0, 0, 1), roll).translate((xa+80-20, 0, zc+zt)) if False else
+            p.rotate((0, 0, 0), (0, 0, 1), roll).translate((0, 0, 0)).translate((xa+80-20, 0, zc+zt)) for k, p in out.items()}
+
 def reach(ext):
     """radial position of the wrist roll axis from the table axis."""
     return 610+ext
@@ -59,12 +73,18 @@ if __name__ == "__main__":
     for lift in (0, 205, TRAVEL):
         c = column(lift)
         print(f"lift {lift}: overlaps", [o for o in lathe.overlaps(c) if o[2] > 1],
-              f"; carriage top {55+lift+200}, top plate underside 695, gap {695-(55+lift+200)}")
+              f"; carriage top {55+lift+200}, top plate underside 785, gap {785-(55+lift+200)}")
     print("column mass, steel, kg:", round(mass(column(0)), 1))
     c = column(0)
-    print("rod to base socket depth, rod top into top plate: 20, 15 (rod 705 between z 5 and 710)")
+    print("rod to base socket depth, rod top into top plate: 20, 15 (rod 795 between z 5 and 800)")
     # rod bending under the boom moment: two rods, carriage bushes 200 apart, rods fixed in sockets
     print()
+    for lift, ext, roll in ((0, 0, 0), (0, 0, 90), (500, 0, 0), (500, 0, 90), (0, EXT, 0), (0, EXT, 90), (500, EXT, 90), (240, 160, 45)):
+        full = dict(column(lift)); full.update(boom(lift, ext)); full.update(tool(lift, ext, roll))
+        ov = [o for o in lathe.overlaps(full) if o[2] > 1 and o[:2] != ("stud", "grip_body") and not (o[0].startswith(("cpl_slide", "cpl_screw")) and o[1].startswith(("cpl_slide", "cpl_screw")))]
+        print(f"with tool, lift {lift} ext {ext} roll {roll}: overlaps {ov}")
+    full = dict(column(0)); full.update(boom(0, EXT)); full.update(tool(0, EXT))
+    print("tool mass: %.1f kg" % (sum(p.val().Volume() for k, p in tool(0, EXT).items())*7.85e-6))
     for lift, ext in ((0, 0), (0, EXT), (205, 160), (TRAVEL, 0), (TRAVEL, EXT)):
         full = dict(column(lift)); full.update(boom(lift, ext))
         ov = [o for o in lathe.overlaps(full) if o[2] > 1]

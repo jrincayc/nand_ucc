@@ -1,3 +1,3 @@
 MAT drill rod ground, d50 h6
-CD length 705 +-0.2 ; ends faced square 0.1
+CD length 795 +-0.2 ; ends faced square 0.1
 NOTE catalogue ground stock cut to length; no turning

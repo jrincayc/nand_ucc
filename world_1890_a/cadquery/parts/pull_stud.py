@@ -4,5 +4,5 @@ from lib.features import *
 def make(spigot=35, neck=40):
     return (turned([(16, spigot), (20, neck), (32, 10)]).translate((0, 0, -spigot))
             .faces(">Z").edges().chamfer(4))                   # lead-in for the latch
-variants = {"dock": (35, 60), "frame": (), "base": (20,)}      # dock: head underside 60 above the plate
+variants = {"dock": (35, 60), "frame": (), "base": (20,), "tool": (15, 60)}      # dock: head underside 60 above the plate
 part = make()
