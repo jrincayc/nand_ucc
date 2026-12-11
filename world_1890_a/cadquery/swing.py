@@ -1,0 +1,72 @@
+# Arm swung over the lathe to a tool job: turntable angle, boom extension, wrist roll and lift are solved from the target point; overlaps with the lathe, stations and dock.
+import importlib, math, sys
+import cadquery as cq
+import arm, lathe, stations, spreader
+m = lambda n: importlib.import_module("parts."+n)
+STAT = ("arm_base", "arm_slide", "arm_screw", "arm_deck", "arm_ring", "arm_pin", "pin", "pin_ins", "turn_")
+def stationary(k):
+    return k.startswith(STAT) and k != "turn_brush_bar"
+
+def to_dock(X, Z):
+    return X-stations.DOCK[0], -(Z-stations.DOCK[1])
+
+def pose(X, Z, ybody, var, pitch, label, zc_extra=0):
+    xd, yd = to_dock(X, Z)
+    R = math.hypot(xd, yd); th = math.degrees(math.atan2(yd, xd))
+    ext = R-610
+    roll = -th if abs(th) <= 90 else 180-th if th > 0 else -180-th      # body axis along the lathe x
+    zb_dock = ybody-(stations.BENCH+15)                                    # body bottom in the dock frame
+    z0 = m("seat_pad").make(*m("seat_pad").variants["dock"]).val().BoundingBox().zmax
+    edge = pitch/2+11-1
+    t0 = arm.tool(0, ext, roll, var, 0, edge)
+    zbot0 = t0["grip_body"].val().BoundingBox().zmin + z0+91.5+stations.DRUM
+    lift = zb_dock-zbot0
+    ok = 0 <= lift <= arm.TRAVEL and 0 <= ext <= arm.EXT
+    print(f"{label}: R {R:.1f} turntable {th:.1f} deg, ext {ext:.1f}, roll {roll:.1f}, lift {lift:.1f}  {'in range' if ok else 'OUT OF RANGE'}")
+    if not ok:
+        return
+    a = stations.arm_dock(0, lift, ext)
+    t = arm.tool(lift, ext, roll, var, 0, edge)
+    for k, p in t.items():
+        a["tool_"+k] = p.translate((0, 0, z0+91.5+stations.DRUM))
+    out = {}
+    for k, p in a.items():
+        q = p if stationary(k) else p.rotate((0, 0, 0), (0, 0, 1), th)
+        out["arm_"+k] = stations.to_lathe(q, stations.DOCK[0], stations.BENCH+15, stations.DOCK[1])
+    return out
+
+def clash(armp, world, tag):
+    bad = []
+    for a, pa in armp.items():
+        if a.startswith(("arm_arm_base", "arm_arm_slide")):
+            continue
+        A = pa.val().BoundingBox()
+        for b, pb in world.items():
+            B = pb.val().BoundingBox()
+            if (A.xmin > B.xmax or B.xmin > A.xmax or A.ymin > B.ymax or B.ymin > A.ymax or A.zmin > B.zmax or B.zmin > A.zmax):
+                continue
+            v = pa.val().intersect(pb.val()).Volume()
+            if v > 0.5 and not (v < 1700 and "stud" in b):
+                bad.append((a, b, round(v, 1)))
+    print(f"  {tag}: overlaps {bad}")
+
+if __name__ == "__main__":
+    ts = lathe.tailstock(-480); st = lathe.steady(-300)
+    world = {**lathe.items(), **ts, **st, **stations.items(arm=False)}
+    jobs = [("tailstock studs", -7, -676.996, 32, "fork_tail", 110), ("steady studs", 0, -320, 177, "fork_steady", 150)]
+    for lab, X, Z, yb, var, pitch in jobs:
+        p = pose(X, Z, yb, var, pitch, lab)
+        if p:
+            clash(p, world, lab)
+    for tip in (-200, -350, -600):
+        ts = lathe.tailstock(tip)
+        world = {**lathe.items(), **ts, **st, **stations.items(arm=False)}
+        lab = f"tailstock tip {tip}"
+        p = pose(-7, tip-197, 32, "fork_tail", 110, lab)
+        if p: clash(p, world, lab)
+    for zs in (-150, -520, -700):
+        st2 = lathe.steady(zs)
+        world = {**lathe.items(), **lathe.tailstock(-480), **st2, **stations.items(arm=False)}
+        lab = f"steady z {zs}"
+        p = pose(0, zs-20, 177, "fork_steady", 150, lab)
+        if p: clash(p, world, lab)

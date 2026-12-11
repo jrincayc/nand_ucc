@@ -1,0 +1,3 @@
+STOCK block 42x8x750
+SET 1 shaper: PLANE the four grooves 6 wide x 2 deep
+CHK groove spacing

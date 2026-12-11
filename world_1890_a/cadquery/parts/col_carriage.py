@@ -8,3 +8,5 @@ part = part.cut(cyl(40, 200, (-60, 0, 0)))                     # nut bore
 for y in (-50, 50):
     for z in (60, 140):
         part = part.cut(cyl(10.2, 20, (-40, y, z), (1, 0, 0))) # M12 for the boom bracket
+for z in (90, 110):
+    part = part.cut(cyl(6.8, 15, (-58, 135, z), (0, -1, 0)))     # M8 for the conductor shoe

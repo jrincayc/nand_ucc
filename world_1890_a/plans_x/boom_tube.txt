@@ -5,3 +5,4 @@ LOCATE od probe.runout 0.1
 TOOL facing
 CHECK length 500 +-0.2
 BORE x 30 0 0 150 500
+BOX 120 70 -24 352 20 48

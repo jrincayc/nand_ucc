@@ -1,0 +1,7 @@
+STOCK BOX 120 80 -40 350 25 80
+SET 1 shaper
+HOLD table clamps
+LOCATE raw probe.extents
+TOOL planing
+BOX 119 79 -30 352 16 60
+CHECK web 10 thick

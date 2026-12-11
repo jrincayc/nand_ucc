@@ -1,0 +1,2 @@
+MAT mild steel plate 15
+CD 2 holes d11, 2 tapped M10 ; two variants (bottom, top)

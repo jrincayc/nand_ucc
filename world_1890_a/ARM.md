@@ -1,6 +1,6 @@
-# Transfer arm: requirements and first concept (v1.1, 2026-12-11, for review)
+# Transfer arm: requirements and first concept (v1.3, 2026-12-11, for review)
 
-Register item G3 (TECH_GAPS.md). Sections 1 to 6 are the requirements and the choice of concept; sections 7 and later record the geometry drawn so far (dock half, turntable, column, boom and wrist). Loads are first-pass hand calculations; geometry is checked in CadQuery.
+Register item G3 (TECH_GAPS.md). Sections 1 to 6 are the requirements and the choice of concept; sections 7 and later record the geometry drawn so far (dock half, turntable, column, boom and wrist). Loads are first-pass hand calculations; geometry is checked in CadQuery. Rule (Joshua, 2026-12-10): World_1890-A may ignore wear, coolant, swarf and contamination, so these are not listed as weak points from section 16 on.
 
 ## 1. What the lathe asks of the arm
 
@@ -204,7 +204,7 @@ Decisions (Joshua, 2026-12-09): the wrist takes its tools through a **tool chang
 3. **Tool stands** (to leave and take tools) are not designed: pad and cones on a stand plate, latch-open sensing, and the arm's route to them.
 4. **Roll torque** passes through the coupling: cones in d24 holes (line contact) and the pad; no calculation for the torque of swinging a 50 kg load.
 5. **Mass:** the tool change adds 28 kg at the tip; the column now moves 63 kg of boom load more than the first estimate.
-6. **Only one tool (gripper) exists.** Spreader beam, nut driver and key turner still to be drawn; their heights and weights may exceed the gripper's.
+6. **Only one tool (gripper) existed at this point.** The spreader beam is now drawn (section 16); nut driver and key turner are still to be drawn; their heights and weights may exceed the gripper's.
 
 ## 13. Electrical paths (2026-12-10)
 
@@ -212,10 +212,10 @@ Decisions (Joshua, 2026-12-09): the wrist takes its tools through a **tool chang
 
 | Joint | Moves | Contact | Status |
 |---|---|---|---|
-| Dock plate to arm base | latch (clamped) | four spring pins on the dock side onto posts, as at the tool coupling | **not drawn** (same parts, to place) |
+| Dock plate to arm base | latch (clamped) | four spring pins in the arm base hub onto four posts through the dock plate, as at the tool coupling | **drawn (section 15)** |
 | Turntable | unlimited rotation | collector rings on the stationary pivot pin, carbon brushes on the drum under the column; wires up the pin's centre bore | **drawn (section 14)** |
-| Column carriage | 500 mm lift | two conductor bars on the column, a spring shoe on the carriage | **not drawn** |
-| Boom ram | 320 mm | conductor strips inside the boom tube, shoes on the ram | **not drawn** |
+| Column carriage | 500 mm lift | four conductor bars on the column, a carbon-brush shoe on the carriage | **drawn (section 15)** |
+| Boom ram | 320 mm | four conductor bars along the boom tube (outside, through a slot), a brush shoe on the ram | **drawn (section 15)** |
 | Wrist roll | +-180 degrees | the same collector on the roll pin, brushes on the wrist arm; wires down the pin's centre bore | **drawn (section 14)** |
 | Tool coupling | latch (clamped) | four spring pins in the hub onto four posts on the gripper | **drawn and checked** |
 
@@ -256,3 +256,52 @@ One collector design is used at the wrist roll pin and at the turntable pivot pi
 5. Four wires fill the d10 bore; stripping and placing the leads through radial holes at four angles is a hand job with no process plan.
 6. The 90 mm drum raises the boom; tipping about the dock seats is a little worse for horizontal loads (centre of mass higher), not checked.
 7. Insulation of the drum from the table: the drum is steel on steel; the brush bar insulates the brushes, so the drum and column are at earth: the earth circuit E must use the frame, not a ring (one ring is spare).
+
+## 15. Dock contacts and column and boom conductors (2026-12-11)
+
+**Dock contacts.** Same parts as the tool coupling: four spring pins (`cpl_pin`) in insulating bushes (`ins_bush` hub, 40 long) in `arm_base` at hub (44|60, +-14) on the +x spoke, so the dock plate has material under them. Posts are `cpl_post` variant dock (62.2) in `ins_bush` variant dockpost (56) through four d12 bores in `dock_plate`. A cross channel (68 x 40 x 8) in `turn_deck` joins the wire groove of section 14 to the pins. Pin tips touch the post tops (0.0 gap), no overlaps with hub or plate. The posts' lower ends (terminals to the rail-car supply) are not drawn.
+
+**Column conductors.** On the carriage's +y side, a hard-rubber strip (`cond_strip`, 750 long, four grooves 6 x 2 at 9 pitch) carries four brass bars (`cond_bar`, 740 long, 0.5 proud), backed by a steel bar (`cond_back`, 790). Two brackets (`cond_bracket`, bottom and top variants) bolt the back bar to the base and top plates (M10 tapped in `col_base`, `col_top`). The shoe is `brush_bar` variant shoe_col (four carbon brushes) bolted to the carriage side (two M8 in `col_carriage`). Brush tip to bar 2.5 mm at lift 0, 250 and 500; bars cover z 35..775 and the shoe runs 141..669.
+
+**Boom conductors.** A slot (352 x 20 x 48) in the +y side of `boom_tube`; a steel channel (`boom_back`) outside carries a boom strip (336 long) and four bars (330 long) facing the ram. The ram carries a short shoe (`brush_bar` variant shoe_boom) on two bolts through the ram wall (`ram_tube` holes); wires go through d10 holes in `ram_head` and `wrist_arm` to the wrist brush bar. Brush tip to bar 2.5 mm at ext 0, 160, 320 (bars x 111..441, shoe 102..450 at ext 0..320, so the shoe has the bars along its full range). Shoe to tube 0.5 mm.
+
+**New part types (5):** `cond_strip`, `cond_bar`, `cond_back`, `boom_back`, `cond_bracket` (G3 count 35 to 40), each with specification, plan and checkable plan. Changed with plan lines added: `dock_plate`, `arm_base`, `turn_deck`, `col_base`, `col_top`, `col_carriage`, `boom_tube`, `ram_tube`, `ram_head`, `wrist_arm`, `brush_bar` (new variants), `cpl_post`, `ins_bush`. All 18 verify against their plans.
+
+**Checks:** all valid single solids; no overlaps at the 8 tool poses and 5 reach poses of arm.py; no overlaps of the arm on the dock with the lathe, stations and drives. Column mass 68.3 kg, column plus boom 136 kg (conductor parts add under 3 kg); stud tension and moments change by no more than a few percent (not recomputed).
+
+### Weak points
+
+1. Wear of bars and brushes, spring pressure (brush springs are stock, not drawn), dirt and oil on bars open to the shop: no life estimate. Hard-rubber strips in a machine-shop environment (swarf, coolant) may short; no cover drawn.
+2. Wires from the shoes to the carriage side and from the bar ends to the supply (the lower ends of the dock posts and the column and boom bars) are not drawn.
+3. The slot weakens the boom tube (about 8.6 percent of the circumference at the slot, over 352 mm); no bending check.
+4. Bolt details of the bars and strip (clamp, screws, spacing) are not drawn; the strip is held by the back bar only.
+5. The shoe on the ram is one brush bar of four brushes at pitch 9; misalignment of 4.5 mm across the strips would short two circuits.
+6. Earth E uses the frame; the four bars carry P1, P2, S and one more circuit, so the fourth bar is spare (assignment not decided).
+7. The rail-car side of the dock posts and the supply bus are not drawn.
+
+## 16. Spreader beam (2026-12-11)
+
+The beam reuses the gripper body and screw (tool half, channel, two-hand Tr20x4 screw, axis module envelope) and changes only the jaws: `grip_jaw` gets two fork variants, so there is **no new part type** (40 stays). The fork has a short leg and a 28 long lip with a 22 wide slot ending in a half circle; closing the screw moves both lips inward under the heads of the two M16 lift studs until the slot bottoms rest on the necks (d20). Lip top is 4 mm under the head underside; lifting 4 mm hangs the load on the head undersides. The studs and head (d32, underside 40 and top 50 above the plate face) are unchanged.
+
+| Variant | Leg drop | For | Stud pitch | Why |
+|---|---|---|---|---|
+| `fork_steady` | 28 | steady rest (studs at x +-75, plate face y125) | 150 | body bottom 52 above the plate |
+| `fork_tail` | 104 | tailstock (studs x -62 and 48, base face y-96) | 110 | the tailstock body stands 126 above the base between and beside the studs, so the beam must pass over it |
+
+Two tool stands will be needed (two beams), but the body, screw and tool half are the same. `verify_plan.py` now accepts `part:variant` (plan `plans_x/part_variant.txt`), so the variants have verified plans (`grip_jaw_fork_steady`, `grip_jaw_fork_tail`; the old bar and disc variants are still checked only through the geometry). `spreader.py` places the beam over the studs in the lathe frame; `swing.py` swings the whole arm to each job.
+
+- **Engagement:** the jaws open 30 mm beyond the closed position; the lip tip clears the neck by 3 mm when open, 0.0 when closed. The jaw nuts stay inside the screw thread zone (x 65..164 each side: jaw positions 66..96 for the tailstock, 86..116 for the steady).
+- **Clearances (spreader.py):** no overlaps with the lathe, tailstock or steady rest at open, half and closed, with the axis module envelope on either side.
+- **Swing check (swing.py):** from the dock (x720, z-390) the turntable angle, boom extension, wrist roll and lift are solved for each job. Tailstock studs (tip -480): R 782, turntable 158.5 degrees, ext 172, roll 21.5, lift 305. Steady studs (z -300): R 723, turntable -174.4 degrees, ext 113, roll -5.6, lift 451. Also tailstock tips -250, -300, -350 and -600 and steady positions z -150, -520 and -700: all in range (ext 113 to 223, lift 305 or 451 of 500) and no overlaps of the arm with the lathe, stations or dock. A tailstock tip nearer than about -250 is not a valid position (the base hits the saddle) so it is not an arm limit.
+- **Heights:** wrist head underside 162 (tailstock) and 307 (steady) in the lathe frame, inside the -158 to 342 the lift gives.
+- **Mass:** beam 17.8 kg (tail) or 16.4 kg (steady) including the axis module envelope; with the tailstock (12.4 kg) or steady (9.4 kg) about 30 or 26 kg, below the gripper cases, so the section 12 moment and stud tension stand.
+- **Balance:** the tailstock centre of mass is 4.6 mm off the stud line in z and 6 mm above the head undersides; the steady's is on the line and 22 below. The tailstock load makes about 0.56 N.m about the stud line against about 1.6 N.m available from the lip arms.
+
+### Weak points
+
+1. **Tailstock hangs nearly unstable:** its centre of mass is above the supports, held by the lip arms alone (margin about 3 to 1 in couple); the studs sit 11 and 17 mm from the body, with no side stop.
+2. **Back-driving:** nothing locks the Tr20x4 screw; the jaws could open under load if the axis module clutch fails. The lip would then slide off the neck.
+3. **Search:** closing needs the studs within about 3 mm of nominal in x and about 11 in y (arm lip width); touch search for the studs is untested.
+4. The beam hangs on the heads only; a stud pulled out of its tapped hole (M16, 20 mm engaged in the base, steel) is not checked; 120 N is small.
+5. Two beams and their stands (with the gripper, three tools) are not designed; the tool stands are still open.
+6. The stud pitch is fixed per beam; a future tailstock with different stud positions needs a new variant.

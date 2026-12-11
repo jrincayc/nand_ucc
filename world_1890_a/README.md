@@ -311,3 +311,11 @@ machine. Spindle drive: see DRIVES.md (the first proposal was wrong).
 24. Collector (ARM.md section 14): `col_sleeve`, `col_ring`, `col_spacer`, `brush_bar`, `col_drum` and the changed pins,
     wrist head and arm, cover and deck; `python collector.py` is the stack builder, placed by `arm.py` (wrist)
     and `stations.py` (turntable, drum raises the column 90 mm).
+
+25. Dock contacts and column and boom conductors (ARM.md section 15): `cond_strip`, `cond_bar`, `cond_back`, `boom_back`,
+    `cond_bracket`, with changes to `dock_plate`, `arm_base`, `turn_deck`, `col_base`, `col_top`, `col_carriage`, `boom_tube`,
+    `ram_tube`, `ram_head`, `wrist_arm`, `brush_bar`, `cpl_post`, `ins_bush`; placed by `arm.py` and `stations.py`.
+
+26. Spreader beam (ARM.md section 16): two new `grip_jaw` fork variants (`fork_steady`, `fork_tail`) on the gripper body and screw;
+    `python spreader.py` places it on the tailstock and steady studs; `python swing.py` swings the arm to each job;
+    `verify_plan.py` accepts `part:variant`; `arm.tool()` gained an `edge` argument.

@@ -1,0 +1,2 @@
+STOCK plate 100x60x15
+SET 1 drill press: DRILL 2x d11; DRILL and TAP 2x M10

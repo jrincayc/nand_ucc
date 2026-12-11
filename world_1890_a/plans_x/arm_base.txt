@@ -36,3 +36,7 @@ HOLD surface plate
 LOCATE seating face
 SCRAPE seating face flat 0.05
 CHECK seats on dock cones
+BORE z 44 -14 0 12 40
+BORE z 44 14 0 12 40
+BORE z 60 -14 0 12 40
+BORE z 60 14 0 12 40

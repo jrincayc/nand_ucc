@@ -105,7 +105,8 @@ def removal(w, frame=("z", (0, 0, 0))):
 
 def run(name):
     work, frame = None, ("z", (0, 0, 0))
-    for line in (root / "plans_x" / f"{name}.txt").read_text().splitlines():
+    base, _, var = name.partition(":")              # "part:variant" uses plans_x/part_variant.txt
+    for line in (root / "plans_x" / f"{name.replace(':', '_')}.txt").read_text().splitlines():
         w = line.split("#")[0].split()
         if not w:
             continue
@@ -127,13 +128,14 @@ def run(name):
         if tool is not None:
             fz = 1e-4 if w[0] == "THREADCUT" else None
             work = work.cut(*tool, tol=fz) if isinstance(tool, list) else work.cut(tool, tol=fz)
-    want = importlib.import_module("parts." + name).part.val()
+    mod = importlib.import_module("parts." + base)
+    want = (mod.make(*mod.variants[var]) if var else mod.part).val()
     left, gone = work.cut(want).Volume(), want.cut(work).Volume()
     ok = left < 1 and gone < 1 and len(work.Solids()) == 1
     print(f"{name}: {'ok' if ok else 'MISMATCH'} left {left:.1f}, wrongly cut {gone:.1f}, solids {len(work.Solids())}", flush=True)
     return ok
 
 names = sys.argv[1:] or sorted(p.stem for p in (root / "cadquery/parts").glob("*.py"))
-missing = [n for n in names if not (root / "plans_x" / f"{n}.txt").exists()]
+missing = [n for n in names if not (root / "plans_x" / f"{n.replace(':', '_')}.txt").exists()]
 good = sum(run(n) for n in names if n not in missing)
 print(f"{good} of {len(names)} match; no plan for: {missing}")

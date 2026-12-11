@@ -1,0 +1,10 @@
+STOCK BOX 0 0 0 42 8 750
+SET 1 shaper
+HOLD table clamps
+LOCATE raw probe.extents
+TOOL planing
+BOX 4.5 -1 -1 6 3 752
+BOX 13.5 -1 -1 6 3 752
+BOX 22.5 -1 -1 6 3 752
+BOX 31.5 -1 -1 6 3 752
+CHECK groove spacing +-0.1

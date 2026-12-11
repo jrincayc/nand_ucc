@@ -30,6 +30,9 @@ def dock():
     cone, pad = m("seat_cone"), m("seat_pad")
     stud = m("pull_stud")
     out = {"plate": d.part, "stud": stud.make(*stud.variants["dock"])}
+    for i, (x, y) in enumerate(((44, -14), (44, 14), (60, -14), (60, 14))):
+        out[f"post{i}"] = m("cpl_post").make(*m("cpl_post").variants["dock"]).translate((x, y, -36))
+        out[f"post_ins{i}"] = m("ins_bush").make(*m("ins_bush").variants["dockpost"]).translate((x, y, -30))
     for i, p in enumerate(d.seats[:2]):
         out[f"cone{i}"] = cone.make(*cone.variants["dock"]).translate((*p, 0))
     out["pad"] = pad.make(*pad.variants["dock"]).translate((*d.seats[2], 0))
@@ -45,6 +48,9 @@ def arm_dock(shift=0, lift=0, ext=0):
             "arm_ring": m("turn_ring").part.translate((0, 0, z0+58.5)),
             "arm_table": m("turn_table").part.translate((0, 0, z0+61.5)),
             "arm_pin": m("turn_pin").part.translate((0, 0, z0+60))}
+    for i, (x, y) in enumerate(((44, -14), (44, 14), (60, -14), (60, 14))):
+        out[f"pin{i}"] = m("cpl_pin").part.translate((x, y, z0-4))
+        out[f"pin_ins{i}"] = m("ins_bush").part.translate((x, y, z0))
     import arm
     col = arm.column(lift)
     col.update(arm.boom(lift, ext))

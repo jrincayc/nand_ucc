@@ -11,3 +11,4 @@ for x in (-r, r):
     for y in (-r, r):
         part = part.cut(cyl(10.2, 15, (x, y, 5)))              # M12 for the pivot pin flange
 part = part.cut(box(-10, -5, 0, 20, 125, 8)).cut(cyl(10, 20, (0, 0, 0)))   # wire groove under the deck and hole up to the pivot pin bore
+part = part.cut(box(0, -20, 0, 68, 40, 8))                      # cross channel to the dock contact pins

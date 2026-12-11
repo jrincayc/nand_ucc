@@ -1,0 +1,2 @@
+STOCK channel 80x25x350
+SET 1 shaper: PLANE the leg slot to 60 wide

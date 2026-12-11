@@ -12,3 +12,6 @@ for x, y in seats+[(0, 0)]:
 for x, y in seats:
     k = 1-60/math.hypot(x, y)
     part = part.cut(cyl(13, t, (x*k, y*k, -t)))                # to its support, 60 inboard of each seat
+for x in (44, 60):
+    for y in (-14, 14):
+        part = part.cut(cyl(12, t, (x, y, -t)))                # sleeves of the four contact posts

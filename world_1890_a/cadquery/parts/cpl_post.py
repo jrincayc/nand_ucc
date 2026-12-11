@@ -1,4 +1,7 @@
-# Contact post of the tool half: brass rod d6 in a long insulating sleeve standing on the gripper body.
+# Contact post: brass rod d6 in a long insulating sleeve. Variants: tool half of the coupling (72.2), dock plate (62.2).
 from lib.features import *
 
-part = cyl(6, 72.2)
+def make(l=72.2):
+    return cyl(6, l)
+variants = {"tool": (72.2,), "dock": (62.2,)}
+part = make()

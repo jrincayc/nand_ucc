@@ -1,0 +1,10 @@
+STOCK BOX 0 0 0 100 60 15
+SET 1 drill_press
+HOLD table clamps
+LOCATE face probe.3points
+TOOL drill11 ; drill8.5
+BORE y 10 0 7.5 11 25
+BORE y 90 0 7.5 11 25
+BORE y 40 40 7.5 8.5 20
+BORE y 60 40 7.5 8.5 20
+CHECK positions +-0.2

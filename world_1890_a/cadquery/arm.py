@@ -12,6 +12,15 @@ def column(lift=0):
            "lift_screw": m("lift_screw").part.translate((-60, 0, 5)),
            "lift_nut": m("lift_nut").part.translate((-60, 0, zc+152)),
            "col_carriage": m("col_carriage").part.translate((0, 0, zc))}
+    c = lambda n, v=None: (m(n).make(*m(n).variants[v]) if v else m(n).part)
+    out["cond_back"] = c("cond_back").translate((-80, 170, 10))
+    out["cond_strip"] = c("cond_strip", "column").translate((-79.5, 162, 30))
+    for k, xc in enumerate((-72, -63, -54, -45)):
+        out[f"cond_bar{k}"] = c("cond_bar", "column").translate((xc, 162, 35))
+    out["cond_bracket0"] = c("cond_bracket", "bottom").translate((-110, 110, 10))
+    out["cond_bracket1"] = c("cond_bracket", "top").translate((-110, 110, 787.5))
+    out["cond_shoe"] = (c("brush_bar", "shoe_col").rotate((0, 0, 0), (1, 1, 1), 120).rotate((0, 0, 0), (1, 0, 0), 180)
+                        .translate((-80, 159, 155+lift)))
     for i, y in enumerate((-80, 80)):
         out[f"col_rod{i}"] = m("col_rod").part.translate((-60, y, 5))
         out[f"col_bush{i}"] = m("col_bush").part.translate((-60, y, zc))
@@ -42,16 +51,22 @@ def boom(lift=0, ext=0):
     import collector
     for k, p in collector.stack(0).items():                # collector stack on the roll pin end, bottom 57 above the flange underside
         out["wrist_"+k] = mv(p, xa+80, 0, -255+57)
+    ry = lambda p: p.rotate((0, 0, 0), (0, 1, 0), -90)
+    out["boom_back"] = mv(m("boom_back").part)
+    out["boom_strip"] = mv(ry(m("cond_strip").make(*m("cond_strip").variants["boom"])), 464, 87, -21)
+    for k in range(4):
+        out[f"boom_bar{k}"] = mv(ry(m("cond_bar").make(*m("cond_bar").variants["boom"])), 461, 87, -21+7.5+9*k)
+    out["ram_shoe"] = mv(m("brush_bar").make(*m("brush_bar").variants["shoe_boom"]).rotate((0, 0, 0), (0, 0, 1), -90), xr+76, 84, -21.5)
     out["wrist_brush_bar"] = mv(m("brush_bar").part.rotate((0, 0, 0), (0, 0, 1), 180), xa+54, 0, -200)
     return out
 
-def tool(lift=0, ext=0, roll=0, variant="bar", jaws=0):
+def tool(lift=0, ext=0, roll=0, variant="bar", jaws=0, edge=100):
     """tool changer and cradle gripper under the wrist head; roll = wrist roll in degrees about the wrist axis."""
     import coupling, gripper
     zc = 55+lift+100
     w, z0 = coupling.wrist_half()
     t = coupling.tool_half()
-    g = gripper.gripper(0, jaws, variant)
+    g = gripper.gripper(0, jaws, variant, edge)
     body = m("grip_body").part
     out = dict(w); out.update(t); out.update(g)
     zt = -285-(z0+60)                                   # gripper frame z=0 relative to the boom axis

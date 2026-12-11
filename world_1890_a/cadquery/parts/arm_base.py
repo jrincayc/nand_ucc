@@ -14,3 +14,6 @@ part = part.cut(cyl(12.5, 40, (0, 100, 31), (0, 1, 0)))        # latch screw bor
 for x in (-50, 50):
     for y in (-60, 0, 60):
         part = part.cut(cyl(10.2, 20, (x, y, 20)))             # M12 for the turntable deck
+for x in (44, 60):
+    for y in (-14, 14):
+        part = part.cut(cyl(12, 40, (x, y, 0)))                # sleeves of the four spring contacts
