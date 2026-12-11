@@ -1,4 +1,4 @@
-# Transfer arm: requirements and first concept (v1.3, 2026-12-11, for review)
+# Transfer arm: requirements and first concept (v1.5, 2026-12-11, for review)
 
 Register item G3 (TECH_GAPS.md). Sections 1 to 6 are the requirements and the choice of concept; sections 7 and later record the geometry drawn so far (dock half, turntable, column, boom and wrist). Loads are first-pass hand calculations; geometry is checked in CadQuery. Rule (Joshua, 2026-12-10): World_1890-A may ignore wear, coolant, swarf and contamination, so these are not listed as weak points from section 16 on.
 
@@ -204,7 +204,7 @@ Decisions (Joshua, 2026-12-09): the wrist takes its tools through a **tool chang
 3. **Tool stands** (to leave and take tools) are not designed: pad and cones on a stand plate, latch-open sensing, and the arm's route to them.
 4. **Roll torque** passes through the coupling: cones in d24 holes (line contact) and the pad; no calculation for the torque of swinging a 50 kg load.
 5. **Mass:** the tool change adds 28 kg at the tip; the column now moves 63 kg of boom load more than the first estimate.
-6. **Only one tool (gripper) existed at this point.** The spreader beam is now drawn (section 16); nut driver and key turner are still to be drawn; their heights and weights may exceed the gripper's.
+6. **Only one tool (gripper) existed at this point.** The spreader beam is now drawn (section 16); the nut driver is drawn in section 17 and the key turner in section 18; their heights and weights may exceed the gripper's.
 
 ## 13. Electrical paths (2026-12-10)
 
@@ -243,7 +243,7 @@ One collector design is used at the wrist roll pin and at the turntable pivot pi
 - **Stack:** a d30 pin end carries a hard rubber or fibre sleeve (OD36 ID30, 39 long), four brass rings (OD48 ID36, 6 wide) separated by five insulating washers (3 thick), clamped by a stock M30 nut (not drawn). Ring pitch 9. Each ring has an M4 terminal hole; the sleeve has four radial wire holes 90 degrees apart, so the four rings are wired at four angles.
 - **Wires in:** both pins are bored d10 along the axis, with four radial d5 holes to the ring heights. At the wrist the wires come from the tool coupling: cover channel (20 x 8, from the pin sleeves at y 125 inwards), a d10 hole up through the cover and the wrist head, then the pin bore. At the turntable the wires come from the dock side: a groove (20 x 8) in the deck underside from the deck edge to the centre and a d10 hole up to the pin bore. The groove lies over the slide (slide top 0.2 below the deck underside, groove above), the stud head is below it.
 - **Brushes:** carbon brushes (stock) and springs in four d10 bores in an insulating bar; the bar's tip is 2 mm off the ring surface, brush protrusion bridges it. Wrist bar: 24 long, on the foot top beside the roll axis, bolted up from below through two d9 holes (counterbored) in the foot. Turntable bar: 54 long, inside the drum wall, bolted through two d9 holes in the wall, its mount face follows the drum radius.
-- **Turntable drum:** the pivot pin's stack (41 to 80 above the table top) does not fit under the column base, which is 55 above the table top at lift 0. So a steel drum (OD200 ID160, 90 high, 7.4 kg) now sits between the table and the column base, and **the whole column and boom are 90 mm higher** (`stations.DRUM`). The six column bolts pass through the drum wall. Wrist heights relative to the dock plate top become 82 to 582 (were 8 below to 492 above); needed 303 to 481, so the lift travel could be cut by up to about 90 (back to about 410) if the mass is wanted; not changed.
+- **Turntable drum:** the pivot pin's stack (41 to 80 above the table top) does not fit under the column base, which is 55 above the table top at lift 0. So a steel drum (OD200 ID160, 90 high, 7.4 kg) now sits between the table and the column base, and **the whole column and boom are 90 mm higher** (`stations.DRUM`). The six column bolts pass through the drum wall. Wrist heights relative to the dock plate top become 82 to 582 (were 8 below to 492 above); needed 303 to 481, so the lift travel could be cut by up to about 90 (back to about 410) if the mass is wanted; not changed (and withdrawn in section 17: the nut driver needs lift 482 of 500).
 - **Checks:** all new and changed parts valid single solids, plans verify; sleeves fit the pin ends (0.0 gap), stack 2.0 above the pin shoulder, bar tip to ring 2.3 mm at both joints; no overlaps with the rest of the arm at the 8 poses of section 12; no overlaps of the arm on the dock with the lathe, stations and drives.
 - **Mass:** drum 7.4, collectors about 0.5 each, bars 0.2 each; arm total on the dock with the tool about 204 kg (2.0 kN); stud tension about 5.0 kN at full reach (unchanged in effect: the drum is on the axis).
 
@@ -305,3 +305,45 @@ Two tool stands will be needed (two beams), but the body, screw and tool half ar
 4. The beam hangs on the heads only; a stud pulled out of its tapped hole (M16, 20 mm engaged in the base, steel) is not checked; 120 N is small.
 5. Two beams and their stands (with the gripper, three tools) are not designed; the tool stands are still open.
 6. The stud pitch is fixed per beam; a future tailstock with different stud positions needs a new variant.
+
+## 17. Nut driver (2026-12-11)
+
+Two new part types, each with specification, plan and checkable plan (verified): `drv_body` and `drv_spindle`. Three variants of existing types were added, each with a verified plan through `part:variant`: `gear_fixed` drv_wheel (48 teeth, module 1.5, bore 24, key 6) and drv_pinion (16 teeth, bore 10, key 3), and `col_bush` drive (OD30, ID24, 20 long). The arm is now 42 part types. `driver.py` assembles the tool; `arm.tool(variant="driver")` and `swing.py drivers` place it.
+
+- **Layout.** The body has the same tool half as the gripper (cones, flat, M16 stud, four contact sleeves at x -125), so it hangs on the same tool changer. A gear block (x 60 to 215, 30 deeper) has a pocket open to the +y side holding a wheel on the spindle (x 105) and a pinion (x 153) on the output shaft of the axis module, which hangs below the block (envelope 100 x 80 x 80, ASSUMED). Ratio 3: 10 N.m at the bolt needs 3.3 N.m at the module shaft.
+- **Spindle.** d24 steel shaft, 12 square tip with 1.5 chamfers, 300 below the body, in two bronze bushes (roof and floor of the pocket), keyed to the wheel (seat 30 long) so it can float 10 mm up against a standard spring under a collar; an M16 stop nut on the neck rests on the roof when the spring has pushed the tip down. The tip enters the 12 square socket of the clamp bolt 6 of 8 mm. The model shows the square with zero clearance; real clearance about 0.1 to 0.2.
+- **Why 300 long.** The body must pass over the steady frame studs (heads 175 above the base plate), and the gear block hangs 30 below the main block, so its bottom must be above y 177. The bolt is at the base level (head top -86), so the spindle is 300 long. The spindle (r12) clears the steady frame side face by 3 mm.
+- **Which way round.** The gear block and module must point away from the lathe: bolts at +x take the body with +x along the lathe +x, bolts at -x take the body turned 180 degrees (wrist roll). This also puts the arm's wrist 20 to 70 mm nearer the dock, so the 610 mm minimum reach is respected (the steady bolts at x +-125 need a centre at x +-20).
+- **Checks.** Parts valid; no overlaps in `driver.py` (wheel to pinion 0.08 as the model backlash; spindle and stub fit with 0.0); stop nut top 56 above the body at rest, 66 pushed up, under the hub (70.2). `swing.py drivers`: both tailstock bolts (x +-79) at tips -250, -350 and -600, and both steady bolts (x +-125) at z -150, -450 and -700: all reachable (extension 90 to 256 of 320, lift 481.5 of 500) with no overlaps with the lathe, tailstock, steady, stations or dock.
+- **Mass.** Driver 21.7 kg (module envelope as steel); centre of mass 79 mm from the roll axis, so a tipping moment of about 17 N.m at the tool changer (no payload), inside the stud's capacity (0.5 kN at the 34 mm lever).
+- **Loads.** Wheel tooth bending about 39 MPa (wheel) and 52 MPa (pinion) at 10 N.m; spindle shear 11.5 MPa; side load of 50 N at the tip deflects it 0.1 mm.
+
+### Weak points
+
+1. **Lift travel is nearly all used:** 481.5 of 500 at every bolt, because the wrist head underside has to reach 338 of the 342 available. The earlier idea of trimming the lift is withdrawn. A shorter driver would need the studs shorter or the tailstock studs fitted with a lower stud for the steady.
+2. **The torque limit is not designed:** it rests on the clutch of the shared axis module being set to 3.3 N.m at its shaft, and nothing measures the 10 N.m. The module is still an envelope.
+3. **Search tolerance:** the lead-in is 1.5 mm each side and the socket is 12 square; locating the bolt head to better than 1.5 mm by touch is untested; if the square lands on the head edge the spring lets it ride up (10 mm) but the arm must know to turn the spindle until it drops in.
+4. **Wheel and pinion axial position** (6 mm of play, stock washers) and the 0.08 backlash are as modelled; gear alignment depends on the pocket centre distance (48 +-0.03).
+5. **Spring and collar** are stock and not drawn in place of the spring force: pressing force on the bolt head (about 20 N at a guess) is not set.
+6. **Reaction torque** (10 N.m about the wrist axis) goes into the wrist roll axis, whose holding is not designed.
+7. The 300 mm cantilever spindle turns at the bolt's own thread; a bolt that binds twists it (shear 11.5 MPa at 10 N.m, yield far away) but the stop is the module clutch, see 2.
+
+## 18. Chuck key turner (2026-12-11)
+
+Two new part types, each with specification, plan and checkable plan (verified): `key_body` and `key_shaft`. The chuck's own `drive_key` (tongue key, 10 diameter, 72 long) is reused as the tip, and `col_bush` gets a variant `key` (OD24, ID16, 20 long; plan verified). The arm is now 44 part types. `keyturn.py` assembles it; `arm.tool(variant="key")` and `swing.py keys` place it.
+
+- **What it turns.** The chuck's worm drives the cam ring; its slot (5 wide, 5 deep) is at the **+x end** of the worm, at y 68, z -17 in the lathe frame, reached through a d12 bush bore in the chuck body from the +x side (the dock side). The key points along -x, tongue thin across z and long along y; the tip sits at x 24.2 (the key shoulder stops on the journal end face 0.2 short of the slot floor).
+- **Layout.** The body has the standard tool half; a lower block (90 x 70 x 80) carries a d16 shaft on the axis 50 below the body, in two bronze bushes. The shaft's front end has a d10 socket (24 deep, cross pin d3) holding the key, 48 of it protruding; its rear end has a keyseat for the coupling of an axis module (envelope 100 x 80 x 80, ASSUMED) behind it, hung under the main block. A standard collar and spring behind the rear bush push the shaft forward against a stop; the key floats 12 mm back.
+- **Reach and clearance (swing.py keys).** Wrist at x 102, turntable -148.9 degrees, extension 112 of 320, lift 391.5 of 500, wrist underside 248 above the dock plate's level. No overlaps with the chuck, headstock, saddle, steady, tailstock, stations or dock. Key clears the body (OD) by 1.0 and the worm bush by 0.01 (a journal-size fit, the key is the same diameter as the worm journal).
+- **Mass.** 18.1 kg with the module envelope as steel; centre of mass 54 mm behind the roll axis, tipping moment about 9.6 N.m at the tool changer, with no payload.
+- **Torque.** Not known: the torque needed to clamp the chuck is not in the design record. I assume 3 N.m at the key, direct from the module with no gearing.
+
+### Weak points
+
+1. **Key torque is a guess** (3 N.m): the chuck torque to grip the work (and the cam ring's friction) has not been calculated; the detent that holds the spindle is not checked for it. The limit must come from the axis module clutch.
+2. **The spindle angle has to be right:** the worm is at the top (y 68) only when the spindle sits at the detent position facing up; indexing the spindle to it is part of the lathe's own control and not designed.
+3. **The key must find the slot:** it enters the d12 bore with only the lead-in chamfers; the slot is 5 wide against a 4.9 tongue, so the key has to be turned to the slot by feel (the spring lets it ride on the end until the turn aligns it); untested.
+4. **Fit of the key in the bush bore:** 0.01 mm of clearance in the model between the key and the worm bush bore; real parts need clearance.
+5. The stop collar, spring and the pin through the key are standard hardware, not drawn; the shaft's coupling to the module (a sliding keyed hub) is not drawn.
+6. Float: 12 mm of travel with the spring force not set (tip force against the worm).
+7. Reaction torque (3 N.m) goes into the wrist roll axis; its holding is not designed.

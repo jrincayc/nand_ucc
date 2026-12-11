@@ -1,0 +1,2 @@
+MAT steel 0.45C rod 17
+CD d16 -0.02/0 ; key socket 10.02 +0.02/0, 24 deep ; cross pin hole d3 ; keyseat 4 x 2

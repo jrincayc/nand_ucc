@@ -1,0 +1,23 @@
+STOCK BOX -150 -60 -30 365 120 70
+SET 1 shaper
+HOLD table clamps
+LOCATE raw probe.extents
+TOOL planing
+BOX -151 -61 -31 211 122 31
+BOX 62 -40 -5 133 101 25
+SET 2 drill_press
+HOLD table indexed
+LOCATE face probe.3points
+TOOL drill12 ; drill14 ; boring.head ; drill16
+BORE z 105 0 20 30 20
+BORE z 105 0 -30 30 25
+BORE z 153 0 -30 12 25
+BORE z -80 -50 25 16 15
+BORE z 80 -50 25 16 15
+BORE z 0 50 25 16 15
+BORE z 0 0 25 14 15
+BORE z -125 -51 0 12 40
+BORE z -125 -38 0 12 40
+BORE z -125 38 0 12 40
+BORE z -125 51 0 12 40
+CHECK bush bores 30 +0.02/0 ; bores 105 and 153 apart 48 +-0.03

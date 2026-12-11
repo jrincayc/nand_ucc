@@ -1,0 +1,4 @@
+MAT steel 0.45C rod 26
+HT harden, temper the tip
+CD d24 -0.02/0 over z 14..270 ; square 12 -0.05/0 ; keyseat 6 x 3 over 30
+NOTE 1.2 kg; 12 square tip with 1.5 chamfer enters the socket of the clamp bolt

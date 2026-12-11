@@ -1,0 +1,14 @@
+STOCK ROD z 0 17 120
+SET 1 lathe
+HOLD chuck.steady
+LOCATE od probe.runout 0.1
+TOOL turning ; drill8 ; boring
+TURN 0 120 16
+BORE z 0 0 96 10.02 24
+SET 2 drill_press
+HOLD vee.table
+LOCATE end.stop ; bore axis
+TOOL drill3 ; slot.mill4
+BORE x -8 0 102 3 16
+BOX 6 -2 0 3 4 30
+CHECK key bore 10.02 +0.02/0

@@ -1,0 +1,24 @@
+STOCK ROD z -1 29 14
+SET 1 lathe
+HOLD chuck.step2
+LOCATE od probe.runout 0.2 ; end
+TOOL facing ; drill8 ; boring ; turning
+FACE -1 0
+BORE z 0 0 -1 10.02 14
+TURN -1 13 27
+SET 2 lathe
+HOLD chuck.soft od
+LOCATE bore probe.runout 0.05 ; face
+TOOL facing
+FACE 12 13
+SET 3 dividing_head
+HOLD arbor bore
+LOCATE od probe.runout 0.03 ; face z
+TOOL gearcutter m1.5
+GEAR 1.5 16 0 12
+SET 4 shaper slotting
+HOLD table
+LOCATE bore probe axis ; tooth probe angle0 ; face z
+TOOL slot3
+BOX 4.01 -1.5 0 2.5 3 12
+CHECK bore 10.02 +0.02/0 ; tooth.thickness 2.26 +0/-0.1

@@ -1,0 +1,3 @@
+STOCK rod d17x120
+SET 1 lathe: TURN d16; BORE d10 24 deep
+SET 2 drill press: DRILL d3 cross; MILL keyseat

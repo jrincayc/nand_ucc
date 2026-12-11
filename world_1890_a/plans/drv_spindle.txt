@@ -1,0 +1,4 @@
+STOCK rod d26x356
+SET 1 lathe: TURN d24 and d16
+SET 2 milling attachment: MILL the 12 square and its chamfers; MILL the keyseat
+CHK square, keyseat

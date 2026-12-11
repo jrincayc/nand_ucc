@@ -1,0 +1,23 @@
+STOCK BOX -150 -60 -80 250 120 120
+SET 1 shaper
+HOLD table clamps
+LOCATE raw probe.extents
+TOOL planing
+BOX -151 -61 -81 91 122 81
+BOX 30 -61 -81 71 122 81
+BOX -60 -61 -81 90 26 81
+BOX -60 35 -81 90 26 81
+SET 2 drill_press
+HOLD table indexed
+LOCATE face probe.3points
+TOOL boring.head ; drill14 ; drill16 ; drill12
+BORE x -60 0 -50 24 90
+BORE z -80 -50 25 16 15
+BORE z 80 -50 25 16 15
+BORE z 0 50 25 16 15
+BORE z 0 0 25 14 15
+BORE z -125 -51 0 12 40
+BORE z -125 -38 0 12 40
+BORE z -125 38 0 12 40
+BORE z -125 51 0 12 40
+CHECK key bore 24 +0.02/0 ; bore axis 50 below the main block +-0.05

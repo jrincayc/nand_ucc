@@ -3,6 +3,8 @@ import importlib, math, sys
 import cadquery as cq
 import arm, lathe, stations, spreader
 m = lambda n: importlib.import_module("parts."+n)
+OFFS = {"driver": 105, "key": 78}
+BODY = {"driver": ("drv_body", 30), "key": ("key_body", 80)}
 STAT = ("arm_base", "arm_slide", "arm_screw", "arm_deck", "arm_ring", "arm_pin", "pin", "pin_ins", "turn_")
 def stationary(k):
     return k.startswith(STAT) and k != "turn_brush_bar"
@@ -10,19 +12,23 @@ def stationary(k):
 def to_dock(X, Z):
     return X-stations.DOCK[0], -(Z-stations.DOCK[1])
 
-def pose(X, Z, ybody, var, pitch, label, zc_extra=0):
+def pose(X, Z, ybody, var, pitch, label, dirx=1):
+    if var in OFFS:
+        X = X-dirx*OFFS[var]                # tool axis is this far along the body x axis
     xd, yd = to_dock(X, Z)
     R = math.hypot(xd, yd); th = math.degrees(math.atan2(yd, xd))
     ext = R-610
     roll = -th if abs(th) <= 90 else 180-th if th > 0 else -180-th      # body axis along the lathe x
+    if var in OFFS and (dirx < 0) != (abs(th) > 90):
+        roll += 180 if roll <= 0 else -180
     zb_dock = ybody-(stations.BENCH+15)                                    # body bottom in the dock frame
     z0 = m("seat_pad").make(*m("seat_pad").variants["dock"]).val().BoundingBox().zmax
     edge = pitch/2+11-1
     t0 = arm.tool(0, ext, roll, var, 0, edge)
-    zbot0 = t0["grip_body"].val().BoundingBox().zmin + z0+91.5+stations.DRUM
+    zbot0 = (t0[BODY[var][0]].val().BoundingBox().zmin+BODY[var][1] if var in BODY else t0["grip_body"].val().BoundingBox().zmin) + z0+91.5+stations.DRUM
     lift = zb_dock-zbot0
     ok = 0 <= lift <= arm.TRAVEL and 0 <= ext <= arm.EXT
-    print(f"{label}: R {R:.1f} turntable {th:.1f} deg, ext {ext:.1f}, roll {roll:.1f}, lift {lift:.1f}  {'in range' if ok else 'OUT OF RANGE'}")
+    print(f"{label}: body x along lathe {'+x' if math.cos(math.radians(th+roll)) > 0 else '-x'}; R {R:.1f} turntable {th:.1f} deg, ext {ext:.1f}, roll {roll:.1f}, lift {lift:.1f}  {'in range' if ok else 'OUT OF RANGE'}")
     if not ok:
         return
     a = stations.arm_dock(0, lift, ext)
@@ -50,7 +56,36 @@ def clash(armp, world, tag):
                 bad.append((a, b, round(v, 1)))
     print(f"  {tag}: overlaps {bad}")
 
+def keys():
+    st0 = lathe.steady(-700); it = lathe.items(); ts = lathe.tailstock(-480)
+    world = {**it, **ts, **st0, **stations.items(arm=False)}
+    wb = it["worm"].val().BoundingBox()
+    zc = (wb.zmin+wb.zmax)/2
+    print("worm bbox", [round(v, 1) for v in (wb.xmin, wb.xmax, wb.ymin, wb.ymax, wb.zmin, wb.zmax)])
+    # key tip at x 24 (the slot at the +x end of the worm is 5 deep from x 29); key axis at y 68, key points along -x
+    p = pose(24.2, zc, 118, "key", 0, "chuck key", -1)
+    if p: clash(p, world, "chuck key")
+
+def drivers():
+    st0 = lathe.steady(-700); it = lathe.items()
+    for tip in (-250, -350, -600):
+        ts = lathe.tailstock(tip)
+        world = {**it, **ts, **st0, **stations.items(arm=False)}
+        for lab, X, d in ((f"tail tip {tip} bolt +x", 79, 1), (f"tail tip {tip} bolt -x", -79, -1)):
+            p = pose(X, tip-230, 208, "driver", 0, lab, d)
+            if p: clash(p, world, lab)
+    for zs in (-150, -450, -700):
+        st = lathe.steady(zs)
+        world = {**it, **lathe.tailstock(-250 if zs < -450 else -480), **st, **stations.items(arm=False)}
+        for lab, X, d in ((f"steady z {zs} bolt +x", 125, 1), (f"steady z {zs} bolt -x", -125, -1)):
+            p = pose(X, zs-20, 208, "driver", 0, lab, d)
+            if p: clash(p, world, lab)
+
 if __name__ == "__main__":
+    if "keys" in sys.argv:
+        keys(); sys.exit()
+    if "drivers" in sys.argv:
+        drivers(); sys.exit()
     ts = lathe.tailstock(-480); st = lathe.steady(-300)
     world = {**lathe.items(), **ts, **st, **stations.items(arm=False)}
     jobs = [("tailstock studs", -7, -676.996, 32, "fork_tail", 110), ("steady studs", 0, -320, 177, "fork_steady", 150)]

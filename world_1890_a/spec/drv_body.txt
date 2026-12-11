@@ -1,0 +1,4 @@
+MAT mild steel plate 40, block 70
+CD bush bores 30 +0.02/0 at x 105 (roof and floor) ; shaft hole 12 at x 153 ; centres 48 +-0.03
+CD tool seats as gripper body: spigot holes d16 at (-80,-50), (80,-50), (0,50); M16 tapped hole at (0,0); four sleeve holes d12 at x -125
+NOTE 15.0 kg; gear pocket open to the +y side

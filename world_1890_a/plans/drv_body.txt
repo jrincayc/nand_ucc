@@ -1,0 +1,4 @@
+STOCK block 365x120x70
+SET 1 shaper: PLANE the step (30 down for x -150..60), the gear pocket
+SET 2 drill press: BORE 2x d30, d12; DRILL 3x d16 and 1x d14 (tool seats); DRILL 4x d12 (contact posts)
+CHK bush bore centres

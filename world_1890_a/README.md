@@ -319,3 +319,10 @@ machine. Spindle drive: see DRIVES.md (the first proposal was wrong).
 26. Spreader beam (ARM.md section 16): two new `grip_jaw` fork variants (`fork_steady`, `fork_tail`) on the gripper body and screw;
     `python spreader.py` places it on the tailstock and steady studs; `python swing.py` swings the arm to each job;
     `verify_plan.py` accepts `part:variant`; `arm.tool()` gained an `edge` argument.
+
+27. Nut driver (ARM.md section 17): `drv_body`, `drv_spindle`, plus variants `gear_fixed` drv_wheel and drv_pinion and
+    `col_bush` drive; `python driver.py` checks it, `python swing.py drivers` swings the arm to all four clamp bolts;
+    `arm.tool()` takes variant "driver".
+
+28. Chuck key turner (ARM.md section 18): `key_body`, `key_shaft` and variant `col_bush` key, with the existing `drive_key`;
+    `python keyturn.py` checks it, `python swing.py keys` swings the arm to the chuck worm; `arm.tool()` takes variant "key".

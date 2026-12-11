@@ -66,7 +66,14 @@ def tool(lift=0, ext=0, roll=0, variant="bar", jaws=0, edge=100):
     zc = 55+lift+100
     w, z0 = coupling.wrist_half()
     t = coupling.tool_half()
-    g = gripper.gripper(0, jaws, variant, edge)
+    if variant == "driver":
+        import driver
+        g = driver.driver()
+    elif variant == "key":
+        import keyturn
+        g = keyturn.keyturner()
+    else:
+        g = gripper.gripper(0, jaws, variant, edge)
     body = m("grip_body").part
     out = dict(w); out.update(t); out.update(g)
     zt = -285-(z0+60)                                   # gripper frame z=0 relative to the boom axis
