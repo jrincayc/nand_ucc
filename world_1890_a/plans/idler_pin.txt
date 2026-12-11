@@ -1,0 +1,3 @@
+STOCK rod d11x26
+SET 1 lathe: TURN d10 and d8
+CHK pin

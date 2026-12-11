@@ -1,0 +1,4 @@
+STOCK rod d16x120
+SET 1 lathe: TURN d15
+SET 2 milling attachment: MILL keyseats 4 x 2.5 x 30 and x 12
+CHK od, keyseat

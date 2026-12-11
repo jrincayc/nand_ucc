@@ -10,3 +10,5 @@ for y in (-50, 50):
         part = part.cut(cyl(10.2, 20, (-40, y, z), (1, 0, 0))) # M12 for the boom bracket
 for z in (90, 110):
     part = part.cut(cyl(6.8, 15, (-58, 135, z), (0, -1, 0)))     # M8 for the conductor shoe
+for y in (-40, -80, -120):
+    part = part.cut(cyl(8, 6, (-26, y, 100), (1, 0, 0)))      # spigots of the boom gear chain idler pins, +x face

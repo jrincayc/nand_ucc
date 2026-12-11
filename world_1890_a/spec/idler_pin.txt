@@ -1,0 +1,3 @@
+MAT steel 0.45C rod 11
+CD pin d10 -0.02/0 ; spigot d8 +0.02/0.01
+NOTE 0.015 kg; idler pin of the boom drive chain

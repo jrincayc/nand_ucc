@@ -1,4 +1,4 @@
-# Transfer arm: requirements and first concept (v1.5, 2026-12-11, for review)
+# Transfer arm: requirements and first concept (v1.9, 2026-12-11, for review)
 
 Register item G3 (TECH_GAPS.md). Sections 1 to 6 are the requirements and the choice of concept; sections 7 and later record the geometry drawn so far (dock half, turntable, column, boom and wrist). Loads are first-pass hand calculations; geometry is checked in CadQuery. Rule (Joshua, 2026-12-10): World_1890-A may ignore wear, coolant, swarf and contamination, so these are not listed as weak points from section 16 on.
 
@@ -114,7 +114,7 @@ Four new part types, each with specification, plan and checkable plan (verified)
 
 ### Weak points
 
-1. **The rotation drive is not designed.** The table has no teeth or worm; a drive of 35 to 130 N.m at low speed is needed, and no angle sensing exists (position by touch).
+1. ~~The rotation drive is not designed~~: drawn in section 20. Old text: the table had no teeth or worm; a drive of 35 to 130 N.m at low speed is needed, and no angle sensing exists (position by touch).
 2. **Whether the lathe can make the d230 parts is not checked.** The swing over the bed is 240, but only 120 over the cross slide, so facing and turning a d230 disc with the turret needs a check.
 3. **Plain bronze on steel** with no lubrication path drawn; chips can lodge in the groove.
 4. **The preload nut** has no locking drawn. The preload sets friction and uplift margin, and nothing measures it.
@@ -347,3 +347,91 @@ Two new part types, each with specification, plan and checkable plan (verified):
 5. The stop collar, spring and the pin through the key are standard hardware, not drawn; the shaft's coupling to the module (a sliding keyed hub) is not drawn.
 6. Float: 12 mm of travel with the spring force not set (tip force against the worm).
 7. Reaction torque (3 N.m) goes into the wrist roll axis; its holding is not designed.
+
+## 19. Tool stands and the raised dock (2026-12-11)
+
+Two new part types, each with specification, plan and checkable plan (verified): `stand_plate` (12 thick bench plate, three variants grip, drv, key) and `stand_post` (d30 rod, d16 spigot, blind M10 hole; seven variants of different height, `driver_pad` is d19.5). `grip_body`, `drv_body` and `key_body` each got two d16 holes (x -60, y +-50) for the stand cones; plans re-verified. The arm is now 46 part types. `stands.py` builds and checks the stands; `python swing.py pickups` places the arm at each one.
+
+- **Decision to flag: the dock plate rides on the rail car.** The dock plate top is now `DOCKY` = bench + 150 (y -90), not bench + 15. The car (section 22) is the dock support frame; this gives the lifts 135 mm more room. Lifts in sections 16 to 18 are therefore stale; new values: tail bolts 346.5, steady studs 315.5, tailstock studs 170.5, key 256.5 (of 500). Nothing overlaps the lathe or drives (`stations.py`).
+- **Stands.** Six stands on the bench in an arc about the dock at 20 degree spacing (251 mm apart): gripper (bar jaws, -50), gripper (disc jaws, -30), spreader tail fork (-10), spreader steady fork (10), nut driver (30), key turner (50). Radius 720 (extension 110), except the bar gripper at 800 (extension 190) and the key turner at 900 (extension 290), which lie further out so that they clear the right-hand rail and its hooks (section 22). Each tool lies with its body +x pointing radially outward and rests on two cones (tool x -60, y +-50) and two pads, so the pick-up has roll 0 and the wrist only lifts and lowers. The post heights differ (40 to 316) so that every body bottom is at the height the lift reaches.
+- **Checks.** All six tools seat with 0.000 gap; no overlap between tools, stands, lathe, stations and dock. The arm at each stand (turntable = stand angle, roll 0, extension 190, 110, 110, 110, 110, 290): lifts 87, 250, 25, 24, 221 and 11 of 500, no overlaps with anything including neighbouring stands and (after section 22) the track. (At 16 degree spacing the wrist roll module of section 21 reached over the next stand's tool, so the spacing stays 20.) (The first steady-fork stand needed a taller post: its lift was -26.)
+
+### Weak points
+
+1. **The stand positions are not located by touch:** the arm finds a tool by the cones only through the same touch search as at the dock; the lead-in of the cone holes is 1 mm; untested.
+2. **The rack is fixed to the bench by bolts only** (d9 holes, 4 per stand); how the bench plate is located to the dock (so the arc is right to 1 mm) is not designed.
+3. **Arc position depends on the car:** if the car parks short of the dock position the whole rack is wrong; the parking stop (section 22) must be placed to that accuracy.
+4. **The driver's pad posts (d19.5)** are thin for a 21.7 kg tool: stress is small (1 MPa) but they bend if bumped.
+
+## 20. Turntable rotation drive (2026-12-11)
+
+Two new part types, each with specification, plan and checkable plan (verified): `tt_frame` and `tt_shaft`. Changed: `turn_table` (now cut as a ring gear, module 2.5, 90 teeth, 30 wide, tip circle still 230; plan verifies with a `GEAR` step), `arm_base` (four M10 tapped holes in the +x spoke), and variants of existing types with verified plans: `gear_fixed` tt_pinion (module 2.5, 18 teeth, bore 15, key 4) and `col_bush` tt_low (OD22 ID15 17.5 long) and tt_top (12 long). The wheel is the existing `gear_fixed` input variant (module 1.5, 40 teeth, bore 15) and the module pinion the existing drv_pinion (16 teeth). The arm is now 48 part types. `turndrive.py` assembles it; `stations.arm_dock` places it (stationary, so `swing.py` leaves it still while the arm turns).
+
+- **Layout.** The pinion (18 teeth) meshes the table's ring gear at the +x side (centre distance 135, ratio 5) on a vertical d15 shaft in two bronze bushes, 5 mm clear of the deck. Above the pinion the shaft carries a 40-tooth wheel, driven by a 16-tooth pinion on the axis module's output (centre distance 42, ratio 2.5), so the total ratio is 12.5. The axis module (envelope 80 x 100 x 80, ASSUMED) sits on the frame plate, its output shaft vertical at x 177.
+- **Why a second stage.** The module is 80 tall and cannot sit under the pinion: the table is only 31.5 above the spoke. On the plate beside the pinion its output top is at 122, so the module shaft is above the table level, and the second stage brings the drive to the pinion shaft. The gears sit at z 124 to 136, clear of the drum (103.5 to the drum wall, 3.5 mm) and of the column base (181.5).
+- **Frame.** One plate (x 120..300, y +-50, 12 thick) on the +x spoke, four M10 bolts into the spoke at (160, +-22) and (255, +-22); a bush block under the table (x 120..150); a post at x 270..300 carrying a top arm (z 150..162) with the upper bush. Frame 3.9 kg, whole drive 9.7 kg with the module envelope as steel.
+- **Checks (turndrive.py, stations.py, swing.py).** All parts valid single solids; no overlaps between frame, shaft, gears, bushes, module, table, deck, drum and arm base; ring gear to pinion and wheel to module pinion 0.08 (the model backlash); frame to deck 5.0, to drum 20.0, module to pinion 8.3, wheel to module 2.5; no overlaps with the lathe, stations or drives. Swing checks for spreader, driver, key and tool-stand poses: no overlaps with the new frame (a tailstock tip at -200 stays an invalid position, as before).
+- **Loads (hand calculation).** Friction to turn the table 35 N.m (light preload) to 130 N.m (section 8), so 7 to 26 N.m at the pinion and 2.8 to 10.4 N.m at the module shaft. Tooth force at the pinion 1.16 kN at 26 N.m: Lewis bending about 50 MPa (pinion), 39 MPa (ring gear). Wheel and module pinion at 10.4 N.m: pitch force 0.87 kN, Lewis bending about 164 MPa on the 12 wide 16-tooth pinion, which is high for mild steel; hardened steel or a wider face is wanted. Pinion shaft bending about 65 MPa at the pinion (span 88). Frame bolts about 0.4 kN each, M10 is far above this.
+- **Speed.** Not designed: with the total ratio of 12.5, one module shaft turn moves the table 28.8 degrees, so a 180 degree swing is 6.25 module turns.
+
+### Weak points
+
+1. **Module torque and speed are assumptions** (about 10 N.m at its shaft, an envelope); the clutch or limit that protects the gears (the table's friction is not measured) is not designed.
+2. **The 16-tooth module pinion is overloaded** at the high end of the friction range (164 MPa Lewis); the option is hardening it or using 24 teeth with the module moved out (frame change).
+3. **No angle sensing.** The turntable position is found by touch only; backlash between the ring gear and pinion (0.08 per mesh, real ones 0.1 or more) and between the two stages adds up to about 0.3 degree at the table edge (about 1 mm at R 610).
+4. **Shaft weight and the pinion's axial position** rest on a stock collar not drawn; the 2 mm between the bush top and the pinion is for it.
+5. **Tooth cutting.** The ring gear (m2.5, 90 teeth, 230 OD) needs a dividing head that takes a d230 blank, as on the lathe's gears; that capacity of the dividing head is not checked.
+6. The frame is a milled block of mild steel plate and bolts to a spoke that is only 60 wide (hole edge 3.7 from the spoke edge), and the plate overhangs the spoke by 20 each side under the module.
+
+## 21. Axis-drive mounts (2026-12-11)
+
+Two new part types, each with specification, plan and checkable plan (verified): `idler_pin` and `mod_bracket`. Variants of existing types, with verified plans where the plan system takes a variant: `gear_fixed` bm20 (module 2, 20 teeth), bm30 (30 teeth) and roll_pinion (module 2.5, 16 teeth, 26 wide); `stand_post` lift_mod (45) and hub_mod (d24 x 28); `col_bush` tt_low and tt_top (section 20). Changed, plans verified: `col_top` (four spigot holes), `col_carriage` (three pin holes), `arm_base` and `cpl_hub` (two post holes in the hub end face), `wrist_head` (now a ring gear, module 2.5, 62 teeth, tip circle 160). The arm is now 50 part types. `modules.py` builds the mounts; `arm.py`, `coupling.py` and `stations.py` place them.
+
+Axis module = the shared envelope (100 x 80 x 80, ASSUMED); each mount puts one where it fits and feeds the screw or pin.
+
+| Axis | Where the module is | How it drives | Torque needed (hand calculation) |
+|---|---|---|---|
+| Lift screw | on the column top plate, on four posts (`stand_post` lift_mod) above the screw end (z 850) | direct on the screw end | 3.5 N.m to raise 1.7 kN (Tr20x4, mu 0.15), about 4.2 with the collar; the screw self-locks when lowering |
+| Boom screw | on the carriage's -y side face (touching, y -215..-135), shaft pointing forward | gear chain in the 20 mm gap between the carriage face and the boom flange: gear A (20 teeth, module 2) on the screw stub, idlers B, C, D (20) on `idler_pin`s pressed 6 deep into the carriage face, gear E (30 teeth) on the module shaft; all 12 wide, ratio 1:1.5 | 0.3 N.m (ram friction about 150 N on a 4 mm pitch screw) |
+| Wrist roll | on a bracket (`mod_bracket`) bolted to the +y side of the wrist arm foot, module above the plate | module shaft d15 down through a bronze bush into the pinion (16 teeth, module 2.5) meshing the ring gear on the wrist head (62 teeth, ratio 3.9) | 3 N.m at the head (assumed), 0.8 N.m at the module |
+| Dock latch screw | behind the hub end of the arm base, two `stand_post` hub_mod posts into the hub end face | direct on the latch screw stub (y 140..165) | 4.7 N.m at the design case (below) |
+| Tool latch screw | the same on the wrist half of the tool changer (`cpl_hub`) | direct | 4.7 N.m |
+
+Why the boom drive is a chain: the lift screw runs vertically at x -60, y 0 through the carriage, so the boom screw cannot be reached from behind the carriage. The only open place is the 20 mm gap, so the gears run in the gap out to the side of the carriage (past y -135) where the module fits. (The lift screw is not moved: the rods at y +-80 leave no other place.)
+
+- **Checks.** All parts valid single solids. `arm.py` (8 poses) and `swing.py` for the spreader, nut driver, key turner and all six tool-stand pick-ups: no overlaps with the lathe, tailstock, steady, stations, dock, tool stands, track or the other arm parts; the same stations (`stations.py`). Gaps: lift module on its screw 0.0 and posts 0.0; gears A to B, B to C, C to D, D to E in contact with no overlap; chain to the flange 2.0 and to the carriage 6.0; module to carriage 0.0; roll pinion to ring gear 0.08, to the bracket 3.0; bracket to foot 0.0, module to foot 12.0. The chain gear phases and the roll pinion phase are found by search in `modules.py`; the head's ring gear is drawn at roll 0 and the model does not turn it with the roll (it is a disc of teeth, so only the phase of the pinion matters).
+- **Mass added to the arm:** lift 6.1 kg, boom 5.8, roll 6.3, dock latch 5.2, tool latch 5.2 (module envelopes as steel, 5 kg each); turntable drive 9.7 kg (section 20). Arm above the dock now 211 kg without a tool, about 249 kg with the gripper; full-reach moment about the table axis 700 N.m (own weight and tool) plus 456 N.m for 50 kg at 930, 1.16 kN.m; stud tension at the 150 mm lever 1.16/0.15 - 2.44 = **5.3 kN** (design value was 3.7), latch screw about 1.9 kN, 4.7 N.m.
+
+### Weak points
+
+1. **The five module envelopes are guesses** (size, shaft position, torque); each position was chosen to fit and was not required by a real module.
+2. **The boom chain in a 20 mm gap**: five gears and three pins running in an open slot against the carriage face and the flange; no cover or oil path; the pins are 6 mm deep in the carriage (the rod bush bore is 4 mm away from a longer pin); the idler pins carry only 20 N of tooth force but have no retaining ring drawn.
+3. **The latch screws are the weakest drive:** 4.7 N.m at the design case rises with the 5.3 kN stud tension (up from 3.7 kN); every earlier latch figure (sections 7, 12) is 43 percent low. The latch screw (Tr12x3) is not recomputed; the wedge preload was already only nominal.
+4. **Roll torque is assumed** (3 N.m), as is the roll's friction in the bronze bush under a 38 kg tool at 610 to 930 mm.
+5. The head ring gear is drawn static; at some roll angles the pinion and a head tooth could meet tooth to tooth in the real mechanism (the model has half a pitch of freedom).
+6. The mass added (about 28 kg at the wrist and column) raises the tool-end moment by about 15 percent, which is already in the 1.16 kN.m above.
+
+## 22. Dock support frame and rail car (2026-12-11)
+
+Seven new part types, each with specification, plan and checkable plan (verified): `car_beam`, `car_tie`, `car_post`, `car_axle`, `car_wheel`, `car_rail`, `park_hook`. Also `col_bush` variant car (OD35 ID25 60 long; plan verified), the existing `gear_fixed` d48 and d24 (module 2, 48 and 24 teeth, bore 25) as the drive, `cond_strip`/`cond_bar` variants track and the existing `brush_bar` shoe_col for the track conductor (variants checked through the geometry only). The arm is now 57 part types. `car.py` builds the car and track in the dock frame; `stations.items()` places it. **Design decision (mine, to confirm):** the dock plate rides on the car, 150 mm above the bench; section 19 says why. The car is therefore the dock support frame.
+
+- **Layout (dock frame, bench 150 below the plate top).** Two side frames (steel bars 60 x 50 x 640) along the track at x +-320, joined by three ties (40 x 50 x 580) at y -208, 0, +208. Three posts (d40 x 35, spigots into the tie and through the dock plate's three support holes) at (-120, +-208) and (240, 0) carry the plate. Two axles (d25 x 820) at y +-290 turn in bronze bushes in the side frames; wheels (tread d90 x 40, flange d110 x 8 on the inner side) are pressed on, the flanges run 2 mm clear of the frames. Rails: steel flat bars 60 x 15 x 1500 laid on the bench at x +-390, bolted every 250. Wheel tread touches the rail (0.0 gap). Height of the underside of the ties above the bench 35, wheels' flange 5.
+- **Drive.** One axle (y +290) carries a 48-tooth gear (keyseat 6 x 3), driven by a 24-tooth pinion on the shaft of an axis module outside the end of the side frames (y 322..402, ASSUMED envelope); ratio 2, gear mesh 0.08 (model backlash). Rolling resistance of bronze bushes on a d25 axle: about 107 N for the whole 3.4 kN, so 4.8 N.m at the wheels and 2.4 N.m at the module; the driven wheels carry half the weight, adhesion at mu 0.15 is 255 N.
+- **Power.** The track conductor is the column conductor again at track size: a hard-rubber strip (1500 long) with four bars on the bench at x 179..221 (under the middle tie) and a four-brush shoe hanging under that tie; brush tip to bar 2.5. The wires from the shoe to the lower ends of the dock's contact posts and to the car module are not drawn.
+- **Hold-down.** At a parking place four hooks (`park_hook`, bolted to the bench) have their arm 1 mm over the tread of each wheel, so a wheel cannot lift when the arm leans out. The hooks are drawn only at the dock position.
+- **Track extent.** The rails run y_d -540 to 960 (lathe z 150 to -1350), so they stop before the spindle drive's feet (lathe z 165 to 200, x 280 to 320). Nothing on the bench between the rails but the stations; rails and hooks clear the lathe, drives, stations, dock, the arm and the tool stands. Rack of stands: radii 800 and 900 for the outer two (section 19).
+- **Checks (car.py, stations.py, stands.py, swing.py).** All parts valid single solids; no overlaps among the car, dock plate and its contacts; gaps frame to tie 0.0, post to tie 0.0, post to dock plate 0.0, wheel to rail 0.0, hook to wheel 1.0, shoe to bar 2.5, flange to frame 2.0. Whole arm on the dock: no overlaps with the lathe, drives, stations, car or track; pick-up and work poses: see below.
+- **Mass.** Car 83.8 kg including the module envelope; rails 21.1 kg; dock plate 13.8 kg; arm 249 kg with the gripper: total on the rails about 347 kg (3.4 kN). Wheel load 0.9 kN each at rest.
+- **Stability (hand calculation).** The arm's overturning moment about the table axis: 840 N.m at a station pick-up (R 720, 44 kg), 913 N.m for a 37.5 kg disc at the chuck (R 820), 1156 N.m at full reach with 50 kg. Restoring moment about a rail: 3.4 kN x 0.39 m = 1.33 kN.m. Factors 1.6, 1.5 and 1.15. The last is too small without the hooks; with the hooks the wheel cannot lift, and the full-reach case is held by the hooks, not by weight. Boom retracted and no payload: about 380 N.m, a factor of 3.5, which is the travelling rule.
+- **Loads.** Side frame (60 x 50 bar) bending about 12 MPa under the post loads; tie about 9 MPa; wheel on rail line load about 43 N/mm at 1.7 kN, Hertz contact pressure about 190 MPa; axle torque only (bending outside the bushes 23 MPa).
+
+### Weak points
+
+1. **Stability at full reach is marginal** (factor 1.15 on weight, 1.0 on its own): the arm may not carry 50 kg at 930 mm without the hooks in place, and the hooks are drawn only at the dock; other machines need them too. Tipping when the wheel flange climbs a rail joint is not checked; rail joints (none drawn: one 1500 bar) and track levelling are not designed.
+2. **Car position is only as good as the hooks, a stop and wheel slip:** there is no encoder and no hard stop drawn; the hooks do not locate the car along the track.
+3. **The module and its mount** (outside the end of the side frames, 2 mm from the frame end) have no bracket drawn; the module's weight (5 kg) hangs off the side frame ends.
+4. **The wires from the shoe** to the dock posts' lower ends and the module are not drawn, and neither is a cover over the track conductor; the hard rubber strip rides on the bench.
+5. **Rails** are loose flat bars with six bolts and no joint; the bench holes are not part of the bench design.
+6. **The conductor strip is 1500 long, the rail 1500**: the shoe leaves the strip at the track ends; the car's park limits are not set.
+7. **Side frames are plain bars with bushes in bores 35 across a 60 bar** (wall 12.5 beside the bearing); no oil path.
+8. **A 3.4 kN car on 40 mm treads** needs the bench to carry it; the bench is not designed and no bench loading is stated.

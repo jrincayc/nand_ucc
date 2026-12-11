@@ -27,6 +27,9 @@ def wrist_half(shift=0):
     for i, x in enumerate((-51, -38, 38, 51)):
         out[f"pin{i}"] = m("cpl_pin").part.translate((x, 125, z0-4))
         out[f"pin_ins{i}"] = m("ins_bush").part.translate((x, 125, z0))
+    import modules
+    for k, p in modules.hub_module().items():
+        out["cpl_"+k] = p.translate((0, 0, z0))
     return {k: rot(p) for k, p in out.items()}, z0
 
 if __name__ == "__main__":

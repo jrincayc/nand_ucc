@@ -1,0 +1,14 @@
+STOCK ROD z -1 26 822
+SET 1 lathe
+HOLD chuck.steady
+LOCATE od probe.runout 0.1
+TOOL facing ; turning
+FACE -1 0
+FACE 820 821
+TURN 0 820 25
+SET 2 milling_attachment
+HOLD vee.table
+LOCATE od probe.runout 0.05 ; end.stop
+TOOL endmill
+BOX 9.5 -3 506 4 6 20
+CHECK od 25 +0/-0.02 ; keyseat 6 +0.05/0

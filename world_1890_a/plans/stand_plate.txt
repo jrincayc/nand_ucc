@@ -1,0 +1,2 @@
+STOCK plate 220x160x12
+SET 1 drill press: DRILL REAM 4x d16; DRILL 4x d9

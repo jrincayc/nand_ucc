@@ -1,0 +1,15 @@
+STOCK BOX -48 -40 0 108 80 123
+SET 1 milling_attachment
+HOLD vise.table
+LOCATE face probe.3points ; end.stop
+TOOL endmill ; drill9
+BOX -48 -40 0 48 10 123
+BOX -48 30 0 48 10 123
+BOX -48 -30 0 48 60 106
+BOX -48 -30 121 48 60 2
+BOX 0 -40 12 60 10 111
+BOX 0 30 12 60 10 111
+BOX 30 -30 12 30 60 111
+BORE z 45 -25 0 9 12
+BORE z 45 25 0 9 12
+CHECK arm underside 106 +-0.1 above the base

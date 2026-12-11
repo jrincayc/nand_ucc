@@ -4,6 +4,11 @@ HOLD chuck
 LOCATE od probe.runout 0.1
 TOOL turning
 TURN 0 30 160
+SET 1b dividing_head
+HOLD arbor bore
+LOCATE bore probe axis ; face z
+TOOL gearcutter m2.5
+GEAR 2.5 62 0 30
 SET 2 drill_press
 HOLD table indexed
 LOCATE face probe.3points

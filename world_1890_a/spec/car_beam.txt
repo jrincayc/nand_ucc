@@ -1,0 +1,3 @@
+MAT mild steel bar 60 x 50
+CD bearing bores 35 +0.03/0 coaxial 0.1 ; bottom flat 0.1
+NOTE 14.7 kg; side frame of the rail car

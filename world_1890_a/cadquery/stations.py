@@ -4,6 +4,7 @@ import cadquery as cq
 import lathe
 m = lambda n: importlib.import_module("parts."+n)
 BENCH = -240
+DOCKY = BENCH+150                                   # height of the dock plate top: the dock plate is on the rail car (section 21), 150 above the bench
 PLACE = {"in": (720, 210), "out": (720, -990)}      # x, z of each station: 600 from the dock, the arm's nearest reach
 DOCK = (720, -390)                                  # provisional: the arm is not designed
 
@@ -62,6 +63,11 @@ def arm_dock(shift=0, lift=0, ext=0):
         out["turn_"+k] = p.translate((0, 0, z0+91.5+41))
     bar = m("brush_bar")
     out["turn_brush_bar"] = bar.make(*bar.variants["turn"]).translate((26, 0, z0+91.5+40))
+    import turndrive, modules
+    for k, p in turndrive.drive().items():
+        out[k] = p.translate((0, 0, z0))
+    for k, p in modules.hub_module().items():
+        out[k] = p.translate((0, 0, z0))
     return out
 
 def to_lathe(p, x, y, z):
@@ -73,10 +79,13 @@ def items(v="long", arm=True):
         for k, p in station(v).items():
             out[f"{n}_{k}"] = to_lathe(p, x, BENCH+12, z)
     for k, p in dock().items():
-        out["dock_"+k] = to_lathe(p, DOCK[0], BENCH+15, DOCK[1])
+        out["dock_"+k] = to_lathe(p, DOCK[0], DOCKY, DOCK[1])
+    import car
+    for k, p in car.car().items():
+        out[k] = to_lathe(p, DOCK[0], DOCKY, DOCK[1])
     if arm:
         for k, p in arm_dock().items():
-            out["dock_"+k] = to_lathe(p, DOCK[0], BENCH+15, DOCK[1])
+            out["dock_"+k] = to_lathe(p, DOCK[0], DOCKY, DOCK[1])
     return out
 
 if __name__ == "__main__":

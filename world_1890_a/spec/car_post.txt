@@ -1,0 +1,3 @@
+MAT steel 0.45C rod 41
+CD length 35 +-0.1 ; spigots d12
+NOTE 0.4 kg; post between a tie and the dock plate, three used

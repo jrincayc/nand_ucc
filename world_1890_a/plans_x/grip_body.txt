@@ -25,3 +25,5 @@ BORE z -125 -38 0 12 40
 BORE z -125 38 0 12 40
 BORE z -125 51 0 12 40
 CHECK bore spacing +-0.05
+BORE z -60 -50 0 16 12
+BORE z -60 50 0 16 12

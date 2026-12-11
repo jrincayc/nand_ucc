@@ -1,0 +1,3 @@
+MAT steel 0.45C rod 16
+CD d15 -0.02/0 over 118 ; keyseat 4 x 2.5
+NOTE 0.16 kg; pinion shaft of the turntable drive

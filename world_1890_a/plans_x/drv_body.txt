@@ -21,3 +21,5 @@ BORE z -125 -38 0 12 40
 BORE z -125 38 0 12 40
 BORE z -125 51 0 12 40
 CHECK bush bores 30 +0.02/0 ; bores 105 and 153 apart 48 +-0.03
+BORE z -60 -50 0 16 12
+BORE z -60 50 0 16 12

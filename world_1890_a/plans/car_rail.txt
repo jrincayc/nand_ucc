@@ -1,0 +1,3 @@
+STOCK bar 60 x 15 x 1500
+SET 1 milling attachment, table clamps: DRILL d11 x 6
+CHK pitch

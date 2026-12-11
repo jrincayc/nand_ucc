@@ -1,0 +1,2 @@
+STOCK rod d31
+SET 1 lathe: TURN d30 and d16 spigot; BORE d10 12 deep

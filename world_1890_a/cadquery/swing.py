@@ -5,7 +5,7 @@ import arm, lathe, stations, spreader
 m = lambda n: importlib.import_module("parts."+n)
 OFFS = {"driver": 105, "key": 78}
 BODY = {"driver": ("drv_body", 30), "key": ("key_body", 80)}
-STAT = ("arm_base", "arm_slide", "arm_screw", "arm_deck", "arm_ring", "arm_pin", "pin", "pin_ins", "turn_")
+STAT = ("arm_base", "arm_slide", "arm_screw", "arm_deck", "arm_ring", "arm_pin", "pin", "pin_ins", "turn_", "tt_", "mod_latch")
 def stationary(k):
     return k.startswith(STAT) and k != "turn_brush_bar"
 
@@ -21,7 +21,7 @@ def pose(X, Z, ybody, var, pitch, label, dirx=1):
     roll = -th if abs(th) <= 90 else 180-th if th > 0 else -180-th      # body axis along the lathe x
     if var in OFFS and (dirx < 0) != (abs(th) > 90):
         roll += 180 if roll <= 0 else -180
-    zb_dock = ybody-(stations.BENCH+15)                                    # body bottom in the dock frame
+    zb_dock = ybody-(stations.DOCKY)                                    # body bottom in the dock frame
     z0 = m("seat_pad").make(*m("seat_pad").variants["dock"]).val().BoundingBox().zmax
     edge = pitch/2+11-1
     t0 = arm.tool(0, ext, roll, var, 0, edge)
@@ -38,7 +38,7 @@ def pose(X, Z, ybody, var, pitch, label, dirx=1):
     out = {}
     for k, p in a.items():
         q = p if stationary(k) else p.rotate((0, 0, 0), (0, 0, 1), th)
-        out["arm_"+k] = stations.to_lathe(q, stations.DOCK[0], stations.BENCH+15, stations.DOCK[1])
+        out["arm_"+k] = stations.to_lathe(q, stations.DOCK[0], stations.DOCKY, stations.DOCK[1])
     return out
 
 def clash(armp, world, tag):
@@ -66,6 +66,37 @@ def keys():
     p = pose(24.2, zc, 118, "key", 0, "chuck key", -1)
     if p: clash(p, world, "chuck key")
 
+PICK = {"gripper_bar": ("bar", 100, 33, "grip_body", 0), "gripper_disc": ("disc", 100, 33, "grip_body", 0),
+        "spreader_tail": ("fork_tail", 65, 30, "grip_body", 0), "spreader_steady": ("fork_steady", 85, 30, "grip_body", 0),
+        "driver": ("driver", 100, 0, "drv_body", 30), "key": ("key", 100, 0, "key_body", 80)}
+
+def pickups():
+    import stands, math
+    rack = stands.rack(); it = lathe.items(); base = {**it, **lathe.tailstock(-480), **lathe.steady(-700), **stations.items(arm=False)}
+    z0 = m("seat_pad").make(*m("seat_pad").variants["dock"]).val().BoundingBox().zmax
+    for name, phi in stands.ARC.items():
+        var, edge, jaws, body, off = PICK[name]
+        zb_lathe = stations.BENCH+12-stands.stand_zt(name)
+        zb_dock = zb_lathe-stations.DOCKY
+        ext = stands.rad(name)-610
+        t0 = arm.tool(0, ext, 0, var, jaws, edge)
+        zbot0 = t0[body].val().BoundingBox().zmin+off + z0+91.5+stations.DRUM
+        lift = zb_dock-zbot0
+        ok = 0 <= lift <= arm.TRAVEL
+        print(f"pick {name}: body bottom y {zb_lathe:.1f}, turntable {phi}, ext {ext}, roll 0, lift {lift:.1f} {'in range' if ok else 'OUT OF RANGE'}")
+        if not ok: continue
+        a = stations.arm_dock(0, lift, ext)
+        t = arm.tool(lift, ext, 0, var, jaws, edge)
+        for k, p in t.items():
+            a["tool_"+k] = p.translate((0, 0, z0+91.5+stations.DRUM))
+        out = {}
+        for k, p in a.items():
+            q = p if stationary(k) else p.rotate((0, 0, 0), (0, 0, 1), phi)
+            out["arm_"+k] = stations.to_lathe(q, stations.DOCK[0], stations.DOCKY, stations.DOCK[1])
+        world = dict(base)
+        world.update({k: v for k, v in rack.items() if not (k.startswith(name+".") and (".tool_" in k or ".grip" in k or ".jaw" in k or ".drv_" in k or ".key_" in k))})
+        clash(out, world, name)
+
 def drivers():
     st0 = lathe.steady(-700); it = lathe.items()
     for tip in (-250, -350, -600):
@@ -82,6 +113,8 @@ def drivers():
             if p: clash(p, world, lab)
 
 if __name__ == "__main__":
+    if "pickups" in sys.argv:
+        pickups(); sys.exit()
     if "keys" in sys.argv:
         keys(); sys.exit()
     if "drivers" in sys.argv:

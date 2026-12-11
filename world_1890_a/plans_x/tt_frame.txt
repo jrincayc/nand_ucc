@@ -1,0 +1,20 @@
+STOCK BOX 120 -50 30 180 100 132
+SET 1 milling_attachment
+HOLD vise.table
+LOCATE face probe.3points ; end.stop
+TOOL endmill ; drill10.5 ; boring
+BOX 120 15 42 150 35 108
+BOX 120 -50 42 150 35 108
+BOX 150 -15 42 120 30 108
+BOX 120 -15 59.5 30 30 90.5
+BOX 270 30 42 30 20 120
+BOX 270 -50 42 30 20 120
+BOX 120 17 150 150 33 12
+BOX 120 -50 150 150 33 12
+BORE z 135 0 42 22 17.5
+BORE z 135 0 150 22 12
+BORE z 160 -22 30 10.5 12
+BORE z 160 22 30 10.5 12
+BORE z 255 -22 30 10.5 12
+BORE z 255 22 30 10.5 12
+CHECK bush bores 22 +0.02/0 ; coaxial 0.05 ; plate underside flat 0.1

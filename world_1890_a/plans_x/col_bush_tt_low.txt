@@ -1,0 +1,10 @@
+STOCK TUBE z -1 25 14 19.5
+SET 1 lathe
+HOLD chuck
+LOCATE od probe.runout 0.1 ; end
+TOOL facing ; turning ; boring
+FACE -1 0
+FACE 17.5 18.5
+TURN 0 17.5 22
+BORE z 0 0 0 15 17.5
+CHECK bore 15 +0.03/0

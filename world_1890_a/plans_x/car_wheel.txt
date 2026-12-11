@@ -1,0 +1,11 @@
+STOCK ROD z -1 112 50
+SET 1 lathe
+HOLD chuck.step2
+LOCATE od probe.runout 0.2 ; end
+TOOL facing ; drill ; boring ; turning
+FACE -1 0
+FACE 48 49
+BORE z 0 0 -1 25 50
+TURN 0 8 110
+TURN 8 48 90
+CHECK bore 25 +0/-0.02 ; tread 90 +-0.05 ; tread concentric with bore 0.05

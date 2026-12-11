@@ -24,6 +24,8 @@ def column(lift=0):
     for i, y in enumerate((-80, 80)):
         out[f"col_rod{i}"] = m("col_rod").part.translate((-60, y, 5))
         out[f"col_bush{i}"] = m("col_bush").part.translate((-60, y, zc))
+    import modules
+    out.update(modules.lift_module())
     return out
 
 EXT = 320          # boom stroke
@@ -58,6 +60,9 @@ def boom(lift=0, ext=0):
         out[f"boom_bar{k}"] = mv(ry(m("cond_bar").make(*m("cond_bar").variants["boom"])), 461, 87, -21+7.5+9*k)
     out["ram_shoe"] = mv(m("brush_bar").make(*m("brush_bar").variants["shoe_boom"]).rotate((0, 0, 0), (0, 0, 1), -90), xr+76, 84, -21.5)
     out["wrist_brush_bar"] = mv(m("brush_bar").part.rotate((0, 0, 0), (0, 0, 1), 180), xa+54, 0, -200)
+    import modules
+    out.update(modules.boom_drive(zc))
+    out.update(modules.roll_drive(xa, zc))
     return out
 
 def tool(lift=0, ext=0, roll=0, variant="bar", jaws=0, edge=100):

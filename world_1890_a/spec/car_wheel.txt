@@ -1,0 +1,3 @@
+MAT cast iron or steel
+CD bore 25 +0/-0.02 ; tread 90 +-0.05 ; tread concentric with bore 0.05
+NOTE 2.4 kg; flanged wheel, four used (two mirrored)

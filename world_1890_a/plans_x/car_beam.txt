@@ -1,0 +1,11 @@
+STOCK BOX -30 -320 0 60 640 50
+SET 1 milling_attachment
+HOLD table clamps
+LOCATE face probe.3points ; end.stop
+TOOL drill11 ; boring
+BORE x -30 -290 25 35 60
+BORE x -30 290 25 35 60
+BORE x -30 -208 25 11 60
+BORE x -30 0 25 11 60
+BORE x -30 208 25 11 60
+CHECK bearing bores 35 +0.03/0 ; coaxial 0.1 ; bottom flat 0.1

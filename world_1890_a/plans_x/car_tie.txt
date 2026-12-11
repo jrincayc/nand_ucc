@@ -1,0 +1,10 @@
+STOCK BOX -290 -20 0 580 40 50
+SET 1 milling_attachment
+HOLD table clamps
+LOCATE face probe.3points ; end.stop
+TOOL drill8.5 ; tap.M10 ; drill12
+BORE x -290 0 25 8.5 20
+BORE x 270 0 25 8.5 20
+BORE z -120 0 22 12 28
+BORE z 240 0 22 12 28
+CHECK length 580 +-0.1 ; ends square 0.05

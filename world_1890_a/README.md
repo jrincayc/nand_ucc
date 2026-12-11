@@ -326,3 +326,15 @@ machine. Spindle drive: see DRIVES.md (the first proposal was wrong).
 
 28. Chuck key turner (ARM.md section 18): `key_body`, `key_shaft` and variant `col_bush` key, with the existing `drive_key`;
     `python keyturn.py` checks it, `python swing.py keys` swings the arm to the chuck worm; `arm.tool()` takes variant "key".
+
+29. Tool stands (ARM.md section 19): `stand_plate`, `stand_post`; the dock plate is raised onto the rail car (`stations.DOCKY`);
+    `python stands.py` checks the six stands, `python swing.py pickups` swings the arm to each.
+
+30. Turntable drive (ARM.md section 20): `tt_frame`, `tt_shaft`; the ring gear is cut on `turn_table`; variants tt_pinion, tt_low, tt_top;
+    `python turndrive.py` checks it; `stations.arm_dock` places it.
+
+31. Axis-drive mounts (ARM.md section 21): `idler_pin`, `mod_bracket`; variants bm20, bm30, roll_pinion, lift_mod, hub_mod; ring gear on `wrist_head`;
+    `python modules.py` checks the mounts; `arm.py`, `coupling.py`, `stations.py` place them.
+
+32. Rail car and track (ARM.md section 22): `car_beam`, `car_tie`, `car_post`, `car_axle`, `car_wheel`, `car_rail`, `park_hook`;
+    `python car.py` checks it; `stations.items()` places it; the outer two tool stands moved out to radii 800 and 900.

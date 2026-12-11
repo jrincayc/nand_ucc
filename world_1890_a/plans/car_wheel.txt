@@ -1,0 +1,3 @@
+STOCK bar d112x50
+SET 1 lathe, chuck: FACE; BORE d25; TURN d110 x 8 and d90 x 40
+CHK bore, tread

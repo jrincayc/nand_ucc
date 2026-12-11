@@ -1,0 +1,4 @@
+STOCK rod d26x822
+SET 1 lathe, steady: TURN d25
+SET 2 milling attachment: MILL keyseat 6 x 3 x 20
+CHK od, keyseat

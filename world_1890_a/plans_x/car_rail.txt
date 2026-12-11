@@ -1,0 +1,12 @@
+STOCK BOX -30 -750 0 60 1500 15
+SET 1 milling_attachment
+HOLD table clamps
+LOCATE face probe.3points ; end.stop
+TOOL drill11
+BORE z 0 -625 0 11 15
+BORE z 0 -375 0 11 15
+BORE z 0 -125 0 11 15
+BORE z 0 125 0 11 15
+BORE z 0 375 0 11 15
+BORE z 0 625 0 11 15
+CHECK top flat 0.2 ; hole pitch +-0.2

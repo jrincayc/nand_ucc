@@ -17,3 +17,5 @@ for x in (-r, r):
         part = part.cut(cyl(13, 40, (x, y, 0)))                # wrist bolts pass through
 for x in (-51, -38, 38, 51):
     part = part.cut(cyl(12, 40, (x, 125, 0)))                  # sleeves of the four spring contacts
+for x in (-22, 22):
+    part = part.cut(cyl(16, 12, (x, 128, 12), (0, 1, 0)))      # spigots of the latch module posts, hub end face

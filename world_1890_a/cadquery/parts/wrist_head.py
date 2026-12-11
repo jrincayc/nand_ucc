@@ -2,7 +2,8 @@
 from lib.features import *
 
 r, g = 35*math.sqrt(0.5), 65*math.sqrt(0.5)
-part = cyl(160, 30)
+from lib.gear import spur
+part = spur(2.5, 62, 30)                                        # ring gear m2.5, 62 teeth, tip circle 160 (roll drive)
 for x in (-r, r):
     for y in (-r, r):
         part = part.cut(cyl(10.2, 20, (x, y, 10)))             # M12 up into the pin flange

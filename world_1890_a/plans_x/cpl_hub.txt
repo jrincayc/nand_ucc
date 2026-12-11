@@ -38,3 +38,5 @@ HOLD surface plate
 LOCATE seating face
 SCRAPE seating face flat 0.05
 CHECK seats on the tool cones
+BORE y -22 128 12 16 12
+BORE y 22 128 12 16 12

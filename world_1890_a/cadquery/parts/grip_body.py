@@ -8,3 +8,5 @@ for x, y in ((-80, -50), (80, -50), (0, 50)):
 part = part.cut(cyl(14, 15, (0, 0, 25)))                       # M16 tapped hole for the pull stud
 for y in (-51, -38, 38, 51):
     part = part.cut(cyl(12, 40, (-125, y, 0)))                 # sleeves of the four contact posts
+for y in (-50, 50):
+    part = part.cut(cyl(16, 12, (-60, y, 0)))                   # holes for the stand cones (tool stand)

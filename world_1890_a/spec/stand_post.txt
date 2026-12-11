@@ -1,0 +1,2 @@
+MAT mild steel rod 31
+CD spigot d16 press fit ; length by tool (seven variants)

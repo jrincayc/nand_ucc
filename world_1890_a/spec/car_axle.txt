@@ -1,0 +1,3 @@
+MAT steel 0.45C rod 26
+CD od 25 +0/-0.02 ; keyseat 6 +0.05/0
+NOTE 3.2 kg; axle of the rail car, two used

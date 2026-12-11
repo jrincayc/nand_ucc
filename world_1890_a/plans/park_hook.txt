@@ -1,0 +1,3 @@
+STOCK block 108 x 80 x 123
+SET 1 milling attachment: MILL the post, arm and base; DRILL d9 x 2
+CHK arm underside

@@ -8,6 +8,11 @@ FACE 30 31
 TURN 0 30 230
 BORE z 0 0 0 60 30
 BORE z 0 0 0 94 14
+SET 1b dividing_head
+HOLD arbor bore
+LOCATE bore probe axis ; face z
+TOOL gearcutter m2.5
+GEAR 2.5 90 0 30
 SET 2 drill_press
 HOLD table indexed
 LOCATE face probe.3points ; od probe.2points

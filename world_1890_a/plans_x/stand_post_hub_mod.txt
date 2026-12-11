@@ -1,0 +1,10 @@
+STOCK ROD z -12 25 41
+SET 1 lathe
+HOLD chuck.steady
+LOCATE od probe.runout 0.1
+TOOL turning ; drill10
+TURN -12 0 16
+FACE 28 29
+TURN 0 28 24
+BORE z 0 0 16 10 12
+CHECK length 28 +-0.1

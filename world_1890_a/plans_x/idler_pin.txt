@@ -1,0 +1,8 @@
+STOCK ROD z -6 11 26
+SET 1 lathe
+HOLD chuck.steady
+LOCATE od probe.runout 0.1
+TOOL turning
+TURN -6 0 8
+TURN 0 20 10
+CHECK pin 10 +0/-0.02 ; spigot 8 +0.02/0.01

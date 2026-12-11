@@ -17,3 +17,8 @@ for x in (-50, 50):
 for x in (44, 60):
     for y in (-14, 14):
         part = part.cut(cyl(12, 40, (x, y, 0)))                # sleeves of the four spring contacts
+for x in (160, 255):
+    for y in (-22, 22):
+        part = part.cut(cyl(8.5, 15, (x, y, 15)))                # M10 for the turntable drive frame
+for x in (-22, 22):
+    part = part.cut(cyl(16, 12, (x, 128, 12), (0, 1, 0)))      # spigots of the latch module posts, hub end face
