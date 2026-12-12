@@ -1,0 +1,21 @@
+STOCK ROD z -1 38 42
+SET 1 lathe
+HOLD chuck
+LOCATE od probe.runout 0.1 ; end
+TOOL facing ; turning ; boring
+FACE -1 0
+FACE 40 41
+TURN 0 40 36
+BORE z 0 0 0 16.02 40
+# the 4-start thread is cut between centres on an arbor and is not modelled
+SET 2 milling_attachment
+HOLD vee.table
+LOCATE bore probe axis ; face z
+TOOL endmill
+BOX 12 -1.5 0 6 3 40
+BOX -18 -1.5 0 6 3 40
+BOX -1.5 12 0 3 6 40
+BOX -1.5 -18 0 3 6 40
+BOX -2 8 0 4 2 40
+HT harden 800C oil temper 250C
+CHECK bore 16.02 +0.02/0 ; od 36 +0/-0.05

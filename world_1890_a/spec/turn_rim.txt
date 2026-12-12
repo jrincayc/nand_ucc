@@ -1,0 +1,3 @@
+MAT phosphor bronze tube od 232 id 190
+CD bore 200 -0.03/-0.06 ; worm wheel: transverse module 2.5, 90 teeth, helix 18.4 right hand, tooth profile cut by the hob tt_hob
+NOTE 4.1 kg; worm wheel rim; shrunk on the table disc, eight d4 dowels (stock, not drawn); a modelled spur check would show the same tip circle 230

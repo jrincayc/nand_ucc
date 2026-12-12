@@ -1,0 +1,4 @@
+STOCK bronze tube od 232 id 190 x 32
+SET 1 lathe, faceplate: FACE, TURN od 230, BORE d200
+SET 2 milling attachment with dividing head, table swivelled 18.4 degrees: HOB 90 teeth, hob tt_hob, centre distance 127.5, feed radially then across
+CHK bore, tooth thickness

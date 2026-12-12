@@ -1,0 +1,5 @@
+MAT carbon tool steel (crucible) bar 38
+HT harden 800C oil temper 250C (after the thread and gashes)
+TH worm hob, 4 starts, lead 31.416, axial module 2.5, od 36, root 24, right hand, thread cut like the worm and not relieved
+CD bore 16.02 +0.02/0 ; od 36 -0.05/0 ; gashes 4
+NOTE 0.22 kg; cuts the worm wheel rim; not relieved (no relieving attachment): cuts by scraping, enough for bronze

@@ -56,6 +56,10 @@ def car(with_track=True):
         for j, y in enumerate((-290, 290)):
             out[f"track_hook_r{j}"] = hk.part.translate((428, y, BENCH))
             out[f"track_hook_l{j}"] = RZ(hk.part).translate((-428, y, BENCH))
+        # end stops outside the rail ends (rails y_d -540..960); car side frames end 320 from the car centre, x +-290..350
+        for s_, x in (("l", -350), ("r", 290)):
+            out[f"track_stop_{s_}_back"] = m("car_stop").part.translate((x, -540, BENCH))
+            out[f"track_stop_{s_}_front"] = m("car_stop").part.translate((x, 960, BENCH))
     return out
 
 def check():

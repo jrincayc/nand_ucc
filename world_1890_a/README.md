@@ -350,3 +350,9 @@ machine. Spindle drive: see DRIVES.md (the first proposal was wrong).
 36. Refit to the real module (ARM.md section 25): `cadquery/modenv.py` defines the box; gripper, key turner, nut driver (wheel 54 / pinion 22), latches, lift, boom (35-tooth last gear),
     wrist roll (6 mm bracket flange) and rail car are fitted and checked; the turntable is a worm drive (Joshua's choice, 2026-12-11):
     `tt_worm`, `tt_block`, `tt_coupling`, new `tt_frame`; worm wheel not yet throated or helical (G25).
+
+37. Turntable brake, helical wheel, hob and totals (ARM.md section 25): `turn_rim` (bronze, helical 18.4 degrees), `turn_table` now a disc, `tt_hob`, `tt_drum`,
+    `tt_band`, `tt_bpost`; `python tools/totals.py` (from cadquery/) gives the arm and car masses, moments, stud tension and car stability with the real 3.0 kg module.
+
+38. Car end stops and rail fishplate (`car_stop`, `car_fish`, ARM.md section 25); `INTERFACE.md`: what the controller must drive, sense and run for the arm, car and lathe;
+    mounting rule of the module in `MODULE.md`.

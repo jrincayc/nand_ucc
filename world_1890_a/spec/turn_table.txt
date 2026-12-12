@@ -1,4 +1,4 @@
 MAT mild steel plate
 CD bore d60 +0.03/0 ; underside flat 0.05 ; top parallel to underside 0.05
-CD counterbore 94 x 14 ; 8 M12 holes on 180 pcd +-0.1
-NOTE 8.6 kg; lift column bolts on top; worm wheel of the turntable drive: modelled as a spur ring (module 2.5, 90), the real teeth are helical at 18.4 degrees and throated (cut with a worm hob, G25)
+CD od 200 +0.06/+0.03 (shrink fit of the rim) ; counterbore 94 x 14 ; 8 M12 holes on 180 pcd +-0.1
+NOTE lift column bolts on top; worm wheel rim (turn_rim) shrunk on the od

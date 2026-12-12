@@ -1,0 +1,3 @@
+MAT mild steel bar
+CD trip face square to the rail 0.1 ; height 100 +-0.1
+NOTE 1.9 kg; four used; the car side frame stops on it; a limit switch (stock) is bolted beside it

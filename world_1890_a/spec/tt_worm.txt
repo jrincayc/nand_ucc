@@ -1,5 +1,5 @@
 MAT steel 0.45C rod 36
 HT harden, temper (thread and journals)
-CD journals 15 -0.02/0 ; collar faces 0.02 square to the axis ; collars 24 ; keyseat 4 x 2.5
-TH worm module 2.5, 4 starts, lead 31.416, od 35, root 24, right hand, over z 25..65
-NOTE 0.40 kg; worm of the turntable drive; thread cut as a 4-start thread (lead 31.416) on the lathe, drawn as the root cylinder
+CD journals 15 -0.02/0 ; collar faces 0.02 square to the axis ; collars 24 ; keyseats 4 x 2.5 (brake drum, coupling)
+TH worm module 2.5, 4 starts, lead 31.416, od 35, root 24, right hand, over z 55..95
+NOTE 0.50 kg; worm of the turntable drive; thread cut as a 4-start thread (lead 31.416) on the lathe, drawn as the root cylinder

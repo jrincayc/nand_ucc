@@ -1,0 +1,4 @@
+STOCK bar d42x22
+SET 1 lathe: TURN od 40; BORE d15.02
+SET 2 shaper slotting: SLOT keyway 4 x 2.5
+CHK bore, od

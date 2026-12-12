@@ -2,7 +2,7 @@
 import math
 import cadquery as cq
 
-def spur(m, z, width, thin=0.08):
+def profile(m, z, thin=0.08):
     rp, rb = m*z/2, m*z/2*math.cos(math.radians(20))
     ra, rf = rp+m, rp-1.25*m
     inv = lambda r: math.tan(math.acos(rb/r))-math.acos(rb/r)
@@ -17,4 +17,13 @@ def spur(m, z, width, thin=0.08):
             p = (r*math.cos(c+a), r*math.sin(c+a))
             if not pts or math.dist(p, pts[-1]) > 1e-6:
                 pts.append(p)
-    return cq.Workplane().polyline(pts).close().extrude(width)
+    return pts
+
+def spur(m, z, width, thin=0.08):
+    return cq.Workplane().polyline(profile(m, z, thin)).close().extrude(width)
+
+def helical(m, z, width, beta, thin=0.08):
+    """right-hand helical gear of transverse module m (the worm wheel of a worm of axial module m); helix angle beta (deg) at the pitch circle."""
+    rp = m*z/2
+    twist = math.degrees(width*math.tan(math.radians(beta))/rp)
+    return cq.Workplane().polyline(profile(m, z, thin)).close().twistExtrude(width, -twist)

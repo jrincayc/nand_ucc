@@ -1,5 +1,5 @@
-STOCK rod d36x102
+STOCK rod d36x132
 SET 1 lathe, between centres: TURN od 35 over the worm, d24 collars, d15 journals
 SET 2 lathe, between centres: THREADCUT 4 starts, lead 31.416, depth 5.5 (each start indexed 1/4 turn on the change gear)
-SET 3 milling attachment: MILL keyseat 4 x 2.5
+SET 3 milling attachment: MILL keyseats 4 x 2.5 (two)
 CHK journals, collar faces, lead

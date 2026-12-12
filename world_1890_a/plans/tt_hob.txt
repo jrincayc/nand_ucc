@@ -1,0 +1,6 @@
+STOCK bar d38x42
+SET 1 lathe: FACE, TURN d36, BORE d16.02
+SET 2 lathe, between centres on an arbor: THREADCUT 4 starts, lead 31.416
+SET 3 milling attachment: MILL 4 gashes; keyway
+HT harden, temper
+CHK bore, od, lead

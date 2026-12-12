@@ -1,4 +1,4 @@
-# Transfer arm: requirements and first concept (v1.13, 2026-12-12, for review)
+# Transfer arm: requirements and first concept (v1.14, 2026-12-12, for review)
 
 Register item G3 (TECH_GAPS.md). Sections 1 to 6 are the requirements and the choice of concept; sections 7 and later record the geometry drawn so far (dock half, turntable, column, boom and wrist). Loads are first-pass hand calculations; geometry is checked in CadQuery. Rule (Joshua, 2026-12-10): World_1890-A may ignore wear, coolant, swarf and contamination, so these are not listed as weak points from section 16 on.
 
@@ -527,14 +527,43 @@ Joshua confirmed the motor and pulse counter in place of the ratchet (2026-12-11
 The old two-stage spur drive (section 20) cannot take the real module: the wheel on the pinion shaft can be at most 35 in radius (the drum is above it), the 80-wide module must stand at least 160 out (its height crosses the table's ring gear), so a spur stage there has a ratio of about 1, not 2.5. The drive is now a worm on a long shaft from the module.
 
 - **Layout** (`turndrive.py`). A 4-start worm (od 35, root 24, lead 31.416, lead angle 18.4 degrees, right hand) on a shaft along y at x 127.5, z 80, meshing the table's ring gear (module 2.5, 90 teeth, centre distance 127.5, ratio 22.5; before 12.5). The shaft runs in two bronze-bushed blocks (`col_bush` tt_top) either side of the worm, shoulders d24 against the block faces take the thrust (with bronze washers, stock). A keyed sleeve couples its end to the module shaft. The module stands on a wing of the frame past the +x spoke edge (y 80 to 205, x 87.5 to 167.5, z 40 to 120), its shaft pointing -y. All stays outside radius 116 about the table axis below the deck.
-- **Part types.** New: `tt_worm`, `tt_block`, `tt_coupling`. Rewritten: `tt_frame` (a 10 thick plate, 2.5 kg, was a block with a post and top arm). Removed: `tt_shaft`, `gear_fixed` tt_pinion and drv_pinion, `col_bush` tt_low. The arm is now 59 part types (57 + 3 - 1). All verify against their plans (the thread is called out in the spec, as for the chuck worm; the drawn worm is the root cylinder).
+- **Part types.** New: `tt_worm`, `tt_block`, `tt_coupling`. Rewritten: `tt_frame` (a 10 thick plate, 2.5 kg, was a block with a post and top arm). Removed: `tt_shaft`, `gear_fixed` tt_pinion and drv_pinion, `col_bush` tt_low. The arm was then 59 part types (57 + 3 - 1); 64 after the brake and wheel below. All verify against their plans (the thread is called out in the spec, as for the chuck worm; the drawn worm is the root cylinder).
 - **Checks** (`turndrive.py`, `stations.py`, `swing.py`). No overlaps; worm root to the ring gear tip circle 0.5; blocks to table 1.2 and to the deck 0.9; module to table 4.2, to drum 18.6, to deck 3.6; frame to drum 54. Drive mass 9.4 kg with the module as steel (before 9.7).
 - **Performance** (hand calculation). Efficiency at mu 0.1: 0.75. With the module's peak of 10.4 N.m the table gets about 175 N.m (needed: 35 to 130); at light preload 35 N.m needs 2.1 N.m at the module (39 percent of rated); at the heavy 130 N.m, 7.8 N.m (144 percent, peak). Table speed 1.1 rpm: 180 degrees take 27 s (before 16 s). Pulse step 0.012 degrees, 0.2 mm at 930 mm (before 0.36). Thrust on the shoulders at 175 N.m: 1.55 kN on a 275 mm2 washer face, 5.6 MPa. The worm is not self-locking (lead angle 18.4 degrees against a friction angle of 5.7), so with the motor off the table is held only by its own friction (35 N.m).
 
+### Brake, wheel and hob (2026-12-12)
+
+- **Wheel.** `turn_table` is now a d200 steel disc; the worm wheel is a separate phosphor-bronze rim `turn_rim` (90 teeth, transverse module 2.5, helix 18.4 degrees right hand, 30 wide, bore 200, shrunk on and pinned). Bronze against the hardened worm is what the efficiency 0.75 assumed; a steel wheel would have galled. `lib/gear.py` gained `helical()`, and `verify_plan.py` the op `HELGEAR`. The throat is not drawn: the hob makes it.
+- **Hob.** `tt_hob`: carbon tool steel, d36 x 40, 4-start thread (lead 31.416, as the worm but 1 mm larger in od), 4 axial gashes, hardened after cutting. It is not relieved (no relieving attachment in the shop): it cuts by scraping, acceptable for bronze at 1 rev per minute. The rim is cut on the milling attachment with the dividing head and the table swivelled 18.4 degrees, hob and rim at centre distance 127.5.
+- **Brake.** The worm shaft is 130 long (was 100) and carries a keyed drum `tt_drum` (d40 x 20) behind block A. A spring-set steel band `tt_band` (1.5 thick, 20 wide, friction lining stock) clamps it; the band lug is bolted to `tt_bpost` on a rear foot of the frame (x 112..170, y -95..-45). A stock spring and bolt pull the two ears together (set when the power is off); an electromagnet pushing a wedge between the ears releases it (the magnet is not drawn: same family as the clutch coils, G16). Hand calculation: holding the table against 130 N.m at the table (the heavy friction case) needs 3.9 N.m at the worm (reverse efficiency 0.68); band tension 150 N over 340 degrees of wrap at mu 0.3 gives 5.3 N.m, margin 1.4.
+- **Part types.** New: `turn_rim`, `tt_hob`, `tt_drum`, `tt_band`, `tt_bpost`. Changed: `turn_table` (disc), `tt_worm` (130 long, two keyseats), `tt_frame` (rear foot). The arm is now 64 part types here and 66 with the car stops below. Plans verify for all except `tt_band` (a rolled and brazed strip: the plan system has no ROLL or BRAZE; the plan is in `plans/` only).
+- **Checks.** `turndrive.py`: no overlaps; worm root to rim tip circle 0.5; blocks to rim 0.9; band to drum 0.1; drum to post 9.6; module to rim 3.6.
+
+### Rail car stops and joint (2026-12-12)
+
+Two new part types: `car_stop` (60 x 40 x 100 block on the bench, four used, trip faces at y_d -500 and 960 for each side frame) and `car_fish` (200 x 60 x 10 fishplate, one per rail joint, joins the 1500 rails when the track is extended). Both verify. With the stops the car's centre can travel y_d -180 to 640 (the frame ends 320 from the car centre); the stops are outside the tool-stand feet (the first position, -580 to -540, hit a stand foot, 7800 mm3). The stops are bench blocks only: the trip contact beside them is not designed (INTERFACE.md section 2). The arm is now 66 part types. `stations.py`, `car.py`, `stands.py` and `swing.py pickups` show no overlaps.
+
+### Module mounting rule
+
+`MODULE.md` now defines the mounting: four M5 through-bolts along the 125 length at the case corners (70 x 70 square). Not drawn in `axis_module.py` yet. `INTERFACE.md` lists what the controller must drive, sense and run for the arm, car and lathe (for the computer design).
+
+### Totals with the real module (`tools/totals.py`)
+
+Every module box drawn as steel (6.3 kg) is replaced by 3.0 kg. The 2026-12-11 figures (modules as 5 kg, section 21 and 22) are superseded:
+
+| Case | Arm on the dock | Moment about the table axis | Stud tension | Latch screw torque | Car restoring / overturning (factor) |
+|---|---|---|---|---|---|
+| Station pick-up, 44 kg at R 720 | 234 kg | 808 N.m | 3.09 kN | 2.7 N.m | 1.38 / 0.81 kN.m (1.71) |
+| Disc at the chuck, 37.5 kg at R 830 | 237 kg | 908 N.m | 3.73 kN | 3.3 N.m | 1.39 / 0.91 (1.53) |
+| Full reach, 50 kg at R 930 | 234 kg | 1111 N.m | 5.11 kN | 4.5 N.m | 1.38 / 1.11 (1.24) |
+
+The car, dock plate and rail conductor weigh 127 kg; rails carry 3.5 kN. The full-reach stud tension is 5.11 kN (was 5.3), the latch torque 4.5 N.m (84 percent of the module's rated 5.4; was 4.7, 86 percent), and the full-reach stability factor 1.24 (was 1.15). The hooks are still needed at full reach: the factor is weight alone and is above 1 only because the module is lighter than first assumed.
+
 ### Weak points of the worm drive (G25)
 
-1. **The wheel is drawn as a spur ring.** The real teeth must be helical at 18.4 degrees and throated to the worm, cut with a worm-shaped hob on the milling attachment's table swivelled to the lead angle. Neither the hob nor the helical cut is in the plans; without throating the contact is a point and wears fast.
-2. **Not self-locking.** The tipping moment of the arm does not turn the table (it acts about a horizontal axis), but a push on the boom or a stop of the carried load can: with the motor off only the table friction (35 N.m) holds it. A brake or a lower-lead worm is open.
+1. **Throat and hob not proven.** The hob is unrelieved and its thread is cut as the worm's; the throated mesh of hob, rim and worm has not been checked beyond the geometry above. The bronze rim is shrunk on, with dowels not drawn; the shrink allowance (0.03 to 0.06) is a first guess for a 100 mm bore.
+2. **Brake release is not drawn.** The wedge, its electromagnet and its power are open; if the magnet fails the table is held (fail safe). Band lining wear and spring force are not set.
 3. **Overhung thrust.** The blocks carry 1.55 kN each way through bronze washers and a d24 shoulder; no lubrication path.
 4. **Module on a cantilever wing** 135 past the spoke edge; plate 10 thick, bending small (4 N.m) but the wing has no bolts to the spoke beyond the web.
 5. **Slower swing** (27 s for 180 degrees).
+6. **The band plan is not machine-checkable** (rolling and brazing are not operations of the plan system).

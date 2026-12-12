@@ -1,0 +1,3 @@
+STOCK bar 25 x 24 x 11
+SET 1 milling attachment: MILL top; DRILL d4.2 (tap M5); DRILL d9 x 2
+CHK height

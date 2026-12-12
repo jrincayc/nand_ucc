@@ -1,0 +1,15 @@
+STOCK TUBE z -1 232 190 32
+SET 1 lathe
+HOLD faceplate
+LOCATE od probe.runout 0.1 ; face probe z
+TOOL facing ; turning ; boring
+FACE -1 0
+FACE 30 31
+TURN 0 30 232
+BORE z 0 0 -1 200 32
+SET 2 milling_attachment dividing_head swivel 18.4
+HOLD arbor bore
+LOCATE bore probe axis ; face z
+TOOL hob tt_hob
+HELGEAR 2.5 90 0 30 18.4
+CHECK bore 200 -0.03/-0.06 ; tooth.thickness 3.06 +0/-0.1

@@ -1,0 +1,3 @@
+STOCK strip 1.5 x 20 and bar 12 x 10 x 20
+SET 1 bench: ROLL the strip round a d40 mandrel; BRAZE ears and lug; DRILL d5.2 x 2
+CHK id

@@ -1,0 +1,10 @@
+STOCK BOX 0 0 0 200 60 10
+SET 1 drill_press
+HOLD table
+LOCATE face probe.3points ; end.stop
+TOOL drill9
+BORE z 25 30 0 9 10
+BORE z 65 30 0 9 10
+BORE z 135 30 0 9 10
+BORE z 175 30 0 9 10
+CHECK holes +-0.2

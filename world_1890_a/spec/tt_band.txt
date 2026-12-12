@@ -1,0 +1,3 @@
+MAT mild steel strip 1.5 (ears and lug brazed on)
+CD id 40.2 +0.1/0 ; ears 6 apart ; holes d5.2
+NOTE 0.16 kg; spring-set band brake on the worm shaft drum; friction lining stock (leather or fibre, not drawn); spring and bolt stock

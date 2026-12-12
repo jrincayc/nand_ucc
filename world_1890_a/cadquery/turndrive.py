@@ -16,20 +16,24 @@ def drive():
     b = m("col_bush")
     blk = m("tt_block").part
     out = {"tt_frame": m("tt_frame").part,
-           "tt_worm": yaxis(m("tt_worm").part, -45),
+           "tt_worm": yaxis(m("tt_worm").part, -75),
            "tt_block_a": blk.translate((WX-15.5, -42, 40)).translate((0, 0, 0)),
            "tt_block_b": blk.translate((WX-15.5, 30, 40)),
            "tt_bush_a": yaxis(b.make(*b.variants["tt_top"]), -42),
            "tt_bush_b": yaxis(b.make(*b.variants["tt_top"]), 30),
            "tt_coupling": yaxis(m("tt_coupling").part, 44),
+           "tt_drum": yaxis(m("tt_drum").part, -70),
+           "tt_band": yaxis(m("tt_band").part, -70),
+           "tt_bpost": m("tt_bpost").part.translate((WX-12.5, -72, 40)),
            "tt_stub": cq.Workplane().add(cq.Solid.makeCylinder(7.5, 25, cq.Vector(WX, 55, WZ), cq.Vector(0, 1, 0))),
            "tt_module": mod_box((WX, YF, WZ), "-y")}
     return out
 
 def check(table=None):
     d = drive()
-    t = m("turn_table").part.translate((0, 0, 61.5))
-    d2 = dict(d); d2["table"] = t
+    t = m("turn_rim").part.translate((0, 0, 61.5))
+    d2tab = m("turn_table").part.translate((0, 0, 61.5))
+    d2 = dict(d); d2["table"] = t; d2["disc"] = d2tab
     d2["deck"] = m("turn_deck").part.translate((0, 0, 40)); d2["base"] = m("arm_base").part
     d2["drum"] = m("col_drum").part.translate((0, 0, 91.5)); d2["ring"] = m("turn_ring").part.translate((0, 0, 58.5))
     for k, p in d.items():
@@ -49,7 +53,7 @@ def check(table=None):
           "; block a, b to table", dist("tt_block_a", "table"), dist("tt_block_b", "table"), "; to deck", dist("tt_block_a", "deck"), dist("tt_block_b", "deck"),
           "; frame to deck", dist("tt_frame", "deck"), "; frame to base", dist("tt_frame", "base"), "; frame to drum", dist("tt_frame", "drum"),
           "; module to table", dist("tt_module", "table"), "; module to drum", dist("tt_module", "drum"), "; module to deck", dist("tt_module", "deck"),
-          "; coupling to module", dist("tt_coupling", "tt_module"), "; coupling to block b", dist("tt_coupling", "tt_block_b"))
+          "; drum to post", dist("tt_drum", "tt_bpost"), "; band to post", dist("tt_band", "tt_bpost"), "; band to drum", dist("tt_band", "tt_drum"), "; frame to post", dist("tt_frame", "tt_bpost"), "; coupling to module", dist("tt_coupling", "tt_module"), "; coupling to block b", dist("tt_coupling", "tt_block_b"))
     mass = sum(p.val().Volume() for p in d.values())*7.85e-6
     print(f"turntable drive {mass:.1f} kg (module envelope as steel); frame {d['tt_frame'].val().Volume()*7.85e-6:.1f} kg")
 

@@ -69,6 +69,10 @@ def removal(w, frame=("z", (0, 0, 0))):
         from lib.gear import spur
         g = spur(n(0), int(a[1]), n(3)).val().translate(V(0, 0, n(2)))
         return turn_to(cyl("z", (0, 0, n(2)), 400, n(3)).cut(g), frame[0]).translate(V(*frame[1]))
+    if op == "HELGEAR":                             # module teeth z0 width beta; one tooth on +x at z0
+        from lib.gear import helical
+        g = helical(n(0), int(a[1]), n(3), n(4)).val().translate(V(0, 0, n(2)))
+        return turn_to(cyl("z", (0, 0, n(2)), 400, n(3)).cut(g), frame[0]).translate(V(*frame[1]))
     if op == "KEEP":                                # KEEP z0 z1 u v ...: remove everything outside the polygon, z0..z1 (axis z)
         return box(-1000, -1000, n(0), 2000, 2000, n(1)-n(0)).cut(poly("z", n(0), n(1), [float(v) for v in a[2:]]))
     if op == "POLY":  return poly(a[0], n(1), n(2), [float(v) for v in a[3:]])

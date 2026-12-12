@@ -82,3 +82,7 @@ About 12 part types, counted once: case and cover, pulse ring, clutch coil body,
 6. **Boom and car have torque to spare** (4 and 44 percent): a step-up in the mount would speed them 3 to 10 times; not done.
 7. **24 V supply** and class O insulation are assumed (MOTOR.md); the contacts (5 A per circuit) carry 1.5 A.
 8. **Backdriving:** a planetary train does not lock. The lift, boom and latch screws lock by themselves; the turntable and roll hold by friction, and the car relies on the engaged clutch and a shorted armature.
+
+## Mounting interface (2026-12-12; defined here, not yet drawn in `axis_module.py`)
+
+The thirteen mounts of ARM.md section 25 use the module as a plain 125 x 80 x 80 box with the output shaft on the centre of one 80 x 80 end face. How each is bolted is not drawn. The rule (to draw, G24): four M5 through-bolts along the 125 length at the case corners, on a 70 x 70 square (49.5 from the shaft axis), heads on the end plates; the motor frame (radius 36.5) and the stage 3 ring (about 35) leave the corners free. A bracket or plate takes the bolts at either end plate (the end plates are 2.5 thick, so the bolt heads need washers); the output shaft's pilot is the bracket's bore, not a spigot on the module. Mounts on a plate (turntable, latches, lift) bolt through the plate; the wrist roll, nut driver, key turner and car use their own brackets.

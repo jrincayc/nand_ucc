@@ -1,0 +1,3 @@
+STOCK flat 200 x 60 x 10
+SET 1 drill press: DRILL d9 x 4
+CHK holes

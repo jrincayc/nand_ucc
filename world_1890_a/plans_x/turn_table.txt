@@ -1,21 +1,16 @@
-STOCK ROD z -1 232 32
+STOCK ROD z -1 202 32
 SET 1 lathe
 HOLD faceplate
 LOCATE od probe.runout 0.1 ; face probe z
 TOOL facing ; turning ; boring
 FACE -1 0
 FACE 30 31
-TURN 0 30 230
-BORE z 0 0 0 60 30
+TURN 0 30 200
+BORE z 0 0 -1 60 31
 BORE z 0 0 0 94 14
-SET 1b dividing_head
-HOLD arbor bore
-LOCATE bore probe axis ; face z
-TOOL gearcutter m2.5
-GEAR 2.5 90 0 30
 SET 2 drill_press
 HOLD table indexed
 LOCATE face probe.3points ; od probe.2points
 TOOL drill10.2 ; tap.M12
 AT z 0,45,90,135,180,225,270,315 BORE z 90 0 10 10.2 20
-CHECK positions +-0.1 ; bore 60 +0.03/0
+CHECK positions +-0.1 ; bore 60 +0.03/0 ; od 200 +0.06/+0.03
