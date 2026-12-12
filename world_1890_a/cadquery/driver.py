@@ -2,6 +2,7 @@
 # Frame as the gripper: body main block bottom z=0, top z=40, centre x=y=0. Spindle at x=105, tip 300 below z=0.
 import importlib, math
 import cadquery as cq
+from modenv import mod_box
 m = lambda n: importlib.import_module("parts."+n)
 TIP = 300               # tip below z=0 when the spring has pushed the spindle down (the gear block, 30 deeper, must clear the steady studs, 175 above the base)
 FLOAT = 10              # spindle travel up (the hub is 70.2 above z=0, the stop nut top is 56 + travel)
@@ -11,12 +12,12 @@ def driver(lift_tip=0):
     g, b = m("gear_fixed"), m("col_bush")
     out = {"drv_body": m("drv_body").part,
            "drv_spindle": m("drv_spindle").part.translate((105, 0, -TIP+lift_tip)),
-           "drv_wheel": g.make(*g.variants["drv_wheel"]).translate((105, 0, 4)),
-           "drv_pinion": g.make(*g.variants["drv_pinion"]).rotate((0, 0, 0), (0, 0, 1), 11.25).translate((153, 0, 4)),
+           "drv_wheel": g.make(*g.variants["drv2_wheel"]).translate((105, 0, 4)),
+           "drv_pinion": g.make(*g.variants["drv2_pinion"]).rotate((0, 0, 0), (0, 0, 1), 360/22/2).translate((162, 0, 4)),
            "drv_bush_top": b.make(*b.variants["drive"]).translate((105, 0, 20)),
            "drv_bush_bot": b.make(*b.variants["drive"]).translate((105, 0, -30)),
-           "drv_stub": cq.Workplane().add(cq.Solid.makeCylinder(5, 46, cq.Vector(153, 0, -30))),        # output shaft of the axis module
-           "drv_module": cq.Workplane().box(100, 80, 80, centered=False).translate((118, -40, -110))}  # envelope of the axis module, ASSUMED
+           "drv_stub": cq.Workplane().add(cq.Solid.makeCylinder(5, 46, cq.Vector(162, 0, -30))),        # output shaft of the axis module
+           "drv_module": mod_box((162, 0, -30), "+z")}  # axis module (MODULE.md) hanging under the gear block, shaft up through the floor
     return out
 
 def check():

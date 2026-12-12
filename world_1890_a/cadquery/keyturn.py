@@ -2,6 +2,7 @@
 # Frame as the gripper (main block bottom z=0, top z=40, centre x=y=0). The key points along +x; tip at x=78, 48 beyond the block front (x=30).
 import importlib, math
 import cadquery as cq
+from modenv import mod_box
 m = lambda n: importlib.import_module("parts."+n)
 TIP_X = 78               # key tip along the body x axis
 ZA = -50                 # key axis height
@@ -17,7 +18,7 @@ def keyturner(back=0):
            "key_key": to(m("drive_key").part.rotate(O, (1, 0, 0), 180).translate((0, 0, 72)), 30-24-back+0),
            "key_bush_rear": to(b[0].make(*b[1]), -60),
            "key_bush_front": to(b[0].make(*b[1]), 10),
-           "key_module": cq.Workplane().box(100, 80, 80, centered=False).translate((-190, -40, ZA-40))}   # envelope of the axis module, ASSUMED
+           "key_module": mod_box((-90, 0, ZA), "+x")}   # axis module (MODULE.md), shaft toward +x into the key shaft coupling
     return out
 
 def check():

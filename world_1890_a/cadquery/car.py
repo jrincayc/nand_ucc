@@ -38,7 +38,8 @@ def car(with_track=True):
     out["car_gear"] = YR(big).translate((96, 290, ZB(60)))
     out["car_pinion"] = YR(small.rotate((0, 0, 0), (0, 0, 1), _ph["ph"])).translate((96, 362, ZB(60)))
     out["car_stub"] = cq.Workplane().add(cq.Solid.makeCylinder(12.5, 24, cq.Vector(96, 362, ZB(60)), cq.Vector(1, 0, 0)))
-    out["car_module"] = cq.Workplane().box(100, 80, 80, centered=False).translate((120, 322, ZB(20)))     # axis module, ASSUMED
+    from modenv import mod_box
+    out["car_module"] = mod_box((120, 362, ZB(60)), "-x")     # axis module 125 x 80 x 80
     # track conductor under the middle tie, shoe on the tie
     import math as _m
     strip = m("cond_strip").make(*m("cond_strip").variants["track"]).rotate((0, 0, 0), (1, 0, 0), -90)

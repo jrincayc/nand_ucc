@@ -1,4 +1,4 @@
-# Transfer arm: requirements and first concept (v1.10, 2026-12-11, for review)
+# Transfer arm: requirements and first concept (v1.13, 2026-12-12, for review)
 
 Register item G3 (TECH_GAPS.md). Sections 1 to 6 are the requirements and the choice of concept; sections 7 and later record the geometry drawn so far (dock half, turntable, column, boom and wrist). Loads are first-pass hand calculations; geometry is checked in CadQuery. Rule (Joshua, 2026-12-10): World_1890-A may ignore wear, coolant, swarf and contamination, so these are not listed as weak points from section 16 on.
 
@@ -308,7 +308,7 @@ Two tool stands will be needed (two beams), but the body, screw and tool half ar
 
 ## 17. Nut driver (2026-12-11)
 
-Two new part types, each with specification, plan and checkable plan (verified): `drv_body` and `drv_spindle`. Three variants of existing types were added, each with a verified plan through `part:variant`: `gear_fixed` drv_wheel (48 teeth, module 1.5, bore 24, key 6) and drv_pinion (16 teeth, bore 10, key 3), and `col_bush` drive (OD30, ID24, 20 long). The arm is now 42 part types. `driver.py` assembles the tool; `arm.tool(variant="driver")` and `swing.py drivers` place it.
+Two new part types, each with specification, plan and checkable plan (verified): `drv_body` and `drv_spindle`. Three variants of existing types were added, each with a verified plan through `part:variant`: `gear_fixed` drv_wheel (48 teeth, module 1.5, bore 24, key 6) and drv_pinion (16 teeth, bore 10, key 3) (since section 25: drv2_wheel 54 teeth and drv2_pinion 22 teeth; drv_wheel is gone, drv_pinion stays for the turntable), and `col_bush` drive (OD30, ID24, 20 long). The arm is now 42 part types. `driver.py` assembles the tool; `arm.tool(variant="driver")` and `swing.py drivers` place it.
 
 - **Layout.** The body has the same tool half as the gripper (cones, flat, M16 stud, four contact sleeves at x -125), so it hangs on the same tool changer. A gear block (x 60 to 215, 30 deeper) has a pocket open to the +y side holding a wheel on the spindle (x 105) and a pinion (x 153) on the output shaft of the axis module, which hangs below the block (envelope 100 x 80 x 80, ASSUMED). Ratio 3: 10 N.m at the bolt needs 3.3 N.m at the module shaft.
 - **Spindle.** d24 steel shaft, 12 square tip with 1.5 chamfers, 300 below the body, in two bronze bushes (roof and floor of the pocket), keyed to the wheel (seat 30 long) so it can float 10 mm up against a standard spring under a collar; an M16 stop nut on the neck rests on the roof when the spring has pushed the tip down. The tip enters the 12 square socket of the clamp bolt 6 of 8 mm. The model shows the square with zero clearance; real clearance about 0.1 to 0.2.
@@ -323,7 +323,7 @@ Two new part types, each with specification, plan and checkable plan (verified):
 1. **Lift travel is nearly all used:** 481.5 of 500 at every bolt, because the wrist head underside has to reach 338 of the 342 available. The earlier idea of trimming the lift is withdrawn. A shorter driver would need the studs shorter or the tailstock studs fitted with a lower stud for the steady.
 2. **The torque limit is not designed:** it rests on the clutch of the shared axis module being set to 3.3 N.m at its shaft, and nothing measures the 10 N.m. The module is still an envelope.
 3. **Search tolerance:** the lead-in is 1.5 mm each side and the socket is 12 square; locating the bolt head to better than 1.5 mm by touch is untested; if the square lands on the head edge the spring lets it ride up (10 mm) but the arm must know to turn the spindle until it drops in.
-4. **Wheel and pinion axial position** (6 mm of play, stock washers) and the 0.08 backlash are as modelled; gear alignment depends on the pocket centre distance (48 +-0.03).
+4. **Wheel and pinion axial position** (6 mm of play, stock washers) and the 0.08 backlash are as modelled; gear alignment depends on the pocket centre distance (57 +-0.03 since section 25).
 5. **Spring and collar** are stock and not drawn in place of the spring force: pressing force on the bolt head (about 20 N at a guess) is not set.
 6. **Reaction torque** (10 N.m about the wrist axis) goes into the wrist roll axis, whose holding is not designed.
 7. The 300 mm cantilever spindle turns at the bolt's own thread; a bolt that binds twists it (shear 11.5 MPa at 10 N.m, yield far away) but the stop is the module clutch, see 2.
@@ -459,3 +459,71 @@ All are below mild-steel yield (about 250 MPa), so the latch **works with the pr
 2. Wedge preload is still nominal (section 7, weak point 1); a 0.1 mm interference taken up elastically is assumed.
 3. Spoke bending is hand-calculated for a straight beam; the real spoke has holes (posts, contacts) near the root.
 4. Latch torque rests on the assumed module (10 N.m, section 21).
+
+## 24. The axis module and its motor sized (2026-12-11)
+
+The 100 x 80 x 80 envelope of sections 9 to 22 has now been sized as a real module; `MODULE.md` has the design, `MOTOR.md` the motor inside it, `cadquery/axis_module.py` and `tools/motor_size.py` reproduce the figures. In short: a 24 V shunt motor (20 W at the shaft, 6000 rpm, d73 x 69, 1.3 kg), a slip clutch on the fast shaft, a 6-segment pulse ring and a three-stage planetary train of 216:1, all in a case of **125 x 80 x 80 and 3.0 kg**, with the output shaft d15 on the centre of one 80 x 80 end face. **Rated 5.4 N.m at 25 rpm, peak 10.4 N.m for 30 s.** The spec's ratchet stepper is replaced (a ratchet gives about 5 W; the arm needs 14 W): see MODULE.md section 1. **Please confirm.** The first sizing (earlier today) assumed a d44 x 47 motor and 100 mm; a wound field needs the larger frame, because the field coil sets the size.
+
+| Use | Needs (N.m) | Percent of rated | Time for a typical move |
+|---|---|---|---|
+| Lift screw (500 mm) | 4.2 | 77 | 300 s |
+| Boom screw (320 mm) | 0.2 | 4 | 288 s (a step-up in the chain would make it 3 to 10 times faster) |
+| Wrist roll (360 degrees) | 0.8 | 15 | 9 s |
+| Dock and tool latch screws | 4.7 | 86 | 20 s |
+| Turntable (180 degrees) | 10.4 (2.8) | 191, peak | 16 s |
+| Rail car (1.5 m) | 2.4 | 44 | 25 s |
+| Gripper and spreaders (4) | 1.0 | 18 | 20 s |
+| Nut driver | 3.3 | 61 | 50 s |
+| Key turner | 3.0 | 55 | 5 s |
+
+Effects on earlier sections:
+
+- **Latch drive (sections 7, 12, 21, 23)** is at 86 percent of the rated torque: it works, with little margin; any rise of the stud tension above 5.3 kN needs the module's peak (10.4 N.m) or a lower-ratio screw.
+- **Turntable (section 20)** is the only use above rated (10.4 N.m at the worst friction), within the peak for 16 s; the 16-tooth module pinion at 164 MPa is still the weakest gear, not the module.
+- **Mass.** A real module is about 3.0 kg, against 5 kg of steel in every envelope. Sections 11 to 22 therefore overstate the mass by 2 kg per instance (13 instances, about 26 kg; about 14 kg of it on the arm above the dock): the stud tension (5.3 kN), the car's overturning factors (1.6, 1.5, 1.15) and the latch figures are all on the safe side, so nothing is redone.
+- **Speed.** The arm axes run at 25 rpm of the module shaft: the lift 1.7 mm/s, the boom screw 1.1 mm/s, the car 59 mm/s. A full lift stroke takes 5 minutes and a full boom stroke 4.8.
+- **Torque limit** of the nut driver and key turner (sections 17, 18): there is now a device (the clutch, set by coil current); its calibration is not designed.
+- **Resolution.** Pulse step 0.0031 mm (lift), 0.0021 mm (boom screw), 0.071 degrees (roll), 0.022 degrees (turntable, 0.36 mm at 930 mm), 0.11 mm (car).
+- **Power.** The module draws 1.4 A at 24 V (34 W) plus the clutch coil; the contacts (5 A per circuit, section 13) carry it. The arm bus is therefore 24 V; the main drive motor is 110 V (MOTOR.md): the converter is G21.
+
+### Mounts that no longer match the module
+
+The real module is 25 mm longer than the envelope in every place, and its shaft is on the centre of an 80 x 80 end face along the length. Of the thirteen instances:
+
+| Shaft position as drawn matches (only the length changes) | Needs more than the length |
+|---|---|
+| Gripper and spreaders (4 tools), key turner, rail car, boom (shift the module 5 mm in y: the stub is 5 off the envelope centre) | **Lift** (shaft at the middle of the bottom face: module turned upright, 125 tall, 45 more height); **wrist roll** (same, shaft 4.5 off); **nut driver** (shaft 35 from the end of the top face, so turned upright and 45 lower); **dock and tool latch** (stub at z 12 while the module centre is at z 40: 28 mm below the hub underside, where the dock plate is); **turntable** (shaft vertical at x 177, 9 off a side; upright it would overlap the 40-tooth wheel and the pinion shaft at x 135) |
+
+All thirteen are the next change, one at a time with the swing checks (the first six are the harder ones). Nothing was moved in this step. (Done in section 25, except the turntable.)
+
+### Weak points
+
+1. The module is a hand-sized design: the length of 125 rests on the motor's assumed magnetics (MOTOR.md section 5); a motor 10 mm longer breaks every mount again.
+2. The ratchet stepper is replaced, subject to confirmation.
+3. Pulse counting at 600 per second needs the magnetic pulse counters of the controller (G1); at 50 per second the turntable step is 4.3 mm at 930 mm.
+4. The torque of the gripper screw (1.0 N.m) and of the key (3 N.m) are still guesses.
+5. Nothing in the arm yet has an end-of-travel switch (section 9, weak point 3): the module does not provide one.
+
+## 25. Refit to the real module (2026-12-12)
+
+Joshua confirmed the motor and pulse counter in place of the ratchet (2026-12-11). Each mount was moved to the 125 x 80 x 80 module of section 24, with `cadquery/modenv.py` (`mod_box(face_centre, direction)`) as the one definition of the box: shaft on the centre of an 80 x 80 end face, pointing along the stated axis.
+
+| Mount | What changed | Result |
+|---|---|---|
+| Gripper and the four spreader/gripper tools | module 25 longer along x (x 205 to 330) | no overlaps; lifts and jaws unchanged |
+| Key turner | module x -215 to -90 | no overlaps |
+| Nut driver | the module is 80 wide, so the one at x 153 hit the spindle at x 105. Gear centre distance 48 to 57: wheel 54 teeth (`drv2_wheel`), pinion 22 (`drv2_pinion`), module 1.5, ratio 2.45 (was 3); pocket cut 6 wider in y. Module output at x 162 | no overlaps, wheel to body 1.0; 4.2 N.m at the module (61 percent of rated rose to about 77) |
+| Dock latch, tool latch | module behind the stub, 28 off its centre in z (z -28 to 52 above the seat); posts unchanged | no overlaps at the dock or the coupling; the module bottom is 2 mm above the dock plate |
+| Lift screw | module upright on its four posts, shaft down at the screw (x -60); 45 taller (top at z 975) | `arm.py` clean at all lifts |
+| Boom screw | module 25 longer in x, shaft at y -175. It hit the carriage corner by 5 mm, so the last gear is 35 teeth (`bm35`, was `bm30`); ratio screw to module 1.75 (was 1.5), boom time 288 s to 247 s, boom load 0.2 to 0.23 N.m | clean |
+| Wrist roll | module upright on the bracket, shaft down at y 97.5; the bracket flange is thinned from 12 to 6 so the module (y from 57.5) clears it | clean |
+| Rail car | module x 120 to 245, shaft at y 362 | no overlaps |
+| **Turntable** | **not done**: see below | open |
+
+`arm.py` (8 poses), `stations.py`, `stands.py` (6 tools), `car.py`, `coupling.py`: no overlaps. Changed part types: `drv_body` (plan and specification), `mod_bracket`; variants `gear_fixed` drv2_wheel, drv2_pinion, bm35 (drv_wheel, bm30 removed), each with a verified plan.
+
+### The turntable drive does not fit as drawn
+
+Wheel (on the pinion shaft at x 135) can be at most 35 in radius (the collector drum, 100, is above it); the pinion on the module output must keep the 80-wide module clear of the pinion shaft (module centre at x 200 or more), so a spur stage there has ratio about 1, not 2.5. The module cannot stand nearer: its z range crosses the table ring gear (radius 115). So the module cannot drive the ring through the pinion shaft any more; the old drawing used an assumed 80 x 100 box that happened to fit.
+
+Ways out: (a) a worm on a long shaft from the module (module lying along y, 4-start worm, 90-tooth worm wheel on the table, ratio 22.5 instead of 12.5, table 1.1 rpm, needs a worm hob: new gap); (b) raise the column 40 to 50 mm (drum, collector, and every lift figure change) and put the module high on posts; (c) a third gear shaft and a bigger frame. None is done.

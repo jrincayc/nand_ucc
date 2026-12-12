@@ -1,6 +1,7 @@
-# Mounts of the axis modules (envelope 100 x 80 x 80, ASSUMED, as elsewhere): lift screw, boom screw (gear chain), wrist roll, latch screws.
+# Mounts of the axis modules (module 125 x 80 x 80 from modenv.mod_box where refitted): lift screw, boom screw (gear chain), wrist roll, latch screws.
 import importlib, math
 import cadquery as cq
+from modenv import mod_box
 m = lambda n: importlib.import_module("parts."+n)
 _phase = {}
 
@@ -13,7 +14,7 @@ def stub(d, l, p, axis):
 def lift_module():
     """column frame (z absolute). Four posts on the top plate carry the module above the screw end (850)."""
     pst = m("stand_post")
-    out = {"mod_lift": env(-110, -40, 850)}
+    out = {"mod_lift": mod_box((-60, 0, 850), "-z")}
     for i, (x, y) in enumerate(((-92, -35), (-92, 35), (-40, -35), (-40, 35))):
         out[f"mod_lift_post{i}"] = pst.make(*pst.variants["lift_mod"]).translate((x, y, 805))
     return out
@@ -40,9 +41,9 @@ def chain(g_a, g_b, ya, yb, z, x0, ph_a):
 def boom_drive(zc):
     """column frame: gear chain in the 20 gap between carriage face (x -20) and boom flange (x 0), axis height zc. A on the screw stub (y 0), idlers B, C, D, E on the module shaft."""
     g, ip = m("gear_fixed"), m("idler_pin")
-    a, c20, c30 = g.make(*g.variants["bm20"]), g.make(*g.variants["bm20"]), g.make(*g.variants["bm30"])
+    a, c20, c30 = g.make(*g.variants["bm20"]), g.make(*g.variants["bm20"]), g.make(*g.variants["bm35"])
     x0 = -14
-    yb, yc, yd, ye = -40, -80, -120, -170
+    yb, yc, yd, ye = -40, -80, -120, -175
     pa = 0
     pb = chain(c20, c20, 0, yb, zc, x0, pa)
     pc = chain(c20, c20, yb, yc, zc, x0, pb)
@@ -51,7 +52,7 @@ def boom_drive(zc):
     out = {"bm_a": gx(a, 0, zc, x0, pa), "bm_b": gx(c20, yb, zc, x0, pb), "bm_c": gx(c20, yc, zc, x0, pc),
            "bm_d": gx(c20, yd, zc, x0, pd), "bm_e": gx(c30, ye, zc, x0, pe),
            "bm_stub": stub(10, 20, (-20, ye, zc), (1, 0, 0)),
-           "bm_module": env(-120, -215, zc-40, 100, 80, 80)}
+           "bm_module": mod_box((-20, ye, zc), "+x")}
     for i, y in enumerate((yb, yc, yd)):
         out[f"bm_pin{i}"] = ip.part.rotate((0, 0, 0), (0, 1, 0), 90).translate((-20, y, zc))
     return out
@@ -62,7 +63,7 @@ def roll_drive(xa, zc):
     xr = xa+80-20
     zt = zc-240                                       # foot underside, bracket plate top
     out = {"rl_bracket": br.part.translate((xr, 50, zt)),
-           "rl_module": env(xr-50, 62, zt),
+           "rl_module": mod_box((xr, 97.5, zt), "-z"),
            "rl_shaft": stub(15, 41, (xr, 97.5, zt-41), (0, 0, 1)),
            "rl_bush": bu.make(*bu.variants["tt_top"]).translate((xr, 97.5, zt-12)),
            "rl_pinion": g.make(*g.variants["roll_pinion"]).rotate((0, 0, 0), (0, 0, 1), roll_phase()).translate((xr, 97.5, zc-281))}
@@ -83,7 +84,7 @@ def roll_phase():
 def hub_module():
     """hub frame (arm base or wrist half, underside z=0): module behind the latch screw stub (y 140..165), on two posts from the hub end face."""
     pst = m("stand_post")
-    out = {"mod_latch": env(-40, 168, 0, 80, 100, 80)}
+    out = {"mod_latch": mod_box((0, 168, 12), "-y")}
     for i, x in enumerate((-22, 22)):
         out[f"mod_latch_post{i}"] = pst.make(*pst.variants["hub_mod"]).rotate((0, 0, 0), (1, 0, 0), -90).translate((x, 140, 12))
     return out

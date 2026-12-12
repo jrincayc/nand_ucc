@@ -4,14 +4,14 @@ HOLD table clamps
 LOCATE raw probe.extents
 TOOL planing
 BOX -151 -61 -31 211 122 31
-BOX 62 -40 -5 133 101 25
+BOX 62 -46 -5 133 107 25
 SET 2 drill_press
 HOLD table indexed
 LOCATE face probe.3points
 TOOL drill12 ; drill14 ; boring.head ; drill16
 BORE z 105 0 20 30 20
 BORE z 105 0 -30 30 25
-BORE z 153 0 -30 12 25
+BORE z 162 0 -30 12 25
 BORE z -80 -50 25 16 15
 BORE z 80 -50 25 16 15
 BORE z 0 50 25 16 15
@@ -20,6 +20,6 @@ BORE z -125 -51 0 12 40
 BORE z -125 -38 0 12 40
 BORE z -125 38 0 12 40
 BORE z -125 51 0 12 40
-CHECK bush bores 30 +0.02/0 ; bores 105 and 153 apart 48 +-0.03
+CHECK bush bores 30 +0.02/0 ; bores 105 and 162 apart 57 +-0.03
 BORE z -60 -50 0 16 12
 BORE z -60 50 0 16 12

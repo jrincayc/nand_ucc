@@ -340,3 +340,12 @@ machine. Spindle drive: see DRIVES.md (the first proposal was wrong).
     `python car.py` checks it; `stations.items()` places it; the outer two tool stands moved out to radii 800 and 900.
 
 33. Latch recheck at 5.3 kN stud tension (ARM.md section 23): hand calculation, no geometry change.
+
+34. Axis module sized (ARM.md section 24, `MODULE.md`): motor, slip clutch, pulse ring and 216:1 planetary in a 125 x 80 x 80 case, fit and gear checks in `python cadquery/axis_module.py`;
+    replaces the ratchet stepper (to confirm); every mount changes (the module is 25 mm longer, six shafts are in other places).
+
+35. Shared DC motor sized (`MOTOR.md`, `python tools/motor_size.py`): 20 W at 24 V for the module and 750 W at 110 V for the main drive, one family of about 14 part types as variants;
+    the field coil sets the frame size (d73 x 69 for the module motor); needle winder and lamination press are the machines it needs.
+
+36. Refit to the real module (ARM.md section 25): `cadquery/modenv.py` defines the box; gripper, key turner, nut driver (wheel 54 / pinion 22), latches, lift, boom (35-tooth last gear),
+    wrist roll (6 mm bracket flange) and rail car are fitted and checked; the turntable drive does not fit and is open (G25).

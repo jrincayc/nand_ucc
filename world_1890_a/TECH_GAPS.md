@@ -1,4 +1,4 @@
-# Technology-gap register (v0.5, 2026-12-10)
+# Technology-gap register (v0.7, 2026-12-12)
 
 Things the World_1890-A replicator needs that were not standard in 1890. Part-type counts are rough GUESSES for ranking only. "Path" asks: is there a way to build it from 1890s stock and processes (rule of 2026-11-27, nothing later than 1975)?
 
@@ -8,7 +8,7 @@ Scales. Bits impact: how much it could add to the estimate (H = comparable to th
 |---|---|---|---|---|---|---|---|---|
 | G1 | Controller (magnetic logic) | Control | none; 1950s | cores of tape-wound alloy or ferrite, fine insulated wire, winding machine, diodes | 100+ (cores, drivers, memory) | H | H | no (scope: rough control only) |
 | G2 | Program storage and copying | Control | cards (1890) and tape exist | punched card or tape reader, duplicating punch; about 10^6 bits means 10^3+ cards | 10-20 | M | L | no |
-| G3 | Transfer arm | Handling | none | cylindrical arm on a rail car (decided 2026-12-10) from shared axis modules; touch search; slip rings for power | 40-80 | H | M | partly (ARM.md v1.9: 57 part types of about 40-80) |
+| G3 | Transfer arm | Handling | none | cylindrical arm on a rail car (decided 2026-12-10) from shared axis modules; touch search; slip rings for power | 40-80 | H | M | partly (ARM.md v1.13: 57 part types of about 40-80) |
 | G4 | Rail cars and panel track, power and data on rails | Handling | electric rail yes; data on rails no | frequency split (low pass power, high pass signal), docking cones | 20-40 | M | M | no |
 | G5 | Track extension into new ground, site work | Handling | civil work yes; automated no | flat cars with plug-in data line, padstones | 10-20 | M | M | no |
 | G6 | Wiring: cutting, stripping, termination, routing | Electrical | by hand | wire machines, soldering, harness fixtures | 30-60 (incl. connectors, terminals) | H | M | no (schematic only planned) |
@@ -29,6 +29,8 @@ Scales. Bits impact: how much it could add to the estimate (H = comparable to th
 | G21 | Power distribution and speed control | Electrical | Ward-Leonard (1891) | switchgear, local relays | 15-25 | M | L | no (loads not totalled) |
 | G22 | Assembly by machine: thread starting, bolting, preload, gib setting, in-place line boring | Assembly | by hand | arm tasks, touch search, torque control | plan bits mostly | H | M | sequence listed only |
 | G23 | Corrosion protection (blueing, oiling, plating) | Process | yes | bath and arm | 5 | L | L | no |
+| G24 | Axis module and shared DC motor: 24 V wound-field motor (d73 x 69), slip clutch, pulse ring, 216:1 planetary train; 750 W main-drive motor from the same part types | Electrical | small DC motors yes (1890s fan motors); epicyclic trains yes | sheet-steel laminations (blanking die), wound field, needle winder for the armature, cut gears of module 1 to 1.25, brass and carbon pulse ring and commutator | about 12 module + 14 motor (counted once, not drawn; MODULE.md, MOTOR.md) | M | M | sized (2026-12-11) |
+| G25 | Turntable drive for the real axis module: spur stage from the module to the pinion shaft does not fit; worm drive (hob) or a taller column needed | Mechanical | worm gearing (1890s) | worm hob, long shaft with bearings | 3-5 | M | M | no (decision open, ARM.md section 25) |
 
 ## Ranking for sizing (first look)
 
