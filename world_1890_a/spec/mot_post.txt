@@ -1,0 +1,3 @@
+MAT mild steel bar 45x65x75
+CD faces square 0.2
+NOTE belt-tension post: pull variant (rod hole 17, motor sled), push variant (M12 tapped, drive plates)

@@ -1,0 +1,5 @@
+STOCK bar 45x65x75
+SET 1 shaper: SQUARE to 40x60x70
+SET 2 drill press: rod hole d17 (pull) or d10.2 tapped M12 (push) along x
+SET 3 drill press: 2 x d13 vertical
+CHK square

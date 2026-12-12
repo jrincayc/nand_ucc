@@ -1,0 +1,5 @@
+MAT mild steel bar 345x65x45
+CD V faces 120 degrees included, flat 0.1
+CD motor axis 160.1 above base
+NOTE cradle for the main motor frame d260
+NOTE cut the V on the shaper with the vise tilted 30 degrees

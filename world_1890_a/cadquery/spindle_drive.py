@@ -6,7 +6,7 @@ import lathe, gearbox
 from parts.drive_plate import J, C, ties, feet
 m = lambda n: importlib.import_module("parts."+n)
 MOTOR_RPM = (500, 1500)                  # ASSUMED motor speed range
-MOTOR = (620, -150)                      # ASSUMED motor shaft; mount not designed
+MOTOR = (590, -49.8)                     # main motor shaft: see motor_mount()
 PAIRS = (("d48", "d48", 220), ("d24", "d72", 270))        # high, low
 
 def cylz(d, p, z, l):
@@ -53,12 +53,32 @@ def items():
     sp = m("gearbox_spacer")
     for i, p in enumerate(ties):
         out[f"sd_tie{i}"] = sp.make(sp.variants["drive"]).translate((*p, 212))
-    foot = m("plate_foot").part
+    pf = m("plate_foot")
+    foot = pf.make(*pf.variants["slot"])
     for i, x in enumerate((J[0], C[0])):
         out[f"sd_foot{i}0"] = foot.mirror("XY").translate((x, -240, 200))
         out[f"sd_foot{i}1"] = foot.translate((x, -240, 342))
     out["flat_belt"] = belt((0, 0), J, 50.05, 125, 68)
+    out.update(motor_mount())
     return out
+
+MX, MY = 590, -49.8                   # main motor shaft, lathe x, y (frame d260 sits on the bench in a V)
+BENCH = -240
+def motor_mount():
+    """main motor (envelope only: d260 x 172, 24 kg), sled, V cradles, clamps, tension post, drive jack posts."""
+    t = {}
+    t["motor"] = cylz(260, (MX, MY), 403, 172).union(cylz(19, (MX, MY), 360, 43))
+    t["mot_sled"] = m("mot_sled").part.translate((MX-200, BENCH, 403))
+    for i, z in enumerate((418, 523)):
+        t[f"mot_vee{i}"] = m("mot_vee").part.translate((MX, BENCH+30, z))
+        t[f"mot_clamp{i}"] = m("mot_clamp").part.translate((MX, MY+130, z+20-22.5))
+        for s, x in enumerate((-150, 150)):                # studs: bought threaded rod
+            t[f"mot_stud{i}{s}"] = cq.Workplane().add(cq.Solid.makeCylinder(8, MY+130+22-(BENCH+30+62), cq.Vector(MX+x, BENCH+30+62, z+20)+cq.Vector(0, 0, 0), cq.Vector(0, 1, 0)))
+    pst = m("mot_post")
+    t["mot_post"] = pst.make(*pst.variants["pull"]).translate((MX+300, BENCH, 403+87.5-35))
+    for i, z in enumerate((206, 336)):
+        t[f"jack_post{i}"] = pst.make(*pst.variants["push"]).translate((175, BENCH, z-35))
+    return t
 
 if __name__ == "__main__":
     full = lathe.items()

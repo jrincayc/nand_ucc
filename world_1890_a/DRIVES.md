@@ -13,7 +13,18 @@ jackshaft give 100 to 300 and 33 to 100 rpm.
 - The clutches must hold about 35 N m. The 60 x 20 envelope and that capacity are both ASSUMED.
 - Gear tooth load is about 490 N; strength and wear are not properly analysed.
 - The 225 pulley is limited by the lathe's own 240 swing, and is held on an arbor to turn it.
-- Not designed: motor and its mount, belt tensioning (both belts), guards, lubrication.
+- Drawn 2026-12-12 (`spindle_drive.py`, `motor_mount()`): the 750 W motor (d260 x 172, 24 kg; envelope only) and its mount, and belt tensioning for both belts. Not designed: guards, lubrication.
+
+### Motor mount and belt tension
+
+- **Where.** The motor's shaft is at x 590, y -49.8 and the body lies on the **+z side** (z 403 to 575), with the shaft pointing back to the pulley plane at z 360 to 400. My first position (body at z 185 to 357, x 700) landed inside the input station (x 620 to 820, z 40 to 380); the old assumed position (y -150) also put a d260 body 40 mm below the bench.
+- **Cradle.** Two V blocks (`mot_vee`, 120 degree included angle, faces planed on the shaper with the vise tilted 30 degrees), a hold-down bar over the motor top (`mot_clamp`, two M16 studs of bought rod), all on a sled (`mot_sled`, 400 x 30 x 175, four slots, 43 mm of travel). A flat V needs no bore: the d260 would not swing on the lathe (240).
+- **Motor belt tension.** Pull rod M16 (bought) through a post (`mot_post`, "pull" variant), nut on the far side; the sled slides on the bench. Centre distance 200 mm nominal, up to 243 mm; wrap on the small pulley 127 degrees; belt length about 866 mm.
+- **Flat belt tension.** The whole gear plate unit slides 30 mm along x on slotted feet (`plate_foot`, variant "slot", two slots each 30.5 travel), pushed by an M12 screw in a post (`mot_post`, "push" variant, two of them, one per plate). That changes the spindle belt centre distance by 28 mm and the motor belt by 30, which the motor sled takes up.
+- **Belt loads (hand estimates, leather 5 thick, mu 0.3 ASSUMED).** Motor belt: effective pull 7.16 N.m / 22.5 mm = 318 N on 40 width (8 N per mm, inside the 6 to 10 of the spindle belt); tight side about 660 N, 3.3 MPa. Spindle belt at its 35 N.m limit: 700 N effective, tight side about 1150 N on 68 wide: 3.4 MPa. Both are at the top of what leather is usually loaded to; the spindle belt, not the motor, is what limits the cut (as accepted on 2026-12-04).
+- **Mass.** Sled 10.3 kg, each V block 4.9 kg, bar 2.6 kg, post 1.1 kg.
+- **Checks.** No overlaps of the mount with the lathe, gearbox, spindle drive or (by `stations.py`) the stations and dock; with the drive slid 30 and the motor 43 outward, the only clashes are the fixed flat-belt loop (drawn at the nominal length) and the sled against the pull post, which moved 60 farther out.
+- **Not done.** Guard over both belts; motor wiring (LATHE_ELECTRICAL.md); the 24 kg is a lower bound (MOTOR.md), so the V blocks and sled are sized with room but not analysed.
 
 ## Lead screw: three drives, one at a time
 

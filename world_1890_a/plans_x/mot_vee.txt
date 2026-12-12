@@ -1,0 +1,25 @@
+STOCK BOX -171 -1 -1 342 64 42
+SET 1 shaper
+HOLD vise
+LOCATE raw probe.extents ; SQUARE
+TOOL planing
+BOX -171 -1 -1 1 64 42
+BOX 170 -1 -1 1 64 42
+BOX -171 -1 -1 342 1 42
+BOX -171 62 -1 342 1 42
+BOX -171 -1 -1 342 64 1
+BOX -171 -1 40 342 64 1
+SET 2 shaper
+HOLD vise tilted 30 degrees, both sides
+LOCATE base probe.3points ; end
+TOOL planing
+POLY z 0 40 -91.5 62.83 0 10 91.5 62.83
+SET 3 drill_press
+HOLD vise
+LOCATE base.face probe.3points ; side
+TOOL drill13 ; drill14 ; tap
+BORE y -120 0 20 13 62
+BORE y 120 0 20 13 62
+BORE y -150 32 20 14 30
+BORE y 150 32 20 14 30
+CHECK V.angle 120 +-0.2

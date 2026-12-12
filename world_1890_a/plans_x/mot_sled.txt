@@ -1,0 +1,41 @@
+STOCK BOX -1 -1 -1 402 32 177
+SET 1 shaper
+HOLD vise
+LOCATE raw probe.extents ; SQUARE
+TOOL planing
+BOX -1 -1 -1 1 32 177
+BOX 400 -1 -1 1 32 177
+BOX -1 -1 -1 402 1 177
+BOX -1 30 -1 402 1 177
+BOX -1 -1 -1 402 32 1
+BOX -1 -1 175 402 32 1
+SET 2 mill
+HOLD table clamps
+LOCATE face probe.3points ; end
+TOOL drill17 ; slot.mill
+CHECK slots.parallel 0.2
+BORE y 50 0 70 17 30
+BORE y 93 0 70 17 30
+BOX 50 0 61.5 43 30 17
+BORE y 50 0 105 17 30
+BORE y 93 0 105 17 30
+BOX 50 0 96.5 43 30 17
+BORE y 307 0 70 17 30
+BORE y 350 0 70 17 30
+BOX 307 0 61.5 43 30 17
+BORE y 307 0 105 17 30
+BORE y 350 0 105 17 30
+BOX 307 0 96.5 43 30 17
+SET 3 mill
+HOLD table clamps
+LOCATE face probe.3points ; end
+TOOL drill10.2 ; tap
+BORE y 80 14 35 10.2 16
+BORE y 320 14 35 10.2 16
+BORE y 80 14 140 10.2 16
+BORE y 320 14 140 10.2 16
+SET 4 drill_press
+HOLD angle.plate end up
+LOCATE end.face probe.3points ; face
+TOOL drill14 ; tap
+BORE x 380 15 87.5 14 20

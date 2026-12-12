@@ -1,0 +1,6 @@
+STOCK plate 405x35x180
+SET 1 shaper: SQUARE to 400x30x175
+SET 2 mill: four slots 17 wide, 43 long step, along x
+SET 3 mill: 4 x d10.2 tapped M12, 16 deep
+SET 4 drill press: d14 tapped M16 20 deep in the end face
+CHK slots parallel

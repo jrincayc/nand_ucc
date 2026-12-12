@@ -1,0 +1,17 @@
+STOCK BOX -171 -1 -1 342 24 47
+SET 1 shaper
+HOLD vise
+LOCATE raw probe.extents ; SQUARE
+TOOL planing
+BOX -171 -1 -1 1 24 47
+BOX 170 -1 -1 1 24 47
+BOX -171 -1 -1 342 1 47
+BOX -171 22 -1 342 1 47
+BOX -171 -1 -1 342 24 1
+BOX -171 -1 45 342 24 1
+SET 2 drill_press
+HOLD vise
+LOCATE face probe.3points ; end
+TOOL drill17
+BORE y -150 0 22.5 17 22
+BORE y 150 0 22.5 17 22

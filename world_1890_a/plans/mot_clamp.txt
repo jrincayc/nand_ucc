@@ -1,0 +1,4 @@
+STOCK bar 345x25x50
+SET 1 shaper: SQUARE to 340x22x45
+SET 2 drill press: 2 x d17 through
+CHK flat

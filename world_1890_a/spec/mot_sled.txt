@@ -1,0 +1,4 @@
+MAT mild steel plate 405x35x180
+CD faces flat 0.2
+CD slots 17 wide along x, 43 travel
+NOTE slides on the bench to tension the motor belt; bolted down through four slots (M16)

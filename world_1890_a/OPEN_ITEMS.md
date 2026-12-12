@@ -1,6 +1,6 @@
 # Open items: arm, rail car, lathe (2026-12-12)
 
-Taken from the weak-point lists and README "open" notes; the lathe part is not re-audited since the early steps, so entries may already be fixed.
+Taken from the weak-point lists and README "open" notes; the lathe part was re-audited on 2026-12-12.
 
 ## Arm and rail car (ARM.md sections 7 to 25)
 
@@ -15,12 +15,22 @@ Mechanical:
 
 Needs the computer: touch search of studs, bolt heads, key slot, cones; fault recovery; torque-limit calibration of the nut driver, key turner, gripper, latch (INTERFACE.md).
 
-## Lathe (README, DRIVES.md, MACHINES.md)
+## Lathe (re-audited 2026-12-12: README steps 1 to 20, `lathe.py`, `verify_plan.py`, LATHE_ELECTRICAL.md)
 
-1. A full lathe assembly check (headstock, bed, turret, tailstock, steady, drive together).
-2. Drive: belt and main motor mount (motor sized in MOTOR.md, not drawn); gearbox gear collars and axial location; clutch-to-gear drive; half-nut cam actuator; lead-screw thread-trim slide.
-3. Chuck: detent solenoid; key-slot approach; thin cam-ring wall; jaw grip surfaces and the bore-in-place procedure.
-4. Plans listed as open in the README: bearing bores in both blocks in one pass, way bar ends (the plan now uses a horizontal long-work support), chuck worm blind socket, spindle bore drilling reach (about 40 mm short).
-5. Way wipers and chip guard (a cover only, by the 2026-12-10 rule).
-6. Sensor and signal list of the lathe (INTERFACE.md covers the arm side).
-7. Final part-type count and bits estimate for the whole cell (arm 66 types, motor family about 14, module about 12, lathe 101 listed).
+Audit result: the assembly check is clean except the known preload nuts, the chuck worm teeth, and the parting holder 1 mm into a jaw at saddle -158 (limit that station to -159). Every checkable plan matches its geometry, except `tt_band` (no checkable plan) and the lead screw and tail screw (checked with shortened threads). Items listed here before as open but **already fixed** in README steps 8 to 12: bearing blocks line bored together, way bar ends drilled flat on a horizontal spindle, chuck worm socket now a milled slot with a tongue on the key, spindle bore reach (saddle travel 620), tool reach to the jaws (turret overhang).
+
+Done this round:
+- Main motor and its mount, and belt tension for both belts (DRIVES.md "Motor mount and belt tension").
+- Lathe electrical list: loads, sensors, interlocks, wiring counts (LATHE_ELECTRICAL.md).
+- Final count: 150 drawn part types in all (arm 66 of them, some shared with the lathe, four new for the motor mount). Bits: MEASUREMENTS.md.
+
+Still open, drawing work:
+1. **Half-nut actuator.** No carriage-mounted device fits (LATHE_ELECTRICAL.md section 5); three options, bed rod recommended. Needs your choice.
+2. **Carriage wiring.** The saddle carries the cross slide module, turret drives and contacts, so it needs power and signals without a flexing cable (LATHE_ELECTRICAL.md section 4): conductor bars on the bed, or a multiplexer. Not designed.
+3. **Turret drives:** index drive, clamp nut drive, pin lever, lever motion check, thread-trim slide.
+4. **Clutches:** the seven toothed clutches are a 60 x 20 envelope; their coil, tooth form and stationary coil bracket are not designed; the lead screw drive selection (thread train dog clutch, stepper, rapid) has no drawn parts; the 0.01 mm stepper reductions and the pickup 4:1 reduction are not designed.
+5. **Chuck:** detent coil, drive key axis mounting, jaw grip surfaces and the bore-in-place procedure.
+6. **Cover:** way wipers and chip guard (cover only); belt guard.
+7. **Cradle seated contacts** at the stations (S11).
+
+Not in the lathe's own part count: the half-nut and the turret items above would add about 10 part types.
