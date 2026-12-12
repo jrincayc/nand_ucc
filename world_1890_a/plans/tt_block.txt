@@ -1,0 +1,3 @@
+STOCK bar 31 x 12 x 62
+SET 1 milling attachment: MILL the outline; BORE d22; DRILL d9 x 2
+CHK bore, foot

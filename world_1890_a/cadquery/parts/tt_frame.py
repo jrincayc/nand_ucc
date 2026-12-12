@@ -1,13 +1,13 @@
-# Frame of the turntable drive: bolts on the arm base's +x spoke, carries the pinion shaft in two bushes and the axis module.
-# Frame: z=0 at the arm base underside (as the arm base), pinion shaft at x=135, y=0. Plate on the spoke top (z 30..42), lower
-# bush block (z 42..59.5, under the table), post at x 270..300 and a top arm (z 150..162) carrying the upper bush.
+# Frame of the turntable worm drive: bolts on the arm base's +x spoke; frame z=0 = arm base underside. Plate z 30..40, 10 thick:
+# main plate x 118..300, y +-50 (four M10 holes into the spoke); two feet for the worm blocks (x 112..118, y -50..-30 and 30..50);
+# a web (x 112..170, y 50..80) to the module wing (x 85..170, y 80..215). Everything stays outside radius 116 about the table axis
+# (the deck, radius 115, is above z 40).
 from lib.features import *
 
-part = (box(120, -50, 30, 180, 100, 12)
-        .union(box(120, -15, 42, 30, 30, 17.5))
-        .union(box(270, -30, 42, 30, 60, 120))
-        .union(box(120, -17, 150, 180, 34, 12)))
-part = part.cut(cyl(22, 17.5, (135, 0, 42))).cut(cyl(22, 12, (135, 0, 150)))
+part = (box(118, -50, 30, 182, 100, 10)
+        .union(box(112, -50, 30, 6, 20, 10)).union(box(112, 30, 30, 6, 20, 10))
+        .union(box(112, 50, 30, 58, 30, 10))
+        .union(box(85, 80, 30, 85, 135, 10)))
 for x in (160, 255):
     for y in (-22, 22):
-        part = part.cut(cyl(10.5, 12, (x, y, 30)))
+        part = part.cut(cyl(10.5, 10, (x, y, 30)))

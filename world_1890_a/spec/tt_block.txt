@@ -1,0 +1,3 @@
+MAT mild steel plate 12 thick
+CD bush bore 22 +0.02/0 at 40 above the foot ; foot flat 0.05 ; faces parallel 0.05
+NOTE 0.6 kg; two used, one at each side of the worm; bronze bush `col_bush` tt_top pressed in; two bolts through the foot

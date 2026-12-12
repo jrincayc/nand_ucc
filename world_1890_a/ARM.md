@@ -518,12 +518,23 @@ Joshua confirmed the motor and pulse counter in place of the ratchet (2026-12-11
 | Boom screw | module 25 longer in x, shaft at y -175. It hit the carriage corner by 5 mm, so the last gear is 35 teeth (`bm35`, was `bm30`); ratio screw to module 1.75 (was 1.5), boom time 288 s to 247 s, boom load 0.2 to 0.23 N.m | clean |
 | Wrist roll | module upright on the bracket, shaft down at y 97.5; the bracket flange is thinned from 12 to 6 so the module (y from 57.5) clears it | clean |
 | Rail car | module x 120 to 245, shaft at y 362 | no overlaps |
-| **Turntable** | **not done**: see below | open |
+| **Turntable** | redone as a worm drive (below) | no overlaps |
 
 `arm.py` (8 poses), `stations.py`, `stands.py` (6 tools), `car.py`, `coupling.py`: no overlaps. Changed part types: `drv_body` (plan and specification), `mod_bracket`; variants `gear_fixed` drv2_wheel, drv2_pinion, bm35 (drv_wheel, bm30 removed), each with a verified plan.
 
-### The turntable drive does not fit as drawn
+### Turntable drive redone as a worm drive (Joshua chose it, 2026-12-11)
 
-Wheel (on the pinion shaft at x 135) can be at most 35 in radius (the collector drum, 100, is above it); the pinion on the module output must keep the 80-wide module clear of the pinion shaft (module centre at x 200 or more), so a spur stage there has ratio about 1, not 2.5. The module cannot stand nearer: its z range crosses the table ring gear (radius 115). So the module cannot drive the ring through the pinion shaft any more; the old drawing used an assumed 80 x 100 box that happened to fit.
+The old two-stage spur drive (section 20) cannot take the real module: the wheel on the pinion shaft can be at most 35 in radius (the drum is above it), the 80-wide module must stand at least 160 out (its height crosses the table's ring gear), so a spur stage there has a ratio of about 1, not 2.5. The drive is now a worm on a long shaft from the module.
 
-Ways out: (a) a worm on a long shaft from the module (module lying along y, 4-start worm, 90-tooth worm wheel on the table, ratio 22.5 instead of 12.5, table 1.1 rpm, needs a worm hob: new gap); (b) raise the column 40 to 50 mm (drum, collector, and every lift figure change) and put the module high on posts; (c) a third gear shaft and a bigger frame. None is done.
+- **Layout** (`turndrive.py`). A 4-start worm (od 35, root 24, lead 31.416, lead angle 18.4 degrees, right hand) on a shaft along y at x 127.5, z 80, meshing the table's ring gear (module 2.5, 90 teeth, centre distance 127.5, ratio 22.5; before 12.5). The shaft runs in two bronze-bushed blocks (`col_bush` tt_top) either side of the worm, shoulders d24 against the block faces take the thrust (with bronze washers, stock). A keyed sleeve couples its end to the module shaft. The module stands on a wing of the frame past the +x spoke edge (y 80 to 205, x 87.5 to 167.5, z 40 to 120), its shaft pointing -y. All stays outside radius 116 about the table axis below the deck.
+- **Part types.** New: `tt_worm`, `tt_block`, `tt_coupling`. Rewritten: `tt_frame` (a 10 thick plate, 2.5 kg, was a block with a post and top arm). Removed: `tt_shaft`, `gear_fixed` tt_pinion and drv_pinion, `col_bush` tt_low. The arm is now 59 part types (57 + 3 - 1). All verify against their plans (the thread is called out in the spec, as for the chuck worm; the drawn worm is the root cylinder).
+- **Checks** (`turndrive.py`, `stations.py`, `swing.py`). No overlaps; worm root to the ring gear tip circle 0.5; blocks to table 1.2 and to the deck 0.9; module to table 4.2, to drum 18.6, to deck 3.6; frame to drum 54. Drive mass 9.4 kg with the module as steel (before 9.7).
+- **Performance** (hand calculation). Efficiency at mu 0.1: 0.75. With the module's peak of 10.4 N.m the table gets about 175 N.m (needed: 35 to 130); at light preload 35 N.m needs 2.1 N.m at the module (39 percent of rated); at the heavy 130 N.m, 7.8 N.m (144 percent, peak). Table speed 1.1 rpm: 180 degrees take 27 s (before 16 s). Pulse step 0.012 degrees, 0.2 mm at 930 mm (before 0.36). Thrust on the shoulders at 175 N.m: 1.55 kN on a 275 mm2 washer face, 5.6 MPa. The worm is not self-locking (lead angle 18.4 degrees against a friction angle of 5.7), so with the motor off the table is held only by its own friction (35 N.m).
+
+### Weak points of the worm drive (G25)
+
+1. **The wheel is drawn as a spur ring.** The real teeth must be helical at 18.4 degrees and throated to the worm, cut with a worm-shaped hob on the milling attachment's table swivelled to the lead angle. Neither the hob nor the helical cut is in the plans; without throating the contact is a point and wears fast.
+2. **Not self-locking.** The tipping moment of the arm does not turn the table (it acts about a horizontal axis), but a push on the boom or a stop of the carried load can: with the motor off only the table friction (35 N.m) holds it. A brake or a lower-lead worm is open.
+3. **Overhung thrust.** The blocks carry 1.55 kN each way through bronze washers and a d24 shoulder; no lubrication path.
+4. **Module on a cantilever wing** 135 past the spoke edge; plate 10 thick, bending small (4 N.m) but the wing has no bolts to the spoke beyond the web.
+5. **Slower swing** (27 s for 180 degrees).

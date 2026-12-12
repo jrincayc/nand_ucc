@@ -1,0 +1,17 @@
+STOCK ROD z -1 36 102
+SET 1 lathe
+HOLD centres
+LOCATE centres ; end probe z
+TOOL facing ; turning
+FACE -1 0
+FACE 100 101
+TURN 0 15 15
+TURN 15 75 24
+TURN 75 100 15
+# the 4-start thread (od 35, root 24, lead 31.416) is cut in set 2 and is not modelled
+SET 2 milling_attachment
+HOLD vee.table
+LOCATE od probe.runout 0.05 ; end.stop
+TOOL endmill
+BOX 5 -2 89 3.5 4 11
+CHECK journals 15 +0/-0.02 ; collar faces square 0.02 ; keyseat 4 +0.05/0

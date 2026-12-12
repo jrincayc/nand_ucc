@@ -348,4 +348,5 @@ machine. Spindle drive: see DRIVES.md (the first proposal was wrong).
     the field coil sets the frame size (d73 x 69 for the module motor); needle winder and lamination press are the machines it needs.
 
 36. Refit to the real module (ARM.md section 25): `cadquery/modenv.py` defines the box; gripper, key turner, nut driver (wheel 54 / pinion 22), latches, lift, boom (35-tooth last gear),
-    wrist roll (6 mm bracket flange) and rail car are fitted and checked; the turntable drive does not fit and is open (G25).
+    wrist roll (6 mm bracket flange) and rail car are fitted and checked; the turntable is a worm drive (Joshua's choice, 2026-12-11):
+    `tt_worm`, `tt_block`, `tt_coupling`, new `tt_frame`; worm wheel not yet throated or helical (G25).

@@ -30,7 +30,7 @@ Scales. Bits impact: how much it could add to the estimate (H = comparable to th
 | G22 | Assembly by machine: thread starting, bolting, preload, gib setting, in-place line boring | Assembly | by hand | arm tasks, touch search, torque control | plan bits mostly | H | M | sequence listed only |
 | G23 | Corrosion protection (blueing, oiling, plating) | Process | yes | bath and arm | 5 | L | L | no |
 | G24 | Axis module and shared DC motor: 24 V wound-field motor (d73 x 69), slip clutch, pulse ring, 216:1 planetary train; 750 W main-drive motor from the same part types | Electrical | small DC motors yes (1890s fan motors); epicyclic trains yes | sheet-steel laminations (blanking die), wound field, needle winder for the armature, cut gears of module 1 to 1.25, brass and carbon pulse ring and commutator | about 12 module + 14 motor (counted once, not drawn; MODULE.md, MOTOR.md) | M | M | sized (2026-12-11) |
-| G25 | Turntable drive for the real axis module: spur stage from the module to the pinion shaft does not fit; worm drive (hob) or a taller column needed | Mechanical | worm gearing (1890s) | worm hob, long shaft with bearings | 3-5 | M | M | no (decision open, ARM.md section 25) |
+| G25 | Worm drive of the turntable: 4-start worm (lead 31.4) and a throated, helical 90-tooth wheel; worm hob; not self-locking, needs a brake | Mechanical | worm gearing and hobs (1890s) | hob on the lathe, milling attachment swivelled to 18.4 degrees | 3-5 | M | M | drive drawn (ARM.md section 25); wheel and hob not |
 
 ## Ranking for sizing (first look)
 

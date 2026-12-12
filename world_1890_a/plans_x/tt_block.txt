@@ -1,0 +1,10 @@
+STOCK BOX 0 0 0 31 12 62
+SET 1 milling_attachment
+HOLD vise.table
+LOCATE face probe.3points ; end.stop
+TOOL endmill ; drill9 ; boring
+BOX 0 0 60 31 12 2
+BORE y 15.5 0 40 22 12
+BORE z 6 6 0 9 12
+BORE z 25 6 0 9 12
+CHECK bush bore 22 +0.02/0 ; foot flat 0.05
