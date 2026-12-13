@@ -10,3 +10,6 @@ for x in (-20.5, 13):
 for x in (-18, 18):
     for z in (-22, 22):
         part = part.cut(cyl(5, 18, (x, -100, z), (0, -1, 0)))
+part = part.cut(cyl(8.6, 2*half_z, (28.095, -153.1, -half_z)))     # half-nut rod passes the corner
+for x in (13.5, 22.5):
+    part = part.cut(cyl(3.3, 8, (x, -111, half_z-8)))                       # M4 tapped, half-nut carrier

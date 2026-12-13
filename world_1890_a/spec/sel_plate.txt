@@ -1,0 +1,4 @@
+MAT mild steel plate 6
+CD shaft hole d8.2 +0.1/0 perpendicular to the plate 0.05
+CD mount holes 30 apart +-0.1; M5 into the saddle -x face
+NOTE stand-offs tapped M4 by specification; magnets bolted at x -52

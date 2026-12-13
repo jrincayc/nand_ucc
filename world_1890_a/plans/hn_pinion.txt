@@ -1,0 +1,4 @@
+STOCK bar d20 x21
+SET 1 lathe: FACE; BORE d8.2; TURN d18, neck d14 between z5 and 12
+SET 2 milling, rotary, form cutter module 1: 16 teeth, width 5
+CHK runs true on its bore 0.05

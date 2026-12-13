@@ -1,0 +1,21 @@
+STOCK BOX -61 -46 -1 122 92 10
+SET 1 shaper
+HOLD table clamps
+LOCATE raw probe.extents
+TOOL planing
+BOX -61 -46 -1 122 92 1
+BOX -61 -46 8 122 92 1
+BOX -61 -46 0 1 92 8
+BOX 60 -46 0 1 92 8
+BOX -60 -46 0 120 1 8
+BOX -60 45 0 120 1 8
+SET 2 mill
+HOLD table clamps
+LOCATE face probe.3points ; edges probe
+TOOL drill ; boring.head
+BORE z 0 0 0 25 8
+BORE z -35 -35 0 5.2 8
+BORE z -35 35 0 5.2 8
+BORE z 35 -35 0 5.2 8
+BORE z 35 35 0 5.2 8
+CHECK holes 70 x 70 +-0.1 ; bore 25 +0.1/0

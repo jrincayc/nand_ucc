@@ -1,0 +1,4 @@
+STOCK sheet bronze 0.8
+SET 1 bench: CUT paddle outline; FILE
+SET 2 drill press: PUNCH d14
+CHK tip radius

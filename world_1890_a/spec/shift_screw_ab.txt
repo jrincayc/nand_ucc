@@ -1,0 +1,5 @@
+MAT medium carbon steel bar
+CD bore 15.02 +0.02/0
+TH Tr12x3 right hand, 8 turns engage the fork boss (24 mm)
+CD tip d8 -0.02/-0.05 fits a d8.2 hole
+NOTE module shaft d15 slips into the boss; a d3 cross pin locks it

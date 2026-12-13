@@ -1,0 +1,3 @@
+MAT vulcanised fibre
+CD contact holes r 20 +-0.1 at 30 degrees, six positions (home has none)
+NOTE four of these form the four levels (armature +, armature -, feed, sense)

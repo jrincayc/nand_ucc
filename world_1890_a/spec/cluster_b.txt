@@ -1,0 +1,6 @@
+MAT medium carbon steel bar
+CD bore 15.02 +0.02/0
+CD teeth module 1.5, 20 deg involute, backlash 0.1
+CD groove width 8 +0.1/0, fork shoes 7.8 thick
+CD pitch circle runout 0.08
+NOTE sliding gear cluster; one hub, all gears keyed to the shaft's long keyseat; fork groove at the high-z end; oil bore

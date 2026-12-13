@@ -1,0 +1,3 @@
+MAT brass rod d4
+TH M4 both ends
+NOTE three per selector; fibre tubes between the banks are not drawn

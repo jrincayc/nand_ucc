@@ -1,0 +1,4 @@
+MAT mild steel plate 8
+CD module bolt square 70 x 70 +-0.1
+CD shaft bore d25 (boss clearance)
+NOTE two spacer posts under the +y side bolts; the module's own M5 through-bolts pass through module, bracket and post

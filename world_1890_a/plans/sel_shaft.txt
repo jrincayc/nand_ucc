@@ -1,0 +1,4 @@
+STOCK drill rod d8 l34
+SET 1 lathe: FACE; CHAMF; TURN d6 stub
+SET 2 lathe, reversed: FACE l32; CHAMF
+CHK straight

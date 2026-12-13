@@ -22,15 +22,16 @@ Audit result: the assembly check is clean except the known preload nuts, the chu
 Done this round:
 - Main motor and its mount, and belt tension for both belts (DRIVES.md "Motor mount and belt tension").
 - Lathe electrical list: loads, sensors, interlocks, wiring counts (LATHE_ELECTRICAL.md).
+- Half-nut drive by a bed rod (`halfnut.py`: `hn_rod`, `hn_pinion`, `hn_coupling`, `hn_carrier`, cam gear-cut, holes in brackets, end plate, apron) and carriage conductor bars and shoes (`carriage_power.py`: `cb_back`, `cb_hanger`, strips, bars, shoes), both decided by Joshua on 2026-12-12.
 - Final count: 150 drawn part types in all (arm 66 of them, some shared with the lathe, four new for the motor mount). Bits: MEASUREMENTS.md.
 
 Still open, drawing work:
-1. **Half-nut actuator.** No carriage-mounted device fits (LATHE_ELECTRICAL.md section 5); three options, bed rod recommended. Needs your choice.
-2. **Carriage wiring.** The saddle carries the cross slide module, turret drives and contacts, so it needs power and signals without a flexing cable (LATHE_ELECTRICAL.md section 4): conductor bars on the bed, or a multiplexer. Not designed.
+1. **Carriage selector.** Drawn 2026-12-12 (ratchet stepping switch, `selector.py`; LATHE_ELECTRICAL.md 5a). No extra bars: shaped turning already works because the carriage module is on the bed. Still open: the pawl and release linkage and the armature levers (kinematics not checked), the two magnets (envelopes only), the wiring from the banks.
+2. **Half-nut drive details:** the flat that keys the pinion, pinion neck wall, cam tooth roots 1.25 mm from the slots; module wiring.
 3. **Turret drives:** index drive, clamp nut drive, pin lever, lever motion check, thread-trim slide.
-4. **Clutches:** the seven toothed clutches are a 60 x 20 envelope; their coil, tooth form and stationary coil bracket are not designed; the lead screw drive selection (thread train dog clutch, stepper, rapid) has no drawn parts; the 0.01 mm stepper reductions and the pickup 4:1 reduction are not designed.
-5. **Chuck:** detent coil, drive key axis mounting, jaw grip surfaces and the bore-in-place procedure.
+4. **Clutches:** replaced by sliding-gear clusters moved by fork and screw modules (decided and DRAWN 2026-12-12: `cluster` a/b/s, `shift_fork` a/b/s, `shift_screw`, `shift_rod`, `shift_bracket`, posts, `shifters.py`; CLUTCH.md, `tools/shifter_check.py`). Still open for the shifters: end and position contacts, modules' own wiring and mounting to the bracket, fork plans (no checkable plan), chamfered tooth ends, gear_free pin-hole variants now unused, the plate variant b plan. Background (the old clutches): sized (CLUTCH.md): a continuous coil would be 40 W in a 5 W case and a pulsed one does not fit the envelope either (38 A pulse): decision needed between a bigger clutch, fork and screw shifting by modules (recommended), or fewer ratios; the five part types are not drawn and the envelopes still stand in `gearbox.py` and `spindle_drive.py`; the lead screw drive selection (thread train dog clutch, stepper, rapid) has no drawn parts; the 0.01 mm stepper reductions and the pickup 4:1 reduction are not designed.
+5. **Chuck:** detent coil (sized, CLUTCH.md; not drawn), drive key axis mounting, jaw grip surfaces and the bore-in-place procedure.
 6. **Cover:** way wipers and chip guard (cover only); belt guard.
 7. **Cradle seated contacts** at the stations (S11).
 
-Not in the lathe's own part count: the half-nut and the turret items above would add about 10 part types.
+Part types added this round: 4 (motor mount) + 4 (half-nut drive) + 2 (conductor) = 10. Still to add: the turret drives, clutches and carriage selector, about 15 to 20.

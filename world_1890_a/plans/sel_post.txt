@@ -1,0 +1,3 @@
+STOCK brass rod d4 l22
+SET 1 lathe: FACE both ends l20 (M4 thread by specification)
+CHK length

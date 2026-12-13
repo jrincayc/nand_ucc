@@ -1,0 +1,5 @@
+STOCK plate 6x42x42
+SET 1 shaper: PLANE faces to 4
+SET 2 bandsaw and file: 12 radial-face teeth r 20 / 16
+SET 3 drill press: DRILL and REAM d8
+CHK tooth pitch

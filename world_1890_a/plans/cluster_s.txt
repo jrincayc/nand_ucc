@@ -1,0 +1,6 @@
+STOCK bar d150 l60
+SET 1 lathe, chuck: FACE; BORE d25.02; TURN gear blanks and hub
+SET 2 lathe, reversed: FACE l58; TURN collars and groove d40
+SET 3 dividing head on arbor: GEAR m2 z48/72
+SET 4 shaper slotting: SLOT keyway
+CHK bore; groove; tooth thickness

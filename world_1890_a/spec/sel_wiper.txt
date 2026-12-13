@@ -1,0 +1,4 @@
+MAT spring bronze 0.8
+CD bore d14 +0/-0.05 (press fit on the sleeve)
+CD tip r 21 +-0.2, tip dimple height 0.3
+NOTE four per selector, aligned on their sleeves

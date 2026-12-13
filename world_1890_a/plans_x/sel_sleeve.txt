@@ -1,0 +1,13 @@
+STOCK ROD z -1 14 6
+SET 1 lathe
+HOLD chuck.step2
+LOCATE od probe.runout 0.2 ; end
+TOOL facing ; boring
+FACE -1 0
+BORE z 0 0 -1 8.1 6
+SET 2 lathe
+HOLD collet reversed
+LOCATE od collet ; faced.end probe z
+TOOL facing
+FACE 4 5
+CHECK length 4 +-0.05

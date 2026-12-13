@@ -1,0 +1,4 @@
+MAT medium carbon steel plate 4, teeth hardened
+CD bore d8 +0.01/0 (press fit on the shaft)
+CD tooth pitch 30 degrees +-0.1
+NOTE drive faces radial; the pawl and its magnet are not drawn

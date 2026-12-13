@@ -1,0 +1,3 @@
+MAT silver steel (drawn mild steel) rod d8
+CD straight 0.2 over 712
+NOTE half-nut rod; flat 7.2 across along its length keys the pinion (milled on the shaper, not in the geometry)

@@ -1,10 +1,10 @@
-STOCK BOX 215 -240 -1 250 190 14
+STOCK BOX 180 -240 -1 285 190 14
 SET 1 shaper
 HOLD table clamps
 LOCATE raw probe.extents
 TOOL planing
-BOX 215 -240 -1 250 190 1
-BOX 215 -240 12 250 190 1
+BOX 180 -240 -1 285 190 1
+BOX 180 -240 12 285 190 1
 SET 2 mill
 HOLD table clamps with mate
 LOCATE face probe.3points ; bottom.edge probe.2points ; side.edge
@@ -22,4 +22,6 @@ BORE z 300 -220 0 8.5 12
 BORE z 300 -204 0 8.5 12
 BORE z 396 -220 0 8.5 12
 BORE z 396 -204 0 8.5 12
+BORE z 250 -185 4 8.2 8
+BORE z 224.142 -169.789 4 10.2 8
 CHECK centres 96 +-0.03

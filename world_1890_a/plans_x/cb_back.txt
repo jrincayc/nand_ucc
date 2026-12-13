@@ -1,0 +1,26 @@
+STOCK BOX -1 -1 -1 12 146 762
+SET 1 shaper
+HOLD vise
+LOCATE raw probe.extents ; SQUARE
+TOOL planing
+BOX -1 -1 -1 1 146 762
+BOX 10 -1 -1 1 146 762
+BOX -1 -1 -1 12 1 762
+BOX -1 144 -1 12 1 762
+BOX -1 -1 -1 12 146 1
+BOX -1 -1 760 12 146 1
+SET 2 drill_press
+HOLD table.clamps
+LOCATE face probe.3points ; edges
+TOOL drill5.5 ; drill8.5
+BORE x 0 77 15 5.5 10
+BORE x 0 119 15 5.5 10
+BORE x 0 77 745 5.5 10
+BORE x 0 119 745 5.5 10
+BORE x 0 20 110 8.5 10
+BORE x 0 36 110 8.5 10
+BORE x 0 20 380 8.5 10
+BORE x 0 36 380 8.5 10
+BORE x 0 20 650 8.5 10
+BORE x 0 36 650 8.5 10
+CHECK holes 0.1

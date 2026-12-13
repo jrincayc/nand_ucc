@@ -15,7 +15,6 @@ SET 3 mill
 HOLD vblocks
 LOCATE od vblocks ; end probe z ; angle0 free
 TOOL endmill4
-BOX 5.5 -2 474 3 4 20
-BOX 5.5 -2 510 3 4 20
+BOX 5.5 -2 470 3 4 56
 BOX 5.5 -2 0 3 4 22
 CHECK straight 0.05

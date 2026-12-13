@@ -1,0 +1,4 @@
+STOCK fibre rod d14 l6
+SET 1 lathe: FACE; BORE d8.1
+SET 2 lathe: FACE l4
+CHK length

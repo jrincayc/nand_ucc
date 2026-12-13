@@ -1,0 +1,4 @@
+STOCK rod d8 x714
+SET 1 lathe between centres with a steady: FACE both ends to 712
+SET 2 shaper: flat 7.2 across, full length
+CHK straight 0.2

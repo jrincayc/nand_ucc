@@ -1,0 +1,20 @@
+STOCK ROD z -1 24 236
+SET 1 lathe
+HOLD chuck.step2
+LOCATE od probe.runout 0.2 ; end
+TOOL facing ; turning ; drill12 ; boring
+FACE -1 0
+TURN -1 8 8
+TURN 8 206 12
+SET 2 lathe
+HOLD collet reversed
+LOCATE od collet ; faced.end probe z
+TOOL facing ; drill12 ; boring
+FACE 234 235
+BORE z 0 0 209 15.02 25
+SET 3 drill_press
+HOLD vblock
+LOCATE od vblock ; bore probe axis ; angle0 free
+TOOL drill3
+BORE x -15 0 222 3.02 30
+CHECK bore 15.02 +0.02/0 ; thread Tr12x3 per spec

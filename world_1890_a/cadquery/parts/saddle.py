@@ -19,3 +19,7 @@ for x in (-77, 83):                                                        # kee
 for x, d in ((-100, 1), (100, -1)):                                        # screw brackets M5
     for z in (-22, 22):
         part = part.cut(cyl(4.2, 14, (x, -88, z), (d, 0, 0)))
+for z in (52, 72):                                                         # conductor-shoe hanger M5
+    part = part.cut(cyl(4.2, 14, (-100, -88, z), (1, 0, 0)))
+for z in (-10, 20):                                                        # selector plate M5
+    part = part.cut(cyl(4.2, 14, (-100, -105, z), (1, 0, 0)))

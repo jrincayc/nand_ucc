@@ -2,12 +2,12 @@
 # motor - belt 45:225 - countershaft - gears 48:48 or 24:72 - jackshaft - flat belt 1:1 - spindle.
 import importlib, math
 import cadquery as cq
-import lathe, gearbox
+import lathe, gearbox, shifters
 from parts.drive_plate import J, C, ties, feet
 m = lambda n: importlib.import_module("parts."+n)
 MOTOR_RPM = (500, 1500)                  # ASSUMED motor speed range
 MOTOR = (590, -49.8)                     # main motor shaft: see motor_mount()
-PAIRS = (("d48", "d48", 220), ("d24", "d72", 270))        # high, low
+PAIRS = (("d48", "d48", 220), ("d24", "d72", 264))        # high, low; driver z. The driven pair is the sliding cluster "s" (pitch 22 against 44)
 
 def cylz(d, p, z, l):
     return cq.Workplane().add(cq.Solid.makeCylinder(d/2, l, cq.Vector(*p, z), cq.Vector(0, 0, 1)))
@@ -19,20 +19,22 @@ def belt(p, q, r, z, width, t=5):
     loop = lambda r: (cq.Workplane().center(L/2, 0).slot2D(L+2*r, 2*r).extrude(width))
     return loop(r+t).cut(loop(r)).rotate((0, 0, 0), (0, 0, 1), a).translate((*p, z))
 
-def items():
+def items(sel=0):
     out = {}
     fx, fr = m("gear_fixed"), m("gear_free")
     for i, (drv, dvn, z) in enumerate(PAIRS):
-        zp, zn = fx.variants[drv][0], fr.variants[dvn][0]
         out[f"sd_drive{i}"] = fx.make(*fx.variants[drv]).translate((*C, z))
-        turn = gearbox.mesh_turn(0, zp, zn, C, J)
-        out[f"sd_free{i}"] = fr.make(*fr.variants[dvn]).rotate((0, 0, 0), (0, 0, 1), turn).translate((*J, z))
-        out[f"sd_clutch{i}"] = cylz(gearbox.CLUTCH_D, J, z+20, 20).cut(cylz(25.02, J, z+20, 20))
+    cl = m("cluster")
+    drv, dvn, z = PAIRS[sel]
+    turn = gearbox.mesh_turn(0, fx.variants[drv][0], fr.variants[dvn][0], C, J)
+    out["sd_cluster"] = cl.make(*cl.variants["s"]).rotate((0, 0, 0), (0, 0, 1), turn).translate((*J, PAIRS[0][2]+22*sel))
+    out.update(shifters.items("s", PAIRS[0][2]+22*sel))
     sh = m("gearbox_shaft")
     out["jackshaft"] = sh.make(*sh.variants["jack"]).translate((*J, 124))
     out["countershaft"] = sh.make(*sh.variants["counter"]).translate((*C, 200))
-    plate = m("drive_plate").part
-    out["sd_plate0"], out["sd_plate1"] = plate.translate((0, 0, 200)), plate.translate((0, 0, 330))
+    plate = m("drive_plate")
+    out["sd_plate0"] = plate.make(True).translate((0, 0, 200))
+    out["sd_plate1"] = plate.make(False).translate((0, 0, 330))
     bush = m("shaft_bush").make(25, 12)
     col, sl = m("gear_collar").make(25), m("gear_spacer")
     for n, p in (("j", J), ("c", C)):
@@ -40,7 +42,7 @@ def items():
         out[f"sd_bush_{n}1"] = bush.mirror("XY").translate((*p, 342))
         out[f"sd_collar_{n}0"] = col.translate((*p, 320))
         out[f"sd_collar_{n}1"] = col.translate((*p, 344))
-        taken = [(320, 330)] + ([(z, z+40) for *_, z in PAIRS] if n == "j" else [(z, z+20) for *_, z in PAIRS])
+        taken = [(320, 330)] + ([(220, 300)] if n == "j" else [(z, z+20) for *_, z in PAIRS])
         z = 212
         for i, (lo, hi) in enumerate(sorted(taken)):
             if lo-z > 0.01:
@@ -77,7 +79,7 @@ def motor_mount():
     pst = m("mot_post")
     t["mot_post"] = pst.make(*pst.variants["pull"]).translate((MX+300, BENCH, 403+87.5-35))
     for i, z in enumerate((206, 336)):
-        t[f"jack_post{i}"] = pst.make(*pst.variants["push"]).translate((175, BENCH, z-35))
+        t[f"jack_post{i}"] = pst.make(*pst.variants["push"]).translate((140, BENCH, z-35))
     return t
 
 if __name__ == "__main__":

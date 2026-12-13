@@ -57,6 +57,10 @@ BORE x -100 -88 -22 4.2 14
 BORE x -100 -88 22 4.2 14
 BORE x 86 -88 -22 4.2 14
 BORE x 86 -88 22 4.2 14
+BORE x -100 -88 52 4.2 14
+BORE x -100 -88 72 4.2 14
+BORE x -100 -105 -10 4.2 14
+BORE x -100 -105 20 4.2 14
 SET 6 bench
 HOLD surface_plate
 LOCATE surface_plate marks ; bed.bar blue

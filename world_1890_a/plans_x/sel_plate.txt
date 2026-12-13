@@ -1,0 +1,26 @@
+STOCK BOX -71 -69 -1 122 102 8
+SET 1 shaper
+HOLD table clamps
+LOCATE raw probe.extents
+TOOL planing
+BOX -71 -69 -1 122 102 1
+BOX -71 -69 6 122 102 1
+BOX -71 -69 0 1 102 6
+BOX 50 -69 0 1 102 6
+BOX -70 -69 0 120 1 6
+BOX -70 32 0 120 1 6
+SET 2 drill_press
+HOLD table indexed
+LOCATE edge probe.2points ; face
+TOOL drill4.2 ; drill5.5 ; drill8.2
+BORE z 0 0 0 8.2 6
+BORE z 10 25 0 5.5 6
+BORE z 40 25 0 5.5 6
+BORE z 0.0 25.0 0 4.2 6
+BORE z -21.650635 -12.5 0 4.2 6
+BORE z 21.650635 -12.5 0 4.2 6
+BORE z -52 -60 0 4.2 6
+BORE z -52 -24 0 4.2 6
+BORE z -52 -18 0 4.2 6
+BORE z -52 18 0 4.2 6
+CHECK shaft hole to plate edge ; hole pitch 30 +-0.1

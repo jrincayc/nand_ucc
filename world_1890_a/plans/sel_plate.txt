@@ -1,0 +1,4 @@
+STOCK plate 8x122x102
+SET 1 shaper: PLANE faces and edges to 120 x 100 x 6
+SET 2 drill press: DRILL d8.2 shaft, 2x d5.5 mount, 3x d4.2 stand-offs, 4x d4.2 magnets
+CHK hole positions

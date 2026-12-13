@@ -1,0 +1,4 @@
+MAT mild steel plate and bar, brazed
+CD shoe thickness 7.6 -0.05, groove 8 +0.1
+CD screw bore d12.2 to guide bore d10.2 spacing 30 +-0.05
+NOTE no checkable plan yet (outline is a union of ring, bar and boss); C opens toward -x; slid on sideways at assembly

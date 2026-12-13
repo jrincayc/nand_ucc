@@ -1,0 +1,4 @@
+STOCK plate 29x62x14
+SET 1 shaper: step the plate to 6 thick over the lower part, outline
+SET 2 drill press: slot (drill and file), two d4.5 holes
+CHK slides on the neck without shake

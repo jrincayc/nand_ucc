@@ -1,0 +1,4 @@
+STOCK bar 24 x 70 x l (boss), plate 8 for the ring: forged or cut from plate and brazed
+SET 1 shaper: PLANE shoe faces to 7.6 thick, boss faces to 24
+SET 2 mill: BORE d24.4 (d40.4) groove hole; SLOT opening; BORE d12.2 screw, d10.2 guide
+CHK shoe thickness 7.6 -0.05; screw to guide spacing 30

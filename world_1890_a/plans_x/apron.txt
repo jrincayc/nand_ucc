@@ -37,4 +37,11 @@ BORE y -18 -118 -22 5 18
 BORE y -18 -118 22 5 18
 BORE y 18 -118 -22 5 18
 BORE y 18 -118 22 5 18
+SET 6 mill
+HOLD vise bottom up
+LOCATE face probe.3points ; bore21 probe
+TOOL drill8.6 ; drill3.3 ; tap.M4
+BORE z 28.095 -153.1 -30 8.6 60
+BORE z 13.5 -111 22 3.3 8
+BORE z 22.5 -111 22 3.3 8
 CHECK half.nuts slide ; pilot concentric 0.05

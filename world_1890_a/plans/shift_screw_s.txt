@@ -1,0 +1,5 @@
+STOCK bar d24 l208
+SET 1 lathe, chuck: FACE; TURN d8 tip and d12 body
+SET 2 lathe, reversed: FACE l206; BORE d15.02 depth 25
+SET 3 drill press: DRILL cross pin d3
+CHK bore; thread Tr12x3

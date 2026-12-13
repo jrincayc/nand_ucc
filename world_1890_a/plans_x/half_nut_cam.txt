@@ -21,9 +21,9 @@ LOCATE bore probe ; face
 TOOL endmill4.05
 SPIRALSLOT 15 18.5 0 60 4.05 6 5
 SPIRALSLOT 15 18.5 180 60 4.05 6 5
-SET 5 drill_press
-HOLD vblock
-LOCATE slot.end probe angle0 ; face
-TOOL drill5
-BOREV 0 24 2.5 0 -1 0 5 8
+SET 5 mill rotary
+HOLD table bore.centred
+LOCATE bore probe ; slot.end probe angle0 ; face
+TOOL gear.cutter.m1
+GEAR 1 46 0 5
 CHECK halves move 3.5

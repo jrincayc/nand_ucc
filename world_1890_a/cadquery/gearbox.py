@@ -1,13 +1,15 @@
 # Thread gearbox in lathe coordinates. a: stage A choice (0..2), b: stage B choice (0..1).
 import importlib, math, itertools
 import cadquery as cq
-import lathe
+import lathe, shifters
 from parts.gearbox_plate import S1, S2, S3, IDLER, ties, mounts
 m = lambda n: importlib.import_module("parts."+n)
 SPINDLE = (0, 0)
-A = (("a63", "a63", 314), ("a54", "a72", 350), ("a77", "a49", 386))      # driver, driven, z
-B = (("b48", "b48", 422), ("b32", "b64", 458))
-CLUTCH_D, CLUTCH_L = 60, 20                  # ASSUMED envelope of the shared toothed clutch
+A = (("a63", "a63", 314), ("a54", "a72", 356), ("a77", "a49", 398))      # driver, driven, z of the driver
+B = (("b48", "b48", 430), ("b32", "b64", 458))
+# The driven gears of each stage are one sliding cluster (parts/cluster.py): pitch 28 against the drivers' 42 in stage A,
+# 14 against 28 in stage B, so moving it by 14 mm steps puts the chosen pair in line and the others out of mesh.
+CLUSTER = {"a": (A, S1, S2, 28, 14, "a"), "b": (B, S2, S3, 14, 14, "b")}     # pairs, driver shaft, cluster shaft, cluster pitch, shift per step, variant
 teeth = lambda part, v: m(part).variants[v][0]
 angle = lambda p, q: math.degrees(math.atan2(q[1]-p[1], q[0]-p[0]))
 
@@ -17,7 +19,7 @@ def mesh_turn(prev_turn, zp, zn, p, q):
     frac = ((phi-prev_turn)/(360/zp)) % 1
     return phi+180+(360/zn)*(0.5+frac)
 
-def items():
+def items(a=0, b=0):
     out = {}
     def gear(name, part, v, at, z, turn):
         g = m(part)
@@ -27,13 +29,16 @@ def items():
     ti = mesh_turn(0, zs, zi, SPINDLE, IDLER)
     gear("g_idler", "gear_free", "idler", IDLER, 284, ti)
     gear("g_input", "gear_fixed", "input", S1, 284, mesh_turn(ti, zi, zin, IDLER, S1))
-    for pairs, p, q, tag in ((A, S1, S2, "a"), (B, S2, S3, "b")):
+    cl = m("cluster")
+    for (pairs, p, q, cp, step, var), sel in zip(CLUSTER.values(), (a, b)):
+        tag = var
         for i, (drv, dvn, z) in enumerate(pairs):
             gear(f"{tag}{i}_drive", "gear_fixed", drv, p, z, 0)
-            gear(f"{tag}{i}_free", "gear_free", dvn, q, z, mesh_turn(0, teeth("gear_fixed", drv), teeth("gear_free", dvn), p, q))
-            out[f"{tag}{i}_clutch"] = cq.Workplane().add(cq.Solid.makeCylinder(
-                CLUTCH_D/2, CLUTCH_L, cq.Vector(*q, z+12), cq.Vector(0, 0, 1))).cut(
-                cq.Workplane().add(cq.Solid.makeCylinder(7.51, CLUTCH_L, cq.Vector(*q, z+12), cq.Vector(0, 0, 1))))
+        drv, dvn, z = pairs[sel]
+        zc = pairs[0][2]+step*sel                       # origin of the cluster: gear `sel` is in line with its driver
+        turn = mesh_turn(0, teeth("gear_fixed", drv), teeth("gear_free", dvn), p, q)
+        out[f"{tag}_cluster"] = cl.make(*cl.variants[var]).rotate((0, 0, 0), (0, 0, 1), turn).translate((*q, zc))
+        out.update(shifters.items(tag, zc))
     sh = m("gearbox_shaft")
     out["shaft1"] = sh.make(*sh.variants["input"]).translate((*S1, 282))
     out["shaft2"] = sh.make(*sh.variants["middle"]).translate((*S2, 300))
@@ -57,10 +62,9 @@ def items():
         for i, z in enumerate(zs):
             out[f"collar_{n}_{i}"] = col.translate((*p, z))
     # sleeves fill whatever is left between the inner faces of the plates
-    free = [(z, z+32) for _, _, z in A]
-    used = {"s1": (S1, [(z, z+12) for *_, z in A+B] + [(486, 496)]),
-            "s2": (S2, free + [(z, z+12) for *_, z in B] + [(486, 496)]),
-            "s3": (S3, [(310, 320)] + [(z, z+32) for *_, z in B])}
+    used = {"s1": (S1, [(z, z+12) for *_, z in A] + [(486, 496)]),
+            "s2": (S2, [(314, 426)] + [(z, z+12) for *_, z in B] + [(486, 496)]),
+            "s3": (S3, [(310, 320), (430, 486)])}
     sl = m("gear_spacer")
     for n, (p, taken) in used.items():
         z = 310

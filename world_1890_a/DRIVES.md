@@ -7,10 +7,10 @@ Numbers: `python tools/drives.py`. Every input marked ASSUMED there is a guess t
 33 to 300 rpm, accepted 2026-12-04, and drawn: `cadquery/spindle_drive.py`.
 
 motor (ASSUMED 500 to 1500 rpm) - belt 45:225 - countershaft - gears 48:48 or 24:72 (module 2,
-20 wide) - jackshaft - flat belt 100:100 - spindle. Two toothed electromagnetic clutches on the
-jackshaft give 100 to 300 and 33 to 100 rpm.
+20 wide) - jackshaft - flat belt 100:100 - spindle. A sliding two-gear cluster on the
+jackshaft (decided 2026-12-12, CLUTCH.md), moved 22 mm by a fork on a screw from a shared axis module, gives 100 to 300 and 33 to 100 rpm. The countershaft gears now sit 44 apart (z 220, 264).
 
-- The clutches must hold about 35 N m. The 60 x 20 envelope and that capacity are both ASSUMED.
+- The sliding gears carry the 35 N m on teeth, key and keyway; no clutch is left. Shifts happen at standstill only.
 - Gear tooth load is about 490 N; strength and wear are not properly analysed.
 - The 225 pulley is limited by the lathe's own 240 swing, and is held on an arbor to turn it.
 - Drawn 2026-12-12 (`spindle_drive.py`, `motor_mount()`): the 750 W motor (d260 x 172, 24 kg; envelope only) and its mount, and belt tensioning for both belts. Not designed: guards, lubrication.
@@ -38,8 +38,8 @@ Return after a thread pass: keep the train engaged, withdraw the tool, reverse t
 ## Thread train
 
 Accepted 2026-12-04 and drawn: `cadquery/gearbox.py`. Spindle gear (40) - idler (30) - input (40),
-then stage A, then stage B on the drive shaft. Five toothed electromagnetic clutches (shared design;
-envelope 60 x 20 ASSUMED). Module 1.5, 20 degree.
+then stage A, then stage B on the drive shaft. Two sliding clusters (stage A 63/72/49, stage B 48/64 teeth) moved by fork and screw, two shared axis modules.
+Drivers are fixed at pitch 42 (A, z 314, 356, 398) and 28 (B, z 430, 458); the clusters have pitches 28 and 14. Module 1.5, 20 degree.
 
 | stage A (63:63, 54:72, 77:49) | stage B 48:48 | stage B 32:64 |
 |---|---|---|

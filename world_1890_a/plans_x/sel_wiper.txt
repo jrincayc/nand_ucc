@@ -1,0 +1,18 @@
+STOCK BOX -10 -10 -1 31 20 2.8
+SET 1 shaper
+HOLD table clamps
+LOCATE raw probe.extents
+TOOL planing
+BOX -10 -10 -1 31 20 1
+BOX -10 -10 0.8 31 20 1
+SET 2 bench
+HOLD vise
+LOCATE scribed outline
+TOOL shears ; file
+KEEP 0 0.8 -9 -9 9 -9 9 -3 21 -2 21 2 9 3 9 9 -9 9
+SET 3 drill_press
+HOLD table
+LOCATE outline probe
+TOOL drill14
+BORE z 0 0 0 14 0.8
+CHECK tip radius 21 +-0.2

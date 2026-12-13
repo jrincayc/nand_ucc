@@ -17,6 +17,7 @@ BORE x -40 -140 4.9 6.75 16
 BORE x -40 -140 14.9 6.75 16
 BORE x 24 -140 4.9 6.75 16
 BORE x 24 -140 14.9 6.75 16
+BORE z 28.095 -153.1 0 8.2 19.8
 BOREV 0 -118 9.9 0 -1 0 4 22
 SET 3 mill
 HOLD vise on parallels side up

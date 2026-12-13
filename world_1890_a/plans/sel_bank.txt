@@ -1,0 +1,4 @@
+STOCK fibre rod d56 l4
+SET 1 lathe: FACE; BORE d16; FACE l2
+SET 2 drill press: DRILL 5x d3.2 contacts, 3x d4.2 stand-offs
+CHK contact angles

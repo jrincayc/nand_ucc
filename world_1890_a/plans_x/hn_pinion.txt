@@ -1,0 +1,16 @@
+STOCK ROD z -1 20 21
+SET 1 lathe
+HOLD chuck
+LOCATE od probe.runout 0.1 ; face
+TOOL facing ; boring ; turning
+FACE -1 0
+BORE z 0 0 0 8.2 19
+TURN 0 19 18
+TURN 5 12 14
+FACE 19 20
+SET 2 mill rotary
+HOLD mandrel
+LOCATE mandrel ; face z probe
+TOOL gear.cutter.m1
+GEAR 1 16 0 5
+CHECK runout 0.05

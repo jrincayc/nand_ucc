@@ -1,0 +1,21 @@
+STOCK ROD z -1 56 4
+SET 1 lathe
+HOLD chuck.step2
+LOCATE od probe.runout 0.2 ; end
+TOOL facing ; boring
+FACE -1 0
+BORE z 0 0 -1 16 4
+FACE 2 3
+SET 2 drill_press
+HOLD table indexed
+LOCATE bore probe axis
+TOOL drill3.2 ; drill4.2
+BORE z 17.320508 10.0 0 3.2 2
+BORE z 10.0 17.320508 0 3.2 2
+BORE z 0.0 20.0 0 3.2 2
+BORE z -10.0 17.320508 0 3.2 2
+BORE z -17.320508 10.0 0 3.2 2
+BORE z 0.0 25.0 0 4.2 2
+BORE z -21.650635 -12.5 0 4.2 2
+BORE z 21.650635 -12.5 0 4.2 2
+CHECK contact angles 30 +-0.2

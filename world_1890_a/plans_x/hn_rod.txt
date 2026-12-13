@@ -1,0 +1,9 @@
+STOCK ROD z -1 9 714
+SET 1 lathe
+HOLD between.centres steady
+LOCATE centres ; steady probe
+TOOL turning ; facing
+TURN 0 712 8
+FACE -1 0
+FACE 712 713
+CHECK straight 0.2

@@ -1,0 +1,4 @@
+STOCK drill rod d10 l136
+SET 1 lathe: FACE; CHAMF
+SET 2 lathe, reversed: FACE l134; CHAMF
+CHK length

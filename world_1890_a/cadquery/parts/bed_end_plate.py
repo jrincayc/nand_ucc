@@ -6,6 +6,6 @@ def make(thick):
         for y in (-160, -120):
             p = p.cut(cyl(8.5, thick, (x, y, 0)))
         p = p.cut(cyl(11, thick, (x, -205, 0)))          # bench
-    return p
+    return p.cut(cyl(8.2, thick, (28.095, -153.1, 0)))      # half-nut rod
 variants = {"front": 12, "rear": 10}
 part = make(variants["front"])

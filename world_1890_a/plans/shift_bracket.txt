@@ -1,0 +1,4 @@
+STOCK plate 8 thick, 122 x 92
+SET 1 shaper: PLANE faces and edges to 120 x 90 x 8
+SET 2 mill: BORE d25; DRILL 4 x d5.2 on a 70 mm square
+CHK hole square

@@ -1,0 +1,4 @@
+STOCK bar d26 x38
+SET 1 lathe: TURN d24, FACE, BORE d15 20 deep from one end, d8 18 deep from the other
+SET 2 drill press: two cross pin holes d3, 90 degrees apart
+CHK coaxial

@@ -1,0 +1,3 @@
+MAT mild steel bar d20
+CD bore 8.2 +0.03/0, neck d14 -0.05, head square to bore 0.05
+NOTE pinion of the half-nut rod: 16 teeth module 1, width 5; flat 7.2 across in the bore (not in the geometry)

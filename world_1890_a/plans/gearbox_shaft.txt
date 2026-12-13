@@ -1,4 +1,4 @@
 STOCK drill rod d15 l237
-SET 1 lathe, collet: FACE both ends l234; CHAMF
+SET 2 milling: SLOT 4x 4x2 l12 (at 2, 32, 74, 116)
 SET 2 milling: SLOT 4x 4x2 l12
 CHK straight 0.05
