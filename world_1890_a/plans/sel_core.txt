@@ -1,0 +1,3 @@
+STOCK soft iron rod d8 l35
+SET 1 lathe: FACE both ends l33
+CHK length

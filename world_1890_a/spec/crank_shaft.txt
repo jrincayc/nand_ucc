@@ -1,0 +1,3 @@
+MAT drill rod 0.9C d15
+CD d 15 catalogue ground
+NOTE keyed sleeve coupling tt_coupling to the module shaft; crank disc keyed on z 35..41

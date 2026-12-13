@@ -1,0 +1,3 @@
+MAT steel 0.45C bar
+CD bore 15.02 +0.02/0, keyway 4 +0.05/0 x 25, tooth thickness per gear
+NOTE clamp: module 1.5, 16 teeth, drives the clamp nut (26 teeth, ratio 1.625); index: module 2, 19 teeth, drives the index ring (34 teeth, ratio 1.79); an M5 screw and washer in the shaft end holds each pinion on

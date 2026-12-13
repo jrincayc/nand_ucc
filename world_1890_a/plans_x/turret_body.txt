@@ -1,14 +1,18 @@
-STOCK BOX -42 20 -42 84 46 84
+STOCK BOX -42 18 -42 84 48 84
 SET 1 shaper
 HOLD vise
 LOCATE raw probe.extents ; SQUARE
 TOOL planing
-BOX -42 20 -42 84 2 84
 BOX -42 64 -42 84 2 84
-BOX -42 22 -42 2 42 84
-BOX 40 22 -42 2 42 84
-BOX -40 22 -42 80 42 2
-BOX -40 22 40 80 42 2
+BOX -42 18 -42 84 0.4 84
+BOX -42 18 -42 2 46 84
+BOX 40 18 -42 2 46 84
+BOX -40 18 -42 80 46 2
+BOX -40 18 40 80 46 2
+BOX -26 18 -26 52 4 52
+AT y 0,90,180,270 BOX 4 18 4 36 4 36
+AT y 0,90,180,270 PRISM 26 40 18.4 0.4 18.4 4 22 4
+AT y 0,90,180,270 PRISM 26 40 18.4 -0.4 18.4 -4 22 -4
 HT stress.relieve 600C
 SET 2 lathe
 HOLD 4jaw
@@ -27,9 +31,10 @@ TOOL drill6.75 ; tap.M8
 AT y 0,90,180,270 BORE x -40 38 -22 6.75 15
 AT y 0,90,180,270 BORE x -40 38 22 6.75 15
 SET 5 drill_press
-HOLD bottom up
-LOCATE top probe.3points ; bore axis ; slot angle0
-TOOL drill13.9 ; bore14
-AT y 0,90,180,270 BORE y 30 22 0 14 10
+HOLD top up
+LOCATE bore axis ; ridge probe angle0
+TOOL drill4 ; ream4
+BORE y 0 56 -22 4 8
+BORE y 0 56 22 4 8
 SCRAPE faces bottom ref surface_plate spots 8
-CHECK faces square 0.02
+CHECK faces square 0.02 ; ridges central 0.02

@@ -1,0 +1,3 @@
+MAT spring steel wire d0.5, stock tension springs (lever 20, pawl 24, detent 22 body length, hooks both ends)
+CD bought to the catalogue: coil OD 3.6, rate about 0.1 N/mm
+NOTE drawn as the envelope only; hooks go into the holes in the lever, pawl, detent and onto the plate pins

@@ -1,0 +1,5 @@
+STOCK ROD z -1 42 34
+SET 1 lathe
+SET 2 shaper slotting
+SET 3 mill
+CHK bore 15.02 +0.02/0 ; slot width 15 +0.1/0 ; groove 34 +0/-0.1

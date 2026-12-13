@@ -1,4 +1,4 @@
-STOCK bar d22 l85
-SET 1 lathe, between centres: TURN d14 l16, d19.98 l42, d16 l18; THREAD M16 both
-SET 2 drill press: DRILL d5 end
-CHK screws into base, shank square 0.02
+STOCK bar d26 x 119
+SET 1 lathe, between centres: FACE; TURN to d14, d19.98, d16 (M16 x 39), collar d26 x 6, d16 (M16 x 14); THREAD M16 at the three places
+SET 2 drill press: DRILL d4 x 4 dowel hole in the collar
+CHK shank square 0.02

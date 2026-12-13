@@ -1,0 +1,5 @@
+STOCK bar d28 x 33
+SET 1 lathe: FACE; BORE d15.02 x 25, d5.5 cap hole, cbore d10 x 4; TURN hub d24 x 20, gear blank d27 x 11
+SET 2 dividing head: CUT 16 teeth module 1.5
+SET 3 shaper: SLOT keyway 4 x 25
+CHK bore, keyway

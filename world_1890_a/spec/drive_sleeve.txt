@@ -1,0 +1,3 @@
+MAT steel 0.45C bar
+CD bore 15.02 +0.02/0, journal d30 +0/-0.03, lug width 14 +0/-0.1, tooth thickness per gear
+NOTE worm wheel module 1.5, 22 teeth, for the 3 start worm; free on the output shaft

@@ -1,0 +1,5 @@
+STOCK plate 6 x 43 x 14
+SET 1 shaper: PLANE to 4 thick
+SET 2 bandsaw and file: outline
+SET 3 drill press: DRILL d6.2 pivot and d4.1 rivet holes
+CHK hole spacing 29

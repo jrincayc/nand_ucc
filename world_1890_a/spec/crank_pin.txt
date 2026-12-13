@@ -1,0 +1,3 @@
+MAT drill rod d5
+CD d 5 catalogue ground
+NOTE pressed 6 into the crank disc

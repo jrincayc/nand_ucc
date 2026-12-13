@@ -1,0 +1,5 @@
+STOCK bar d74 x 24
+SET 1 lathe: FACE; BORE d16.5; TURN flange d52 x 4, tube d26 x 12, gear blank d72 x 5
+SET 2 dividing head: CUT 34 teeth module 2
+SET 3 drill press: DRILL REAM 2x d4 in the flange at y +-22
+CHK runout 0.03

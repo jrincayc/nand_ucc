@@ -1,0 +1,4 @@
+STOCK bar d44 x 14
+SET 1 lathe: FACE; DRILL TAP M16; TURN d42
+SET 2 dividing head: CUT 26 teeth module 1.5
+CHK runout 0.03

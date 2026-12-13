@@ -1,0 +1,4 @@
+MAT steel 0.45C bar d18
+CD journals 15 +0/-0.02
+TH worm 3 start module 1.5 lead 14.14 od 24.75 root 18 z 60..90 (cut on the milling attachment, not modelled)
+NOTE keyed sleeve coupling tt_coupling to the module shaft; set collar d15 at the far bar

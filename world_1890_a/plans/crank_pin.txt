@@ -1,0 +1,3 @@
+STOCK ROD z -1 5 19
+SET 1 lathe
+CHK d5 +0/-0.01

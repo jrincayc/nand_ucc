@@ -1,0 +1,3 @@
+MAT brass rod d4
+CD d4 -0.02; riveted over the pawl
+NOTE pawl rivet

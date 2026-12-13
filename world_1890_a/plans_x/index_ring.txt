@@ -1,0 +1,23 @@
+STOCK ROD z -1 74 24
+SET 1 lathe
+HOLD chuck
+LOCATE od probe.runout 0.1 ; face
+TOOL facing ; boring ; turning
+FACE -1 0
+BORE z 0 0 -1 16.5 24
+TURN -1 4 52
+TURN 4 16 26
+TURN 16 21 72
+FACE 21 23
+SET 2 dividing_head
+HOLD arbor bore
+LOCATE od probe.runout 0.03 ; face z
+TOOL gearcutter m2
+GEAR 2 34 16 5
+SET 3 drill_press
+HOLD table
+LOCATE bore probe axis ; flange probe
+TOOL drill4 ; ream4
+BORE z 0 -22 -1 4 5
+BORE z 0 22 -1 4 5
+CHECK runout 0.03 ; dowel holes at x +-22

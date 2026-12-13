@@ -1,0 +1,4 @@
+MAT steel 0.45C bar
+CD bore 16.5, tip circle 72 -0.05, 34 teeth module 2 width 5
+CD dowel holes d4 at y +-22 matching the body
+NOTE bolted to nothing: held to the body by two dowels and the clamp nut's pressure through the ring

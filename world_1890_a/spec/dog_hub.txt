@@ -1,0 +1,3 @@
+MAT steel 0.45C bar
+CD bore 15.02 +0.02/0, pilot 10.05 +0.02/0, lug width 14 +0/-0.1
+NOTE cross pin d4 through hub and thread train shaft

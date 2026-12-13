@@ -1,0 +1,5 @@
+STOCK ROD z -1 40 49
+SET 1 lathe
+SET 2 dividing_head
+SET 3 mill
+CHK bore 15.02 +0.02/0 ; journal 30 +0/-0.03 ; lug width 14 +0/-0.1

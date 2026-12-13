@@ -1,0 +1,20 @@
+STOCK ROD z -1 15 389
+SET 1 lathe
+HOLD collet
+LOCATE od collet ; end probe z
+TOOL facing ; chamfer
+FACE -1 0
+CHAM 0 15 0.5 down
+SET 2 lathe
+HOLD collet reversed
+LOCATE od collet ; faced.end probe z
+TOOL facing ; chamfer
+FACE 386 388
+CHAM 386 15 0.5 up
+SET 3 mill
+HOLD vblocks
+LOCATE od vblocks ; end probe z ; angle0 free
+TOOL endmill4 ; drill4
+BOX 5.5 -2 310 3 4 56
+BORE x -10 0 6 4 20
+CHECK straight 0.05

@@ -1,0 +1,3 @@
+STOCK steel rod d4 x 8
+SET 1 lathe: FACE both ends to 6
+CHK length

@@ -1,0 +1,2 @@
+MAT silver steel rod d4
+CD d4 +0.005/+0.012 (press fit), length 10 (ring) or 6 (bridge)

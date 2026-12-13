@@ -15,6 +15,11 @@ BORE x 21 6 460 14 9
 BORE x 21 6 480 14 9
 BORE x 21 40 675 14 9
 BORE x 21 40 685 14 9
+BORE x 0 40 820 8.5 30
+BORE x 0 40 830 8.5 30
+BORE x 21 40 820 14 9
+BORE x 21 40 830 14 9
+BORE x 0 12.8 806 15.03 30
 SET 2 drill_press
 HOLD long.support top up
 LOCATE side probe.stroke ; end probe z

@@ -15,12 +15,16 @@ BOX -45 0 -45 3 22 90
 BOX 42 0 -45 3 22 90
 BOX -42 0 -45 84 22 3
 BOX -42 0 42 84 22 3
+AT y 0,90,180,270 PRISM 26 42 22 -3.9 22 3.9 18.1 0
 SET 3 drill_press
 HOLD table.clamps
 LOCATE top probe.3points ; spigot axis ; sides
-TOOL drill14 ; drill9.8 ; ream10 ; drill8.5 ; cbore14
+TOOL drill14 ; drill9.2 ; drill8.5 ; cbore14
 BORE y 0 6 0 14 16
-BORE y 30 1 0 10.02 21
+BORE y 12.7 10 12.7 9.2 12
+BORE y -12.7 10 12.7 9.2 12
+BORE y 12.7 10 -12.7 9.2 12
+BORE y -12.7 10 -12.7 9.2 12
 BORE y -35 0 -35 8.5 22
 BORE y -35 0 35 8.5 22
 BORE y 35 0 -35 8.5 22
@@ -29,11 +33,5 @@ BORE y -35 13 -35 14 9
 BORE y -35 13 35 14 9
 BORE y 35 13 -35 14 9
 BORE y 35 13 35 14 9
-SET 4 mill
-HOLD vise side up
-LOCATE side probe.3points ; bore14 probe
-TOOL endmill10 ; drill3
-BOX 25 7 -5 17 14 10
-BORE z 38 15.4 -42 3 84
 SCRAPE top ref surface_plate spots 8
-CHECK top parallel 0.02
+CHECK top parallel 0.02 ; grooves central on the axes 0.02

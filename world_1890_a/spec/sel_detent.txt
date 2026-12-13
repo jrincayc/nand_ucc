@@ -1,0 +1,3 @@
+MAT mild steel plate 4, tip case hardened
+CD tip to pivot distance as drawn +-0.1
+NOTE a spring presses it into the wheel (not drawn)

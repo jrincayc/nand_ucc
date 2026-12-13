@@ -1,0 +1,14 @@
+STOCK ROD z -1 15 43
+SET 1 lathe
+HOLD collet
+LOCATE od collet ; end probe z
+TOOL facing
+FACE -1 0
+FACE 41 42
+SET 2 mill
+HOLD vblocks
+LOCATE od vblocks ; end probe z ; angle0 free
+TOOL endmill4
+BOX 5.5 -2 0 3 4 5
+BOX 5.5 -2 35 3 4 6
+CHECK straight 0.05

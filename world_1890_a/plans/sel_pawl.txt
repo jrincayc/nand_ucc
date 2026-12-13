@@ -1,0 +1,6 @@
+STOCK steel plate 10
+SET 1 shaper: PLANE faces
+SET 2 bandsaw and file: plate outline z 4..8
+SET 3 shaper: STEP the tip block (2 x 2 x 4) under the plate
+SET 4 drill press: DRILL d4.1 rivet
+CHK tip offset

@@ -35,6 +35,26 @@ jackshaft (decided 2026-12-12, CLUTCH.md), moved 22 mm by a fork on a screw from
 
 Return after a thread pass: keep the train engaged, withdraw the tool, reverse the motor.
 
+**Finding (2026-12-13): rapid is the thread train.** With the motor running and the train at 1:1 / 4 mm the screw turns at spindle speed, so 462 mm takes about 25 to 35 s at the top of the spindle range; there is no separate rapid drive. Only two sources need selecting, the train and the stepper.
+
+## Lead screw drive selection (drawn 2026-12-13, README step 47)
+
+Output shaft O (`out_shaft`, lathe z -40..118) turns the lead screw through the coupling. A sliding **dog collar** K (`dog_collar`, keyed on O) connects it to one of two sources, or neither:
+
+| K position (crank angle) | K z0 | Connects O to | Use |
+|---|---|---|---|
+| S (180 degrees) | 68 | drive sleeve S (`drive_sleeve`, worm wheel 22 teeth, free on O) | stepper: positioning, fine feed, shaped turning |
+| neutral (90) | 78 | nothing (2 mm clear each side) | screw free; half-nut open |
+| T (0) | 88 | dog hub H (`dog_hub`) pinned on the thread train shaft T (`drive_shaft` variant t, z 120..506) | thread train, rapid |
+
+- **Dogs:** a 14 wide lug (two half lugs split by the bore) on S and on H; two 15 wide slots in K; 8 deep. The lugs engage twice a turn, so shift at standstill and jog the stepper (or the spindle for T) by a few degrees if the first push meets a lug end; the module's slip clutch lets the crank wait.
+- **Fork:** `crank_fork` (ring 5.6 thick in the groove d34, opens toward +x) with a block holding a 5.4 slot; a crank (`crank`, `crank_pin` d5 at radius 10) on `crank_shaft` through the rear bar, driven by a second axis module (180 degrees of crank travel is 1.2 s). The pin in the slot also keeps the fork from turning about the shaft.
+- **Stepper path:** the carriage axis module (1296 pulses per turn, 25 rpm) on the +x side of the bars turns a worm shaft (`stp_worm`, 3 start, module 1.5, lead 14.14, through both bars and the keyed sleeve coupling `tt_coupling`) that meshes with S (22 teeth): 7.33:1. Lead screw 3.4 rpm: 0.23 mm/s; **0.00042 mm per pulse** (0.01 mm is 24 pulses); torque at the screw 5.4 x 7.33 = 40 N.m before worm losses against about 1.1 N.m needed. The old "stepper reductions" and "pickup 4:1 reduction" are not needed: the module already gives 1296 pulses per turn.
+- **Why the worm:** the way bars (x +-40..70, y -200..-120 in the final frame) run the whole free length and a module is 80 square, so a module cannot sit beside the shaft with a gear train across the bar. The worm shaft crosses both bars at y -187.2 in the final frame (27.2 below the drive axis at y -160) through d15.03 plain bearing holes (`way_bar`; the rear bar also has the crank hole). The worm module is at x +162.5 (face +100) and the crank module at x -162.5 (face -100); both free of the gearbox, belt and bed.
+- **Pedestal:** `screw_bracket` variant ped (22 thick, bore 30.05) at z 44..66 carries the sleeve journal d30; M8 through the bars at bar z 820, 830.
+- **Checks:** no overlaps of any new part at S, neutral and T with the lathe, gearbox and spindle drive, and none with the carriage at six positions and two turret stations. Plans of `out_shaft`, `dog_collar`, `drive_sleeve`, `dog_hub`, `stp_worm`, `crank_shaft`, `crank`, `crank_pin`, `drive_shaft` (full and t), `way_bar` (front and rear), `screw_bracket` ped match.
+- **Not done:** the thread of the worm and the tooth phase (collar drawn at the root); end and position contacts of the crank module (S, neutral, T); the worm and crank set screws and keys; wiring; the half-nut must be open in neutral.
+
 ## Thread train
 
 Accepted 2026-12-04 and drawn: `cadquery/gearbox.py`. Spindle gear (40) - idler (30) - input (40),
@@ -60,7 +80,7 @@ steps within 0.01, then lapped). This settles the missing taper slide.
 The lead screw is shifted endways, up to 2 either way, by an M30x1 sleeve in the head bracket,
 turned through gears 28:36. A bronze-tipped screw presses the sleeve sideways to take up thread
 play. 0.005 of shift is 1.8 degrees of sleeve, 1.4 degrees at the pinion: the stepper needs a
-reduction (about 4:1 or more, depending on its step), not yet designed. Nor is its mount.
+reduction (about 4:1 or more, depending on its step). 2026-12-13: not needed, an axis module gives 1296 pulses per turn, so the pinion on the module shaft shifts about 0.001 mm per pulse. Still open: the module mount (the 80 wide module at the pinion's y -208 would hit the bench at y -240) and a pinion bore of 15.02.
 
 ## Stepping rate with relays
 

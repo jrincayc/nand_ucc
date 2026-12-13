@@ -3,4 +3,5 @@ HT stress relieve
 FIN faces and bottom scraped
 CD bore 20.02 +0.01/0 square to bottom 0.01
 CD four faces square to bottom 0.02, 90deg to each other 0.01deg
-CD bush bores on radius 30 at 90deg, position 0.1 before bushing
+CD four Vee ridges 90 degrees apart +-0.01 deg, flanks 45 degrees, central on the bore 0.02
+CD two d4 dowel holes at z +-22, reamed

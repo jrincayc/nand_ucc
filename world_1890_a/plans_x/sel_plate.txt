@@ -19,8 +19,11 @@ BORE z 40 25 0 5.5 6
 BORE z 0.0 25.0 0 4.2 6
 BORE z -21.650635 -12.5 0 4.2 6
 BORE z 21.650635 -12.5 0 4.2 6
-BORE z -52 -60 0 4.2 6
-BORE z -52 -24 0 4.2 6
-BORE z -52 -18 0 4.2 6
-BORE z -52 18 0 4.2 6
+BORE z -47 -28 0 4.2 6
+BORE z -47 -10 0 4.2 6
+BORE z -56 6 0 6 6
+BORE z -12 -40 0 6 6
+BORE z -64 -20 0 4.2 6
+BORE z -30 28 0 4.2 6
+BORE z -30 -20 0 4.2 6
 CHECK shaft hole to plate edge ; hole pitch 30 +-0.1

@@ -1,0 +1,19 @@
+STOCK BOX -6 -4 -1 20 28 6
+SET 1 shaper
+HOLD table clamps
+LOCATE raw probe.extents
+TOOL planing
+BOX -6 -4 -1 20 28 1
+BOX -6 -4 4 20 28 1
+SET 2 bandsaw
+HOLD table clamps
+LOCATE scribed outline
+TOOL band.blade
+KEEP 0 4 4.429 -2.32 -4.429 2.32 10.2 22.702 12.858 21.31
+SET 3 drill_press
+HOLD table
+LOCATE outline probe.2points
+TOOL drill6.2
+BORE z 0 0 0 6.2 4
+BORE z 4 8 0 4.1 4
+CHECK tip distance from pivot +-0.1

@@ -1,0 +1,4 @@
+MAT steel 0.45C bar
+TH M16
+CD tip circle 42 -0.05, 26 teeth module 1.5 width 12
+NOTE clamp nut, turned by the clamp module; torque at the nut 1.6 x the module torque

@@ -16,6 +16,7 @@ p.add_argument("--tail", type=float, nargs="?", const=-480, metavar="Z", help="a
 p.add_argument("--steady", type=float, metavar="Z", help="add the steady rest at Z (put the saddle at Z-130 or less)")
 p.add_argument("--gearbox", action="store_true", help="add the thread gearbox")
 p.add_argument("--drive", action="store_true", help="add the spindle drive")
+p.add_argument("--power", action="store_true", help="add the half-nut rod, the conductor bars and shoes, and the carriage selector")
 p.add_argument("--stations", action="store_true", help="add the stations, cradles and dock")
 p.add_argument("--dock", action="store_true", help="show only the arm dock: dock plate, arm base, latch and turntable (close-up)")
 p.add_argument("--shift", type=float, default=0, help="lead screw endways shift, -2 to 2")
@@ -33,6 +34,11 @@ if a.gearbox:
 if a.drive:
     import spindle_drive
     parts.update(spindle_drive.items())
+if a.power:
+    import halfnut, carriage_power
+    parts.update(halfnut.items(a.zc, a.open))
+    parts.update(carriage_power.fixed())
+    parts.update(carriage_power.moving(a.zc))
 if a.stations:
     import stations
     parts.update(stations.items())

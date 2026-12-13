@@ -1,0 +1,3 @@
+MAT drill rod 0.9C d15
+CD d 15 catalogue ground, spigot d10 +0/-0.02
+NOTE key 4x2; coupling end slides on a fixed feather key; the dog collar slides on a second feather key (z 108..150)

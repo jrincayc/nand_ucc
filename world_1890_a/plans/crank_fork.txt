@@ -1,0 +1,5 @@
+STOCK plate 60 x 60 x 6 and bar 14 x 34 x 28
+SET 1 lathe: BORE ring d34.4 through, TURN od 50
+SET 2 mill: SLOT opening 34.4 wide toward +x; SLOT 5.4 x 15.6 through the block
+SET 3 bench: BRAZE block to ring
+CHK groove clearance 0.2

@@ -1,0 +1,4 @@
+STOCK ROD z -1 40 22
+SET 1 lathe
+SET 2 mill
+CHK bore 15.02 +0.02/0 ; pilot 10.05 +0.02/0 ; lug width 14 +0/-0.1

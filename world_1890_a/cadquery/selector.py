@@ -10,28 +10,70 @@ LEVELS = 4
 def cylz(d, l, p):
     return cq.Workplane().add(cq.Solid.makeCylinder(d/2, l, cq.Vector(*p), cq.Vector(0, 0, 1)))
 
-def local(pos=0):
+S, D, PIN = (-56.0, 6.0), (-12.0, -40.0), 29.0
+PHI = 0.379                          # lever turn for one step (rad): pad travel 3.2 mm at x 9, pawl stroke 10.5 mm at the rim (see pawl_pose)
+TIP0, TIPD = (10.55, 3.5), 11.11     # pawl tip from its rivet
+RT = 19.0                                # radius on the radial face where the pawl pushes
+def pawl_pose(stage):
+    """Pin position, and pawl angle, so that the tip is on the radial face (r 17.6) at wheel angle 150 + 30 stage degrees."""
+    f = PHI*stage
+    pin = (S[0]+PIN*math.cos(f), S[1]-PIN*math.sin(f))
+    ta = math.radians(150+30*stage)
+    tip = (RT*math.cos(ta), RT*math.sin(ta))
+    psi = math.degrees(math.atan2(tip[1]-pin[1], tip[0]-pin[0])-math.atan2(TIP0[1], TIP0[0]))
+    return pin, psi
+
+def local(pos=0, stage=0):
+    """stage 0: at rest in position pos; stage 1: end of the drive stroke (wheel 30 degrees on, lever pulled in)."""
     out = {}
     out["sel_plate"] = m("sel_plate").part
     out["sel_shaft"] = m("sel_shaft").part
+    ang = 30*(pos+stage)
     for k in range(LEVELS):
         out[f"sel_bank{k}"] = m("sel_bank").part.translate((0, 0, 6+4*k))
         out[f"sel_sleeve{k}"] = m("sel_sleeve").part.translate((0, 0, 8+4*k))
-        out[f"sel_wiper{k}"] = m("sel_wiper").part.rotate(O, (0, 0, 1), 30*pos).translate((0, 0, 9+4*k))
+        out[f"sel_wiper{k}"] = m("sel_wiper").part.rotate(O, (0, 0, 1), ang).translate((0, 0, 9+4*k))
         for g in (30, 60, 90, 120, 150):                       # brass contact screws M3, heads touch the wiper plane
             out[f"sel_contact{k}_{g}"] = cylz(3, 3, (20*math.cos(math.radians(g)), 20*math.sin(math.radians(g)), 6+4*k))
-    out["sel_wheel"] = m("sel_wheel").part.rotate(O, (0, 0, 1), 30*pos).translate((0, 0, 24))
+    out["sel_wheel"] = m("sel_wheel").part.rotate(O, (0, 0, 1), ang).translate((0, 0, 24))
     for i, g in enumerate((90, 210, 330)):
         out[f"sel_post{i}"] = m("sel_post").part.translate((25*math.cos(math.radians(g)), 25*math.sin(math.radians(g)), 6))
-    # envelopes only: two electromagnets (28 x 40 x 22, bolted at the plate's M4 holes), return spring on the d6 stub
-    out["sel_step_magnet"] = cq.Workplane().box(28, 40, 22, centered=False).translate((-66, -20, 6))
-    out["sel_release_magnet"] = cq.Workplane().box(28, 40, 22, centered=False).translate((-66, -62, 6))
-    out["sel_spring"] = cylz(12, 4, (0, 0, 28)).cut(cylz(6.1, 4, (0, 0, 28)))
+    # step magnet: yoke, coil envelope (OD 20, ID 8), lever on its post, drive pawl riveted to the lever, detent pawl on its post
+    out["sel_magnet"] = m("sel_magnet").part.translate((-47, -1.8, 6))
+    out["sel_core"] = m("sel_core").part.rotate(O, (1, 0, 0), -90).translate((-47, -34.8, 26))
+    out["sel_coil"] = cylz(20, 22, (0, 0, 0)).cut(cylz(8, 22, (0, 0, 0))).rotate(O, (1, 0, 0), -90).translate((-47, -28.8, 26))
+    pv = m("sel_pivot")
+    out["sel_lever_post"] = pv.make(*pv.variants["post"]).translate((*S, 6))
+    out["sel_detent_post"] = pv.make(*pv.variants["post"]).translate((*D, 6))
+    out["sel_lever"] = m("sel_lever").part.rotate(O, (0, 0, 1), -math.degrees(PHI*stage)).translate((*S, 24))
+    pin, psi = pawl_pose(stage)
+    out["sel_rivet"] = pv.make(*pv.variants["rivet"]).translate((*pin, 24))
+    out["sel_pawl"] = m("sel_pawl").part.rotate(O, (0, 0, 1), psi).translate((*pin, 24))
+    out["sel_detent"] = m("sel_detent").part.translate((*D, 24))
+    for k, q, z in (("lever", (-64, -20), 24), ("pawl", (-30, 28), 24), ("detent", (-30, -20), 24)):
+        out["sel_pin_"+k] = pv.make(*pv.variants["pinhi" if k == "pawl" else "pin"]).translate((*q, 6))
+    sp = m("sel_spring")
+    def spring(name, a, b, z):
+        v = (b[0]-a[0], b[1]-a[1]); L = math.hypot(*v); n = L-4
+        ang = math.degrees(math.atan2(v[1], v[0]))
+        out[name] = sp.make(n).translate((0, 0, 0)).rotate(O, (0, 0, 1), ang).translate((a[0]+v[0]/L*2, a[1]+v[1]/L*2, z))
+    f = PHI*stage
+    c, s_ = math.cos(f), -math.sin(f)
+    lt = (-5.5, -3.5)                                                       # lever hole, rotated by -f (clockwise)
+    ltg = (S[0]+lt[0]*math.cos(f)+lt[1]*math.sin(f), S[1]-lt[0]*math.sin(f)+lt[1]*math.cos(f))
+    spring("sel_spring_lever", ltg, (-64, -20), 29.8)
+    a = math.radians(psi)
+    ph = (-3.5, -2)
+    phg = (pin[0]+ph[0]*math.cos(a)-ph[1]*math.sin(a), pin[1]+ph[0]*math.sin(a)+ph[1]*math.cos(a))
+    spring("sel_spring_pawl", phg, (-30, 28), 33.8)
+    dh = (4, 8)
+    dhg = (D[0]+dh[0], D[1]+dh[1])
+    spring("sel_spring_detent", dhg, (-30, -20), 29.8)
     return out
 
-def items(zc, pos=0):
+def items(zc, pos=0, stage=0):
     out = {}
-    for k, p in local(pos).items():
+    for k, p in local(pos, stage).items():
         out[k] = p.rotate(O, Y, -90).translate((TX, TY, zc+ZOFF))
     return out
 

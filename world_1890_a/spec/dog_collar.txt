@@ -1,0 +1,3 @@
+MAT steel 0.45C bar
+CD bore 15.02 +0.02/0, slot 15 +0.1/0, groove d34 +0/-0.1 x 6
+NOTE two slots take the 14 wide lugs of the drive sleeve and the dog hub; fork ring 5.6 thick rides in the groove

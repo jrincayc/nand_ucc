@@ -1,0 +1,3 @@
+STOCK brass rod d4 l28
+SET 1 lathe: FACE both ends l26
+CHK length

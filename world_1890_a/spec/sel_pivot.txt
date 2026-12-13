@@ -1,0 +1,3 @@
+MAT brass rod d6
+CD d6 -0.01/-0.03 (press fit in the plate hole d6, running fit in the lever d6.2)
+NOTE lever and detent posts

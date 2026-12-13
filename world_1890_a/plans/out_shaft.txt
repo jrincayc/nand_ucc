@@ -1,0 +1,4 @@
+STOCK ROD z -1 15 160
+SET 1 lathe
+SET 2 mill
+CHK straight 0.05 ; spigot 10 +0/-0.02

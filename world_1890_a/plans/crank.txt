@@ -1,0 +1,4 @@
+STOCK ROD z -1 30 8
+SET 1 lathe
+SET 2 shaper slotting
+CHK bore 15.02 +0.02/0 ; pin hole 5 +0.01/0 at radius 10 +-0.05

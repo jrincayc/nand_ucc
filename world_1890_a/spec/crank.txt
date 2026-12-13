@@ -1,0 +1,3 @@
+MAT steel 0.45C bar
+CD bore 15.02 +0.02/0, pin hole 5 at radius 10
+NOTE stroke 20 for the dog collar

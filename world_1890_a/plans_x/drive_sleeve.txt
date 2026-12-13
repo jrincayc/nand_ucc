@@ -1,0 +1,22 @@
+STOCK ROD z -1 40 49
+SET 1 lathe
+HOLD chuck
+LOCATE od probe.runout 0.1 ; face
+TOOL facing ; turning ; boring
+FACE -1 0
+BORE z 0 0 -1 15.02 48
+TURN -1 12 36
+TURN 12 38 30
+FACE 46 48
+SET 2 dividing_head
+HOLD arbor bore
+LOCATE od probe.runout 0.03 ; face z
+TOOL gearcutter m1.5
+GEAR 1.5 22 0 12
+SET 3 mill
+HOLD vise.table
+LOCATE bore probe axis ; face z
+TOOL endmill10
+BOX -21 7 38 42 14 8
+BOX -21 -21 38 42 14 8
+CHECK bore 15.02 +0.02/0 ; journal 30 +0/-0.03 ; lug width 14 +0/-0.1

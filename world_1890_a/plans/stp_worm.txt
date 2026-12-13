@@ -1,0 +1,4 @@
+STOCK ROD z -1 18 157
+SET 1 lathe
+SET 2 mill
+CHK journals 15 +0/-0.02 ; collar faces square 0.02

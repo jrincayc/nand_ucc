@@ -1,0 +1,15 @@
+STOCK ROD z -1 30 8
+SET 1 lathe
+HOLD chuck
+LOCATE od probe.runout 0.1 ; face
+TOOL facing ; turning ; boring
+FACE -1 0
+BORE z 0 0 -1 15.02 8
+FACE 6 7
+SET 2 shaper slotting
+HOLD vise.table
+LOCATE bore probe axis ; face z
+TOOL slot4 ; drill5
+BOX -2 7.5 0 4 2.5 6
+BORE z 10 0 -1 5 8
+CHECK bore 15.02 +0.02/0 ; pin hole 5 +0.01/0 at radius 10 +-0.05

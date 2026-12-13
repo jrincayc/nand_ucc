@@ -1,0 +1,4 @@
+STOCK soft iron plate 31 x 26 x 32
+SET 1 shaper: PLANE to the L section (base 4, back plate 4)
+SET 2 drill press: DRILL 2x d4.2, BORE and REAM d8 core hole
+CHK core hole height

@@ -1,3 +1,4 @@
 MAT steel 0.45C bar
 CD shank 19.98 -0.01/0, runout 0.01
-TH M16 both ends
+TH M16 at y 6..22, 64..103 and 109..123
+NOTE collar d26 x 6 at y 103..109 carries the bridge; d4 dowel hole at z 10

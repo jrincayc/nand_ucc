@@ -1,0 +1,3 @@
+MAT soft iron plate 4
+CD pivot to rivet 29 +-0.1
+NOTE the armature pad is part of the lever, so it is soft iron plate (not mild steel)

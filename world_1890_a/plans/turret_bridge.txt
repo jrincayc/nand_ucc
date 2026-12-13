@@ -1,0 +1,4 @@
+STOCK plate 94 x 180 x 16
+SET 1 shaper: PLANE to 90 x 174.5 x 14
+SET 2 mill: BORE post d16.2 with the d38.2 lock nut pocket, dowel hole, two d25 shaft holes, eight M5 holes on two 70 squares
+CHK hole positions +-0.1

@@ -1,0 +1,3 @@
+MAT mild steel plate, tip hardened
+CD tip offset from the rivet hole as drawn +-0.1
+NOTE a leaf spring (not drawn) keeps it against the face

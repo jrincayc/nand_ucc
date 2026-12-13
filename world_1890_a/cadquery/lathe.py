@@ -2,19 +2,22 @@
 import importlib, math, itertools
 import cadquery as cq
 import assembly
+from modenv import mod_box
 m = lambda n: importlib.import_module("parts."+n)
 O, X, Y, Z = (0, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1)
 
 H = 20                          # centre height added when the turret was designed
+PHASE_INDEX = (0.0, 9.47, 0.0, 9.47)  # index pinion tooth phase (degrees) that meshes with the ring at each station
+DR = -90                        # the turret drive tower turns 90 degrees: clamp module toward -x, index module toward +x
 TX, TZ = 66, 27                 # turret axis relative to slide centre
 HOLDERS = ("turning_holder", "probe_holder", "parting_holder", "boring_holder")
 
-def items(zc=-330, c=0, nut_open=False, r_pin=50, station=0, shift=0):
+def items(zc=-330, c=0, nut_open=False, r_pin=50, station=0, shift=0, drive="N"):
     out, _ = assembly.items(r_pin)
     head = set(out)
-    bar = m("way_bar").part
-    front = bar.translate((40, -180, -770))
-    out["bar_front"], out["bar_rear"] = front, front.mirror("YZ")
+    bar = m("way_bar")
+    out["bar_front"] = bar.part.translate((40, -180, -770))
+    out["bar_rear"] = bar.make(*bar.variants["rear"]).translate((40, -180, -770)).mirror("YZ")
     for n, z in (("front", -782), ("rear", 270)):
         e = m("bed_end_plate")
         out["end_"+n] = e.make(e.variants[n]).translate((0, 0, z))
@@ -32,7 +35,7 @@ def items(zc=-330, c=0, nut_open=False, r_pin=50, station=0, shift=0):
     out["sleeve_gear"] = g.make(*g.variants["sleeve"]).translate((0, -140, -77+shift))
     out["sleeve_pinion"] = g.make(*g.variants["sleeve_pinion"]).rotate(O, Z, turn).translate((0, -188, -77))
     out["coupling"] = m("coupling").part.translate((0, -140, -64.5+shift))
-    out["drive_shaft"] = m("drive_shaft").part.translate((0, -140, -40))
+    out.update(lead_drive(drive))
     at = lambda p: p.translate((0, 0, zc))
     out["saddle"] = at(m("saddle").part)
     k = m("keeper")
@@ -60,21 +63,76 @@ def items(zc=-330, c=0, nut_open=False, r_pin=50, station=0, shift=0):
     out.update(turret(zc, c, station))
     return out
 
-def turret(zc, c, station=0):
-    """station: which holder faces the work: 0 turning, 1 probe, 2 parting, 3 boring."""
+# Lead screw drive selection (README step 47). Output shaft O (lathe z -40..118) turns the lead screw through the coupling. The sliding dog collar K (keyed on O)
+# takes the drive either from the drive sleeve S (a worm wheel, free on O, turned by the stepper axis module through a worm) or from the dog hub H on the thread train shaft T.
+# K travels 20 mm: z0 68 (S), 78 (neutral), 88 (T); a crank on a second axis module swings the fork.
+WORM_Y, WORM_Z, CRANK_Z, CRANK_R = -140-27.2, 36, 94, 10
+def lead_drive(sel="N"):
+    th = {"T": 0, "N": 90, "S": 180}[sel] if isinstance(sel, str) else sel
+    out = {}
+    out["out_shaft"] = m("out_shaft").part.translate((0, -140, -40))
+    t = m("drive_shaft")
+    out["drive_shaft"] = t.make(*t.variants["t"]).translate((0, -140, 120))
+    out["dog_hub"] = m("dog_hub").part.translate((0, -140, 112))
+    out["drive_sleeve"] = m("drive_sleeve").part.translate((0, -140, 30))
+    b = m("screw_bracket")
+    out["bracket_ped"] = b.make(*b.variants["ped"]).translate((0, 0, 44))
+    zk = 78+CRANK_R*math.cos(math.radians(th))
+    out["dog_collar"] = m("dog_collar").part.translate((0, -140, zk))
+    out["crank_fork"] = m("crank_fork").part.translate((0, -140, zk+16))
+    # worm path: module on +x, worm shaft pointing -x
+    along = lambda p, x, y, z, sgn: p.rotate(O, Y, 90*sgn).translate((x, y, z))
+    cp = m("tt_coupling").part
+    out["worm_shaft"] = along(m("stp_worm").part, 75, WORM_Y, WORM_Z, -1)
+    out["worm_coupling"] = along(cp, 98, WORM_Y, WORM_Z, -1)
+    gc = m("gear_collar")
+    out["worm_collar"] = along(gc.make(*gc.variants["d15"]), -70, WORM_Y, WORM_Z, -1)
+    out["worm_module"] = mod_box((100, WORM_Y, WORM_Z), "-x")
+    # crank path: module on -x
+    out["crank_shaft"] = along(m("crank_shaft").part, -75, WORM_Y, CRANK_Z, 1)
+    out["crank_coupling"] = along(cp, -98, WORM_Y, CRANK_Z, 1)
+    a = 180-th
+    out["crank"] = m("crank").part.rotate(O, Y, 90).rotate(O, X, a).translate((-40, WORM_Y, CRANK_Z))
+    py, pz = CRANK_R*math.sin(math.radians(th)), CRANK_R*math.cos(math.radians(th))
+    out["crank_pin"] = m("crank_pin").part.rotate(O, Y, 90).translate((-40, WORM_Y+py, CRANK_Z+pz))
+    out["crank_module"] = mod_box((-100, WORM_Y, CRANK_Z), "+x")
+    return {k: v for k, v in out.items() if v is not None}
+
+def turret(zc, c, station=0, lift=0.0, phase=None):
+    """station: which holder faces the work: 0 turning, 1 probe, 2 parting, 3 boring.
+    lift: 0 clamped, or up to 4.2 (body raised on its springs, clamp nut backed off 4.5 mm so the Vee ridges clear the grooves).
+    phase: rotation (degrees) of the clamp and index pinions about their own axes, to mesh the teeth."""
     place = lambda p: p.translate((c+TX, -40-H, zc+TZ))
     spin = lambda p, a: p.rotate(O, Y, a)
+    if phase is None:
+        phase = (11.25, PHASE_INDEX[station])
+    up = lambda p, dy: p.translate((0, dy, 0))
+    ax = lambda p: p.rotate(O, X, -90)                          # part z axis -> turret +y
+    dy = lift or 0.1                                            # body height above its nominal seat: 0.1 clamped on the Vee flanks, 4.2 lifted
+    nut_y = 85 + dy + (0.4 if lift else 0.0)
     t = {"t_base": place(m("turret_base").part), "t_post": place(m("turret_post").part),
-         "t_nut": place(m("turret_nut").part.translate((0, 64, 0))),
-         "t_pin": place(m("index_pin").part.translate((30, 8, 0))),
-         "t_lever": place(m("pin_lever").part),
-         "t_body": place(spin(m("turret_body").part, -90*station))}
+         "t_nut": place(up(ax(m("turret_gnut").part), nut_y)),
+         "t_locknut": place(m("turret_nut").part.translate((0, 111, 0))),
+         "t_ring": place(up(spin(ax(m("index_ring").part), -90*station), 64+dy)),
+         "t_bridge": place(spin(m("turret_bridge").part, DR).translate((0, 109, 0))),
+         "t_body": place(up(spin(m("turret_body").part, -90*station), dy))}
+    cyl_y = lambda x, y, l, z=0: place(cq.Workplane().add(cq.Solid.makeCylinder(2, l, cq.Vector(x, y, z), cq.Vector(0, 1, 0))))
+    t["t_dowel0"], t["t_dowel1"] = [place(spin(cq.Workplane().add(cq.Solid.makeCylinder(2, 10, cq.Vector(0, 58+dy, z), cq.Vector(0, 1, 0))), -90*station)) for z in (-22, 22)]
+    t["t_dowel2"] = cyl_y(0, 105, 6, 10)
+    sp = m("turret_spring")
+    for i, (x, z) in enumerate(m("turret_base").SPRING):
+        t[f"t_spring{i}"] = place(sp.make(12+dy).translate((x, 10, z)))
+    pin = m("turret_pinion")
+    for name, var, mz, cd, ph in (("t_cpinion", "clamp", 31.5, 31.5, phase[0]), ("t_ipinion", "index", -53.0, 53.0, phase[1])):
+        g = pin.make(*pin.variants[var]).rotate(O, Z, ph)
+        g = g.rotate(O, X, 90).translate((-mz, 123, 0))               # z 0 at the module face y 108, shaft pointing down
+        t[name] = place(g)
+        t[name+"_module"] = place(mod_box((-mz, 123, 0), "-y"))
     for i, (name, a) in enumerate(zip(HOLDERS, (0, 90, 180, 270))):
-        t[name] = place(spin(m(name).part, a-90*station))
+        t[name] = place(up(spin(m(name).part, a-90*station), dy))
         if i == 0:                      # referenced cutting bit, for reach and clearance
-            t["bit"] = place(spin(cq.Workplane().box(10, 10, 55, centered=False)
-                                  .translate((-56, 50, 8)), -90*station))
-        t[f"bush{i}"] = place(spin(m("pin_bush").part.translate((30, 22, 0)), a))
+            t["bit"] = place(up(spin(cq.Workplane().box(10, 10, 55, centered=False)
+                                  .translate((-56, 50, 8)), -90*station), dy))
     return t
 
 def tailstock(tip=-480, ext=168.14):
@@ -167,7 +225,8 @@ def holes(zc=-330):
 
 MOVING = {"saddle", "keeper_f", "keeper_r", "way_gib", "cross_slide", "cross_gib", "cross_nut",
           "cross_screw", "xbr_p", "xbr_n", "apron", "half_p", "half_n", "nut_cam",
-          "t_base", "t_post", "t_nut", "t_pin", "t_lever", "t_body", "bit", "bush0", "bush1", "bush2", "bush3", *HOLDERS}
+          "t_base", "t_post", "t_nut", "t_locknut", "t_ring", "t_bridge", "t_body", "bit", "t_dowel0", "t_dowel1", "t_dowel2",
+          "t_spring0", "t_spring1", "t_spring2", "t_spring3", "t_cpinion", "t_ipinion", "t_cpinion_module", "t_ipinion_module", *HOLDERS}
 
 if __name__ == "__main__":
     base = items()
