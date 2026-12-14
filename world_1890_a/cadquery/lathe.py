@@ -74,6 +74,7 @@ def items(zc=-330, c=0, nut_open=False, r_pin=50, station=0, shift=0, drive="N")
     out["nut_cam"] = at(cam.part.rotate(O, Z, -cam.sweep if nut_open else 0).translate((0, -140, 30)))
     for k in set(out)-head:
         out[k] = out[k].translate((0, -H, 0))
+    out["chip_bin"] = m("chip_bin").part                      # on the bench, final frame
     out.update(turret(zc, c, station))
     out.update(cross_conductors(zc, c))
     return out

@@ -1,0 +1,1 @@
+see parts/chip_bin.py header (README step 58)

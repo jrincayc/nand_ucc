@@ -32,7 +32,7 @@ CadQuery: shared library 1686 bytes, 6304 bits; library plus 3 parts together 12
 | specification | 1067 | 384 |
 | process plan | 1207 | 398 |
 
-Assembly scripts (including their checks): 86656 bits
+Assembly scripts (including their checks): 86720 bits
 CadQuery shared libraries: 12200 bits
 
 ## Expanded plans (all parts)
