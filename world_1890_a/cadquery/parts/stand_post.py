@@ -6,5 +6,5 @@ from lib.features import *
 def make(l=153, d=30):
     return cyl(d, l).union(cyl(16, 12, (0, 0, -12))).cut(cyl(10, 12, (0, 0, l-12)))
 variants = {"gripper_bar": (153,), "gripper_disc": (316,), "spreader_tail": (91,), "spreader_steady": (90,),
-            "driver_cone": (287,), "driver_pad": (257, 19.5), "key": (77,), "lift_mod": (45,), "hub_mod": (28, 24)}
+            "driver_cone": (287,), "driver_pad": (257, 19.5), "key": (77,), "brush": (140,), "lift_mod": (45,), "hub_mod": (28, 24)}
 part = make()

@@ -2,7 +2,7 @@
 # (z=0 in the tool frame) on the cones and pads. A rack of six stands is placed around the dock (stations.DOCK) on an arc.
 import importlib, math
 import cadquery as cq
-import coupling, gripper, driver, keyturn, stations
+import coupling, gripper, driver, keyturn, stations, brush_tool
 m = lambda n: importlib.import_module("parts."+n)
 CONE_H = 23.46                                   # cone and pad contact above the post top (seat_pad.make height)
 
@@ -12,7 +12,8 @@ STANDS = {"gripper_bar": ("grip", "gripper_bar", "gripper_bar", 100, 0),
           "spreader_tail": ("grip", "spreader_tail", "spreader_tail", 100, 0),
           "spreader_steady": ("grip", "spreader_steady", "spreader_steady", 100, 0),
           "driver": ("drv", "driver_cone", "driver_pad", 150, -30),
-          "key": ("key", "key", "key", 80, 0)}
+          "key": ("key", "key", "key", 80, 0),
+          "brush": ("key", "brush", "brush", 80, 0)}
 
 def tool(name):
     """the tool as parked: jaws open, in the tool frame (body bottom z=0)."""
@@ -22,6 +23,7 @@ def tool(name):
     elif name == "spreader_tail": g = gripper.gripper(0, 30, "fork_tail", 55+11+30-1)
     elif name == "spreader_steady": g = gripper.gripper(0, 30, "fork_steady", 75+11+30-1)
     elif name == "driver": g = driver.driver()
+    elif name == "brush": g = brush_tool.brush()
     else: g = keyturn.keyturner()
     out.update(g)
     return out
@@ -52,15 +54,15 @@ def check(name):
             v = pa.val().intersect(pb.val()).Volume()
             if v > 0.5: bad.append((a, b, round(v, 1)))
     gaps = [round(t["tool_cone0"].val().distance(s[k].val()), 2) for k in ("stand_cone0",)]
-    body = t.get("grip_body") or t.get("drv_body") or t.get("key_body")
+    body = t.get("grip_body") or t.get("drv_body") or t.get("key_body") or t.get("brush_body")
     print(f"{name}: overlaps {bad}; body to cone0 {body.val().distance(s['stand_cone0'].val()):.3f}, to pad0 {body.val().distance(s['stand_pad0'].val()):.3f}; plate top z {stand_zt(name):.1f}")
 
 def stand_zt(name):
     return -CONE_H-m("stand_post").variants[STANDS[name][1]][0]
 
-ARC = {"gripper_bar": -50, "gripper_disc": -30, "spreader_tail": -10, "spreader_steady": 10, "driver": 30, "key": 50}
+ARC = {"gripper_bar": -50, "gripper_disc": -30, "spreader_tail": -10, "spreader_steady": 10, "driver": 30, "key": 50, "brush": 70}
 R_RACK = 720
-RR = {"gripper_bar": 800, "key": 900}      # the outer stands lie further out so that they clear the right-hand rail and its hooks (section 22)
+RR = {"gripper_bar": 800, "key": 900, "brush": 900}      # the outer stands lie further out so that they clear the right-hand rail and its hooks (section 22)
 rad = lambda name: RR.get(name, R_RACK)
 
 def rack():

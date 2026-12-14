@@ -1,0 +1,17 @@
+STOCK BOX -3 -62 0 3 124 32
+SET 1 shear_press
+HOLD table
+LOCATE raw probe.extents
+TOOL shears
+BOX -3 -16 0 3 32 22.5
+SET 2 mill
+HOLD vise
+LOCATE edge probe.extents
+TOOL endmill
+POLY x -3 0 -35.98 0 35.98 0 43.49 13 -43.49 13
+SET 3 drill_press
+HOLD vise
+LOCATE face probe.3points
+TOOL drill5.5
+BORE x -3 -55 24 5.5 3
+BORE x -3 55 24 5.5 3

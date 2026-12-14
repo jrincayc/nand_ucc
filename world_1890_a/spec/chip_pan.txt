@@ -1,0 +1,1 @@
+see parts/chip_pan.py header (README step 56)

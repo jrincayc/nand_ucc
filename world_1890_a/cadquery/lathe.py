@@ -21,6 +21,8 @@ def items(zc=-330, c=0, nut_open=False, r_pin=50, station=0, shift=0, drive="N")
     for n, z in (("front", -782), ("rear", 270)):
         e = m("bed_end_plate")
         out["end_"+n] = e.make(e.variants[n]).translate((0, 0, z))
+    cp = m("chip_pan")                  # chip pan sections under the bars, either side of the pickup worm
+    out["pan_front"], out["pan_rear"] = (cp.make(*cp.variants[v]).translate((0, 20, 0)) for v in ("front", "rear"))   # +20: built in final y, the shift loop moves it down
     out["spacer"] = m("bed_spacer").part.translate((0, 0, -315))
     for n, z in (("head", -99.9), ("tail", -679.9)):
         b = m("screw_bracket")
@@ -42,15 +44,27 @@ def items(zc=-330, c=0, nut_open=False, r_pin=50, station=0, shift=0, drive="N")
     out["keeper_f"] = at(k.make(k.variants["gib_side"]))
     out["keeper_r"] = at(k.make(k.variants["plain"]).mirror("YZ"))
     out["way_gib"] = at(m("way_gib").part)
+    for i, (x0, ze) in enumerate(((40, -90), (40, 83), (-70, -90), (-70, 83))):        # felt wipers in the saddle underside
+        out[f"wp_felt{i}"] = at(m("wiper_felt").part.translate((x0, -100, ze)))
+        out[f"wp_plate{i}"] = at(m("wiper_plate").part.translate((x0, -94, ze)))
     def slide(p):                       # cross-slide frame to lathe frame
         return at(p.rotate(O, X, -90).translate((c-110, -76, 0)))
     out["cross_slide"] = slide(m("cross_slide").part)
     out["cross_gib"] = slide(m("cross_gib").part)
+    xp, xf = m("xw_plate").part, m("xw_felt").part
+    far = lambda p: p.mirror("YZ").translate((220, 0, 0))          # the slide's far end (x=220)
+    out["xw_plate0"], out["xw_plate1"] = slide(xp), slide(far(xp))
+    for i, p in enumerate((xf, xf.mirror("XZ"))):                  # felt on both flanks, both ends
+        out[f"xw_felt{i}"], out[f"xw_felt{i+2}"] = slide(p), slide(far(p))
     out["cross_nut"] = at(m("cross_nut").part.translate((c, 0, 0)))
     out["cross_screw"] = at(m("cross_screw").part.translate((0, -63, 0)))
     out["xbr_p"] = at(m("cross_bracket").part)
     out["xbr_n"] = at(m("cross_bracket").part.mirror("YZ"))
     out["apron"] = at(m("apron").part)
+    lb, lf = m("ls_bracket"), m("ls_felt")
+    for n, z in (("plus", 35.5), ("minus", -33.5)):                  # lead screw wipers on both sides of the apron
+        out["ls_bracket_"+n] = at(lb.make(n))
+        out["ls_felt_"+n] = at(lf.part.translate((0, -140, z)))
     s = 3.5 if nut_open else 0
     h = m("half_nut").part
     out["half_p"] = at(h.translate((s, 0, 0)))
@@ -65,9 +79,8 @@ def items(zc=-330, c=0, nut_open=False, r_pin=50, station=0, shift=0, drive="N")
     return out
 
 # Cross-slide conductors (README step 50). The turret modules sit on the cross slide, which moves 130 mm against the saddle, and the rule is no flexing cables:
-# two strips on the cross slide's +z and -z faces, each with a brush shoe on a hanger on the saddle's end face. +z strip (four bars): 0 clamp module armature +, 1 clamp armature -,
-# 2 clutch feed (shared by both modules), 3 clamp sense. -z strip (three bars): 0 index armature +, 1 index armature -, 2 index sense. A shared sense bar would not work: an
-# unselected module's pulse contact may rest closed and would hold the shared line closed.
+# two strips on the cross slide's +z and -z faces, three bars each, each with a brush shoe on a hanger on the saddle's end face (README steps 50 and 52): +z armature +, armature -,
+# index clutch feed; -z clamp clutch feed, index sense, clamp sense (the two modules share the armature pair; the clutch feed chooses).
 def cross_conductors(zc, c):
     cs, cb, sh = m("cond_strip"), m("cond_bar"), m("brush_bar")
     R = lambda p: p.rotate(O, Z, 90).rotate(O, Y, -90)
@@ -266,7 +279,7 @@ def holes(zc=-330):
             h += [("cross_slide", (TX+dx, -45-H, zc+TZ+dz)), ("t_base", (TX+dx, -35-H, zc+TZ+dz))]
     return h
 
-MOVING = {"cx_strip", "cx_bar0", "cx_bar1", "cx_bar2", "cx_hanger", "cx_shoe", "cx_strip_n", "cx_bar0_n", "cx_bar1_n", "cx_bar2_n", "cx_hanger_n", "cx_shoe_n", "saddle", "keeper_f", "keeper_r", "way_gib", "cross_slide", "cross_gib", "cross_nut",
+MOVING = {"cx_strip", "cx_bar0", "cx_bar1", "cx_bar2", "cx_hanger", "cx_shoe", "cx_strip_n", "cx_bar0_n", "cx_bar1_n", "cx_bar2_n", "cx_hanger_n", "cx_shoe_n", "ls_bracket_plus", "ls_bracket_minus", "ls_felt_plus", "ls_felt_minus", "xw_plate0", "xw_plate1", "xw_felt0", "xw_felt1", "xw_felt2", "xw_felt3", "wp_felt0", "wp_felt1", "wp_felt2", "wp_felt3", "wp_plate0", "wp_plate1", "wp_plate2", "wp_plate3", "saddle", "keeper_f", "keeper_r", "way_gib", "cross_slide", "cross_gib", "cross_nut",
           "cross_screw", "xbr_p", "xbr_n", "apron", "half_p", "half_n", "nut_cam",
           "t_base", "t_post", "t_nut", "t_locknut", "t_ring", "t_bridge", "t_body", "bit", "t_dowel0", "t_dowel1", "t_dowel2",
           "t_spring0", "t_spring1", "t_spring2", "t_spring3", "t_cpinion", "t_ipinion", "t_cpinion_module", "t_ipinion_module", *HOLDERS}

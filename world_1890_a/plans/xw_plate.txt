@@ -1,0 +1,1 @@
+sheet steel / felt; cut as plans_x/xw_plate.txt where it exists (chip_pan: human plan only: shear 2 mm sheet, fold lips, bend slope on a brake)

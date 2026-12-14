@@ -1,0 +1,1 @@
+STOCK small; SET 1 as in plans_x; CHK fits the saddle pocket

@@ -1,0 +1,18 @@
+STOCK BOX -1 -1 0 32 5 8
+SET 1 shaper
+HOLD vise
+LOCATE raw probe.extents ; SQUARE
+TOOL planing
+BOX -1 -1 0 1 5 8
+BOX 30 -1 0 1 5 8
+BOX -1 -1 0 32 1 8
+BOX -1 3 0 32 1 8
+BOX -1 -1 0 32 5 0.1
+BOX -1 -1 6.9 32 5 1.1
+SET 2 drill_press
+HOLD vise
+LOCATE face probe.3points ; edges x z
+TOOL drill3.3 ; tap.M4
+BOREV 7 0 3.5 0 1 0 3.3 3
+BOREV 23 0 3.5 0 1 0 3.3 3
+CHECK holes spacing 16 +-0.1

@@ -1,0 +1,7 @@
+STOCK BOX -6 16 0 3 34 14
+SET 1 bench
+HOLD table
+LOCATE raw probe.extents
+TOOL shears
+POLY x -6 -3 -34.98 0 34.98 0 41.91 12 -41.91 12
+CHECK glue to xw_plate outer face

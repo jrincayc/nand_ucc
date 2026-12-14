@@ -1,0 +1,26 @@
+STOCK BOX -150 -60 -100 250 120 140
+SET 1 shaper
+HOLD table clamps
+LOCATE raw probe.extents
+TOOL planing
+BOX -151 -61 -101 91 122 101
+BOX 30 -61 -101 71 122 101
+BOX -60 -61 -101 90 26 101
+BOX -60 35 -101 90 26 101
+SET 2 drill_press
+HOLD table indexed
+LOCATE face probe.3points
+TOOL drill14 ; drill16 ; drill12 ; drill8.5
+BORE z -80 -50 25 16 15
+BORE z 80 -50 25 16 15
+BORE z 0 50 25 16 15
+BORE z 0 0 25 14 15
+BORE z -125 -51 0 12 40
+BORE z -125 -38 0 12 40
+BORE z -125 38 0 12 40
+BORE z -125 51 0 12 40
+BORE z -60 -50 0 16 12
+BORE z -60 50 0 16 12
+BORE z -40 0 -100 8.5 15
+BORE z 10 0 -100 8.5 15
+CHECK taps M10 ; bottom plane to cone holes 100 +-0.05

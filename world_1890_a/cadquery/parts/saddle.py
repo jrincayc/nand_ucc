@@ -25,3 +25,12 @@ for x in (-12, 12):                                                        # cro
     part = part.cut(cyl(4.2, 14, (x, -88, half_z), (0, 0, -1)))
 for z in (-10, 20):                                                        # selector plate M5
     part = part.cut(cyl(4.2, 14, (-100, -105, z), (1, 0, 0)))
+for x0 in (40, -70):                                                        # way-bar wipers (README step 56): pockets 30 x 9 x 7 in the underside at both ends, two M4 clearance holes each from the top
+    for ze in (-90, 83):
+        part = part.cut(box(x0, -100, ze, 30, 9, 7))
+        for x in (x0+7, x0+23):
+            part = part.cut(cyl(4.5, 15, (x, -76, ze+3.5), (0, -1, 0)))
+for x in (-15, 15):                                                         # lead screw wiper brackets (README step 56): M5 blind taps up from the underside
+    for z in (42, -37):
+        part = part.cut(cyl(4.2, 10, (x, -100, z), (0, 1, 0)))
+

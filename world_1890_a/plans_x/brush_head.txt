@@ -1,0 +1,8 @@
+STOCK BOX -60 -35 -156 90 70 56
+SET 1 bench
+HOLD table
+LOCATE raw probe.extents
+TOOL brushmaker ; drill10.5
+BORE z -40 0 -106 10.5 6
+BORE z 10 0 -106 10.5 6
+CHECK bristle tufts set in the 6 mm base; tips 156 below the body seat plane

@@ -1,0 +1,14 @@
+STOCK BOX -24 -158 35.5 48 58 10.5
+SET 1 shear_press
+HOLD table
+LOCATE raw probe.extents
+TOOL shears
+BOX -24 -158 38.5 48 55 8
+SET 2 drill_press
+HOLD vise
+LOCATE face probe.3points
+TOOL drill26 ; tap.M5
+BORE z 0 -140 35.5 26 3
+BOREV -15 -103 42 0 1 0 5.5 3
+BOREV 15 -103 42 0 1 0 5.5 3
+CHECK flange bent 90 degrees in the vise after cutting

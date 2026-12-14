@@ -77,6 +77,9 @@ def tool(lift=0, ext=0, roll=0, variant="bar", jaws=0, edge=100):
     elif variant == "key":
         import keyturn
         g = keyturn.keyturner()
+    elif variant == "brush":
+        import brush_tool
+        g = brush_tool.brush()
     else:
         g = gripper.gripper(0, jaws, variant, edge)
     body = m("grip_body").part

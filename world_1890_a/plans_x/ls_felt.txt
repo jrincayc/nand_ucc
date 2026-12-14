@@ -1,0 +1,8 @@
+STOCK CYL z 0 0 0 26 3
+SET 1 bench
+HOLD table
+LOCATE raw probe.extents
+TOOL punch
+BORE z 0 0 0 20 3
+BOX -0.5 0 0 1 14 3
+CHECK slit

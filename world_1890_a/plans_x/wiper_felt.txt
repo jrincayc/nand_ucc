@@ -1,0 +1,12 @@
+STOCK BOX 0 -1 0 31 8 8
+SET 1 bench
+HOLD table
+LOCATE raw probe.extents
+TOOL shears
+BOX 0 -1 0 0.1 8 8
+BOX 29.9 -1 0 1.1 8 8
+BOX 0 -1 0 31 1 8
+BOX 0 6 0 31 1 8
+BOX 0 -1 0 31 8 0.3
+BOX 0 -1 6.7 31 8 1.3
+CHECK fits the pocket loosely

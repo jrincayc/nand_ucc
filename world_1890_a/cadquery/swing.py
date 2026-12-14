@@ -3,8 +3,8 @@ import importlib, math, sys
 import cadquery as cq
 import arm, lathe, stations, spreader
 m = lambda n: importlib.import_module("parts."+n)
-OFFS = {"driver": 105, "key": 78}
-BODY = {"driver": ("drv_body", 30), "key": ("key_body", 80)}
+OFFS = {"driver": 105, "key": 78, "brush": -15}
+BODY = {"driver": ("drv_body", 30), "key": ("key_body", 80), "brush": ("brush_body", 100)}
 STAT = ("arm_base", "arm_slide", "arm_screw", "arm_deck", "arm_ring", "arm_pin", "pin", "pin_ins", "turn_", "tt_", "mod_latch")
 def stationary(k):
     return k.startswith(STAT) and k != "turn_brush_bar"
@@ -68,13 +68,14 @@ def keys():
 
 PICK = {"gripper_bar": ("bar", 100, 33, "grip_body", 0), "gripper_disc": ("disc", 100, 33, "grip_body", 0),
         "spreader_tail": ("fork_tail", 65, 30, "grip_body", 0), "spreader_steady": ("fork_steady", 85, 30, "grip_body", 0),
-        "driver": ("driver", 100, 0, "drv_body", 30), "key": ("key", 100, 0, "key_body", 80)}
+        "driver": ("driver", 100, 0, "drv_body", 30), "key": ("key", 100, 0, "key_body", 80), "brush": ("brush", 100, 0, "brush_body", 100)}
 
 def pickups():
     import stands, math
     rack = stands.rack(); it = lathe.items(); base = {**it, **lathe.tailstock(-480), **lathe.steady(-700), **stations.items(arm=False)}
     z0 = m("seat_pad").make(*m("seat_pad").variants["dock"]).val().BoundingBox().zmax
     for name, phi in stands.ARC.items():
+        if "only" in sys.argv and name != sys.argv[-1]: continue
         var, edge, jaws, body, off = PICK[name]
         zb_lathe = stations.BENCH+12-stands.stand_zt(name)
         zb_dock = zb_lathe-stations.DOCKY
@@ -94,8 +95,17 @@ def pickups():
             q = p if stationary(k) else p.rotate((0, 0, 0), (0, 0, 1), phi)
             out["arm_"+k] = stations.to_lathe(q, stations.DOCK[0], stations.DOCKY, stations.DOCK[1])
         world = dict(base)
-        world.update({k: v for k, v in rack.items() if not (k.startswith(name+".") and (".tool_" in k or ".grip" in k or ".jaw" in k or ".drv_" in k or ".key_" in k))})
+        world.update({k: v for k, v in rack.items() if not (k.startswith(name+".") and (".tool_" in k or ".grip" in k or ".jaw" in k or ".drv_" in k or ".key_" in k or ".brush_" in k))})
         clash(out, world, name)
+
+def brushing():
+    """chip brush over the bed, the bench beside it and the turret (README step 57); tips on the surface. Saddle parked at the head end, tailstock and steady rest at the tail end;
+    the dock position reaches the bed from z -946 to 166 at x 0 (reach 610 to 930 from the dock); beyond that the car would have to move."""
+    it = lathe.items(-158, 0); base = {**it, **lathe.tailstock(-640), **lathe.steady(-700), **stations.items(arm=False)}
+    for lab, X, Z, ytip in (("bar tops z -400", 0, -400, -120), ("bench at the pan low edge z -400", -145, -400, -240), ("bench at the pan low edge z -250", -145, -250, -240),
+                            ("bench at the pan low edge z -150", -145, -150, -240), ("bench at the pan low edge z 0", -145, 0, -240), ("cross slide top z -158", 0, -158, 25), ("turret top z -158", 0, -158, 130)):
+        p = pose(X, Z, ytip+156, "brush", 0, lab, 1)
+        if p: clash(p, base, lab)
 
 def drivers():
     st0 = lathe.steady(-700); it = lathe.items()
@@ -115,6 +125,8 @@ def drivers():
 if __name__ == "__main__":
     if "pickups" in sys.argv:
         pickups(); sys.exit()
+    if "brush" in sys.argv:
+        brushing(); sys.exit()
     if "keys" in sys.argv:
         keys(); sys.exit()
     if "drivers" in sys.argv:
