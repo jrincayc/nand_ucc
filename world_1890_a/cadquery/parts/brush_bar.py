@@ -15,5 +15,7 @@ def make(l=24, depth=18, h=45, zs=(8, 17, 26, 35), mount="z", curved=False):
             p = p.cut(cyl(6.8, min(15, l-4), (l, y, 22), (-1, 0, 0)))
     return p
 variants = {"wrist": (), "turn": (54, 40, 44, (7, 16, 25, 34), "x", True),
-            "shoe_col": (24, 18, 45, (8, 17, 26, 35), "x"), "shoe_boom": (14, 10, 45, (8, 17, 26, 35), "x")}
+            "shoe_col": (24, 18, 45, (8, 17, 26, 35), "x"), "shoe_boom": (14, 10, 45, (8, 17, 26, 35), "x"),
+            "shoe_cross": (14, 10, 36, (8, 17, 26), "x"),
+            "shoe_cross4": (14, 10, 45, (8, 17, 26, 35), "x")}
 part = make()

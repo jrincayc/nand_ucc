@@ -1,0 +1,4 @@
+STOCK bar 16 x 22 x 15
+SET 1 shaper: PLANE to 16 x 22 x 15, step the arm 11 x 6
+SET 2 drill press: two d4.2 holes
+CHK plate flat 0.05

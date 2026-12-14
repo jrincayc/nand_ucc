@@ -1,0 +1,21 @@
+STOCK BOX 48 -47 7 39 94 24
+SET 1 shaper
+HOLD vise
+LOCATE raw probe.extents ; SQUARE
+TOOL planing
+BOX 48 -47 7 1 94 24
+BOX 86 -47 7 1 94 24
+BOX 48 -47 7 39 1 24
+BOX 48 46 7 39 1 24
+BOX 48 -47 7 39 94 1.5
+BOX 48 -47 29 39 94 2
+SET 2 drill_press
+HOLD vise
+LOCATE face probe.3points ; edges y z
+TOOL drill11.8 ; ream12 ; drill5.5 ; drill4.2 ; tap.M5
+BORE x 49 0 16 12.05 37
+BORE z 54 -10 8.5 5.5 20.5
+BORE z 54 10 8.5 5.5 20.5
+BOREV 86 -38 16 -1 0 0 4.2 8
+BOREV 86 38 16 -1 0 0 4.2 8
+CHECK plunger slides; cup bolts on

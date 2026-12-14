@@ -1,0 +1,4 @@
+STOCK bar 44 x 90 x 12
+SET 1 shaper: PLANE to 44 x 88 x 11, cut the two steps (base 6 thick, upright 6 thick)
+SET 2 drill press: two d5.5, four d6.8
+CHK hole spacing

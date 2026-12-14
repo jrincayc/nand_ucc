@@ -24,29 +24,29 @@
 OpenSCAD: shared library 1366 bytes, 5384 bits; library plus 3 parts together 11384 bits
 CadQuery: shared library 1686 bytes, 6304 bits; library plus 3 parts together 12536 bits
 
-## All 178 CadQuery part types with plans
+## All 183 CadQuery part types with plans
 
 | Kind | mean, each alone | mean, combined |
 |---|---|---|
-| geometry | 1504 | 546 |
-| specification | 1084 | 389 |
-| process plan | 1211 | 402 |
+| geometry | 1500 | 544 |
+| specification | 1083 | 391 |
+| process plan | 1217 | 405 |
 
-Assembly scripts (including their checks): 79464 bits
-CadQuery shared libraries: 11048 bits
+Assembly scripts (including their checks): 83272 bits
+CadQuery shared libraries: 12200 bits
 
 ## Expanded plans (all parts)
 
 | Set | Plan | mean alone | mean combined | mean given own geometry |
 |---|---|---|---|---|
-| all 178 | terse | 1211 | 402 | 1004 |
-| all 178 | expanded | 2217 | 746 | 1948 |
-| first 3 | terse | 2885 | 2416 | 2533 |
-| first 3 | expanded | 5432 | 4504 | 4976 |
-| other 175 | terse | 1182 | 386 | 978 |
-| other 175 | expanded | 2162 | 707 | 1897 |
+| all 183 | terse | 1217 | 405 | 1010 |
+| all 183 | expanded | 2211 | 742 | 1944 |
+| first 3 | terse | 2885 | 2416 | 2536 |
+| first 3 | expanded | 5469 | 4541 | 5013 |
+| other 180 | terse | 1189 | 389 | 984 |
+| other 180 | expanded | 2157 | 703 | 1893 |
 
-All expanded plans, given all geometry scripts: 738 bits per part
-LOCATE and CHECK lines, first 3, combined: 997 bits per part
-LOCATE and CHECK lines, all 178, combined: 151 bits per part
+All expanded plans, given all geometry scripts: 734 bits per part
+LOCATE and CHECK lines, first 3, combined: 1002 bits per part
+LOCATE and CHECK lines, all 183, combined: 151 bits per part
 Shared rules (draft): 6544 bits

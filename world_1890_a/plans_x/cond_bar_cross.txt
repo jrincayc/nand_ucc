@@ -1,0 +1,6 @@
+STOCK BOX -3 -0.5 0 6 2.5 140
+SET 1 saw
+HOLD vise
+LOCATE end.stop
+TOOL band.blade
+CHECK length 140 +-0.5

@@ -1,4 +1,4 @@
 STOCK plate 12x146x762
-SET 1 shaper: SQUARE to 10x144x760
+SET 1 shaper: SQUARE to 10x144x758
 SET 2 drill press: 4 x d5.5 (strip screws), 6 x d8.5 (feet)
 CHK holes

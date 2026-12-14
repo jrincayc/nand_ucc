@@ -1,0 +1,6 @@
+STOCK flat 25x95x40
+SET 1 shaper: PLANE to 37x92x20.5
+SET 2 drill press: DRILL REAM d12 along 37 mm (from both ends); DRILL 2x d5.5; DRILL 2x d4.2 and TAP M5 in the outer end face (y +-38)
+CHK plunger slides, cup bolts on
+MAT mild steel flat bar
+CD bore 12 +0.02/0, axis square to the mounting face

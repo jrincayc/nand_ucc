@@ -61,6 +61,28 @@ def items(zc=-330, c=0, nut_open=False, r_pin=50, station=0, shift=0, drive="N")
     for k in set(out)-head:
         out[k] = out[k].translate((0, -H, 0))
     out.update(turret(zc, c, station))
+    out.update(cross_conductors(zc, c))
+    return out
+
+# Cross-slide conductors (README step 50). The turret modules sit on the cross slide, which moves 130 mm against the saddle, and the rule is no flexing cables:
+# two strips on the cross slide's +z and -z faces, each with a brush shoe on a hanger on the saddle's end face. +z strip (four bars): 0 clamp module armature +, 1 clamp armature -,
+# 2 clutch feed (shared by both modules), 3 clamp sense. -z strip (three bars): 0 index armature +, 1 index armature -, 2 index sense. A shared sense bar would not work: an
+# unselected module's pulse contact may rest closed and would hold the shared line closed.
+def cross_conductors(zc, c):
+    cs, cb, sh = m("cond_strip"), m("cond_bar"), m("brush_bar")
+    R = lambda p: p.rotate(O, Z, 90).rotate(O, Y, -90)
+    z0 = zc+78
+    hn = m("cs_hanger")
+    pos, neg = {}, {}
+    for side, tag, nb, sv, bv in ((pos, "", 4, "cross4", "shoe_cross4"), (neg, "_n", 3, "cross", "shoe_cross")):
+        side["cx_strip"] = R(cs.make(*cs.variants[sv])).translate((c+75, -80, z0))
+        for k in range(nb):
+            side[f"cx_bar{k}"] = R(cb.make(*cb.variants["cross"])).translate((c+70, -80+7.5+9*k, z0))
+        side["cx_hanger"] = hn.part.translate((0, 0, zc+90))
+        side["cx_shoe"] = sh.make(*sh.variants[bv]).rotate(O, (1, 1, 1), -120).translate((0, -80.5, zc+81))
+    out = dict(pos)
+    for k, p in neg.items():
+        out[k+"_n"] = p.mirror("XY", (0, 0, zc))
     return out
 
 # Lead screw drive selection (README step 47). Output shaft O (lathe z -40..118) turns the lead screw through the coupling. The sliding dog collar K (keyed on O)
@@ -95,6 +117,9 @@ def lead_drive(sel="N"):
     out["crank"] = m("crank").part.rotate(O, Y, 90).rotate(O, X, a).translate((-40, WORM_Y, CRANK_Z))
     py, pz = CRANK_R*math.sin(math.radians(th)), CRANK_R*math.cos(math.radians(th))
     out["crank_pin"] = m("crank_pin").part.rotate(O, Y, 90).translate((-40, WORM_Y+py, CRANK_Z+pz))
+    # home contact (crank angle 0, collar at the train end): the fork block presses a leaf hung from a bracket on the rear bar
+    out["crank_bracket"] = m("limit_bracket").part.translate((-40, WORM_Y, CRANK_Z+24))
+    out["crank_leaf"] = m("limit_leaf").part.rotate(O, X, 180).translate((-38, WORM_Y, CRANK_Z+24+21.7))
     out["crank_module"] = mod_box((-100, WORM_Y, CRANK_Z), "+x")
     return {k: v for k, v in out.items() if v is not None}
 
@@ -223,7 +248,7 @@ def holes(zc=-330):
             h += [("cross_slide", (TX+dx, -45-H, zc+TZ+dz)), ("t_base", (TX+dx, -35-H, zc+TZ+dz))]
     return h
 
-MOVING = {"saddle", "keeper_f", "keeper_r", "way_gib", "cross_slide", "cross_gib", "cross_nut",
+MOVING = {"cx_strip", "cx_bar0", "cx_bar1", "cx_bar2", "cx_bar3", "cx_hanger", "cx_shoe", "cx_strip_n", "cx_bar0_n", "cx_bar1_n", "cx_bar2_n", "cx_hanger_n", "cx_shoe_n", "saddle", "keeper_f", "keeper_r", "way_gib", "cross_slide", "cross_gib", "cross_nut",
           "cross_screw", "xbr_p", "xbr_n", "apron", "half_p", "half_n", "nut_cam",
           "t_base", "t_post", "t_nut", "t_locknut", "t_ring", "t_bridge", "t_body", "bit", "t_dowel0", "t_dowel1", "t_dowel2",
           "t_spring0", "t_spring1", "t_spring2", "t_spring3", "t_cpinion", "t_ipinion", "t_cpinion_module", "t_ipinion_module", *HOLDERS}
@@ -265,8 +290,8 @@ if __name__ == "__main__":
     print("tailstock alone and on bed:", clash(-330, 0, tailstock()))
     # (name, tip, quill extension, saddle z, cross position); bit radius = c + 10
     for name, tip, ext, zc, c in (
-            ("long work, tool at tail end, d40", -480, 168.14, -570, 10),
-            ("long work, tool at tail end, d95", -480, 168.14, -570, 37.5),
+            ("long work, tool at tail end, d40", -480, 168.14, -563, 10),
+            ("long work, tool at tail end, d95", -480, 168.14, -563, 37.5),
             ("long work, saddle mid", -480, 168.14, -330, 10),
             ("lead screw d20, 40 from end, quill out", -268, 205, -318, 0),
             ("lead screw thread root, 40 from end", -268, 205, -318, -2.25),
@@ -288,9 +313,9 @@ if __name__ == "__main__":
         on_work = [k for k in MOVING if out[k].val().intersect(work).Volume() > 0.5]
         drill_hit = [k for k, v in out.items() if k != "boring_holder" and v.val().intersect(drill).Volume() > 0.5]
         print(f"spindle drilling, {what}: tip {tip:.0f} (end {end:.0f}), overlaps {hit}, on work {on_work}, drill hits {drill_hit}")
-    # the saddle must be wholly tailward of the steady: zc <= z of steady - 130
-    for d, zs, zc, c in ((95, -300, -435, 37.5), (95, -300, -430, 37.5), (95, -300, -570, 37.5),
-                         (46, -330, -465, 13), (46, -330, -570, 13), (20, -243, -378, 0)):
+    # the saddle must be wholly tailward of the steady: zc <= z of steady - 141 (the conductor hanger sticks out 11 mm; it was 130 before README step 50)
+    for d, zs, zc, c in ((95, -300, -441, 37.5), (95, -300, -436, 37.5), (95, -300, -570, 37.5),
+                         (46, -330, -471, 13), (46, -330, -570, 13), (20, -243, -384, 0)):
         print(f"steady d{d} at {zs}, saddle {zc}:", clash(zc, c, steady(zs, d)))
     bar = items()["bar_front"].val().BoundingBox()
     print("tailstock base tail face at long work:", round(tailstock()["ts_base"].val().BoundingBox().zmin, 1),

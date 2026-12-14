@@ -8,7 +8,7 @@ BOX 10 -1 -1 1 146 762
 BOX -1 -1 -1 12 1 762
 BOX -1 144 -1 12 1 762
 BOX -1 -1 -1 12 146 1
-BOX -1 -1 760 12 146 1
+BOX -1 -1 758 12 146 3
 SET 2 drill_press
 HOLD table.clamps
 LOCATE face probe.3points ; edges

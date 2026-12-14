@@ -19,8 +19,15 @@ def profile(m, z, thin=0.08):
                 pts.append(p)
     return pts
 
-def spur(m, z, width, thin=0.08):
-    return cq.Workplane().polyline(profile(m, z, thin)).close().extrude(width)
+def spur(m, z, width, thin=0.08, ch=0):
+    """ch: 45 degree chamfer of the tooth ends (radial and axial size), so a sliding gear can ride into mesh."""
+    g = cq.Workplane().polyline(profile(m, z, thin)).close().extrude(width)
+    if ch:
+        ra = m*z/2+m
+        cone = (cq.Workplane("XZ").polyline([(0, 0), (ra-ch, 0), (ra+0.01, ch+0.01), (ra+0.01, width-ch-0.01), (ra-ch, width), (0, width)])
+                .close().revolve(360, (0, 0), (0, 1)))
+        g = g.intersect(cone)
+    return g
 
 def helical(m, z, width, beta, thin=0.08):
     """right-hand helical gear of transverse module m (the worm wheel of a worm of axial module m); helix angle beta (deg) at the pitch circle."""

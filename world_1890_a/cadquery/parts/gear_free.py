@@ -1,13 +1,11 @@
-# Spur gear running on its shaft; pin holes take the clutch drive. The idler has none.
+# The idler of the thread gearbox (module 1.5, 30 teeth), running on its shaft. The driven gears of the stages are sliding clusters (parts/cluster.py);
+# TEETH lists the driven gears' tooth counts for the gearbox and spindle drive scripts.
 from lib.features import *
 
 from lib.gear import spur
 m, width = 1.5, 12
-def make(z, pins=True, bore=15.04, m=m, width=width):
-    p = spur(m, z, width).cut(cyl(bore, width))
-    if pins:
-        p = p.cut(pcd_holes(3, 40, 4.02, width, 0))
-    return p
-variants = {"idler": (30, False), "a63": (63,), "a72": (72,), "a49": (49,), "b48": (48,), "b64": (64,),
-            "d48": (48, True, 25.04, 2, 20), "d72": (72, True, 25.04, 2, 20)}
-part = make(*variants["a63"])
+TEETH = {"idler": 30, "a63": 63, "a72": 72, "a49": 49, "b48": 48, "b64": 64, "d48": 48, "d72": 72}
+def make(z, bore=15.04, m=m, width=width):
+    return spur(m, z, width, ch=m).cut(cyl(bore, width))
+variants = {"idler": (30,)}
+part = make(*variants["idler"])

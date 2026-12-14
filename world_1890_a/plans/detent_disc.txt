@@ -1,0 +1,5 @@
+STOCK round d42x10 soft iron
+SET 1 lathe: FACE; TURN d40 x 8; BORE d12.02 through; BORE d26 x 3 pocket; PARTOFF
+SET 2 drill press: DRILL d4 across the bore at 4 mm from the pocket face, ream to the pin
+CHK disc slides freely in the d71 tube; pocket concentric
+MAT soft iron

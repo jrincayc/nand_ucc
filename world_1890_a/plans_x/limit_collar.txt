@@ -1,0 +1,16 @@
+STOCK ROD z -1 28 12
+SET 1 lathe
+HOLD chuck
+LOCATE od probe.runout 0.1 ; face
+TOOL facing ; drill ; boring ; turning
+FACE -1 0
+BORE z 0 0 -1 10.02 12
+TURN -1 10 26
+FACE 10 11
+SET 2 drill_press
+HOLD vise.table
+LOCATE bore probe axis ; face z
+TOOL drill4.2 ; tap.M4 ; drill2.5 ; tap.M3
+BORE x 0 0 5 4.2 13
+BOREV 13 0 4 -1 0 0 2.5 6
+CHECK bore 10.02 +0.02/0

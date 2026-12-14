@@ -24,7 +24,7 @@ The plunger (`detent_plunger`, tip 5.95 x 8 in the spindle notch) only has to ho
 - Load: key torque 3 N.m (a guess, ARM.md) at the notch radius of about 60 mm is 50 N on a 6 x 8 tip: about 1 MPa.
 - Coil (hand estimate): 8 mm travel at 0.6 T needs about 3800 ampere-turns; in a 30 x 30 section at 24 V that is d0.73 wire, about 960 turns, 4 A, 95 W. Copper about 0.54 kg takes 5.7 kJ in 60 s: about 27 K rise. Fine for a minute, not for continuous use; a 60 s timeout is part of the interlock.
 - Finding the notch: the controller turns the spindle slowly with the plunger pushed against the flange until it drops in (this is the "spindle angle" item in ARM.md section 25 weak points). The tip is hardened and has no lead-in chamfer yet.
-- Not drawn: the coil, its housing and the return spring; the bracket (`detent_bracket`) has only the plunger bore.
+- Drawn 2026-12-14 (README step 51): the coil sits outboard of the chuck (x 86 and out), because only 21 mm lie between the chuck back plate and the front bearing block. Cup, coil (d70/d40 x 30), armature disc, return spring (envelope) and the lengthened plunger and bracket are in `assembly.py`; coil section 15 x 30 (450 mm2, about 0.6 fill for 960 turns of d0.73). Not drawn: the winding sheet.
 
 ## Drawing attempt, 2026-12-12: the 60 x 20 envelope does not hold even the pulsed clutch
 
@@ -72,4 +72,4 @@ The first numbers (pitches 40/26, 40/26, 56/34) left a 0 mm gap between a cluste
 
 Parts: `cluster` (variants a, b, s; plans match), `shift_fork` (a, b, s; no checkable plan), `shift_screw` (ab, s), `shift_rod` (ab, s), `shift_bracket`, post tubes (`gearbox_spacer` variants post_ab 22, post_s 60), `shifters.py` (assembly). Screws: stage A at (-140, -160) on a plate widened to x -165; stage B at (0, -96); spindle at (250, -185) on plates widened to x 180 (jack posts moved to x 140). Each screw runs from a d8 tip in the far plate to a boss on the module's d15 shaft; a d10 guide rod stops the fork from turning. Module faces at z 536 (A, B) and z 410 (spindle, above the countershaft pulley). All 6 + 2 combined states checked: no overlaps; gearbox and `spindle_drive.py` run clean; stations and stands clean.
 
-Not done: the tooth-end chamfer (45 degrees, 1.5 mm) is not in `gear_fixed` or `cluster`; the shaft keys are only keyseats (as before); the unused `gear_free` pin-hole variants remain in the file.
+Done 2026-12-13: tooth ends chamfered 45 degrees by one module (`lib/gear.spur(ch=m)` in `gear_fixed`, `cluster`, `gear_free`); `gear_free` is now only the idler (pin holes removed, `TEETH` lists the cluster gears' tooth counts). Not done: the shaft keys are only keyseats (as before).

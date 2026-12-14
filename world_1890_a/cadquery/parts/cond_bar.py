@@ -3,5 +3,5 @@ from lib.features import *
 
 def make(l=740):
     return box(-3, -0.5, 0, 6, 2.5, l)
-variants = {"column": (740,), "boom": (330,), "track": (1480,)}
+variants = {"column": (740,), "boom": (330,), "track": (1480,), "cross": (140,)}
 part = make()

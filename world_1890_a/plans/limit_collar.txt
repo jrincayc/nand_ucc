@@ -1,0 +1,4 @@
+STOCK fibre rod d28 l12
+SET 1 lathe: FACE, BORE d10.02, TURN to l10
+SET 2 drill press: M4 set screw hole, M3 radial hole
+CHK bore 10.02 +0.02/0

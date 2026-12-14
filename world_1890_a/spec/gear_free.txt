@@ -1,6 +1,5 @@
-MAT medium carbon steel bar; bronze for the idler
+MAT bronze bar (the idler)
 CD bore 15.04 +0.02/0
-CD teeth module 1.5, 20 deg involute, backlash 0.1
+CD teeth module 1.5, 20 deg involute, backlash 0.1, tooth ends chamfered 45 degrees x 1.5
 CD pitch circle runout 0.08
-CD pins 3 x d4.02 pcd 40 +-0.1
-NOTE oil bore; idler has no pin holes; sizes in script variants
+NOTE oil bore; the clutch pin holes were removed 2026-12-13 (the shifters have no free-running gears); TEETH in the script lists the cluster gears' tooth counts

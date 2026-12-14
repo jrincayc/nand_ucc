@@ -8,7 +8,7 @@ def make(m, teeth, pitch, width, bore, key, hub, collar, groove):
     top = gz[-1]+width
     p = cyl(hub, top)
     for z, n in zip(gz, teeth):
-        p = p.union(spur(m, n, width).translate((0, 0, z)))
+        p = p.union(spur(m, n, width, ch=m).translate((0, 0, z)))
     gw = 8
     p = (p.union(cyl(collar, 4, (0, 0, top))).union(cyl(groove, gw, (0, 0, top+4)))
          .union(cyl(collar, 4, (0, 0, top+4+gw))))

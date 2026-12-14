@@ -10,7 +10,7 @@ B = (("b48", "b48", 430), ("b32", "b64", 458))
 # The driven gears of each stage are one sliding cluster (parts/cluster.py): pitch 28 against the drivers' 42 in stage A,
 # 14 against 28 in stage B, so moving it by 14 mm steps puts the chosen pair in line and the others out of mesh.
 CLUSTER = {"a": (A, S1, S2, 28, 14, "a"), "b": (B, S2, S3, 14, 14, "b")}     # pairs, driver shaft, cluster shaft, cluster pitch, shift per step, variant
-teeth = lambda part, v: m(part).variants[v][0]
+teeth = lambda part, v: m(part).TEETH[v] if part == "gear_free" else m(part).variants[v][0]
 angle = lambda p, q: math.degrees(math.atan2(q[1]-p[1], q[0]-p[0]))
 
 def mesh_turn(prev_turn, zp, zn, p, q):

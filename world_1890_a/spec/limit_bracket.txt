@@ -1,0 +1,3 @@
+MAT steel plate 4 and bar
+CD plate flat 0.05, hole spacing 7 +-0.1
+NOTE two M4 into tapped holes in the rear way bar's inner face (not yet drilled in way_bar: see open items); carries the crank home leaf

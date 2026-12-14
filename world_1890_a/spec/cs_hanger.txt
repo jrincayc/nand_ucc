@@ -1,0 +1,3 @@
+MAT steel plate 6 and bar
+CD hole spacing 24 +-0.1 (saddle M5), 20 +-0.1 (shoe M6)
+NOTE carries a cross-slide conductor shoe from the saddle's end face; one hanger at the +z end, one (mirror) at the -z end

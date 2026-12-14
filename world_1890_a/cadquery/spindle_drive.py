@@ -26,7 +26,7 @@ def items(sel=0):
         out[f"sd_drive{i}"] = fx.make(*fx.variants[drv]).translate((*C, z))
     cl = m("cluster")
     drv, dvn, z = PAIRS[sel]
-    turn = gearbox.mesh_turn(0, fx.variants[drv][0], fr.variants[dvn][0], C, J)
+    turn = gearbox.mesh_turn(0, fx.variants[drv][0], fr.TEETH[dvn], C, J)
     out["sd_cluster"] = cl.make(*cl.variants["s"]).rotate((0, 0, 0), (0, 0, 1), turn).translate((*J, PAIRS[0][2]+22*sel))
     out.update(shifters.items("s", PAIRS[0][2]+22*sel))
     sh = m("gearbox_shaft")
@@ -91,6 +91,6 @@ if __name__ == "__main__":
     print("overlaps involving drive parts:", list(lathe.overlaps(full, set(sd))))
     fx, fr = m("gear_fixed"), m("gear_free")
     for drv, dvn, _ in PAIRS:
-        a, b = fx.variants[drv][0], fr.variants[dvn][0]
+        a, b = fx.variants[drv][0], fr.TEETH[dvn]
         lo, hi = (n/5*a/b for n in MOTOR_RPM)
         print(f"{drv}-{dvn}: centres {a+b} (shafts {math.dist(J, C):.0f}), spindle {lo:.0f} to {hi:.0f} rpm")

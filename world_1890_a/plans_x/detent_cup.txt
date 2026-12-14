@@ -1,0 +1,19 @@
+STOCK ROD z -1 95 44
+SET 1 lathe
+HOLD chuck.step2
+LOCATE od probe.runout 0.2 ; end
+TOOL facing ; turning ; boring ; drill
+FACE -1 0
+FACE 41 43
+TURN 11 41 82
+TURN 0 11 92
+BORE z 0 0 11 71 30
+BORE z 0 0 7 26 4
+BORE z 0 0 0 12.2 11
+SET 2 drill_press
+HOLD vblock
+LOCATE flange probe.2points ; face z
+TOOL drill5.5
+BORE z 0 -38 0 5.5 11
+BORE z 0 38 0 5.5 11
+CHECK coil 40/70 fits; disc d40 slides in the d71 bore

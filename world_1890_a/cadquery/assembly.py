@@ -25,8 +25,14 @@ def items(r_pin):
         out[v+"_bush_lo"] = b.mirror("XZ")
     for i in (0, 1):
         out[f"nut{i}"] = m("preload_nut").part.translate((0, 0, 263+8*i))
-    out["bracket"] = m("detent_bracket").part
-    out["plunger"] = m("detent_plunger").part.translate((41.2, 0, 16))
+    br, pl = m("detent_bracket"), m("detent_plunger")
+    out["bracket"] = br.make(*br.variants["wide"])
+    out["plunger"] = pl.make(*pl.variants["long"]).translate((41.2, 0, 16))        # engaged in the spindle notch
+    R = lambda p, x: p.rotate(O, Y, 90).translate((x, 0, 16))                      # local z -> +x, shifted to x
+    out["detent_cup"] = R(m("detent_cup").part, 86)
+    out["detent_coil"] = R(m("detent_coil").part, 86+11)
+    out["detent_disc"] = R(m("detent_disc").part, 86+11)                           # engaged: against the pole face
+    out["detent_spring"] = R(m("detent_spring").part, 86+7)
     out["back_plate"] = chuck(m("chuck_back_plate").part)
     out["ring"] = chuck(ring.part.rotate(O, Z, turn).translate((0, 0, 18)))
     out["body"] = chuck(m("chuck_body").part)

@@ -1,0 +1,3 @@
+MAT vulcanised fibre rod d28
+CD bore 10.02 +0.02/0
+NOTE clamped on the guide rod by an M4 set screw (brass tipped); carries the home contact leaf on an M3 screw

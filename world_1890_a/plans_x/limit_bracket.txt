@@ -1,0 +1,19 @@
+STOCK BOX -1 -9 -1 17 18 24
+SET 1 shaper
+HOLD vise
+LOCATE raw probe.extents ; SQUARE
+TOOL planing
+BOX -1 -9 -1 1 18 24
+BOX 15 -9 -1 1 18 24
+BOX -1 -9 -1 17 1 24
+BOX -1 8 -1 17 1 24
+BOX -1 -9 -1 17 18 1
+BOX -1 -9 22 17 18 1
+BOX 4 -9 -1 12 18 17
+SET 2 drill_press
+HOLD vise
+LOCATE end probe.3points ; sides
+TOOL drill4.2
+BORE x 0 0 5 4.2 4
+BORE x 0 0 12 4.2 4
+CHECK plate flat 0.05

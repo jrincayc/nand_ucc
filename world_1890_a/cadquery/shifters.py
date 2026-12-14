@@ -13,6 +13,8 @@ def spec(tag):
     return dict(ax=dp.J, P=dp.SCREW, G=dp.GUIDE, tip=204, face=410, posts=dp.POSTS, pz=342, pl=60, post="post_s", rod="s", fork="s", mirror=False,
                 gz=50, br="s")
 
+HOME = {"a": 314, "b": 430, "s": 220}      # cluster origin at position 0, where the home contact closes
+
 def items(tag, zorigin):
     """tag 'a', 'b' or 's'; zorigin: lathe z of the cluster's origin in its current position."""
     s = spec(tag)
@@ -32,5 +34,9 @@ def items(tag, zorigin):
     sp = m("gearbox_spacer")
     for i, q in enumerate(s["posts"]):
         out[f"sh_{tag}_post{i}"] = sp.make(sp.variants[s["post"]]).translate((*q, s["pz"]))
+    face = HOME[tag]+s["gz"]-12                       # -z face of the fork block at home
+    c0 = face-22.5-0.2                                 # collar start; the leaf tab stands 0.2 off the block (0.3 of leaf deflection closes it)
+    out[f"sh_{tag}_collar"] = m("limit_collar").part.translate((*G, c0))
+    out[f"sh_{tag}_leaf"] = m("limit_leaf").part.translate((*G, c0))
     out[f"sh_{tag}_module"] = mod_box((*P, s["face"]), "-z")
     return out

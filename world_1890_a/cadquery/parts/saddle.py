@@ -21,5 +21,7 @@ for x, d in ((-100, 1), (100, -1)):                                        # scr
         part = part.cut(cyl(4.2, 14, (x, -88, z), (d, 0, 0)))
 for z in (52, 72):                                                         # conductor-shoe hanger M5
     part = part.cut(cyl(4.2, 14, (-100, -88, z), (1, 0, 0)))
+for x in (-12, 12):                                                        # cross-slide shoe hanger M5, in the +z end
+    part = part.cut(cyl(4.2, 14, (x, -88, half_z), (0, 0, -1)))
 for z in (-10, 20):                                                        # selector plate M5
     part = part.cut(cyl(4.2, 14, (-100, -105, z), (1, 0, 0)))

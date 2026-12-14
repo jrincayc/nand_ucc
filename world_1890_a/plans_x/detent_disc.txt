@@ -1,0 +1,16 @@
+STOCK ROD z -1 42 10
+SET 1 lathe
+HOLD chuck.step2
+LOCATE od probe.runout 0.1 ; end
+TOOL facing ; turning ; boring ; drill
+FACE -1 0
+FACE 8 9
+TURN 0 8 40
+BORE z 0 0 0 12.02 8
+BORE z 0 0 0 26 3
+SET 2 drill_press
+HOLD vblock
+LOCATE od probe.2points ; face z
+TOOL drill4
+BOREV 0 -20 4 0 1 0 4 40
+CHECK disc slides on the plunger; pin fits

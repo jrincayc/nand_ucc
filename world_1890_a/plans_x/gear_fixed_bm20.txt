@@ -9,8 +9,10 @@ TURN -1 13 44
 SET 2 lathe
 HOLD chuck.soft od
 LOCATE bore probe.runout 0.05 ; face
-TOOL facing
+TOOL facing ; chamfer
 FACE 12 13
+CHAM 0 44 2 down
+CHAM 12 44 2 up
 SET 3 dividing_head
 HOLD arbor bore
 LOCATE od probe.runout 0.03 ; face z

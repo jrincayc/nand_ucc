@@ -1,0 +1,5 @@
+STOCK round d95x45 (cast iron or soft iron bar)
+SET 1 lathe: FACE; TURN d92 x 11 flange; TURN d82 to z 41; BORE d71 x 30 from the open end; BORE d12.2 through; BORE d26 x 4 pole pocket
+SET 2 drill press: DRILL 2x d5.5 at y +-38 through the flange
+CHK coil 40/70 x 30 fits; armature d40 slides; the pocket is concentric with the bore
+MAT soft iron bar (stock)
