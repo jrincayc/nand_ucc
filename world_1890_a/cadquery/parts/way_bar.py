@@ -13,6 +13,8 @@ def make(rear=False):
         part = part.cut(cyl(15.03, wid, (0, 12.8, 864), (1, 0, 0)))   # fork crank shaft (z 94)
         for z in (893, 900):                                  # M4 tapped, home contact bracket of the crank
             part = part.cut(cyl(3.3, 10, (0, 12.8, z), (1, 0, 0)))
+    for z in (685, 701):                                     # M6 tapped from the outer face: bearing blocks of the pickup worm
+        part = part.cut(cyl(5, 14, (wid, 20, z), (-1, 0, 0)))
     for z in (880, 970):                                     # headstock base M10
         part = part.cut(cyl(8.5, 22, (20, ht, z), (0, -1, 0)))
     for y in (20, 60):                                       # end plates M8

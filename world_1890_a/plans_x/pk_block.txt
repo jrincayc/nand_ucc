@@ -1,0 +1,19 @@
+STOCK BOX -1 -31 -14 22 68 28
+SET 1 shaper
+HOLD vise
+LOCATE raw probe.extents ; SQUARE
+TOOL planing
+BOX -1 -31 -14 1 68 28
+BOX 20 -31 -14 1 68 28
+BOX -1 -31 -14 22 1 28
+BOX -1 36 -14 22 1 28
+BOX -1 -31 -14 22 68 1
+BOX -1 -31 13 22 68 1
+SET 2 drill_press
+HOLD vise
+LOCATE face probe.3points ; edges y z
+TOOL drill14.8 ; ream15 ; drill6.6
+BORE x 0 0 0 15.03 20
+BORE x 0 28 -8 6.6 20
+BORE x 0 28 8 6.6 20
+CHECK shaft turns freely

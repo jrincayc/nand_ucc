@@ -33,7 +33,7 @@ def items(zc=-330, c=0, nut_open=False, r_pin=50, station=0, shift=0, drive="N")
     from lib.gear import spur
     turn = -90+180+(360/36)*(0.5+((-90/(360/28)) % 1))
     out["sleeve_gear"] = g.make(*g.variants["sleeve"]).translate((0, -140, -77+shift))
-    out["sleeve_pinion"] = g.make(*g.variants["sleeve_pinion"]).rotate(O, Z, turn).translate((0, -188, -77))
+    pickup_drive(out)
     out["coupling"] = m("coupling").part.translate((0, -140, -64.5+shift))
     out.update(lead_drive(drive))
     at = lambda p: p.translate((0, 0, zc))
@@ -74,16 +74,34 @@ def cross_conductors(zc, c):
     z0 = zc+78
     hn = m("cs_hanger")
     pos, neg = {}, {}
-    for side, tag, nb, sv, bv in ((pos, "", 4, "cross4", "shoe_cross4"), (neg, "_n", 3, "cross", "shoe_cross")):
-        side["cx_strip"] = R(cs.make(*cs.variants[sv])).translate((c+75, -80, z0))
+    for side, tag, nb, sv, bv in ((pos, "", 3, "cross", "shoe_cross"), (neg, "_n", 3, "cross", "shoe_cross")):
+        side["cx_strip"] = R(cs.make(*cs.variants[sv])).translate((c+75, -83, z0))
         for k in range(nb):
-            side[f"cx_bar{k}"] = R(cb.make(*cb.variants["cross"])).translate((c+70, -80+7.5+9*k, z0))
+            side[f"cx_bar{k}"] = R(cb.make(*cb.variants["cross"])).translate((c+70, -83+7.5+9*k, z0))
         side["cx_hanger"] = hn.part.translate((0, 0, zc+90))
-        side["cx_shoe"] = sh.make(*sh.variants[bv]).rotate(O, (1, 1, 1), -120).translate((0, -80.5, zc+81))
+        side["cx_shoe"] = sh.make(*sh.variants[bv]).rotate(O, (1, 1, 1), -120).translate((0, -83.5, zc+81))
     out = dict(pos)
     for k, p in neg.items():
         out[k+"_n"] = p.mirror("XY", (0, 0, zc))
     return out
+
+# Thread pickup drive (README step 52): a single start worm (pitch d54, 28:1 to the 28 tooth sleeve wheel, pre-shift y -188, 8 mm below the way bars) on a shaft along x
+# under the bars, in two bearing blocks on the bars' outer faces; a 32:16 gear pair at x 104 (speed up 2:1) joins it to an axis module on the +x side at y -152.
+# Pre-shift frame (like lead_drive). 25 rpm x 2 / 28 = 1.8 rpm of the sleeve, 33 s per mm.
+PK_Y, PK_Z = -188, -77
+def pickup_drive(out):
+    along = lambda p, x, y: p.rotate(O, Y, 90).translate((x, y, PK_Z))
+    w = m("pk_worm")
+    out["pk_worm"] = along(w.part, -100, PK_Y)
+    blk = m("pk_block").part
+    out["pk_block_p"] = blk.translate((70, PK_Y, PK_Z))
+    out["pk_block_n"] = blk.translate((70, PK_Y, PK_Z)).mirror("YZ")
+    gc, g = m("gear_collar"), m("gear_fixed")
+    out["pk_collar_p"] = along(gc.make(*gc.variants["d15"]), 90, PK_Y)
+    out["pk_collar_n"] = along(gc.make(*gc.variants["d15"]), -100, PK_Y)
+    out["pk_gear_small"] = along(g.make(*g.variants["pk_small"]).rotate(O, Z, 11.25), 104, PK_Y)
+    out["pk_gear_big"] = along(g.make(*g.variants["pk_big"]), 104, PK_Y+36)
+    out["pk_module"] = mod_box((124, PK_Y+36, PK_Z), "-x")
 
 # Lead screw drive selection (README step 47). Output shaft O (lathe z -40..118) turns the lead screw through the coupling. The sliding dog collar K (keyed on O)
 # takes the drive either from the drive sleeve S (a worm wheel, free on O, turned by the stepper axis module through a worm) or from the dog hub H on the thread train shaft T.
@@ -232,7 +250,7 @@ def holes(zc=-330):
         h += [("bar_front", (60, -110, z)), ("base", (60, -90, z))]
     for y in (-160, -120):
         h += [("bar_front", (55, y, -760)), ("end_front", (55, y, -776))]
-    for z in (zc-70, zc, zc+70):
+    for z in (zc-70, zc):                # the keepers' third bolt (+70) went with the trimmed front end
         h += [("saddle", (83, -90, z)), ("keeper_f", (83, -105, z)),
               ("saddle", (-77, -90, z)), ("keeper_r", (-77, -105, z))]
     for x in (-18, 18):
@@ -248,7 +266,7 @@ def holes(zc=-330):
             h += [("cross_slide", (TX+dx, -45-H, zc+TZ+dz)), ("t_base", (TX+dx, -35-H, zc+TZ+dz))]
     return h
 
-MOVING = {"cx_strip", "cx_bar0", "cx_bar1", "cx_bar2", "cx_bar3", "cx_hanger", "cx_shoe", "cx_strip_n", "cx_bar0_n", "cx_bar1_n", "cx_bar2_n", "cx_hanger_n", "cx_shoe_n", "saddle", "keeper_f", "keeper_r", "way_gib", "cross_slide", "cross_gib", "cross_nut",
+MOVING = {"cx_strip", "cx_bar0", "cx_bar1", "cx_bar2", "cx_hanger", "cx_shoe", "cx_strip_n", "cx_bar0_n", "cx_bar1_n", "cx_bar2_n", "cx_hanger_n", "cx_shoe_n", "saddle", "keeper_f", "keeper_r", "way_gib", "cross_slide", "cross_gib", "cross_nut",
           "cross_screw", "xbr_p", "xbr_n", "apron", "half_p", "half_n", "nut_cam",
           "t_base", "t_post", "t_nut", "t_locknut", "t_ring", "t_bridge", "t_body", "bit", "t_dowel0", "t_dowel1", "t_dowel2",
           "t_spring0", "t_spring1", "t_spring2", "t_spring3", "t_cpinion", "t_ipinion", "t_cpinion_module", "t_ipinion_module", *HOLDERS}
@@ -283,7 +301,7 @@ if __name__ == "__main__":
     def clash(zc, c, extra, station=0):
         out = items(zc, c, station=station); out.update(extra)
         return list(overlaps(out, set(extra)))
-    screw = {"lead_screw", "thrust_sleeve", "sleeve_gear", "sleeve_pinion", "coupling", "drive_shaft"}
+    screw = {"lead_screw", "thrust_sleeve", "sleeve_gear", "pk_worm", "coupling", "drive_shaft"}
     for sh in (-2, 0, 2):
         print(f"screw shifted {sh}: overlaps", [o for o in overlaps(items(-158, 0, shift=sh), screw) if o[:2] not in seen])
     print("head centre point z:", round(m("head_centre").part.val().BoundingBox().zmin, 1))

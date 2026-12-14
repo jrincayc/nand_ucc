@@ -13,12 +13,12 @@ def items(zc=-330, nut_open=False):
     out = {}
     H = lathe.H
     sweep = m("half_nut_cam").sweep
-    out["hn_rod"] = m("hn_rod").part.translate((PX, PY-H, ROD_Z))
     out["hn_coupling"] = m("hn_coupling").part.translate((PX, PY-H, -820))
     out["hn_module"] = mod_box((PX, PY-H, MOD_FACE), "+z")
     cam_turn = -sweep if nut_open else 0
     p = (0, 0); q = (PX, PY+140)
     turn = gearbox.mesh_turn(cam_turn, 46, 16, p, q)
+    out["hn_rod"] = m("hn_rod").part.rotate(O, Z, turn).translate((PX, PY-H, ROD_Z))     # the rod's flat follows the pinion's D bore: the controller turns the rod to the phase of the mesh
     out["hn_pinion"] = m("hn_pinion").part.rotate(O, Z, turn).translate((PX, PY-H, zc+30))
     out["hn_carrier"] = m("hn_carrier").part.translate((0, -H, zc))
     return out

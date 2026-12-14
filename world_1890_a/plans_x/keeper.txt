@@ -1,4 +1,4 @@
-STOCK BOX 54 -194 -92 38 96 184
+STOCK BOX 54 -194 -92 38 96 156
 SET 1 shaper
 HOLD vise
 LOCATE raw probe.extents ; SQUARE
@@ -8,21 +8,19 @@ BOX 90 -194 -92 2 96 184
 BOX 54 -194 -92 38 2 184
 BOX 54 -100 -92 38 2 184
 BOX 54 -194 -92 38 96 2
-BOX 54 -194 90 38 96 2
-BOX 55 -180.02 -90 21 80.02 180
+BOX 54 -194 62 38 96 2
+BOX 55 -180.02 -90 21 80.02 152
 SET 2 drill_press
 HOLD vise top up
 LOCATE top probe.3points ; inner.face ; end z
 TOOL drill6.75 ; tap.M8
 BORE y 83 -120 -70 6.75 20
 BORE y 83 -120 0 6.75 20
-BORE y 83 -120 70 6.75 20
 SET 3 drill_press
 HOLD vise side up
 LOCATE side probe.3points ; lip ; end z
 TOOL drill4.2 ; tap.M5
 BORE x 76 -120 -70 4.2 14
 BORE x 76 -120 0 4.2 14
-BORE x 76 -120 70 4.2 14
 SCRAPE lip ref bed.bar
 CHECK no.lift

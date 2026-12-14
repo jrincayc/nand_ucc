@@ -2,9 +2,10 @@ STOCK ROD z -13 22 50
 SET 1 lathe
 HOLD collet
 LOCATE od collet ; end probe z
-TOOL facing ; turning
+TOOL facing ; turning ; drill3.3 ; tap.M4
 FACE -13 -12
 TURN -12 0 10
+BORE z 0 0 -12 3.3 10
 TURN 0 37 20
 PROFILE 1.5 34.7224 10 20 12 20 12 37 1.5 37
 FACE 34.7224 37

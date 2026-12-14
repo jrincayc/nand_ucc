@@ -80,7 +80,9 @@ steps within 0.01, then lapped). This settles the missing taper slide.
 The lead screw is shifted endways, up to 2 either way, by an M30x1 sleeve in the head bracket,
 turned through gears 28:36. A bronze-tipped screw presses the sleeve sideways to take up thread
 play. 0.005 of shift is 1.8 degrees of sleeve, 1.4 degrees at the pinion: the stepper needs a
-reduction (about 4:1 or more, depending on its step). 2026-12-13: not needed, an axis module gives 1296 pulses per turn, so the pinion on the module shaft shifts about 0.001 mm per pulse. Still open: the module mount (the 80 wide module at the pinion's y -208 would hit the bench at y -240) and a pinion bore of 15.02.
+reduction (about 4:1 or more, depending on its step). 2026-12-13: not needed, an axis module gives 1296 pulses per turn, so the pinion on the module shaft shifts about 0.001 mm per pulse.
+
+**Pickup drive drawn 2026-12-14 (README step 52; Joshua chose the slow worm).** A module directly under the sleeve hits the bench (y -240) and the bars, so the 36 tooth pinion is replaced by a single start worm (`pk_worm`: pitch d54, module 1.5, lead angle 1.7 degrees, meshing the 28 tooth sleeve wheel at the same centre distance 48) on a shaft along x that passes 0.5 mm under the way bars, in two bearing blocks (`pk_block`) on the bars' outer faces (two M6 each). A 32 to 16 gear pair (`gear_fixed` pk_big, pk_small, module 1.5) at x 104 speeds the shaft up 2:1 from an axis module at y -172 on the +x side (face at x 124). Numbers (hand): worm shaft 50 rpm, sleeve 1.8 rpm, **33.6 s per mm of shift (67 s for 2 mm, 134 s for the full +-2 range)**, 18144 pulses per mm (0.000055 mm per pulse), torque on the sleeve about 19 N.m at 25 percent worm efficiency (ample), self-locking (lead angle under the friction angle) so no holding current. To clear the worm shaft the saddle keepers are trimmed at the front end (+90 to +62, third bolt gone). The wheel's straight teeth must be cut with a 1.7 degree helix (cutter tilted on the dividing head); the worm thread is by specification, not modelled.
 
 ## Stepping rate with relays
 

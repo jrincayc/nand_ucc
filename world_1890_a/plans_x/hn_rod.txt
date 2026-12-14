@@ -6,4 +6,9 @@ TOOL turning ; facing
 TURN 0 712 8
 FACE -1 0
 FACE 712 713
-CHECK straight 0.2
+SET 2 mill horizontal.spindle
+HOLD long.support flat ; each.end
+LOCATE side probe ; top probe
+TOOL endmill
+BOX 3.6 -5 0 2 10 712
+CHECK straight 0.2 ; flat parallel to the axis 0.1

@@ -1,0 +1,5 @@
+STOCK fibre rod d23
+SET 1 lathe: FACE; BORE d10.02; TURN d16 x 10 and flange d22 x 2; PART OFF
+CHK press fit in the plate
+MAT hard fibre rod (stock)
+CD bore 10.02 +0.02/0

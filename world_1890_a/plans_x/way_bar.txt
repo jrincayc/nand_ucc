@@ -29,10 +29,12 @@ BOREV 20 80 970 0 -1 0 8.5 22
 SET 3 mill horizontal.spindle
 HOLD long.support flat ; each.end
 LOCATE end probe ; side and top probe
-TOOL drill6.75 ; tap.M8
+TOOL drill6.75 ; tap.M8 ; drill5 ; tap.M6
 BORE z 15 20 0 6.75 22
 BORE z 15 60 0 6.75 22
 BORE z 15 20 1018 6.75 22
 BORE z 15 60 1018 6.75 22
+BORE x 16 20 685 5 14
+BORE x 16 20 701 5 14
 SCRAPE top sides ref straightedge stepped overlap spots 8
 CHECK straight 0.01 per 300 ; 0.02 overall ; pair

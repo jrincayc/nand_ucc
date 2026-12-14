@@ -1,0 +1,7 @@
+STOCK ROD z -1 52 214
+SET 1 lathe
+SET 2 mill (thread, keyseat)
+CHK journals 15 +0/-0.02
+MAT steel 0.45C bar d52
+CD journals 15 +0/-0.02
+TH worm 1 start module 1.5 lead 4.71 pitch d54 od 57 root 50.25 z 94..106 (cut on the milling attachment or on the lathe with the change gears, not modelled)

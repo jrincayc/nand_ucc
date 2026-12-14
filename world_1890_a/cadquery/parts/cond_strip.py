@@ -6,5 +6,5 @@ def make(l=750, w=42, n=4):
     for k in range(n):
         p = p.cut(box(4.5+9*k, -1, -1, 6, 3, l+2))             # groove 6 wide, 2 deep
     return p
-variants = {"column": (750,), "boom": (336,), "track": (1500,), "cross": (150, 33, 3), "cross4": (150, 42, 4)}
+variants = {"column": (750,), "boom": (336,), "track": (1500,), "cross": (150, 33, 3)}
 part = make()

@@ -1,0 +1,6 @@
+STOCK flat 22x68x28
+SET 1 shaper: PLANE to 20x66x26
+SET 2 drill press: DRILL REAM d15 along 20; DRILL 2x d6.6
+CHK shaft turns freely
+MAT mild steel flat
+CD bore 15 +0.03/0 square to the bar face

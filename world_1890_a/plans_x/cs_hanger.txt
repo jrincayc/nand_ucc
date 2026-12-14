@@ -6,19 +6,17 @@ TOOL planing
 BOX -23 -125 -1 1 90 13
 BOX 22 -125 -1 1 90 13
 BOX -23 -125 -1 46 1 13
-BOX -23 -42 -1 46 8 13
+BOX -23 -49 -1 46 14 13
 BOX -23 -125 -1 46 90 1
 BOX -23 -125 11 46 90 2
 BOX -23 -125 6 46 39 5
-BOX -23 -82.5 -1 46 47.5 6
+BOX -23 -84 -1 46 49 6
 SET 2 drill_press
 HOLD vise on parallels
 LOCATE end probe.3points ; sides
 TOOL drill5.5 ; drill6.8
 BORE z -12 -108 -1 5.5 8
 BORE z 12 -108 -1 5.5 8
-BORE z -10 -72 4 6.8 8
-BORE z 10 -72 4 6.8 8
-BORE z -10 -56 4 6.8 8
-BORE z 10 -56 4 6.8 8
+BORE z -10 -61.5 4 6.8 8
+BORE z 10 -61.5 4 6.8 8
 CHECK hole spacing 24 +-0.1

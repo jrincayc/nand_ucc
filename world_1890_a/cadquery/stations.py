@@ -18,7 +18,9 @@ def station(v="long"):
     out = {"plate": plate.make(*plate.variants[v]),
            "cone0": m("seat_cone").part.translate((-60, -za, 0)),
            "cone1": m("seat_cone").part.translate((-60, za, 0)),
-           "pad": m("seat_pad").part.translate((60, 0, 0))}
+           "pad": m("seat_pad").part.translate((60, 0, 0)),
+           "sleeve0": m("st_sleeve").part.translate((-60, -za, 0)),
+           "sleeve1": m("st_sleeve").part.translate((-60, za, 0))}
     up = m("seat_pad").make.__defaults__[1]
     out["cradle"] = cradle.make(*seat).translate((0, 0, up))
     for i, y in enumerate((-seat[2], seat[2])):

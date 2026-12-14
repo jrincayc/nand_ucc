@@ -1,4 +1,4 @@
-STOCK BOX -1 -15 -1 16 30 38
+STOCK BOX -1 -15 -1 16 30 37
 SET 1 shaper
 HOLD table clamps
 LOCATE raw probe.extents
@@ -8,7 +8,7 @@ BOX 14 -15 -1 2 30 38
 BOX -1 -15 -1 16 1 38
 BOX -1 14 -1 16 1 38
 BOX -1 -15 -1 16 30 1
-BOX -1 -15 36 16 30 1
+BOX -1 -15 35 16 30 1
 SET 2 drill_press
 HOLD table indexed
 LOCATE face probe.3points

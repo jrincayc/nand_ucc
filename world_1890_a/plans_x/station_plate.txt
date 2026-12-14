@@ -12,9 +12,11 @@ BOX -101 -171 0 202 342 1
 SET 2 drill_press
 HOLD table indexed
 LOCATE face probe.3points ; side probe.2points ; end
-TOOL drill9 ; reamer10
-BORE z -60 -150 -12 10 12
-BORE z -60 150 -12 10 12
+TOOL drill9 ; reamer10 ; drill16 ; counterbore22
+BORE z -60 -150 -12 16 12
+BORE z -60 150 -12 16 12
+BORE z -60 -150 -2 22 2
+BORE z -60 150 -2 22 2
 BORE z 60 0 -12 10 12
 BORE z -85 -155 -12 9 12
 BORE z -85 155 -12 9 12

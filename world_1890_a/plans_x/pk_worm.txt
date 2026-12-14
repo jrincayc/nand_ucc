@@ -1,0 +1,16 @@
+STOCK ROD z -1 52 214
+SET 1 lathe
+HOLD centres
+LOCATE centres ; end probe z
+TOOL facing ; turning
+FACE -1 0
+FACE 212 213
+TURN -1 94 15
+TURN 94 106 50.25
+TURN 106 213 15
+SET 2 mill
+HOLD vblocks
+LOCATE od vblocks ; end probe z ; angle0 free
+TOOL endmill4
+BOX 5.5 -2 204 3 4 6
+CHECK journals 15 +0/-0.02 ; collar faces square 0.02

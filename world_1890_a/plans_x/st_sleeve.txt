@@ -1,0 +1,11 @@
+STOCK ROD z -13 23 14
+SET 1 lathe
+HOLD chuck.step2
+LOCATE od probe.runout 0.1 ; end
+TOOL facing ; turning ; boring
+FACE -13 -12
+BORE z 0 0 -13 10.02 13
+TURN -12 -2 16
+TURN -2 0 22
+FACE 0 1
+CHECK sleeve fits the plate hole press; cone spigot sliding fit
