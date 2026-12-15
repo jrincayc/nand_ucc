@@ -10,3 +10,17 @@ def make(drop=166, lip=20, slot=False):
     return p.cut(cyl(20.1, 30, (0, 0, 12.5), (1, 0, 0)))       # Tr20x4 nut bore, thread per specification
 variants = {"bar": (166,), "disc": (329,), "fork_steady": (28, 28, True), "fork_tail": (104, 28, True)}
 part = make()
+
+
+# Rim jaw (pipe-grip): the leg ends in a pad with a 120 degree V notch on the horizontal diameter of a d230 disc. Faces at +-60 degrees to x,
+# apex 21.8 behind the leg inner face (jaws closed on the disc at s = 10), pad 140 high (z +-70 about the axis) and protruding 18.6 toward the disc.
+# Contact lines are 30 degrees above and below the diameter. pc: height of the disc axis under the body bottom. Leg 40 thick, 56 long (y).
+def make_rim(pc=130, apex=21.8, half=70):
+    t60 = math.tan(math.radians(60))
+    xf = apex - half/t60                                          # pad face foot at |z| = half (negative: toward the disc)
+    leg = box(0, -28, -pc+half-1, 40, 56, pc-half-4)
+    pad = (cq.Workplane("XZ").polyline([(xf, half), (40, half), (40, -half), (xf, -half), (apex, 0)]).close()
+           .extrude(28, both=True).translate((0, 0, -pc)))
+    nut = box(0, -28, -5, 30, 56, 29)
+    p = nut.union(leg).union(pad)
+    return p.cut(cyl(20.1, 30, (0, 0, 12.5), (1, 0, 0)))

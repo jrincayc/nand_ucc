@@ -32,5 +32,5 @@ def make(inner):
             for q in POSTS[k]:
                 p = p.cut(cyl(5.2, t, (*q, 0)))
     return p
-variants = {"a": True, "b": False}
+variants = {"a": (True,), "b": (False,)}
 part = make(True)

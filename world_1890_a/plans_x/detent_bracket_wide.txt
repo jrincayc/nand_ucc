@@ -12,10 +12,13 @@ BOX 48 -47 29 39 94 2
 SET 2 drill_press
 HOLD vise
 LOCATE face probe.3points ; edges y z
-TOOL drill11.8 ; ream12 ; drill5.5 ; drill4.2 ; tap.M5
+TOOL drill11.8 ; ream12 ; drill5.5 ; drill4.2 ; tap.M5 ; drill8 ; drill3.3 ; tap.M4
 BORE x 49 0 16 12.05 37
 BORE z 54 -10 8.5 5.5 20.5
 BORE z 54 10 8.5 5.5 20.5
 BOREV 86 -38 16 -1 0 0 4.2 8
 BOREV 86 38 16 -1 0 0 4.2 8
-CHECK plunger slides; cup bolts on
+BOREV 70 4 16 0 1 0 8 42
+BOREV 62 46 16 0 -1 0 3.3 10
+BOREV 78 46 16 0 -1 0 3.3 10
+CHECK plunger slides; cup bolts on; wiper slot clear of the bore edge

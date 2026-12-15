@@ -12,7 +12,7 @@ BOX -47 -1 76.5 94 16 3.5
 SET 2 mill
 HOLD vise
 LOCATE edges probe ; post bore probe
-TOOL drill16 ; ream16.2 ; endmill ; drill4 ; drill5.2 ; bore25
+TOOL drill16 ; ream16.2 ; endmill ; drill4 ; drill5.2 ; bore25 ; drill4.2 ; tap.M5
 BORE y 0 0 0 16.2 14
 BORE y 0 2 0 38.2 12
 BORE y 10 0 0 4 2
@@ -26,4 +26,8 @@ BORE y -35 0 -18 5.2 14
 BORE y 35 0 -18 5.2 14
 BORE y -35 0 -88 5.2 14
 BORE y 35 0 -88 5.2 14
+BOREV 45 7 -60 -1 0 0 4.2 8
+BOREV 45 7 10 -1 0 0 4.2 8
+BOREV -45 7 -60 1 0 0 4.2 8
+BOREV -45 7 10 1 0 0 4.2 8
 CHECK holes on 70 squares +-0.1 ; shaft holes at z 31.5 and -53 +-0.05 ; flat 0.02

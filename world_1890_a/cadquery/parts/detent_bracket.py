@@ -9,6 +9,9 @@ def make(w=30, tap=False):
     if tap:
         for y in (-38, 38):
             part = part.cut(cyl(4.2, 8, (x1, y, 16), (-1, 0, 0)))
+        part = part.cut(cyl(8, 42, (70, 4, 16), (0, 1, 0)))                    # d8 radial bore for the economiser brush holder (README step 64), +y side face to the plunger bore
+        for x in (62, 78):
+            part = part.cut(cyl(3.3, 10, (x, 46, 16), (0, -1, 0)))             # M4 taps for the brush cap
     return part
 variants = {"wide": (92, True)}
 part = make()

@@ -576,3 +576,21 @@ Sweep reach (`swing.py brush`, saddle parked at the head end zc -158, tailstock 
 
 Chip bin (README step 58): `chip_bin`, a 100 x 70 x 70 sheet-steel tray on the bench at x -200..-100, z -745..-675, open on the +z side. The brush pushes chips along the strip x -194..-104 toward -z and into it (head centre x -149, tips at y -238): clean at z -690 and -705, ext about 300 of 320. The steady rest must not be parked at z -700 and the tailstock must be at the head end. Emptying the bin is open.
 
+Chuck loading (README step 59, `chuck_load.py`): long cradle, bar d95 x 370, work end to the chuck body face (z -42), work centre z -228; turntable -166.9, ext 129, roll -13.1, lift 196. The saddle must be parked at about zc -480 or further, the cross slide retracted (c = 60), and the cradle never centred on the chuck (its lips would meet the detent coil at x 86 to 127, z -30 to 62). Disc loading and unloading are open.
+
+
+## Turntable brake: band re-derived and release designed by hand (2026-12-15, README step 74)
+
+Hand calculation; nothing drawn (wedge, magnet bracket and spring are specified here, not modelled).
+
+**Band torque, re-derived.** The band is fixed to the post at the lug on the bottom of the drum; the two ears at the top are pulled together by one spring at 150 N. So each half of the band is a capstan: one end fixed at the lug, the other pulled by the spring. With 170 degrees of wrap per half and mu 0.3 (e^(mu theta) = 2.435) one half carries (2.435 - 1) x 150 N x 20 mm = 4.31 N.m and the other (1 - 1/2.435) x 150 x 20 = 1.77 N.m, the same for either direction of turning: **6.07 N.m**, against 3.93 N.m needed to hold 130 N.m at the table (22.5:1, reverse efficiency 0.68): margin **1.55** (the earlier text gave 5.3 and 1.4; same order, the earlier derivation is not reproducible, this one is). The 4-start worm is not self-locking, so the table is held by the brake whenever power is off or the axis is idle.
+
+**What the release has to do.** Drum d40, band id 40.2: the band touches the drum when its gap has closed by pi x 0.2 = **0.63 mm** from the drawn 6 mm slot, so the release only has to open the ears by 0.63 mm from the clamped state. A wedge between the ears does this.
+
+**Wedge.** Steel, enters from the -y face of the band (the slot is open there) along y, tip 4.8 thick, tapering at 10 degrees on each flank over 3.4 mm to 6.0, then parallel. Steel on oiled steel mu 0.1 (friction angle 5.7 degrees). Push to open: 2 F tan(10 + 5.7 degrees) = 86 N (F = 153 N, the spring having taken another 3 N from 0.63 mm of extra compression); the wedge is NOT self-locking (10 degrees against 5.7), and the spring pushes it back out with 2 F tan(10 - 5.7 degrees) = **23 N**, so the return spring on the magnet must give more than 23 N, say 30 N; with 3.4 mm of taper plus the 4 mm to engage, 8 mm of stroke is plenty.
+
+**Spring:** a rate under 5 N/mm keeps the band tension within 2 percent when the lining wears 0.1 mm (the ears then close by 0.6 mm): stock compression spring, free length 60, about 30 mm compressed for 150 N (rate 5 N/mm).
+
+**Magnet.** The chuck detent magnet family does it: the same cup, coil, disc and plunger (`detent_cup`, `detent_coil`, `detent_disc`, `detent_plunger`) with the economiser brush (CLUTCH.md; 9.3 A pull-in, 1.2 A hold): about 170 N ideal at 8 mm against 86 N needed, a factor of 2. The coil holds 28 W as long as the brake is open, that is for the whole of a swing (up to 27 s for 180 degrees), which the coil takes continuously (28 W is well under the 223 W that heats it 100 K in 60 s: the hold dissipation raises it by about 15 K a minute against its surface cooling; not checked more closely). Power failure: the coil drops, the spring pushes the wedge out, the band closes: fail safe.
+
+**Placement for drawing (open):** plunger axis along y at x 127.5, z 107 (the ears' mid height, 80 + 27), entering from y -70; the cup, which is 92 across, must stand at y -105 or further out (at y -72 and x 81 it would cut the rim's tooth tips at radius 115); it needs a bracket from the frame foot (the frame ends at y -95), and its axis must not sweep the boom's lowest parts. The wedge itself and the bracket are the work still to do.

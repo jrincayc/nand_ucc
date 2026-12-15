@@ -9,3 +9,5 @@ for mz in MODS:
     for dx in (-35, 35):
         for dz in (-35, 35):
             part = part.cut(cyl(5.2, 14, (dx, 0, mz+dz), (0, 1, 0)))
+for z in (-60, 10):                                              # M5 taps in both end faces (x +-45) for the terminal strips (README step 66)
+    part = part.cut(cyl(4.2, 8, (45, 7, z), (-1, 0, 0))).cut(cyl(4.2, 8, (-45, 7, z), (1, 0, 0)))

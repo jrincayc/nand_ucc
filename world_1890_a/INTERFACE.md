@@ -63,3 +63,11 @@ Position references: the car is homed on a stop (`car_stop`), then counts pulses
 3. The latch torque margin is 16 percent: if the controller needs a higher latch force the module peak (10.4 N.m) is the ceiling.
 4. A fault policy: dropped work, missed seat, jammed cradle, stalled axis (G18).
 5. Calibration of the clutch current against torque (nut driver, key turner, gripper, latch).
+
+## Lathe additions the controller must honour (2026-12-15, README steps 60 to 71)
+
+1. **Stepper path torque limit (DRIVES.md, worm section):** while the lead screw dog collar is at S, the carriage axis (worm) module's clutch must be limited to 1.3 N.m at its shaft (9.8 N.m on the worm wheel, 590 N at its pitch radius). The module's rated 5.4 N.m would put about 400 MPa on the wheel teeth. The load needed is about 1.1 N.m at the screw (0.15 N.m at the module). The slip clutch is the protection: the controller sets the coil current for this limit and must not raise it.
+2. **Selector step pulses (LATHE_ELECTRICAL.md 5g):** bar 5 carries 24 V, about 7 A pulses of 20 ms to the step magnet; never more than one 12-step turn in a row (about 0.5 s on, 6 K of coil heating). The driver must switch 7 A inductive (about 4 mH): a diode or contact protection across the bar's supply switch.
+3. **Chuck detent (CLUTCH.md, economiser; LATHE_ELECTRICAL.md 5e):** the controller switches 24 V to the coil for pull-in and hold: 9.3 A for the first few milliseconds of the stroke, then 1.2 A automatically (a brush on the plunger shorts the series resistor until the plunger is home). The controller does not run two currents and needs no timer, but the supply return is the machine chassis and the switch must carry 9.3 A inductive. The detent switch is on for as long as the chuck is to be locked from turning (key turns).
+4. **Power-up recovery of the turret:** counted from a retracted cross slide and a probe check; see LATHE_ELECTRICAL.md 5d (README step 60).
+5. **Wiring added:** terminal strips on the tower (LATHE_ELECTRICAL.md 5f) with 12 conductors to the eight cross-slide bar ends; the hold resistor and brush (5e). Nothing here moves with a flexing cable.

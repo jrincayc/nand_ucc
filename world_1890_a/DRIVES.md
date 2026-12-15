@@ -102,3 +102,21 @@ Motor mount, countershaft and bearings, two pulleys, gearbox plates, shafts, gea
 lead screw selector, stepper reductions: about 20 to 30, on top of the 61 designed.
 Electromagnetic clutches and steppers are counted in the shared axis module and motor designs.
 The shared module is not designed, so its stepping rate and clutch torque are assumptions.
+
+## Worm threads, tooth phase, keys and set screws (2026-12-15, README step 71)
+
+Hand check of the stepper path worm (`stp_worm`, `drive_sleeve`) and the pickup worm (`pk_worm`). Nothing was redrawn; the findings change what must be specified.
+
+**Tooth phase: not a problem.** A worm and its wheel have no phase relation: any angular position of the wheel meshes with some turn of the worm. Only the axial position matters, and it is right: the stepper worm collar is centred on the wheel's mid-plane (collar z 27..45 and wheel z 30..42 in the lathe frame, both mid 36), and the worm's axis x range is centred on the wheel axis (collar x -15..15).
+
+**Stepper worm (3 start, module 1.5):** pitch diameter 21.75 (od 24.75, root 18.0), lead 14.137, lead angle 11.7 degrees, right hand, matched to the 22 tooth wheel (pitch diameter 33).
+- **Centre distance finding:** the pitch circles need 27.375 and the drawn axes are 27.2 apart (worm shaft at y -187.2, wheel axis at y -160): 0.175 mm too close. Specified remedy, without moving the bearing holes: cut the worm's thread 0.35 mm shallower on the outside (od 24.4, same root 18.0, pitch circle moves to d21.4, so the pitch lines touch at 27.2) and take the backlash (about 0.1 mm) off the thread thickness. Tip to root clearance is then 27.2 - (12.2 + 14.625) = 0.375 mm, the standard 0.25 module.
+- **Wheel form:** `drive_sleeve` is drawn with straight (spur) teeth. A worm needs a throated or at least helical wheel to make line contact; specify the wheel as a helical gear, 11.7 degrees, left hand (the cutter is a hob with the worm's lead). Not drawn: the model keeps spur teeth as an envelope.
+- **Strength finding.** The module's clutch rating (5.4 N.m) through 7.33:1 puts 40 N.m on the wheel (tooth force 2400 N at its pitch radius 16.5), where the Lewis stress is about 400 MPa: more than plain iron's yield. The load actually needed is about 1.1 N.m at the screw (67 N). **Decision for the controller (MODULE.md: clutch torque is set by coil current):** the stepper module is limited to 1.3 N.m at its shaft (9.8 N.m at the wheel, 590 N, 100 MPa) in both directions while the dog collar is at S; all other uses keep their own limits. A jam then slips the clutch before it breaks teeth.
+- **Not self-locking:** tan(lead angle) is 0.21, above any lubricated friction (0.05 to 0.15), so a cutting thrust can turn the screw back through the worm into the module. The back-drive torque at the module from a 1 kN thrust on a 3 mm lead is about 0.07 N.m: the module holds that by position control; with the module unpowered the carriage drifts under load (the half-nut should be open then, as in neutral).
+
+**Pickup worm (single start, module 1.5):** pitch d54, lead 4.71, lead angle 1.6 degrees (the earlier text says 1.7: corrected). It is self-locking and runs against a plain spur wheel only as an envelope: same helical-hob remark as above, helix 1.6 degrees.
+
+**Keys (checked):** both worms carry a 4 x 4 key in the 2 mm keyseats of `stp_worm` (z 0..5, for `tt_coupling`) and `pk_worm` (z 204..210, for the 16 tooth gear). At the module's 5.4 N.m: shear 2T/(d.w.L) = 36 MPa (5 long) and 30 MPa (6 long); bearing 4T/(d.h.L) = 72 and 60 MPa. Safe for plain iron, but 5 and 6 mm are short keys: the keyseats stay as drawn, and the coupling and gear are also tightened by their own M5 set screws.
+
+**Set screws (specified, not drawn):** M5 x 8 cup point on the set collar of `stp_worm` (z 145..155), at `tt_coupling`, and on the two `gear_collar` collars and the 16 tooth gear of `pk_worm`. Lead screw side: the `drive_sleeve` is free on its shaft and needs none; the `dog_hub` is already cross-pinned (d4); the dog collar is keyed (`out_shaft` flat).

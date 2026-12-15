@@ -136,7 +136,12 @@ def run(name):
     want = (mod.make(*mod.variants[var]) if var else mod.part).val()
     left, gone = work.cut(want).Volume(), want.cut(work).Volume()
     ok = left < 1 and gone < 1 and len(work.Solids()) == 1
-    print(f"{name}: {'ok' if ok else 'MISMATCH'} left {left:.1f}, wrongly cut {gone:.1f}, solids {len(work.Solids())}", flush=True)
+    note = ""
+    if not ok and len(work.Solids()) == 1:              # OCC's exact boolean can fail on coincident faces (shift_fork s, crank_fork): retry with a fuzzy tolerance
+        l2, g2 = work.cut(want, tol=0.01).Volume(), want.cut(work, tol=0.01).Volume()
+        if l2 < 1 and g2 < 1:
+            ok, left, gone, note = True, l2, g2, " (fuzzy boolean 0.01)"
+    print(f"{name}: {'ok' if ok else 'MISMATCH'} left {left:.1f}, wrongly cut {gone:.1f}, solids {len(work.Solids())}{note}", flush=True)
     return ok
 
 names = sys.argv[1:] or sorted(p.stem for p in (root / "cadquery/parts").glob("*.py"))

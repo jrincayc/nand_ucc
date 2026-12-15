@@ -9,7 +9,7 @@ OPEN, CLOSED = 33, 0           # jaw leg inner face is at 101 + s from the centr
 def gripper(zb, s=0, variant="bar", edge=100, rot=0):
     """gripper with its body bottom at height zb, jaws opened by s."""
     jaw = m("grip_jaw")
-    j = jaw.make(*jaw.variants[variant])
+    j = jaw.make_rim() if variant == "rim" else jaw.make(*jaw.variants[variant])
     scr = m("grip_screw").part.rotate((0, 0, 0), (0, 1, 0), -90).translate((205, 0, 12.5))
     out = {"grip_body": m("grip_body").part, "grip_screw": scr,
            "grip_module": mod_box((205, 0, 12.5), "-x"),   # axis module (MODULE.md), shaft on the end face at x 205
@@ -58,3 +58,20 @@ if __name__ == "__main__":
     check("long", "bar", 95)
     check("short", "disc", 230, 70, 90)
     check("short", "bar", 95, 70, 90)
+
+
+def check_rim(edge=100, pc=130):
+    """rim grip of a d230 disc lying in the vees of the short station, axis y, jaws on the x sides; jaws closed at s=10."""
+    st = stations.station("short")
+    wk = work("short", 230)
+    zc = wk.val().BoundingBox().zmax - 115
+    zb = zc + pc                                        # body bottom: the pad centre pc under it, at the disc axis
+    print(f"rim: disc axis {zc:.1f}, disc top {zc+115:.1f}, body bottom {zb:.1f}, clearance {zb-zc-115:.1f}")
+    for s in (33, 20, 10):
+        g = gripper(zb, s, "rim", edge)
+        ov = [(gk, k, round(gp.val().intersect(p.val()).Volume(), 1)) for gk, gp in g.items()
+              for k, p in list(st.items())+[("work", wk)] if gp.val().intersect(p.val()).Volume() > 0.5]
+        print(f"  s={s}: overlaps {ov}")
+    g = gripper(zb, 10, "rim", edge)
+    for k in ("jaw_p", "jaw_n"):
+        print(f"  {k}: to disc {g[k].val().distance(wk.val()):.2f}, to vee0/1 {g[k].val().distance(st['vee0'].val()):.2f}/{g[k].val().distance(st['vee1'].val()):.2f}")

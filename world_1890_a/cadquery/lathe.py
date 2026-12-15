@@ -75,6 +75,7 @@ def items(zc=-330, c=0, nut_open=False, r_pin=50, station=0, shift=0, drive="N")
     for k in set(out)-head:
         out[k] = out[k].translate((0, -H, 0))
     out["chip_bin"] = m("chip_bin").part                      # on the bench, final frame
+    out["det_resistor"] = m("det_resistor").part.translate((-150, -222, 300))   # hold resistor of the chuck detent (README step 65), bench, final frame, behind the head end plate
     out.update(turret(zc, c, station))
     out.update(cross_conductors(zc, c))
     return out
@@ -172,6 +173,8 @@ def turret(zc, c, station=0, lift=0.0, phase=None):
          "t_locknut": place(m("turret_nut").part.translate((0, 111, 0))),
          "t_ring": place(up(spin(ax(m("index_ring").part), -90*station), 64+dy)),
          "t_bridge": place(spin(m("turret_bridge").part, DR).translate((0, 109, 0))),
+         "t_strip_p": place(spin(m("tw_strip").make(1), DR).translate((0, 109, 0))),
+         "t_strip_n": place(spin(m("tw_strip").make(-1), DR).translate((0, 109, 0))),
          "t_body": place(up(spin(m("turret_body").part, -90*station), dy))}
     cyl_y = lambda x, y, l, z=0: place(cq.Workplane().add(cq.Solid.makeCylinder(2, l, cq.Vector(x, y, z), cq.Vector(0, 1, 0))))
     t["t_dowel0"], t["t_dowel1"] = [place(spin(cq.Workplane().add(cq.Solid.makeCylinder(2, 10, cq.Vector(0, 58+dy, z), cq.Vector(0, 1, 0))), -90*station)) for z in (-22, 22)]

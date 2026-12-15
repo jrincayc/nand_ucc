@@ -38,7 +38,7 @@ def local(pos=0, stage=0):
     out["sel_wheel"] = m("sel_wheel").part.rotate(O, (0, 0, 1), ang).translate((0, 0, 24))
     for i, g in enumerate((90, 210, 330)):
         out[f"sel_post{i}"] = m("sel_post").part.translate((25*math.cos(math.radians(g)), 25*math.sin(math.radians(g)), 6))
-    # step magnet: yoke, coil envelope (OD 20, ID 8), lever on its post, drive pawl riveted to the lever, detent pawl on its post
+    # step magnet: yoke, coil envelope (OD 20, ID 8; 500 turns of d0.36 in 10 layers of 54, README step 67), lever on its post, drive pawl riveted to the lever, detent pawl on its post
     out["sel_magnet"] = m("sel_magnet").part.translate((-47, -1.8, 6))
     out["sel_core"] = m("sel_core").part.rotate(O, (1, 0, 0), -90).translate((-47, -34.8, 26))
     out["sel_coil"] = cylz(20, 22, (0, 0, 0)).cut(cylz(8, 22, (0, 0, 0))).rotate(O, (1, 0, 0), -90).translate((-47, -28.8, 26))

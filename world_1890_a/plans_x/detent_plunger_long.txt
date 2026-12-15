@@ -5,6 +5,7 @@ LOCATE od collet ; end probe x
 TOOL facing ; drill4.2 ; tap.M5
 FRAME x 0 0 0
 FACE -1 0
+TURN 25.2 32.4 9
 SET 2 lathe
 HOLD collet reversed
 LOCATE od collet ; faced.end probe x
@@ -20,5 +21,7 @@ BOX 0 -6.975 -6 8 4 12
 BOX 0 -6 4 8 12 3
 BOX 0 -6 -7 8 12 3
 BOREV 59.8 -10 0 0 1 0 4 20
+POLY z -4 4 0 2.175 0 2.98 0.805 2.98
+POLY z -4 4 0 -2.175 0 -2.98 0.805 -2.98
 HT harden tip 800C oil temper 250C
 CHECK bracket and notch
