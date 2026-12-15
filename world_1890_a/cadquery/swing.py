@@ -102,7 +102,7 @@ def brushing():
     """chip brush over the bed, the bench beside it and the turret (README step 57); tips on the surface. Saddle parked at the head end, tailstock and steady rest at the tail end;
     the dock position reaches the bed from z -946 to 166 at x 0 (reach 610 to 930 from the dock); beyond that the car would have to move."""
     it = lathe.items(-158, 0); base = {**it, **lathe.tailstock(-640), **lathe.steady(-700), **stations.items(arm=False)}
-    for lab, X, Z, ytip in (("bar tops z -400", 0, -400, -120), ("bench at the pan low edge z -400", -149, -400, -240), ("brush into the chip bin z -715", -149, -715, -240), ("bench at the pan low edge z -250", -145, -250, -240),
+    for lab, X, Z, ytip in (("bar tops z -400", 0, -400, -120), ("bench at the pan low edge z -400", -149, -400, -240), ("brush into the chip bin z -715", -149, -715, -238), ("bench at the pan low edge z -250", -145, -250, -240),
                             ("bench at the pan low edge z -150", -145, -150, -240), ("bench at the pan low edge z 0", -145, 0, -240), ("cross slide top z -158", 0, -158, 25), ("turret top z -158", 0, -158, 130)):
         p = pose(X, Z, ytip+156, "brush", 0, lab, 1)
         if p: clash(p, base, lab)

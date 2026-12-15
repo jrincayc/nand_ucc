@@ -1,0 +1,12 @@
+STOCK BOX 90 -117 40 75 37 54
+SET 1 drill_press
+HOLD vise
+LOCATE face probe.3points ; edges y z
+TOOL drill4.2 ; tap.M5 ; drill9 ; counterbore18
+BOREV 117.5 -85 82 0 0 1 4.2 12
+BOREV 137.5 -85 82 0 0 1 4.2 12
+BOREV 100 -88 40 0 0 1 9 54
+BOREV 155 -88 40 0 0 1 9 54
+BOREV 100 -88 70 0 0 1 18 24
+BOREV 155 -88 70 0 0 1 18 24
+CHECK bolt wells clear the bracket; taps M5

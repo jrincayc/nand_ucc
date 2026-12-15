@@ -1,0 +1,4 @@
+MAT mild steel bar d230 (or d235 turned)
+CD spigot d80 concentric with the disc od 0.05 ; spigot cylindrical 0.02
+CD spigot end face square to the axis 0.05
+NOTE mass about 20.6 kg; the spigot is 0.5 longer than the jaw grip (26)

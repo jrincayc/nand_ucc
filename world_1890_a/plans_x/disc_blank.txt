@@ -1,0 +1,10 @@
+STOCK ROD z -1 232 88
+SET 1 lathe
+HOLD chuck bar
+LOCATE od probe.runout 0.1 ; end
+TOOL facing ; turning ; parting
+FACE -1 0
+FACE 86 87
+TURN 0 26 80
+TURN 26 86 230
+CHECK concentric 0.05 ; spigot d80

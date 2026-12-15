@@ -129,7 +129,7 @@ Three conductors besides the supply, all insulated stock wire, no trailing cable
 1. +24 V from the controller (through the detent switch) to the coil's supply end.
 2. The coil's other end N to the terminal of the brush pigtail (on the fibre cap, `det_bcap`) and to one end of the hold resistor `det_resistor`.
 3. The resistor's other end to the chassis return (earth stud on the headstock bed). The plunger, bracket and headstock are the return for the brush shunt, so the supply return must be this chassis (the seated-contact pad uses the same return, step 53).
-The resistor stands on the bench behind the head end plate (x -150, z 300..430, 68 mm clear of the end plate) and dissipates 24.5 W when holding; it rests on two stoneware blocks (not drawn). Wire lengths and terminal strips are open.
+The resistor stands on the bench behind the head end plate (x -150, z 300..430, 68 mm clear of the end plate) and dissipates 24.5 W when holding; it rests on two stoneware cradle blocks `det_rblock` (drawn in step 77, d31 groove 6 deep, tube raised 8.5 mm on them). Wire lengths: section 5j.
 
 ## 5f. Turret tower terminal strips and wire list (drawn 2026-12-15, README step 66)
 
@@ -169,3 +169,38 @@ Loads as section 5: rod torque 0.35 N.m (hold 0.2), cam torque 1 N.m to turn (a 
 - **Lift springs: a real error found.** Step 46 gave 5 N for each of the four springs and drew them 16.2 free, 12 clamped, so they would be unloaded at the lifted position. The lifted mass is about 4 kg (body 1.91, index ring 0.22, four holders and tools about 1.6 and the dowels; weights by the model's volumes at 7.85 g/cm3 for the parts that were measured, the rest estimated), 39 N: four 5 N springs (20 N) cannot hold it, and with no force at the top the body would sink back to about 1.6 mm of lift, not 4.2. **Corrected spring:** stock steel wire d1, outer d8.6 (mean D 7.6), 6 active coils (8 in all, solid 8 mm), rate 80000 x 1 / (8 x 7.6^3 x 6) = 3.8 N/mm, **free length 20.2**. Lifted (length 16.2, 4 mm compressed) each gives 15 N, 61 N for four, 1.5 times the weight with the Vee flanks sliding clear; clamped (12 mm, 8.2 mm compressed) each gives 31 N, 125 N for four against the 2700 N clamp: nothing to worry about. Wire shear at 31 N: 8FD/(pi d^3) x 1.2 = 720 MPa, which stock spring steel takes statically; fatigue at a few thousand clamp cycles is not checked. The drawn envelope lengths (16.2 lifted, 12 clamped) were already right; only the free length was wrong, and `turret_spring.py` now says 20.2.
 - **Pinion keys and screws:** both turret pinions sit on a 4 x 4 key in the d15 module shaft with the M5 screw in the shaft end holding them axially. The key is 11 long (the hub width): shear 2T/(d w L) = 16 MPa at the module's rated 5.4 N.m, bearing 33 MPa. Fine.
 - **Module bolts:** four M5 through-bolts on a 70 mm square (circle radius 49.5) hold each module to the bridge: shear per bolt 5.4 N.m / (4 x 49.5 mm) = 27 N, nothing; the module weight (about 4 kg) is carried by the same bolts in shear, about 10 N each. Plain nuts with spring washers (stock), not drawn.
+
+## 5j. Selector bank wiring, bed module wiring, detent wire lengths and the resistor (2026-12-15, README steps 77 and 79)
+
+Hand design; nothing but the resistor blocks is drawn. All wire is stock insulated copper. No conductor flexes: everything on the saddle is fixed to the saddle, everything on the bed to the bed.
+
+**Selector banks (section 5a).** Four wipers, one per level, each with a pigtail to its bed shoe (levels 1 to 4 to bars 3, 4, 6, 7). Contact screws (M3, five per bank) are numbered by position 1 to 5; 0 is home with none.
+
+| Level | Bar | Pos 1 (cross slide module) | Pos 2 (index drive) | Pos 3 (clamp drive) |
+|---|---|---|---|---|
+| 1 armature + | 3 | module arm+ | contacts 2 and 3 joined by a 40 mm jumper, one wire to the cross strip armature + bar (via the +z shoe hanger) | |
+| 2 armature - | 4 | module arm- | the same to the strip armature - bar | |
+| 3 clutch feed | 6 | module clutch | wire to the +z strip index clutch bar | wire to the -z strip clamp clutch bar |
+| 4 sense | 7 | module pulse contact | wire to the +z strip index sense bar | wire to the -z strip clamp sense bar |
+
+Ten load wires plus four wiper pigtails: **14 conductors, about 3.8 m** (0.3 m for the loads, 0.2 m for the pigtails, hand estimate along the saddle faces to the hangers); wire d1.0 (1.4 A is 1.8 A/mm2). The selector plate gets a fibre terminal strip (14 M3 studs; not drawn) on the stand-off rods' free end. Positions 4 and 5 stay spare, each with a free contact screw. The cross slide module's mount is still not drawn (the mount belongs to the DRIVES.md list).
+
+**Bed modules (sections 4 and 5c).** Seven fixed modules, 5 conductors each (armature +, armature -, clutch feed, pulse, 0 V on the frame; the chassis return is the frame, so 4 wires run, 5 with the frame earth), plus 4 home contacts. Locations from the drawn assembly:
+
+| Module | Where (lathe frame, z mm) | Run to a head-end junction strip |
+|---|---|---|
+| `sh_a_module`, `sh_b_module`, `sh_s_module` | gearbox and spindle drive plates, z 410..661 | about 0.4 m each |
+| `crank_module`, `worm_module`, `pk_module` | on the +x and -x of the bed at the head end, z -117..134 | about 0.9 m each |
+| `hn_module` | tail end of the bed, z -953..-828 | about 1.9 m along the bed rear |
+
+Sum: 4 x 7 x about 0.95 m plus 4 home leads (2.1 m) plus the eight bar feeds (about 1 m each): **roughly 37 m of d1.0 wire** for the bed; the junction strip (about 60 studs) sits on the head end of the bed, not drawn. The controller's side of the strip is INTERFACE.md.
+
+**Chuck detent wiring (section 5e).** From the +24 V switch to the coil: d2.0, about 1 m (pull-in 9.3 A for a few ms; the controller supplies it). Coil end N to the resistor: d1.0, about 0.7 m (1.2 A hold) along the head end plate, and to the brush pigtail on the cap: d1.5 (the cap's d1.6 hole), 0.1 m, bolted under an M4 lug on the cap. Resistor far end to the chassis stud: d1.0, 0.2 m, as a bare wire through porcelain beads at the resistor (the tube runs hot). Hand check of the brush: d6 carbon takes 9.3 A at 0.33 A/mm2, which a carbon brush carries only for seconds; the pull-in lasts a few milliseconds, but if the plunger jams the shunt never opens, so the controller must watch the coil current (rule in INTERFACE.md: after 0.5 s the current must have fallen to the hold value, else cut the supply and raise a fault).
+
+**Hold resistor thermal check.** Tube 0.2 kg of stoneware (about 900 J/kg.K, 180 J/K): a 60 s hold at 24.5 W is 1470 J, so the tube rises about 8 K; the wire, which sits on the surface, is hotter than the tube by the film (tens of kelvin). Iron wire's +0.5 %/K would cut the 1.2 A hold current by about 4 percent for 10 K: acceptable. A continuous hold would heat the tube about 170 K above the bench at a convection and radiation coefficient of 12 W/m2.K, and the iron wire's resistance would rise by 75 percent and the current fall to 0.8 A: so the 60 s timeout is a design condition (CLUTCH.md), not just a protection. Cooling between holds is not a limit at one hold per minute (about 50 percent duty at worst would settle near 85 K; not computed more closely).
+
+**Resistor support.** Two stoneware cradle blocks (`det_rblock`, 44 x 28 x 17 with a d31 groove) at z 315..343 and 387..415 carry the tube; the tube axis rises to y -213.5. No overlaps with the chip bin, the resistor, or any other part (targeted check).
+
+**Addendum, 2026-12-15 (README step 81).**
+- **No selector terminal strip.** Dropped: the saddle's -x face beyond the plate is taken by the carriage shoe hanger (`cb_hanger`, M5 at z 52 and 72), and the plate's free corners are too small for a 14-stud strip. The terminals are the brass M3 contact screws themselves (a solder lug under each head, the ten used ones) and a lug on each wiper sleeve for its pigtail; the pos 2 and pos 3 jumper is a wire between two contact lugs. The wires leave radially over the bank, in the space between the plate face and the bar faces (x -106 to -138, wire 2 mm over the insulation). The head-end junction strip belongs to the controller side and is not drawn.
+- **Detent brush: the break is not benign (hand estimate).** When the plunger arrives, the brush stops shorting the 17 ohm resistor and the coil current (9.3 A) has to commutate into it: the contact sees up to 9.3 x 17 = 158 V. A carbon-to-steel arc holds a few tens of volts, so it does not go out at once: with an arc voltage of about 60 V the coil current falls at about L-limited rates (L secant 0.1 H at saturation, 4170 AT; 0.8 H if unsaturated), so the arc lasts about 20 ms at an average of about 5 A, **roughly 5 to 30 J per grip on a d6 carbon tip**. That erodes the carbon (World 1890 A ignores wear, but the brush then fails in a few thousand grips, not tens of thousands). Not changed. Options if it matters: two brushes in series each shorting half the resistor (8.5 ohm each, 79 V and about half the energy), or a paper capacitor across the brush (a few hundred microfarad) to take the transient, or a magnetic blow-out coil. The watchdog of INTERFACE.md 6 stays.

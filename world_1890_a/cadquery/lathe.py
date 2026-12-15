@@ -75,7 +75,14 @@ def items(zc=-330, c=0, nut_open=False, r_pin=50, station=0, shift=0, drive="N")
     for k in set(out)-head:
         out[k] = out[k].translate((0, -H, 0))
     out["chip_bin"] = m("chip_bin").part                      # on the bench, final frame
-    out["det_resistor"] = m("det_resistor").part.translate((-150, -222, 300))   # hold resistor of the chuck detent (README step 65), bench, final frame, behind the head end plate
+    out["det_resistor"] = m("det_resistor").part.translate((-150, -213.5, 300))   # hold resistor of the chuck detent (README step 65), bench, final frame, behind the head end plate
+    ps = m("pan_shim")                                                                      # support blocks under the chip pan sections (README step 78): two per side per end
+    for sec, (za, zb) in (("f", (-768, -106)), ("r", (-48, 268))):
+        for end, z in (("0", za+40), ("1", zb-70)):
+            for v, x in (("low", -80), ("high", 80)):
+                out["pan_shim_"+sec+end+v] = ps.make(*ps.variants[v]).translate((x, -240, z))
+    for k, z in (("a", 315), ("b", 387)):                                                  # two stoneware cradle blocks under the tube (README step 77)
+        out["det_rblock_"+k] = m("det_rblock").part.translate((-150, -240, z))
     out.update(turret(zc, c, station))
     out.update(cross_conductors(zc, c))
     return out

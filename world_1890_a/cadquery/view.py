@@ -19,6 +19,8 @@ p.add_argument("--drive", action="store_true", help="add the spindle drive")
 p.add_argument("--power", action="store_true", help="add the half-nut rod, the conductor bars and shoes, and the carriage selector")
 p.add_argument("--stations", action="store_true", help="add the stations, cradles and dock")
 p.add_argument("--dock", action="store_true", help="show only the arm dock: dock plate, arm base, latch and turntable (close-up)")
+p.add_argument("--brake", action="store_true", help="show only the turntable drive and its brake release (wedge, bracket, magnet, stand), close-up; wedge in the band ears")
+p.add_argument("--brake-on", action="store_true", help="with --brake: brake applied (wedge 8 mm out)")
 p.add_argument("--shift", type=float, default=0, help="lead screw endways shift, -2 to 2")
 p.add_argument("--open", action="store_true", help="open the half nut")
 p.add_argument("--cutaway", action="store_true", help="remove the half with positive x")
@@ -27,7 +29,7 @@ p.add_argument("--step", metavar="FILE", help="write a STEP file instead of open
 p.add_argument("--png", metavar="FILE", help="write a picture instead of opening a window")
 a = p.parse_args()
 
-parts = lathe.items(a.zc, a.c, a.open, a.jaws, a.station, a.shift)
+parts = {} if a.brake else lathe.items(a.zc, a.c, a.open, a.jaws, a.station, a.shift)
 if a.gearbox:
     import gearbox
     parts.update(gearbox.items())
@@ -45,6 +47,10 @@ if a.stations:
 if a.dock:
     import stations
     parts = {k: v for k, v in stations.items().items() if k.startswith("dock_")}
+if a.brake:
+    import brake_release
+    parts = brake_release.world()
+    parts.update(brake_release.items(not a.brake_on))
 if a.tail is not None:
     parts.update(lathe.tailstock(a.tail))
     parts["head_centre"] = lathe.m("head_centre").part

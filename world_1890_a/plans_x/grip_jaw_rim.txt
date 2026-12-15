@@ -1,0 +1,14 @@
+STOCK BOX -20 -28 -200 60 56 224
+SET 1 shaper
+HOLD table clamps
+LOCATE raw probe.extents
+TOOL planing
+POLY y -29 29 -21 25 0 25 0 -60 -21 -60
+POLY y -29 29 -21 -60 -18.614518 -60 21.8 -130 -18.614518 -200 -21 -200
+POLY y -29 29 30 25 41 25 41 -5 30 -5
+SET 2 drill_press
+HOLD table indexed
+LOCATE face probe.3points
+TOOL boring.head
+BORE x 0 0 12.5 20.1 30
+CHECK bore 20.1 +0.05/0 ; V faces at 60 degrees

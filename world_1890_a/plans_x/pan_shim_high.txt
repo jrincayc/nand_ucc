@@ -1,0 +1,6 @@
+STOCK BOX -10 0 0 20 17.9 30
+SET 1 shaper
+HOLD vise
+LOCATE raw probe.extents
+TOOL planing
+CHECK height 17.9 +-0.1; flat tops

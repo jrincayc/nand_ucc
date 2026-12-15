@@ -1,0 +1,8 @@
+STOCK CYL y 70 5.8 16 7.2 12
+SET 1 lathe
+HOLD collet
+LOCATE od collet ; end probe
+TOOL facing ; turning
+FRAME y 70 5.8 16
+TURN 0 5.2 6
+CHECK tip d6 x 5.2; collar d7.2
