@@ -4,5 +4,7 @@ The controller for the World_1890-A replicator (TECH_GAPS.md items G1, G2, G16, 
 Technology rule: nothing newer than 1975, built from 1890s stock and processes.
 
 - BRAINSTORM.md : options for logic, diodes, cores, clock power, memory and verification.
+- MATERIALS_1890.md : what is available, processes needed, external storage.
+- MEYERHOFF_NOTES.md : unverified notes from the 1960 book.
 
 Status (2026-12-15): discussion only. Nothing is designed or simulated.

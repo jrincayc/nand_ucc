@@ -8,7 +8,8 @@ Meyerhoff (1960) has not been read for this draft.
 - Lathe: about 33 outputs and 11 or more pulse/contact inputs, plus the carriage's. Arm and car add more.
 - Switch 24 V loads, including a 7 A, 20 ms selector pulse and a 9.3 A detent pull-in.
 - Run touch-search sequences and fault handling; hold and copy the program (about 10^6 bits, TECH_GAPS G2).
-- Open: must it also run the whole replication (machines that wind its own cores, build a child)?
+- It must also run replication (decided 2026-12-15). Several computers are allowed, preferably identical
+  hardware with different software.
 
 Metric: the project measures bits of description. Favour few part types and short process recipes;
 speed only has to clear a floor. The netlist and wiring list are data.
@@ -23,6 +24,10 @@ speed only has to clear a floor. The netlist and wiring list are data.
 | Relay | stock 1890 | simple; good for interlocks and power | wear, speed |
 
 Fluidics (and tubes) are allowed by the technology rule and are worth one sizing pass as a comparison.
+
+Update: Meyerhoff's parallel amplifiers are driven by current pulses from high-impedance drivers; his
+series amplifiers by a voltage source (see MEYERHOFF_NOTES.md). An alternator is a voltage source, so
+the series family may suit 1890 better. Simulate both.
 
 ## 3. Diodes
 - Copper(I) oxide: oxidise copper blanks in a furnace, strip the black CuO, add a soft metal contact.
