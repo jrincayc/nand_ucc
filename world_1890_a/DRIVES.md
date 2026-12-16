@@ -71,7 +71,7 @@ The drive shaft turns the same way as the spindle.
 
 ## Cross slide and shaped turning
 
-Stepper on the cross screw, 0.005 mm radial per step. With the stepper on the lead screw the
+Stepper on the cross screw, 0.005 mm radial per step (now an axis module on the saddle's -x end through a coupling, README step 82: 0.0023 mm per pulse). With the stepper on the lead screw the
 controller can step both together, which turns the 60 degree centre points (about 52 s a pass,
 steps within 0.01, then lapped). This settles the missing taper slide.
 

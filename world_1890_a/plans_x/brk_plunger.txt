@@ -1,0 +1,24 @@
+STOCK CYL x -1 0 0 13 105
+SET 1 lathe
+HOLD collet
+LOCATE od collet ; end probe x
+TOOL facing ; turning ; drill4.2 ; tap.M5
+FRAME x 0 0 0
+FACE -1 0
+TURN 33 104 12
+TURN 23.5 33 10
+TURN 50.4 57.6 9
+BORE x 94 0 0 4.2 10
+SET 2 mill
+HOLD indexer
+LOCATE od indexer ; end probe x ; angle0 free
+TOOL endmill ; drill4
+BOX -1 -7 5.6 24.5 14 2
+BOX -1 -7 -7.6 24.5 14 2
+BOX 7.4 2.3 -7 16.1 5 14
+BOX 7.4 -7.3 -7 16.1 5 14
+POLY z -7 7 0 2.4 3.4 3.0 7.4 3.0 7.4 7 0 7
+POLY z -7 7 0 -2.4 3.4 -3.0 7.4 -3.0 7.4 -7 0 -7
+BOX -1 -4 -3 18 8 6
+BOREV 84.8 -10 0 0 1 0 4 20
+CHECK wedge, flat stem, fork slot, relief and cross hole

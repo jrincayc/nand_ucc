@@ -1,0 +1,6 @@
+STOCK CYL y 70 17.8 16 3 44.2
+SET 1 lathe
+HOLD collet
+LOCATE od collet ; end probe
+TOOL facing
+CHECK drawn fibre rod d3 cut to length

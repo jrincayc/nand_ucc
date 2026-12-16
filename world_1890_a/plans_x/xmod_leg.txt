@@ -1,0 +1,14 @@
+STOCK BOX -122 -116 -30 12 40 60
+SET 1 mill
+HOLD vise
+LOCATE raw probe.extents
+TOOL drill5.5 ; endmill
+BOREV -122 -88 -22 1 0 0 5.5 12
+BOREV -122 -88 22 1 0 0 5.5 12
+BOREV -122 -88 -22 1 0 0 10 5
+BOREV -122 -88 22 1 0 0 10 5
+BOREV -122 -107 -20 1 0 0 5.5 12
+BOREV -122 -107 20 1 0 0 5.5 12
+BOREV -115 -107 -20 1 0 0 10 5
+BOREV -115 -107 20 1 0 0 10 5
+CHECK two bolt holes counterbored from the outer face, two tie holes counterbored from the bracket side

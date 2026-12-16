@@ -58,8 +58,12 @@ def items(zc=-330, c=0, nut_open=False, r_pin=50, station=0, shift=0, drive="N")
         out[f"xw_felt{i}"], out[f"xw_felt{i+2}"] = slide(p), slide(far(p))
     out["cross_nut"] = at(m("cross_nut").part.translate((c, 0, 0)))
     out["cross_screw"] = at(m("cross_screw").part.translate((0, -63, 0)))
+    out["x_module"] = at(mod_box((-214, -63, 0), "+x"))                                       # cross slide axis module (README step 82), shaft along +x, face at x -214, drives the cross screw through the coupling
+    out["x_cpl"] = at(m("cross_cpl").part.translate((0, -63, 0)))
     out["xbr_p"] = at(m("cross_bracket").part)
     out["xbr_n"] = at(m("cross_bracket").part.mirror("YZ"))
+    out["xmod_leg"] = at(m("xmod_leg").part)                                               # support of the cross slide module on the -x bracket (README step 84)
+    out["xmod_bar"] = at(m("xmod_bar").part)
     out["apron"] = at(m("apron").part)
     lb, lf = m("ls_bracket"), m("ls_felt")
     for n, z in (("plus", 35.5), ("minus", -33.5)):                  # lead screw wipers on both sides of the apron

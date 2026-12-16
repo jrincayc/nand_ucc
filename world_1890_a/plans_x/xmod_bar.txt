@@ -1,0 +1,12 @@
+STOCK BOX -330 -111 -40 208 8 80
+SET 1 mill
+HOLD vise
+LOCATE raw probe.extents
+TOOL drill5.5 ; drill4.2
+BOREV -300 -111 -25 0 1 0 5.5 8
+BOREV -300 -111 25 0 1 0 5.5 8
+BOREV -240 -111 -25 0 1 0 5.5 8
+BOREV -240 -111 25 0 1 0 5.5 8
+BOREV -122 -107 -20 -1 0 0 4.2 15
+BOREV -122 -107 20 -1 0 0 4.2 15
+CHECK end taps M5 after tapping by hand

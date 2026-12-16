@@ -33,7 +33,7 @@ def items(r_pin):
     out["detent_coil"] = R(m("detent_coil").part, 86+11)
     out["detent_disc"] = R(m("detent_disc").part, 86+11)                           # engaged: against the pole face
     out["detent_spring"] = R(m("detent_spring").part, 86+7)
-    for k in ("det_sleeve", "det_brush", "det_bspring", "det_bcap"):                # economiser brush on the bracket's +y side (README step 64)
+    for k in ("det_sleeve", "det_brush", "det_bspring", "det_bcap", "ec_rod", "ec_base", "ec_leaf", "ec_post", "ec_yoke", "ec_coil", "ec_chute"):                # economiser brush on the bracket's +y side (README step 64)
         out[k] = m(k).part
     out["back_plate"] = chuck(m("chuck_back_plate").part)
     out["ring"] = chuck(ring.part.rotate(O, Z, turn).translate((0, 0, 18)))

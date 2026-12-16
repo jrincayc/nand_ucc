@@ -1,10 +1,10 @@
-STOCK CYL x -114 0 0 12 247
+STOCK CYL x -196 0 0 12 329
 SET 1 lathe
 HOLD chuck
 LOCATE od probe.runout 0.1 ; end
 TOOL facing ; centre
 FRAME x 0 0 0
-FACE -114 -112
+FACE -196 -194
 SET 2 lathe
 HOLD chuck reversed
 LOCATE od probe.runout 0.1 ; faced.end probe z
@@ -14,7 +14,7 @@ SET 3 lathe
 HOLD centres ; driver
 LOCATE centres ; end probe z ; driver
 TOOL turning ; thread.tr
-TURN -112 -99.9 8
+TURN -194 -99.9 8
 SET 4 lathe
 HOLD centres reversed ; driver
 LOCATE centres ; end probe z
