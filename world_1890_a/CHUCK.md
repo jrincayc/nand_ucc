@@ -1,0 +1,35 @@
+# Chuck jaw grip surfaces and bore-in-place (2026-12-15, README step 79)
+
+Hand design. Nothing drawn except the plan note; jaw geometry (`chuck_jaw`) is unchanged. The chuck is three jaws on a cam ring driven by a worm (README step 3 and following); jaw pin radius R_p runs 26 to 50: the inner step face is at radius R_p - 20 (diameters 12 to 60), the outer step face at R_p + 2 (diameters 56 to 104). The outer step is 26 high (z -68..-42 in the lathe frame) and 28 wide. The assumed clamp force of **1 kN per jaw** is ASSUMED; the real one is not in the record (the key torque of ARM.md section 18, 3 N.m, is itself a guess).
+
+## 1. Two grip surfaces, decided
+
+| Work | Face | Why |
+|---|---|---|
+| Bar stock d56 to d104 held in a cradle (the arm loads it) | the drawn flat outer step face, left as milled | line contact along the 26 mm height on any diameter; no tooling per size |
+| The disc spigot d80 (`disc_blank`) | the same face **bored in place to a d80 seat** (radius 40.0, arc of 28.2 mm) | surface contact: three arcs share the load and the disc runs true |
+
+Hand checks at 1 kN per jaw:
+- Bored seat: contact area 26 x 28.2 = 733 mm2 per jaw, 1.4 MPa.
+- Flat face on a d95 bar (line contact 26 mm, 38 N/mm): Hertz half-width 0.14 mm, peak pressure about 170 MPa, below the yield of mild steel (the bar is left with a faint mark, which is acceptable for blanks).
+- Jaw bending at the step: 1 kN acting 13 mm above the jaw's inner step, 28 mm wide: about 20 MPa at the root of a 22 mm deep step. Fine.
+- The pin hole (d10) and the nose are unchanged from step 3.
+
+## 2. Bore-in-place procedure (for the d80 seat; repeat when a worn or new jaw set is fitted)
+
+Soft jaws: the jaws are plain mild steel as drawn (no case hardening), so the boring tool cuts them.
+
+1. Park the saddle at zc -158 to -159 and use the **boring station (3)** with a boring bar of 12 mm shank (the chuck station of README step 11: the tool reaches the jaw faces with the turret overhang).
+2. Seat a **setting ring** (ground mild steel, od 80.00, id 50, 12 thick, one per size class) against the chuck body face, and close the chuck on it with the arm's key turner. The turner's slip clutch fixes the torque, so the cam ring takes up the same elastic deflection as in use. Count the key turns (pulses from the key module) at the stall.
+3. Open the chuck, remove the ring, close the chuck again to the **same pulse count** (the worm is not reversed beyond the backlash, so the cam ring returns within about 0.01 mm at the jaw), without torque limit beyond that count.
+4. Bore the three outer step faces to d80.04 over the whole 26 mm height, in three passes (0.8 mm first, then 0.8, then a 0.1 spring cut and a 0.04 finishing cut; sagitta of the flat on r40 over a 28 mm face is 2.53 mm, so the bore takes metal only at the jaw edges and nothing at the centre line).
+5. The spigot of every disc is turned to d79.98 +0, -0.02 (`disc_blank` spec, step 76) so it enters with 0.03 to 0.07 clearance and the jaws close it with 0.01 to 0.03 mm of jaw travel.
+
+Error budget: concentricity of the seat to the spindle axis is set by the boring bar (spindle runout 0.02 mm, README step 3); the seat re-closes to the setting count within about 0.01; the spigot's own concentricity to the disc od is 0.05 (spec). Expect the disc od to run true to about 0.05 mm in the chuck, not the 0.02 target of README step 3 (unlikely, as stated there).
+
+## 3. Open
+
+- The real clamp force and the key torque (needs the chuck's cam ring, worm and friction worked out).
+- Setting rings for other diameter classes (none is needed for the bar stock; the spigot is the only bored seat).
+- The jaw positions for the displayed d80 spigot: R_p = 38 (face at 40.0); the geometry run shows the jaws at the closed radius (R_p = 26 to 50 slider in `view.py --jaws`), so use `--jaws 38`.
+- The key pulse count at stall is not recorded in the controller list (add it to INTERFACE.md: the controller stores the count of the grip at each use).
