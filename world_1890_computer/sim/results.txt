@@ -1,0 +1,21 @@
+   Compiling sdloop v0.1.0 (/home/claude/repo/nand_ucc/world_1890_computer/sim)
+    Finished `release` profile [optimized] target(s) in 9.35s
+     Running `target/release/sdloop`
+== check against the book's N2=4 design ==
+slow corner: written 1.000, switching 6.44 us (book 6 us)
+high drive:  switching 5.56 us (book 5.54), loop current 0.098 A (book 0.107)
+
+== largest spread of each parameter alone, others at book spread ==
+flux          +-9%   (book +-8%)
+threshold     +-7%   (book +-5%)
+switch const  +-12%   (book +-7%)
+drive         +-12%   (book +-11%)
+diode drop    +-19%   (book +-15%)
+resistance    +-67%   (book +-43%)
+all together: 1.04 times the book spreads
+
+== higher diode drop, book spreads ==
+drop x1: original design works, smallest N0 that works: Some(29)
+drop x1.5: original design fails, smallest N0 that works: Some(35)
+drop x2: original design fails, smallest N0 that works: Some(43)
+drop x3: original design fails, smallest N0 that works: Some(69)
