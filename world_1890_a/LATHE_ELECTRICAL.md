@@ -207,3 +207,6 @@ Sum: 4 x 7 x about 0.95 m plus 4 home leads (2.1 m) plus the eight bar feeds (ab
 
 ## 5k. Detent economiser contactor (2026-12-15, README step 83)
 The brush carries no current. Shunt branch: N lead -> `ec_post` strap (terminal at its x 94 end) -> carbon pair -> `ec_leaf` (root screw on the base shelf) -> blow-out coil `ec_coil` (about 30 turns d1.2, 1 s rating) -> chassis stud; the 17 ohm hold resistor and the coil keep their 5e wiring. Wire: d1.2 insulated for the blow-out coil, d2.0 for the shunt leads. Polarity of the blow-out coil must drive the arc toward -x. The 5e step 3 pigtail on the cap is void.
+
+## 5l. Wire schedule and routed sample (2026-12-16, README step 86)
+The wires of 5d, 5e, 5f, 5j and 5k are listed in `wires.txt` (83 wires, 43.6 m) with head-end junction rails `jn_rail` (40 studs). Eight random wires were routed in 3D; the schedule's lengths for them were on average 42 percent too long (the bed runs to the junction rail were the worst: 339 and 429 mm routed against 900 mm estimated). See `WIRES.md`.

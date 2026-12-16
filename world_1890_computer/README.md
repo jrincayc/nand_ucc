@@ -15,3 +15,5 @@ there is a compelling reason otherwise.
 
 * `sim/` -- ONE-transfer tolerance study of the book's single-diode loop
   (`cargo run --release`). See TOLERANCES.md.
+
+See MODEL.md for the equations and RECTIFIERS.md for copper oxide data.

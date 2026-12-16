@@ -162,7 +162,7 @@ fn zero_noise(t: Turns, squareness: f64, inductance: f64, diode: f64) -> f64 {
             let vb = if t.n2 * j > f0p { phi * (t.n2 * j - f0p) / gs } else { 0.0 };
             t.n1 * (flux_a(mmf - t.n1 * j) - prev) / DT
                 - t.fan_out * t.n2 * vb
-                - diode_volts(j) * diode
+                - diode_volts(j) * diode * (1.0 - BOOK[4])
                 - j * r
                 - inductance * (j - i) / DT
         };

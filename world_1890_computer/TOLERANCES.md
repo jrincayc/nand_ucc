@@ -22,6 +22,8 @@ Diode drop raised (book spreads), N1 and N2 unchanged: x1.5 needs N0=35,
 x2 needs 43, x3 needs 69 (from 29).
 
 ## ZERO reads
+(Corrected 2026-12-16: the first figures used the mean diode drop, not the
+low one, and understated the noise.)
 Model from fig. 9.5: a ZERO read is a reversible linear inductance, flux
 (1-S)/(1+S)*Phi_s at F_S = 5*F0. Fraction of the receiving core switched per
 ZERO read (book design, N0=29); it accumulates over repeated reads:
@@ -29,9 +31,9 @@ ZERO read (book design, N0=29); it accumulates over repeated reads:
 | squareness S | L=0 uH | 3 | 10 | 20 |
 |---|---|---|---|---|
 | 0.95 | 0 | 0 | 0 | 0 |
-| 0.90 | .034 | .011 | 0 | 0 |
-| 0.80 | .169 | .129 | .057 | .004 |
-| 0.70 | .325 | .285 | .197 | .094 |
+| 0.90 | .048 | .020 | 0 | 0 |
+| 0.80 | .194 | .152 | .073 | .008 |
+| 0.70 | .358 | .316 | .224 | .113 |
 
 A weak signal shrinks from core to core only if below about 0.05 of full (0.09
 with the raised N0 used for higher diode drops).

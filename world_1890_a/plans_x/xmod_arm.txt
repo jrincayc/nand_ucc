@@ -1,0 +1,9 @@
+STOCK BOX -339 -96 -89.5 239 56 10
+SET 1 mill
+HOLD vise
+LOCATE raw probe.extents
+TOOL endmill ; drill5.5
+BOX -339 -96 -89.5 231 20 10
+BOREV -108 -91 -84.5 1 0 0 5.5 8
+BOREV -108 -81 -84.5 1 0 0 5.5 8
+CHECK lower edge milled back to the flange; two M5 holes through the flange

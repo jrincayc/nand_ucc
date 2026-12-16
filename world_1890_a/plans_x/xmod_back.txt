@@ -1,0 +1,8 @@
+STOCK BOX -347 -76 -89.5 8 36 137.5
+SET 1 mill
+HOLD vise
+LOCATE raw probe.extents
+TOOL drill5.5
+BOREV -347 -58 -25 1 0 0 5.5 8
+BOREV -347 -58 25 1 0 0 5.5 8
+CHECK two M5 holes for the module end face

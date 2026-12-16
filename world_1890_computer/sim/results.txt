@@ -1,6 +1,3 @@
-   Compiling sdloop v0.1.0 (/home/claude/repo/nand_ucc/world_1890_computer/sim)
-    Finished `release` profile [optimized] target(s) in 2.80s
-     Running `target/release/sdloop`
 == check against the book's N2=4 design ==
 slow corner: written 1.000, switching 6.44 us (book 6 us)
 high drive:  switching 5.56 us (book 5.54), loop current 0.098 A (book 0.107)
@@ -23,17 +20,17 @@ drop x3: original design fails, smallest N0 that works: Some(69)
 == ZERO reads: fraction of B switched per read, N0=29 ==
 S        L=0 uH      L=3     L=10     L=20
 0.95     0.0000   0.0000   0.0000   0.0000
-0.9      0.0337   0.0107   0.0000   0.0000
-0.8      0.1694   0.1290   0.0573   0.0037
-0.7      0.3249   0.2852   0.1971   0.0943
+0.9      0.0483   0.0195   0.0000   0.0000
+0.8      0.1936   0.1515   0.0725   0.0077
+0.7      0.3584   0.3161   0.2243   0.1131
 
 == weak signal shrinks in the next core if below this fraction ==
-drop x1, N0=29: restoring below 0.05; ZERO noise per read (S=0.9, L=0) 0.0337
-drop x2, N0=43: restoring below 0.09; ZERO noise per read (S=0.9, L=0) 0.0088
-drop x3, N0=69: restoring below 0.09; ZERO noise per read (S=0.9, L=0) 0.0083
+drop x1, N0=29: restoring below 0.05; ZERO noise per read (S=0.9, L=0) 0.0483
+drop x2, N0=43: restoring below 0.09; ZERO noise per read (S=0.9, L=0) 0.0192
+drop x3, N0=69: restoring below 0.09; ZERO noise per read (S=0.9, L=0) 0.0180
 
 == ONE transfer with series inductance (book spreads), smallest N0 ==
-L=   0 uH: N0=29, ZERO noise per read at that N0 (S=0.9): 0.0337
-L=   3 uH: N0=30, ZERO noise per read at that N0 (S=0.9): 0.0122
+L=   0 uH: N0=29, ZERO noise per read at that N0 (S=0.9): 0.0483
+L=   3 uH: N0=30, ZERO noise per read at that N0 (S=0.9): 0.0213
 L=  10 uH: N0=31, ZERO noise per read at that N0 (S=0.9): 0.0000
 L=  20 uH: N0=36, ZERO noise per read at that N0 (S=0.9): 0.0000

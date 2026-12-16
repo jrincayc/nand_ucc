@@ -24,6 +24,8 @@ def items(zc=-330, c=0, nut_open=False, r_pin=50, station=0, shift=0, drive="N")
     cp = m("chip_pan")                  # chip pan sections under the bars, either side of the pickup worm
     out["pan_front"], out["pan_rear"] = (cp.make(*cp.variants[v]).translate((0, 20, 0)) for v in ("front", "rear"))   # +20: built in final y, the shift loop moves it down
     out["spacer"] = m("bed_spacer").part.translate((0, 0, -315))
+    jr = m("jn_rail")                                                                                # head-end junction rails (README step 86), final y
+    out["jn_rail_a"], out["jn_rail_b"] = (jr.make(*jr.variants[v]).translate((0, 20, 0)) for v in ("a", "b"))   # +20: the shift loop moves it down
     for n, z in (("head", -99.9), ("tail", -679.9)):
         b = m("screw_bracket")
         out["bracket_"+n] = b.make(*b.variants[n]).translate((0, 0, z))
@@ -62,8 +64,9 @@ def items(zc=-330, c=0, nut_open=False, r_pin=50, station=0, shift=0, drive="N")
     out["x_cpl"] = at(m("cross_cpl").part.translate((0, -63, 0)))
     out["xbr_p"] = at(m("cross_bracket").part)
     out["xbr_n"] = at(m("cross_bracket").part.mirror("YZ"))
-    out["xmod_leg"] = at(m("xmod_leg").part)                                               # support of the cross slide module on the -x bracket (README step 84)
-    out["xmod_bar"] = at(m("xmod_bar").part)
+    # xmod_leg / xmod_bar (README step 84) removed 2026-12-16: they clash with the conductor backplate, bars and selector (not checked in step 84); support is open again
+    out["xmod_arm"] = at(m("xmod_arm").part)                                                   # support of the cross slide module, attempt 2 (README step 87): outrigger on the saddle -x face
+    out["xmod_back"] = at(m("xmod_back").part.translate((0, 0, 0)))
     out["apron"] = at(m("apron").part)
     lb, lf = m("ls_bracket"), m("ls_felt")
     for n, z in (("plus", 35.5), ("minus", -33.5)):                  # lead screw wipers on both sides of the apron
