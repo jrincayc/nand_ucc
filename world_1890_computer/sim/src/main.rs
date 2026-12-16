@@ -5,8 +5,11 @@
 //! Core: dphi/dt = phi_s * (F - F0) / Gs until the flux is used up (eq. 9.3).
 //! Loop: N1*vA = nB*N2*vB + Vd(I) + I*R;  node: N0*I0 = N1*I + F_A.
 //!
-//! NOT modelled: ZERO noise (so this says nothing about telling ZERO from ONE),
-//! inverse noise, diode leakage and capacitance, inductance.
+//! ZERO read (fig. 9.5): the core is a reversible linear inductance, with flux
+//! (1-S)/(1+S)*phi_s reached at F_S = 5*F0, returning when the drive is removed.
+//!
+//! NOT modelled: inverse noise, diode leakage and capacitance; inductance only
+//! in the ZERO read.
 
 #[derive(Clone, Copy)]
 struct Params {
@@ -16,6 +19,7 @@ struct Params {
     drive: f64,        // read current peak
     diode: f64,        // multiplier on the mean diode curve
     resistance: f64,   // loop copper
+    inductance: f64,   // uH in series in the loop
 }
 
 const NPAR: usize = 6;
@@ -26,7 +30,7 @@ const BOOK: [f64; NPAR] = [0.078, 0.048, 0.074, 0.111, 0.15, 0.43];
 
 impl Params {
     fn from(v: [f64; NPAR]) -> Self {
-        Params { flux: v[0], threshold: v[1], switch_const: v[2], drive: v[3], diode: v[4], resistance: v[5] }
+        Params { flux: v[0], threshold: v[1], switch_const: v[2], drive: v[3], diode: v[4], resistance: v[5], inductance: 0.0 }
     }
 }
 
@@ -64,10 +68,11 @@ struct Read {
 const DT: f64 = 0.02;
 const PULSE: f64 = 20.0;
 
-/// Read a core holding a full ONE into `fan_out` empty cores.
-fn transfer(a: &Params, b: &Params, t: Turns, rise: f64) -> Read {
-    let (mut left, mut got, mut time, mut charge) = (a.flux, 0.0, 0.0, 0.0);
+/// Read a core holding fraction `x` of a ONE into `fan_out` empty cores.
+fn transfer(a: &Params, b: &Params, t: Turns, rise: f64, x: f64) -> Read {
+    let (mut left, mut got, mut time, mut charge) = (x * a.flux, 0.0, 0.0, 0.0);
     let mut start = None;
+    let mut prev = 0.0;
     while time < PULSE && left > 0.0 {
         let drive = t.n0 * a.drive * ((time + DT / 2.0) / rise).min(1.0);
         time += DT;
@@ -87,7 +92,11 @@ fn transfer(a: &Params, b: &Params, t: Turns, rise: f64) -> Read {
         };
         for _ in 0..30 {
             let i = 0.5 * (lo + hi);
-            let f = t.n1 * rate_a(i) - t.fan_out * t.n2 * rate_b(i) - diode_volts(i) * a.diode - i * a.resistance;
+            let f = t.n1 * rate_a(i)
+                - t.fan_out * t.n2 * rate_b(i)
+                - diode_volts(i) * a.diode
+                - i * a.resistance
+                - a.inductance * (i - prev) / DT;
             if f > 0.0 {
                 lo = i;
             } else {
@@ -97,6 +106,7 @@ fn transfer(a: &Params, b: &Params, t: Turns, rise: f64) -> Read {
         left -= DT * rate_a(lo);
         got += DT * rate_b(lo);
         charge += DT * lo;
+        prev = lo;
     }
     let span = time - start.unwrap_or(0.0);
     Read { written: (got / b.flux).min(1.0), time: span, current: charge / span }
@@ -116,7 +126,7 @@ fn slow_corner(w: &[f64; NPAR], mid: &[f64; NPAR]) -> (Params, Params) {
 /// Complete transfer: the receiver ends at least 99% switched.
 fn works(w: &[f64; NPAR], mid: &[f64; NPAR], t: Turns) -> bool {
     let (a, b) = slow_corner(w, mid);
-    transfer(&a, &b, t, 2.0).written >= 0.99
+    transfer(&a, &b, t, 2.0, 1.0).written >= 0.99
 }
 
 /// Largest value in [0, top] for which `ok` holds, assuming ok(0).
@@ -133,20 +143,73 @@ fn largest(top: f64, ok: impl Fn(f64) -> bool) -> f64 {
     lo
 }
 
+/// Fraction of each receiving core switched by ONE read of a core holding ZERO.
+/// `squareness` S of the transmitter, `inductance` (uH) in series in the loop.
+fn zero_noise(t: Turns, squareness: f64, inductance: f64, diode: f64) -> f64 {
+    // Worst case: stiff drive, soft receiver (noise threshold F0p), low loss.
+    let phi = MID[0] * (1.0 + BOOK[0]);
+    let dphi = phi * (1.0 - squareness) / (1.0 + squareness);
+    let fs = 5.0 * MID[1];
+    let (f0p, gs) = (0.15, MID[2] * (1.0 - BOOK[2]));
+    let drive = MID[3] * (1.0 + BOOK[3]) * t.n0;
+    let r = MID[5] * (1.0 - BOOK[5]);
+    let flux_a = |f: f64| dphi * (f / fs).clamp(0.0, 1.0);
+    let (mut got, mut i, mut prev, mut time) = (0.0, 0.0, 0.0, 0.0);
+    while time < 4.0 {
+        time += DT;
+        let mmf = drive * (time / 1.0).min(1.0); // 1 us rise
+        let loop_volts = |j: f64| {
+            let vb = if t.n2 * j > f0p { phi * (t.n2 * j - f0p) / gs } else { 0.0 };
+            t.n1 * (flux_a(mmf - t.n1 * j) - prev) / DT
+                - t.fan_out * t.n2 * vb
+                - diode_volts(j) * diode
+                - j * r
+                - inductance * (j - i) / DT
+        };
+        // diode: no reverse current
+        let (mut lo, mut hi) = (0.0, 2.0);
+        for _ in 0..40 {
+            let m = 0.5 * (lo + hi);
+            if loop_volts(m) > 0.0 {
+                lo = m;
+            } else {
+                hi = m;
+            }
+        }
+        i = lo;
+        prev = flux_a(mmf - t.n1 * i);
+        if t.n2 * i > f0p {
+            got += DT * phi * (t.n2 * i - f0p) / gs;
+        }
+    }
+    got / phi
+}
+
+/// Largest weak signal that shrinks when passed to the next core (restoring region).
+fn restoring_limit(t: Turns, diode: f64) -> f64 {
+    let mut mid = MID;
+    mid[4] = diode;
+    // Favourable to noise: full stiff drive, low diode drop.
+    let mut w = BOOK.map(|x| -x);
+    w[5] = -BOOK[5];
+    let (a, b) = slow_corner(&w, &mid);
+    largest(1.0, |x| x < 1e-6 || transfer(&a, &b, t, 1.0, x).written < x)
+}
+
 fn main() {
     // Table 9.2, N2 = 4, two receiving cores.
     let t = Turns { n0: 29.0, n1: 31.0, n2: 4.0, fan_out: 2.0 };
 
     println!("== check against the book's N2=4 design ==");
     let (a, b) = slow_corner(&BOOK, &MID);
-    let r = transfer(&a, &b, t, 2.0);
+    let r = transfer(&a, &b, t, 2.0, 1.0);
     println!("slow corner: written {:.3}, switching {:.2} us (book 6 us)", r.written, r.time);
     // Book's fast case (T_AHmin): least A flux, most B flux, high drive, high loop drop.
     let mut fast = a;
     fast.drive = MID[3] * (1.0 + BOOK[3]);
     fast.threshold = MID[1] * (1.0 - BOOK[1]);
     fast.switch_const = MID[2] * (1.0 - BOOK[2]);
-    let r = transfer(&fast, &b, t, 1.0);
+    let r = transfer(&fast, &b, t, 1.0, 1.0);
     println!("high drive:  switching {:.2} us (book 5.54), loop current {:.3} A (book 0.107)", r.time, r.current);
 
     println!("\n== largest spread of each parameter alone, others at book spread ==");
@@ -175,5 +238,44 @@ fn main() {
         // smallest read winding that restores transfer, N1 unchanged
         let n0 = (10..=200).find(|&n| works(&BOOK, &mid, Turns { n0: n as f64, ..t }));
         println!("drop x{scale}: original design {}, smallest N0 that works: {:?}", if fixed { "works" } else { "fails" }, n0);
+    }
+
+    println!("\n== ZERO reads: fraction of B switched per read, N0=29 ==");
+    println!("{:<6} {:>8} {:>8} {:>8} {:>8}", "S", "L=0 uH", "L=3", "L=10", "L=20");
+    for sq in [0.95, 0.90, 0.80, 0.70] {
+        print!("{sq:<6}");
+        for l in [0.0, 3.0, 10.0, 20.0] {
+            print!(" {:>8.4}", zero_noise(t, sq, l, 1.0));
+        }
+        println!();
+    }
+    println!("\n== weak signal shrinks in the next core if below this fraction ==");
+    for scale in [1.0, 2.0, 3.0] {
+        let n0 = (10..=200).find(|&n| {
+            let mut mid = MID;
+            mid[4] = scale;
+            works(&BOOK, &mid, Turns { n0: n as f64, ..t })
+        });
+        let n0 = n0.unwrap() as f64;
+        let u = Turns { n0, ..t };
+        println!(
+            "drop x{scale}, N0={n0}: restoring below {:.2}; ZERO noise per read (S=0.9, L=0) {:.4}",
+            restoring_limit(u, scale),
+            zero_noise(u, 0.9, 0.0, scale)
+        );
+    }
+
+    println!("\n== ONE transfer with series inductance (book spreads), smallest N0 ==");
+    for l in [0.0, 3.0, 10.0, 20.0] {
+        let (a, b) = slow_corner(&BOOK, &MID);
+        let (a, b) = (Params { inductance: l, ..a }, b);
+        let n0 = (10..=200).find(|&n| transfer(&a, &b, Turns { n0: n as f64, ..t }, 2.0, 1.0).written >= 0.99);
+        match n0 {
+            Some(n) => println!(
+                "L={l:>4} uH: N0={n}, ZERO noise per read at that N0 (S=0.9): {:.4}",
+                zero_noise(Turns { n0: n as f64, ..t }, 0.9, l, 1.0)
+            ),
+            None => println!("L={l:>4} uH: no N0 up to 200 works"),
+        }
     }
 }
