@@ -43,7 +43,8 @@ So at S=0.9 (the book core's minimum) 10 uH with N0=31 removes the modelled nois
 Squareness is then the core property to measure first: at S=0.8 noise remains even
 at 10 uH.
 
-## Chain of stages (`cargo run --release -- chain`)
+## Chain of stages (first search; superseded in part by GATES.md)
+ (`cargo run --release -- chain`)
 10 cores, two clock phases, 20 bits, one core driving one. Margin = smallest ONE
 minus largest ZERO at the far end, worst of the slow and fast corners; a design
 passes at 0.5 or more. 375 combinations of N0, N1, N2 and L were tried.

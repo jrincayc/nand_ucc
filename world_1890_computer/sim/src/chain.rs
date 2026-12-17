@@ -190,3 +190,36 @@ pub fn robustness() {
         }
     }
 }
+
+/// Larger inductances than the first search, which ended at its limit.
+pub fn wide(ls: &[f64]) {
+    let mut all = Vec::new();
+    for n1 in [12.0, 18.0, 24.0, 31.0, 40.0, 52.0] {
+        for n2 in [2.0, 3.0, 4.0, 6.0, 8.0] {
+            for n0 in [22.0, 29.0, 38.0, 48.0, 62.0] {
+                for &l in ls {
+                    all.push(Design { n0, n1, n2, l });
+                }
+            }
+        }
+    }
+    for sq in [0.9, 0.8] {
+        for (name, d) in [("ge", Diode::Germanium), ("cu0.2", stack(0.2, 1.0)), ("cu0.4", stack(0.4, 1.0))] {
+            let found: Vec<(f64, Design)> = std::thread::scope(|scope| {
+                let h: Vec<_> = (0..2)
+                    .map(|t| {
+                        let all = &all;
+                        scope.spawn(move || {
+                            all.iter().skip(t).step_by(2).map(|&x| (margin(x, d, sq, 0.5), x)).filter(|p| p.0 >= 0.5).collect::<Vec<_>>()
+                        })
+                    })
+                    .collect();
+                h.into_iter().flat_map(|h| h.join().unwrap()).collect()
+            });
+            println!("# {name} S={sq}: {} of {} pass", found.len(), all.len());
+            for (m, x) in found {
+                println!("{name} {sq} {m:.3} {} {} {} {}", x.n0, x.n1, x.n2, x.l);
+            }
+        }
+    }
+}

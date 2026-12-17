@@ -33,10 +33,10 @@ impl Core {
 pub struct Net {
     pub cores: Vec<Core>,
     pub loops: Vec<Vec<(usize, f64)>>, // (core, turns) in series with one diode
-    pub diode: Diode,
-    pub k: f64, // forward drop multiplier
-    pub r: f64,
-    pub l: f64,
+    pub diode: Vec<Diode>, // per loop
+    pub k: Vec<f64>, // forward drop multiplier, per loop
+    pub r: Vec<f64>,
+    pub l: Vec<f64>,
     pub phi: Vec<f64>,  // irreversible flux
     pub psi: Vec<f64>,  // reversible flux
     pub i: Vec<f64>,    // loop currents
@@ -46,7 +46,7 @@ pub struct Net {
 impl Net {
     pub fn new(cores: Vec<Core>, loops: Vec<Vec<(usize, f64)>>, diode: Diode, k: f64, r: f64, l: f64) -> Self {
         let (n, m) = (cores.len(), loops.len());
-        Net { cores, loops, diode, k, r, l, phi: vec![0.0; n], psi: vec![0.0; n], i: vec![0.0; m], v: vec![0.0; m] }
+        Net { cores, loops, diode: vec![diode; m], k: vec![k; m], r: vec![r; m], l: vec![l; m], phi: vec![0.0; n], psi: vec![0.0; n], i: vec![0.0; m], v: vec![0.0; m] }
     }
 
     /// Advance by `dt`; `drive[c]` is the driver ampere-turns on core c.
@@ -58,7 +58,6 @@ impl Net {
                 mmf[c] += n * self.i[m];
             }
         }
-        let cap = self.diode.farads();
         let mut i = self.i.clone();
         let mut v = self.v.clone();
         for _sweep in 0..40 {
@@ -67,10 +66,12 @@ impl Net {
                 for &(c, n) in w {
                     mmf[c] -= n * i[m];
                 }
+                let diode = self.diode[m];
+                let cap = diode.farads();
                 let residual = |x: f64| {
-                    let vd = self.diode.volts(x, self.k);
+                    let vd = diode.volts(x, self.k[m]);
                     let cur = x + cap * (vd - self.v[m]) / dt;
-                    let mut e = -vd - self.r * cur - self.l * (cur - self.i[m]) / dt;
+                    let mut e = -vd - self.r[m] * cur - self.l[m] * (cur - self.i[m]) / dt;
                     for &(c, n) in w {
                         let core = &self.cores[c];
                         let f = mmf[c] + n * cur;

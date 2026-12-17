@@ -17,3 +17,4 @@ there is a compelling reason otherwise.
   (`cargo run --release`). See TOLERANCES.md.
 
 See MODEL.md for the equations and RECTIFIERS.md for copper oxide data.
+See GATES.md for the chain search and the first logic gate.

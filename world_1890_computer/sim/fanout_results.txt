@@ -1,0 +1,19 @@
+
+== fan-out 2, ge S=0.9: 9 of 64 variants pass both corners ==
+N0=48 N1=31 N2=6 L=100 gate output 40 turns: margin 1.000, random builds 90%
+N0=22 N1=31 N2=6 L=60 gate output 31 turns: margin 0.983, random builds 100%
+N0=29 N1=31 N2=6 L=60 gate output 31 turns: margin 0.975, random builds 100%
+N0=22 N1=31 N2=6 L=40 gate output 31 turns: margin 0.892, random builds 100%
+N0=38 N1=31 N2=6 L=60 gate output 31 turns: margin 0.861, random builds 100%
+
+== fan-out 2, cu0.2 S=0.9: 9 of 64 variants pass both corners ==
+N0=29 N1=31 N2=6 L=60 gate output 31 turns: margin 0.910, random builds 100%
+N0=29 N1=31 N2=6 L=60 gate output 40 turns: margin 0.907, random builds 100%
+N0=38 N1=31 N2=6 L=60 gate output 31 turns: margin 0.884, random builds 100%
+N0=38 N1=31 N2=6 L=60 gate output 40 turns: margin 0.878, random builds 100%
+N0=48 N1=31 N2=6 L=60 gate output 31 turns: margin 0.871, random builds 100%
+
+== fan-out 2, cu0.2 S=0.8: 3 of 64 variants pass both corners ==
+N0=29 N1=31 N2=6 L=100 gate output 40 turns: margin 0.999, random builds 99%
+N0=38 N1=31 N2=6 L=100 gate output 40 turns: margin 0.998, random builds 100%
+N0=48 N1=31 N2=6 L=100 gate output 40 turns: margin 0.998, random builds 100%

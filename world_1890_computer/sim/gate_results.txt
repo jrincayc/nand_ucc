@@ -1,0 +1,72 @@
+
+== ge, S=0.9: 80 chain designs pass the corners ==
+chain N0=22 N1=31 N2=6 L=40: random builds working 100%
+chain N0=22 N1=31 N2=8 L=60: random builds working 100%
+chain N0=22 N1=24 N2=6 L=40: random builds working 100%
+chain N0=22 N1=24 N2=8 L=60: random builds working 100%
+chain N0=22 N1=31 N2=6 L=60: random builds working 100%
+chain N0=22 N1=31 N2=8 L=100: random builds working 100%
+inhibit: 32 of 72 variants pass both corners
+  N0=22 N1=31 N2=6 L=40 Ni=6 N1b=31: corner margin 0.898, random builds 99%
+  N0=22 N1=31 N2=6 L=40 Ni=7 N1b=31: corner margin 0.898, random builds 100%
+  N0=22 N1=31 N2=6 L=40 Ni=8 N1b=31: corner margin 0.898, random builds 100%
+
+== cu0.2, S=0.9: 56 chain designs pass the corners ==
+chain N0=22 N1=31 N2=6 L=40: random builds working 100%
+chain N0=22 N1=24 N2=6 L=40: random builds working 100%
+chain N0=22 N1=24 N2=8 L=60: random builds working 100%
+chain N0=22 N1=31 N2=6 L=60: random builds working 100%
+chain N0=22 N1=31 N2=8 L=100: random builds working 100%
+chain N0=22 N1=24 N2=6 L=25: random builds working 100%
+inhibit: 36 of 72 variants pass both corners
+  N0=22 N1=31 N2=6 L=40 Ni=6 N1b=31: corner margin 0.826, random builds 99%
+  N0=22 N1=31 N2=6 L=40 Ni=7 N1b=31: corner margin 0.826, random builds 99%
+  N0=22 N1=31 N2=6 L=40 Ni=8 N1b=31: corner margin 0.827, random builds 100%
+
+== cu0.4, S=0.9: 42 chain designs pass the corners ==
+chain N0=22 N1=24 N2=6 L=40: random builds working 100%
+chain N0=22 N1=31 N2=6 L=60: random builds working 100%
+chain N0=22 N1=18 N2=6 L=25: random builds working 100%
+chain N0=29 N1=31 N2=6 L=60: random builds working 100%
+chain N0=29 N1=24 N2=6 L=60: random builds working 100%
+chain N0=29 N1=31 N2=6 L=40: random builds working 100%
+inhibit: 28 of 72 variants pass both corners
+  N0=22 N1=24 N2=6 L=40 Ni=6 N1b=24: corner margin 0.676, random builds 100%
+  N0=22 N1=24 N2=6 L=40 Ni=6 N1b=30: corner margin 0.677, random builds 100%
+  N0=22 N1=24 N2=6 L=40 Ni=7 N1b=24: corner margin 0.679, random builds 100%
+
+== ge, S=0.8: 47 chain designs pass the corners ==
+chain N0=22 N1=31 N2=6 L=40: random builds working 100%
+chain N0=22 N1=24 N2=6 L=40: random builds working 100%
+chain N0=22 N1=31 N2=6 L=60: random builds working 100%
+chain N0=22 N1=31 N2=8 L=100: random builds working 100%
+chain N0=29 N1=31 N2=4 L=40: random builds working 100%
+chain N0=29 N1=31 N2=6 L=60: random builds working 100%
+inhibit: 36 of 72 variants pass both corners
+  N0=22 N1=31 N2=6 L=40 Ni=6 N1b=31: corner margin 0.740, random builds 99%
+  N0=22 N1=31 N2=6 L=40 Ni=7 N1b=31: corner margin 0.740, random builds 100%
+  N0=22 N1=31 N2=6 L=40 Ni=8 N1b=31: corner margin 0.741, random builds 100%
+
+== cu0.2, S=0.8: 18 chain designs pass the corners ==
+chain N0=22 N1=31 N2=6 L=60: random builds working 100%
+chain N0=22 N1=31 N2=8 L=100: random builds working 100%
+chain N0=29 N1=31 N2=8 L=100: random builds working 100%
+chain N0=29 N1=31 N2=6 L=100: random builds working 100%
+chain N0=38 N1=24 N2=8 L=100: random builds working 100%
+chain N0=38 N1=31 N2=6 L=100: random builds working 100%
+inhibit: 22 of 72 variants pass both corners
+  N0=22 N1=31 N2=6 L=60 Ni=6 N1b=31: corner margin 0.779, random builds 100%
+  N0=22 N1=31 N2=6 L=60 Ni=7 N1b=31: corner margin 0.781, random builds 100%
+  N0=22 N1=31 N2=6 L=60 Ni=8 N1b=31: corner margin 0.782, random builds 100%
+
+== cu0.4, S=0.8: 9 chain designs pass the corners ==
+chain N0=22 N1=24 N2=8 L=100: random builds working 99%
+chain N0=29 N1=24 N2=8 L=100: random builds working 100%
+chain N0=29 N1=31 N2=6 L=100: random builds working 100%
+chain N0=38 N1=24 N2=8 L=100: random builds working 100%
+chain N0=38 N1=31 N2=6 L=100: random builds working 100%
+chain N0=48 N1=24 N2=8 L=100: random builds working 100%
+inhibit: 7 of 72 variants pass both corners
+  N0=29 N1=31 N2=6 L=100 Ni=6 N1b=31: corner margin 0.732, random builds 96%
+  N0=38 N1=31 N2=6 L=100 Ni=6 N1b=31: corner margin 0.743, random builds 96%
+  N0=38 N1=31 N2=6 L=100 Ni=7 N1b=31: corner margin 0.746, random builds 95%
