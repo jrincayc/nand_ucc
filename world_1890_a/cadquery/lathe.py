@@ -266,6 +266,8 @@ def overlaps(out, only=None):
 HOSTS = ("ts_base", "sr_frame", "ts_clamp_f", "ts_clamp_r", "sr_clamp_f", "sr_clamp_r")
 def threaded(a, b):
     """a clamp bolt or lift stud in its tapped hole: threads are modelled plain, so they overlap."""
+    if {a, b} & {"t_post"} and ({a, b} & {"t_base", "t_nut", "t_locknut"}):
+        return True                       # tower post thread in the base's tapped hole
     return any(("stud" in p or "bolt" in p) and q in HOSTS for p, q in ((a, b), (b, a)))
 
 # screw axes (point on the axis inside each of the two parts) must be open in both
