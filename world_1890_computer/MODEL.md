@@ -93,3 +93,41 @@ compared with a measured circuit. The ZERO model has no independent check.
 Inverse noise (B driving current back toward A), back-loop loading, winding
 leakage and stray capacitance, diode reverse behaviour, temperature, eddy
 currents, driver impedance, chains longer than one step, clock phases.
+
+## Copper oxide disc (`sim/src/cuox.rs`)
+The germanium diode is replaced by a junction with a capacitor across it, for a
+disc of area a (cm2):
+
+    x > 0:  v = k*( vk*(1 - exp(-x/(0.005 a))) + x*rs/a )
+    x <= 0: v = x*rrev/a
+    i = x + c*a*dv/dt
+
+x: junction current, v: diode voltage, i: loop current (may now be negative).
+vk, rs: fit to two static points; rrev: reverse resistance; c: capacitance, held
+constant against voltage. Loop equation as before with v in place of Vd.
+The 0.005 a knee rounding is an assumption.
+
+**Inverse noise** (added here): one B is read and N2 drives the loop FORWARD
+through the diode with a half-sine of 2.5 us carrying B's whole flux. A is written by -N1*i above
+F0p. 2.5 us is about the book's unloaded switching time; loaded cores are slower
+and would give less noise.
+
+**Pass test**, L = 10 uH, S = 0.9: ONE written >= 0.99 with N0 <= 45 and drop +15%;
+ZERO noise < 0.001 per read with drop -15%; inverse noise < 0.05.
+
+## Network and chain (`sim/src/net.rs`, `sim/src/chain.rs`)
+Any number of cores and diode loops. One sign convention, positive mmf toward ONE:
+
+    F_c = sum_m n_mc i_m - D_c(t)                 (D_c: driver ampere-turns)
+    0   = -sum_c n_mc dPhi_c/dt - v_m - R i_m - L di_m/dt
+
+Phi_c = phi_c + psi_c. phi follows the square-loop law in both directions
+(|F| > F0), clamped to 0..Phi_s. psi = Phi_s (1-S)/(1+S) * clamp(F/(5 F0), -1, 1)
+is reversible. Loops are solved together by repeated one-loop bisection
+(up to 40 sweeps, 0.05 us steps).
+
+Chain: loop c has N1 on core c and N2 on core c+1; even and odd cores are driven
+on alternate 14 us phases (pulse 12 us, rise 2 us slow or 1 us fast, fall 1 us).
+Slow corner: high F0 and Gs, low drive, high diode drop and R. Fast corner: the
+reverse, with F0 = the noise threshold 0.15 At. All cores are identical, at
+middle flux. This checks the circuit, but has not been compared with hardware.

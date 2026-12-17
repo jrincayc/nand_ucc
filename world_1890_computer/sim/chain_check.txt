@@ -1,0 +1,33 @@
+network solver check: B written 1.000, switching 6.46 us (first solver 1.000, 6.44)
+
+robustness: 0.4 cm2, N0=48 N1=31 N2=3 L=25
+  nominal 0.990
+  drive turns x0.9: -0.002
+  inductance x0.9: 0.959
+  drive turns x1.1: 0.976
+  inductance x1.1: 1.000
+  area x0.7: 0.955
+  knee x0.7: 0.991
+  capacitance x0.7: 1.000
+  area x1.4: 1.000
+  knee x1.4: -0.058
+  capacitance x1.4: -0.015
+  reverse 2000 ohm cm2: 0.991
+  reverse 500 ohm cm2: -0.008
+  reverse 100 ohm cm2: -0.002
+
+robustness: 0.2 cm2, N0=38 N1=24 N2=4 L=25
+  nominal 0.973
+  drive turns x0.9: 0.981
+  inductance x0.9: 0.949
+  drive turns x1.1: 0.966
+  inductance x1.1: 0.988
+  area x0.7: -0.013
+  knee x0.7: 0.931
+  capacitance x0.7: 0.980
+  area x1.4: 0.923
+  knee x1.4: -0.008
+  capacitance x1.4: 0.953
+  reverse 2000 ohm cm2: 0.974
+  reverse 500 ohm cm2: 0.977
+  reverse 100 ohm cm2: -0.015

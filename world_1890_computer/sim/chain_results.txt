@@ -1,0 +1,19 @@
+chain of 10 cores; margin = smallest ONE - largest ZERO at the end, worst of both corners
+
+== squareness 0.9 ==
+germanium          book turns L=10:  0.799 |  25 of 375 pass; best 1.000 at N0=38 N1=31 N2=3 L=25
+cuox 0.2 cm2 x1    book turns L=10: -1.000 |  15 of 375 pass; best 0.973 at N0=38 N1=24 N2=4 L=25
+cuox 0.4 cm2 x1    book turns L=10:  0.000 |  11 of 375 pass; best 0.990 at N0=48 N1=31 N2=3 L=25
+cuox 0.2 cm2 x2    book turns L=10: -0.143 |   5 of 375 pass; best 0.792 at N0=38 N1=31 N2=6 L=25
+cuox 0.4 cm2 x2    book turns L=10: -0.214 |   8 of 375 pass; best 0.937 at N0=48 N1=31 N2=4 L=25
+cuox 0.65 cm2 x2   book turns L=10: -0.361 |   4 of 375 pass; best 0.847 at N0=48 N1=31 N2=4 L=25
+cuox 0.4 cm2 x3    book turns L=10: -0.102 |   5 of 375 pass; best 0.839 at N0=38 N1=31 N2=6 L=25
+
+== squareness 0.8 ==
+germanium          book turns L=10:  0.000 |  10 of 375 pass; best 1.000 at N0=38 N1=24 N2=3 L=25
+cuox 0.2 cm2 x1    book turns L=10:  0.000 |   0 of 375 pass
+cuox 0.4 cm2 x1    book turns L=10:  0.000 |   0 of 375 pass
+cuox 0.2 cm2 x2    book turns L=10: -1.000 |   0 of 375 pass
+cuox 0.4 cm2 x2    book turns L=10: -1.000 |   0 of 375 pass
+cuox 0.65 cm2 x2   book turns L=10: -1.000 |   0 of 375 pass
+cuox 0.4 cm2 x3    book turns L=10: -1.000 |   0 of 375 pass

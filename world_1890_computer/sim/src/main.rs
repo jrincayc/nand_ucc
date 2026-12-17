@@ -11,6 +11,10 @@
 //! NOT modelled: inverse noise, diode leakage and capacitance; inductance only
 //! in the ZERO read.
 
+mod chain;
+mod cuox;
+mod net;
+
 #[derive(Clone, Copy)]
 struct Params {
     flux: f64,         // saturation flux of one core
@@ -197,6 +201,16 @@ fn restoring_limit(t: Turns, diode: f64) -> f64 {
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("chain") {
+        match std::env::args().nth(2).as_deref() {
+            Some("check") => {
+                chain::check_solver();
+                chain::robustness();
+            }
+            _ => chain::report(),
+        }
+        return;
+    }
     // Table 9.2, N2 = 4, two receiving cores.
     let t = Turns { n0: 29.0, n1: 31.0, n2: 4.0, fan_out: 2.0 };
 
@@ -278,4 +292,5 @@ fn main() {
             None => println!("L={l:>4} uH: no N0 up to 200 works"),
         }
     }
+    cuox::run();
 }

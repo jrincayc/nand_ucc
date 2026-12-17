@@ -34,3 +34,26 @@ L=   0 uH: N0=29, ZERO noise per read at that N0 (S=0.9): 0.0483
 L=   3 uH: N0=30, ZERO noise per read at that N0 (S=0.9): 0.0213
 L=  10 uH: N0=31, ZERO noise per read at that N0 (S=0.9): 0.0000
 L=  20 uH: N0=36, ZERO noise per read at that N0 (S=0.9): 0.0000
+
+==== copper oxide ====
+solver check, germanium: written 1.000, 6.60 us (main solver: 1.000, 6.44)
+solver check, germanium ZERO at L=0: 0.0483 (main solver 0.0483)
+
+nominal disc, L=10 uH, S=0.9, N0 at most 45
+ area cm2     N0      zero   inverse
+      0.1   none    0.0000    0.0349
+      0.2     34    0.0000    0.0435
+      0.4     29    0.0000    0.0594
+     0.65     28    0.0004    0.0752
+        1     27    0.0016    0.0882
+        2     26    0.0070    0.1025
+        4     26    0.0160    0.1120
+        8     25    0.0245    0.1175
+
+limits, one property at a time (others nominal); '-' = fails even at nominal
+ area cm2  max knee    max rs max uF/cm2     min rrev
+      0.2     0.807     1.849      0.031        1.000
+      0.4         -         -          -            -
+     0.65         -         -          -            -
+        1         -         -          -            -
+        2         -         -          -            -

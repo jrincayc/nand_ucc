@@ -20,7 +20,7 @@ Links: https://gammaelectronics.xyz/sams_metallic_4.html ,
 https://digital.library.unt.edu/ark%3A/67531/metadc100741/m1/13/ ,
 https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Rider-Books/Rider-Metalic-rectifiers-and-Crystal-Diodes-Conti-1958.pdf
 
-## Rough sizing (estimate, not simulated)
+## Rough sizing (estimate made before simulating; see TOLERANCES.md, chain results favour about 0.2 cm2)
 A disc of about 0.65 cm2 (9 mm) would carry 0.1 A at 0.15 A/cm2, about 0.6 V,
 below the germanium diode's 0.75-0.9 V. Its capacitance at 0.02 uF/cm2 is
 0.013 uF: about 13 mA to swing 1 V in 1 us. Reverse resistance about 17 kohm,
