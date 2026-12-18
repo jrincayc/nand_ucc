@@ -1,0 +1,2 @@
+STOCK steel block 75x37x54
+SET 1 drill press, in the vise: drill and tap 2x M5 x12 in the top; drill 2x d9 through; counterbore d18 x24 deep

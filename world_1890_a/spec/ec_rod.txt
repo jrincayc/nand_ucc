@@ -1,0 +1,4 @@
+MAT vulcanised fibre rod d3
+STOCK fibre rod d3 l44.2
+SET 1 lathe: FACE to length 44.2
+CHK length 44.2

@@ -154,7 +154,7 @@ if __name__ == "__main__":
         lab = f"tailstock tip {tip}"
         p = pose(-7, tip-197, 32, "fork_tail", 110, lab)
         if p: clash(p, world_of(*pk), lab)
-    for zs, pk in ((-150, (-615, -200, -150)), (-700, (-150, -365, -680))):
+    for zs, pk in ((-150, (-615, -200, -150)), (-680, (-150, -365, -680))):
         lab = f"steady z {zs}"
-        p = pose(0, zs-20, 177, "fork_steady", 150, lab)
+        p = pose(0, pk[2]-20, 177, "fork_steady", 150, lab)
         if p: clash(p, world_of(*pk), lab)

@@ -1,0 +1,7 @@
+MAT medium carbon steel bar
+TH M5 internal at the tail
+CD wedge tip centred on the axis 0.05
+STOCK bar d13 l105
+SET 1 lathe: FACE; TURN d12 body, d10 stem to x 33, d9 relief x 50.4..57.6; DRILL TAP M5 x10 at the tail
+SET 2 milling: flat stem 4.6 thick, wedge tip at 10 degrees a flank, fork slot 6 wide, d4 cross hole
+CHK wedge fits the detent bracket guide

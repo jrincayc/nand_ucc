@@ -69,5 +69,9 @@ Part types added this round: 4 (motor mount) + 4 (half-nut drive) + 2 (conductor
 
 - Step 94: the brush poses at the cross slide top and turret top (z -158) collide with the tower in any parking; hand cleaned at lockout. The brush sweep is closed: arm sweeps for bar tops z -400, chip bin z -715 and bench z -150 only (step 93).
 
-- Step 95: swing.py stud and tailstock poses are clean with valid parkings; one remains: the fork jaws on the steady studs at z -700 (4,108 mm3 each; check whether it is the intended grip). The steady -520 pose is dropped (no valid parking).
+- Step 95: swing.py stud and tailstock poses are clean with valid parkings; the z -700 jaw contact was a pose mistake, fixed in step 96 (all clean). The steady -520 pose is dropped (no valid parking).
+
+- Step 97: 21 part types still lack spec and plan (listed in README 97): coils, springs, leaves and other bought or wound parts, the shifter parts, `jn_rail`, `tw_strip`, `pan_shim`, `cross_cpl`, `cluster`.
+
+- Step 98: 17 part types still lack spec and plan (README 98): the wound, bought or small contact parts of the detent economiser, `cross_cpl`, `jn_rail`, `pan_shim`, `tw_strip`.
 

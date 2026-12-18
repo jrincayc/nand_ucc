@@ -1,0 +1,4 @@
+MAT mild steel block
+STOCK steel block 75x37x54
+SET 1 drill press: DRILL TAP 2x M5 in the top; DRILL d9 x2 through; COUNTERBORE d18 x24 x2
+CHK wells clear the bracket

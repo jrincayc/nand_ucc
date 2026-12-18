@@ -1,0 +1,7 @@
+MAT vulcanised fibre
+TH none
+CD boss d7.3 coaxial with the d3.2 hole 0.1
+STOCK fibre 20x12x12
+SET 1 shaper and lathe: PLANE to 20x6x12; TURN boss d7.3 x 6
+SET 2 drill press: DRILL d3.2 through the boss; DRILL 2x d4.5
+CHK boss fits the sleeve

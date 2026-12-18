@@ -1,0 +1,2 @@
+STOCK fibre rod d3 l44.2
+SET 1 lathe, in a collet: FACE both ends to length 44.2

@@ -1,0 +1,14 @@
+STOCK ROD z -1 10 204
+SET 1 lathe
+HOLD collet
+LOCATE od collet ; end probe z
+TOOL facing ; chamfer
+FACE -1 0
+CHAM 0 10 0.5 down
+SET 2 lathe
+HOLD collet reversed
+LOCATE od collet ; faced.end probe z
+TOOL facing ; chamfer
+FACE 202 204
+CHAM 202 10 0.5 up
+CHECK length 202 +-0.1
