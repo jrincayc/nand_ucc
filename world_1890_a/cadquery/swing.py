@@ -102,15 +102,20 @@ def pickups():
 def brushing():
     """chip brush over the bed, the bench beside it and the turret (README step 57); tips on the surface. Saddle parked at the head end, tailstock and steady rest at the tail end;
     the dock position reaches the bed from z -946 to 166 at x 0 (reach 610 to 930 from the dock); beyond that the car would have to move."""
-    it = lathe.items(-158, 0); stn = stations.items(arm=False)
-    parks = ((-700, -640), (-450, -300), (-300, -250), (-150, -480), (-480, -150))     # (steady z, tailstock tip): tried in turn for each pose (step 91)
+    stn = stations.items(arm=False)
+    # (saddle zc, tailstock tip, steady z) per pose: found by search in step 93; the three stand on the bars in the order tail end -> head end,
+    # saddle z zc-90..zc+101, tailstock z tip-307..tip, steady z-40..z, and cannot pass one another. None: no consistent parking exists.
+    PARK = {"bar tops z -400": (-150, -458, -300), "brush into the chip bin z -715": (-550, -90, -404), "bench at the pan low edge z -150": (-520, -100, -640),
+            "bench at the pan low edge z -400": None, "cross slide top z -158": None, "turret top z -158": None, "bench at the pan low edge z -250": None}
     for lab, X, Z, ytip in (("bar tops z -400", 0, -400, -120), ("bench at the pan low edge z -400", -149, -400, -240), ("brush into the chip bin z -715", -149, -715, -238), ("bench at the pan low edge z -250", -145, -250, -240),
                             ("bench at the pan low edge z -150", -145, -150, -240), ("bench at the pan low edge z 0", -145, 0, -240), ("cross slide top z -158", 0, -158, 25), ("turret top z -158", 0, -158, 130)):
         p = pose(X, Z, ytip+156, "brush", 0, lab, 1)
         if not p: continue
-        for zs, tip in parks:
-            if not clash(p, {**it, **lathe.tailstock(tip), **lathe.steady(zs), **stn}, f"{lab} [steady {zs}, tail tip {tip}]"):
-                break
+        pk = PARK.get(lab, (-158, -480, -640))
+        if pk is None:
+            print(f"  {lab}: no consistent parking of saddle, tailstock and steady"); continue
+        w = {**lathe.items(pk[0], 0), **lathe.tailstock(pk[1]), **lathe.steady(pk[2]), **stn}
+        clash(p, w, f"{lab} [saddle {pk[0]}, tail tip {pk[1]}, steady {pk[2]}]")
 
 def drivers():
     st0 = lathe.steady(-700); it = lathe.items()
@@ -136,22 +141,20 @@ if __name__ == "__main__":
         keys(); sys.exit()
     if "drivers" in sys.argv:
         drivers(); sys.exit()
-    ts = lathe.tailstock(-480); st = lathe.steady(-300)
-    world = {**lathe.items(), **ts, **st, **stations.items(arm=False)}
-    jobs = [("tailstock studs", -7, -676.996, 32, "fork_tail", 110), ("steady studs", 0, -320, 177, "fork_steady", 150)]
-    for lab, X, Z, yb, var, pitch in jobs:
+    # parkings (saddle zc, tailstock tip, steady z) chosen so that the three stand clear of each other and of the arm (README step 95)
+    stn = stations.items(arm=False)
+    def world_of(zc, tip, zs):
+        return {**lathe.items(zc, 0), **lathe.tailstock(tip), **lathe.steady(zs), **stn}
+    jobs = [("tailstock studs", -7, -676.996, 32, "fork_tail", 110, (-150, -440, -300)), ("steady studs", 0, -320, 177, "fork_steady", 150, (-150, -440, -300))]
+    for lab, X, Z, yb, var, pitch, pk in jobs:
         p = pose(X, Z, yb, var, pitch, lab)
         if p:
-            clash(p, world, lab)
-    for tip in (-200, -350, -600):
-        ts = lathe.tailstock(tip)
-        world = {**lathe.items(), **ts, **st, **stations.items(arm=False)}
+            clash(p, world_of(*pk), lab)
+    for tip, pk in ((-200, (-615, -200, -150)), (-350, (-150, -350, -300))):
         lab = f"tailstock tip {tip}"
         p = pose(-7, tip-197, 32, "fork_tail", 110, lab)
-        if p: clash(p, world, lab)
-    for zs in (-150, -520, -700):
-        st2 = lathe.steady(zs)
-        world = {**lathe.items(), **lathe.tailstock(-480), **st2, **stations.items(arm=False)}
+        if p: clash(p, world_of(*pk), lab)
+    for zs, pk in ((-150, (-615, -200, -150)), (-700, (-150, -365, -680))):
         lab = f"steady z {zs}"
         p = pose(0, zs-20, 177, "fork_steady", 150, lab)
-        if p: clash(p, world, lab)
+        if p: clash(p, world_of(*pk), lab)

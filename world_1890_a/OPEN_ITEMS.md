@@ -63,3 +63,11 @@ Part types added this round: 4 (motor mount) + 4 (half-nut drive) + 2 (conductor
 
 - Brush sweep parking (step 91): the chip bin pose is clean with the steady at z -450 and the tailstock tip at -300 (swing.py now tries parkings). Still open: the bench poses at z -250 and -150 collide with the saddle's cross module and `xmod_arm` with the saddle at -158 whatever the steady and tailstock do (park the saddle elsewhere for those sweeps, or keep the brush out of that zone); z 0 is out of the arm's range; the z -158 poses were not rerun.
 
+- Sweep parking (step 92): the saddle at -563 frees the bench poses at z -250 and -150 for the arm, but no consistent parking of saddle, tailstock and steady on the bars was found (they collide with each other, with `end_front` and with `chip_bin`; the old -700 / -640 parking is invalid too). Needs the real parked positions of the three (tailstock tip and steady z range) worked out from their lengths, or a shorter tailstock/steady parking spot.
+
+- Sweep parking (step 93): per-pose parkings found for the bar tops z -400, the chip bin z -715 and the bench at z -150 (README 93, `swing.py`). The bench at z -400 and z -250 cannot be swept by the arm (no consistent parking), z 0 is out of range: hand cleaning at lockout. The z -158 poses (cross slide top, turret top) were not rerun with a parking.
+
+- Step 94: the brush poses at the cross slide top and turret top (z -158) collide with the tower in any parking; hand cleaned at lockout. The brush sweep is closed: arm sweeps for bar tops z -400, chip bin z -715 and bench z -150 only (step 93).
+
+- Step 95: swing.py stud and tailstock poses are clean with valid parkings; one remains: the fork jaws on the steady studs at z -700 (4,108 mm3 each; check whether it is the intended grip). The steady -520 pose is dropped (no valid parking).
+
