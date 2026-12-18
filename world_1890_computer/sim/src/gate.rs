@@ -9,11 +9,13 @@ const DT: f64 = 0.05;
 const PHASE: f64 = 14.0;
 
 #[derive(Clone, Copy)]
-pub enum Parts {
+pub enum Parts<'a> {
     Corner(Corner),
     /// Every core, loop and driver drawn uniformly; spreads are the book's
     /// times the multipliers in `Spread`.
     Random(u64, Spread),
+    /// Each quantity placed by hand: -1 or +1 end of its spread, in draw order.
+    Set(&'a [f64], Spread),
 }
 
 #[derive(Clone, Copy)]
@@ -49,6 +51,7 @@ pub struct Circuit {
     pub depth: Vec<usize>,              // clock depth of each core; parity = phase
     pub loops: Vec<Vec<(usize, f64)>>,  // (core, turns)
     pub l: Vec<f64>,                    // nominal inductance per loop
+    pub set: Vec<usize>,                // cores written by the clock: constant ONE
     pub inputs: Vec<usize>,             // cores set directly
     pub outputs: Vec<usize>,            // all at the same depth
 }
@@ -59,6 +62,7 @@ pub fn chain(d: Design, n: usize) -> Circuit {
         depth: (0..n).collect(),
         loops: (0..n - 1).map(|c| vec![(c, d.n1), (c + 1, d.n2)]).collect(),
         l: vec![d.l; n - 1],
+        set: vec![],
         inputs: vec![0],
         outputs: vec![n - 1],
     }
@@ -82,6 +86,7 @@ pub fn inhibit(d: Design, ni: f64, n1b: f64) -> Circuit {
         depth: vec![0, 1, 2, 0, 1, 2, 3, 4, 5, 6, 7],
         l: vec![d.l; loops.len()],
         loops,
+        set: vec![],
         inputs: vec![0, 3],
         outputs: vec![10],
     }
@@ -106,29 +111,34 @@ pub fn run(
         _ => 1,
     });
     // `u(sign)`: position within a spread, +1 = high side.
+    let mut next = 0;
     let mut pick = |slow: f64| match parts {
         Parts::Corner(Corner::Slow) => slow,
         Parts::Corner(Corner::Fast) => -slow,
         Parts::Random(..) => rng.unit(),
+        Parts::Set(v, _) => {
+            next += 1;
+            v[next - 1]
+        }
     };
     let w = match parts {
-        Parts::Random(_, w) => w,
+        Parts::Random(_, w) | Parts::Set(_, w) => w,
         _ => BOOKWIDE,
     };
     let cores: Vec<Core> = (0..n)
         .map(|_| {
             let flux = match parts {
-                Parts::Random(..) => MID[0] * (1.0 + BOOK[0] * w.flux * pick(0.0)).max(0.2),
+                Parts::Random(..) | Parts::Set(..) => MID[0] * (1.0 + BOOK[0] * w.flux * pick(0.0)).max(0.2),
                 _ => MID[0],
             };
             let threshold = match parts {
                 Parts::Corner(Corner::Slow) => MID[1] * (1.0 + BOOK[1]),
                 Parts::Corner(Corner::Fast) => 0.15,
-                Parts::Random(..) => (0.185 + 0.035 * w.threshold * pick(0.0)).max(0.02),
+                Parts::Random(..) | Parts::Set(..) => (0.185 + 0.035 * w.threshold * pick(0.0)).max(0.02),
             };
             let gs = MID[2] * (1.0 + BOOK[2] * w.gs * pick(1.0)).max(0.2);
             let squareness = match parts {
-                Parts::Random(..) => sq + 0.025 * (1.0 + pick(0.0)),
+                Parts::Random(..) | Parts::Set(..) => sq + 0.025 * (1.0 + pick(0.0)),
                 _ => sq,
             };
             Core { flux, threshold, gs, squareness }
@@ -138,7 +148,7 @@ pub fn run(
     for j in 0..m {
         net.k[j] = (1.0 + BOOK[4] * w.diode * pick(1.0)).max(0.1);
         net.r[j] = MID[5] * (1.0 + BOOK[5] * w.r * pick(1.0)).max(0.1);
-        if let (Parts::Random(..), Diode::Cuox(d)) = (parts, diode) {
+        if let (Parts::Random(..) | Parts::Set(..), Diode::Cuox(d)) = (parts, diode) {
             if w.disc_area + w.disc_knee + w.disc_cap > 0.0 {
                 let mut vary = |a: f64| (1.0 + a * pick(0.0)).max(0.1);
                 net.diode[j] = Diode::Cuox(Disc {
@@ -150,13 +160,16 @@ pub fn run(
             }
         }
         net.l[j] = match parts {
-            Parts::Random(..) => c.l[j] * (1.0 + 0.15 * w.l * pick(0.0)).max(0.05),
+            Parts::Random(..) | Parts::Set(..) => c.l[j] * (1.0 + 0.15 * w.l * pick(0.0)).max(0.05),
             _ => c.l[j],
         };
     }
     let amps: Vec<f64> = (0..n).map(|_| d.n0 * MID[3] * (1.0 + BOOK[3] * w.drive * pick(-1.0)).max(0.1)).collect();
     let rise = if matches!(parts, Parts::Corner(Corner::Fast)) { 1.0 } else { 2.0 };
 
+    for &k in &c.set {
+        net.phi[k] = net.cores[k].flux;
+    }
     let (mut one, mut zero) = (1.0f64, 0.0f64);
     let mut drive = vec![0.0; n];
     let out = c.depth[c.outputs[0]];
@@ -170,7 +183,13 @@ pub fn run(
             let t = (step as f64 + 0.5) * DT;
             let pulse = (t / rise).min(1.0).min((12.0 - t).max(0.0));
             for k in 0..n {
-                drive[k] = if c.depth[k] % 2 == phase % 2 { amps[k] * pulse } else { 0.0 };
+                drive[k] = if c.depth[k] % 2 == phase % 2 {
+                    amps[k] * pulse
+                } else if c.set.contains(&k) {
+                    -amps[k] * pulse
+                } else {
+                    0.0
+                };
             }
             net.step(&drive, DT);
         }
@@ -427,4 +446,116 @@ pub fn fanout() {
             println!("N0={} N1={} N2={} L={} gate output {n1g} turns: margin {:.3}, random builds {y}%", d.n0, d.n1, d.n2, d.l, m[i]);
         }
     }
+}
+
+/// A or B: both input windings on the gate core wound the same way.
+pub fn or_gate(d: Design) -> Circuit {
+    let mut c = inhibit(d, d.n2, d.n1);
+    c.loops[5] = vec![(5, d.n1), (6, d.n2)];
+    c
+}
+
+/// NOT B: an inhibit gate whose A chain starts at a constant-ONE core.
+pub fn not_gate(d: Design, ni: f64) -> Circuit {
+    let mut c = inhibit(d, ni, d.n1);
+    c.set = vec![0];
+    c.inputs = vec![3];
+    c
+}
+
+type Gate = (&'static str, Circuit, Vec<u8>, fn(u8) -> bool);
+
+fn gates(d: Design) -> [Gate; 3] {
+    [
+        ("inhibit", inhibit(d, 8.0, d.n1), WORDS.to_vec(), a_not_b),
+        ("or", or_gate(d), WORDS.to_vec(), |w| w != 0),
+        ("not", not_gate(d, 8.0), BITS.to_vec(), |w| w == 0),
+    ]
+}
+
+fn spread(x: f64, cuox: bool) -> Spread {
+    let disc = if cuox { 0.1 * x } else { 0.0 };
+    Spread { flux: x, threshold: x, gs: x, diode: x, r: x.min(2.0), l: x, drive: x, disc_area: disc, disc_knee: disc, disc_cap: disc }
+}
+
+/// Smallest margin found by flipping one quantity of one part at a time,
+/// starting from several extreme builds. Stops below 0.5.
+fn worst(g: &Gate, d: Design, dd: Diode, sq: f64, w: Spread) -> f64 {
+    let (_, c, words, logic) = g;
+    let cuox = w.disc_area > 0.0;
+    let vars = 5 * c.depth.len() + (3 + if cuox { 3 } else { 0 }) * c.loops.len();
+    let eval = |v: &[f64]| {
+        let (o, z) = run(c, d, Parts::Set(v, w), dd, sq, words, *logic, -9.0);
+        o - z
+    };
+    let mut lowest = 9.0f64;
+    let mut rng = Rng(0x1890);
+    for start in 0..4 {
+        let mut v: Vec<f64> = (0..vars)
+            .map(|_| match start {
+                0 => 1.0,
+                1 => -1.0,
+                _ => rng.unit().signum(),
+            })
+            .collect();
+        let mut here = eval(&v);
+        for _pass in 0..3 {
+            let mut moved = false;
+            // try two flips at a time (one per thread), keep the worse
+            for pair in (0..vars).collect::<Vec<_>>().chunks(2) {
+                let m = parallel(pair.len(), |j| {
+                    let mut t = v.clone();
+                    t[pair[j]] = -t[pair[j]];
+                    eval(&t)
+                });
+                let j = if m.len() > 1 && m[1] < m[0] { 1 } else { 0 };
+                if m[j] < here - 1e-4 {
+                    v[pair[j]] = -v[pair[j]];
+                    here = m[j];
+                    moved = true;
+                }
+                if here < 0.5 {
+                    return here;
+                }
+            }
+            if !moved {
+                break;
+            }
+        }
+        lowest = lowest.min(here);
+    }
+    lowest
+}
+
+pub fn sorting() {
+    let base = Design { n0: 22.0, n1: 31.0, n2: 6.0, l: 40.0 };
+    for (name, sq) in [("ge", 0.9), ("cu0.2", 0.9)] {
+        let dd = diode(name);
+        println!("\n== {name} S={sq} N0=22 N1=31 N2=6 L=40 ==");
+        for g in gates(base) {
+            // random builds at book spreads first
+            let ok = percent_of(&g, base, dd, sq);
+            print!("{:<8} random builds {ok}%; worst case at x", g.0);
+            let mut limit = 0.0;
+            for x in [0.25, 0.5, 0.75, 1.0, 1.25, 1.5] {
+                let m = worst(&g, base, dd, sq, spread(x, name != "ge"));
+                print!("  {x}: {m:.2}");
+                if m < 0.5 {
+                    break;
+                }
+                limit = x;
+            }
+            println!("  -> holds to x{limit}");
+        }
+    }
+}
+
+fn percent_of(g: &Gate, d: Design, dd: Diode, sq: f64) -> usize {
+    let (_, c, words, logic) = g;
+    parallel(BUILDS, |s| {
+        let (o, z) = run(c, d, Parts::Random(s as u64 + 1, BOOKWIDE), dd, sq, words, *logic, 0.5);
+        (o - z >= 0.5) as usize
+    })
+    .into_iter()
+    .sum()
 }

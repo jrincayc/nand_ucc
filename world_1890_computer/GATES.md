@@ -72,3 +72,40 @@ Gate output loop threads two receiving cores, each followed by four stages.
 cuox at S=0.8. Examples (N1=31 N2=6): cuox S=0.9: N0=29, L=60, margin 0.91,
 100 of 100 random builds; cuox S=0.8: N0=38, L=100, margin 1.00, 100 of 100.
 These need more drive or inductance than the fan-out-one design.
+
+## OR, constant ONE and NOT
+OR: both input windings on the gate core wound the same way. Constant ONE: a
+core also driven, with reversed sense, on the other clock phase. NOT B is the
+inhibit gate fed by a constant ONE. With inhibit and OR this is a complete logic
+set in simulation (N0=22 N1=31 N2=6 L=40, S=0.9).
+
+## Sorting limits (`chain sorting`, `sim/sorting_results.txt`)
+Every quantity of every part is put at one end of its spread or the other, then
+flipped one at a time to lower the margin (4 starting points, up to 3 passes).
+x is a multiple of the book spreads; copper oxide discs also get area, knee and
+capacitance spreads of +-10% times x. A level holds if the margin stays >= 0.5.
+
+| gate | germanium | cuox 0.2 cm2 |
+|---|---|---|
+| inhibit | x0.75 | x0.5 |
+| OR | x0.75 | x0.75 |
+| NOT | x0.75 | x0.5 |
+
+So for copper oxide, sort to x0.5:
+
+| quantity | limit |
+|---|---|
+| core flux | +-3.9% |
+| threshold (about 0.185 At) | +-9% |
+| switching constant | +-3.7% |
+| diode drop | +-7.5% |
+| drive current | +-5.6% |
+| loop resistance | +-21% |
+| inductance | +-7.5% |
+| disc area, knee, capacitance | +-5% each |
+
+Within such limits no combination found by the search breaks a gate, so the
+number of gates does not enter. Limits of this claim: it is a local search, not
+a proof; it covers single gates with fixed chain stages, fan-out one, one input
+pattern, no temperature or aging; and all quantities were tightened together, so
+some (those the margin hardly depends on) could surely be looser.

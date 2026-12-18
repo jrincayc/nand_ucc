@@ -210,6 +210,7 @@ fn main() {
             }
             Some("wide") => chain::wide(&[40.0, 60.0, 100.0]),
             Some("margins") => gate::margins(),
+            Some("sorting") => gate::sorting(),
             Some("fanout") => gate::fanout(),
             Some("narrow") => chain::wide(&[10.0, 25.0]),
             Some("gate") => gate::report(&std::env::args().skip(3).collect::<Vec<_>>()),

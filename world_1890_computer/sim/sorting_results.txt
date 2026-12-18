@@ -1,0 +1,10 @@
+
+== ge S=0.9 N0=22 N1=31 N2=6 L=40 ==
+inhibit  random builds 100%; worst case at x  0.25: 1.00  0.5: 0.98  0.75: 0.88  1: 0.49  -> holds to x0.75
+or       random builds 100%; worst case at x  0.25: 1.00  0.5: 0.98  0.75: 0.88  1: 0.00  -> holds to x0.75
+not      random builds 100%; worst case at x  0.25: 1.00  0.5: 0.98  0.75: 0.88  1: 0.00  -> holds to x0.75
+
+== cu0.2 S=0.9 N0=22 N1=31 N2=6 L=40 ==
+inhibit  random builds 100%; worst case at x  0.25: 0.96  0.5: 0.90  0.75: 0.00  -> holds to x0.5
+or       random builds 100%; worst case at x  0.25: 0.96  0.5: 0.90  0.75: 0.83  1: 0.24  -> holds to x0.75
+not      random builds 100%; worst case at x  0.25: 0.96  0.5: 0.90  0.75: 0.00  -> holds to x0.5
