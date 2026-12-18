@@ -1,0 +1,17 @@
+fan-out-free adder: 49 cores (19 inputs, 13 pass/delay, 17 gates), depth 5
+
+== ge S=0.9: 8 of 12 pass at 0.5 ==
+N0=29 N1=31 N2=6 L=60 Ni=10: corner margin 0.787
+N0=29 N1=31 N2=6 L=60 Ni=8: corner margin 0.777
+N0=22 N1=31 N2=6 L=60 Ni=8: corner margin 0.775
+N0=22 N1=31 N2=6 L=40 Ni=10: corner margin 0.653
+best: 30 of 30 random builds at book spreads
+      28 of 30 at 1.5x the book spreads
+
+== cu0.2 S=0.9: 4 of 12 pass at 0.5 ==
+N0=29 N1=31 N2=6 L=60 Ni=10: corner margin 0.675
+N0=29 N1=31 N2=6 L=60 Ni=8: corner margin 0.661
+N0=22 N1=31 N2=6 L=40 Ni=10: corner margin 0.574
+N0=22 N1=31 N2=6 L=40 Ni=8: corner margin 0.558
+best: 30 of 30 random builds at book spreads
+      29 of 30 at 1.5x the book spreads

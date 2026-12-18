@@ -1,0 +1,12 @@
+inhibit gate, cuox 0.2 cm2, S=0.9; all at x0.5 except one, widened by a factor m
+(margin must stay >= 0.5; 2 search starts, so a little optimistic)
+flux          ok to x4 (+-200.0%)   [x2: 0.88, x4: 0.84, x8: 0.00]
+threshold     ok to x4 (+-200.0%)   [x2: 0.85, x4: 0.67, x8: 0.00]
+switch const  ok to x8 (+-400.0%)   [x2: 0.89, x4: 0.88, x8: 0.85]
+diode drop    ok to x2 (+-100.0%)   [x2: 0.90, x4: 0.00]
+resistance    ok to x4 (+-200.0%)   [x2: 0.90, x4: 0.89]
+inductance    ok to x4 (+-200.0%)   [x2: 0.88, x4: 0.82, x8: 0.46]
+drive         ok to x4 (+-200.0%)   [x2: 0.89, x4: 0.87, x8: 0.00]
+disc area     ok to x2 (+-10.0%)   [x2: 0.90, x4: 0.12]
+disc knee     ok to x4 (+-20.0%)   [x2: 0.90, x4: 0.89, x8: 0.00]
+disc capacit. ok to x8 (+-40.0%)   [x2: 0.89, x4: 0.87, x8: 0.84]

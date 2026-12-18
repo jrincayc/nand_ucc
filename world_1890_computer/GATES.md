@@ -109,3 +109,54 @@ number of gates does not enter. Limits of this claim: it is a local search, not
 a proof; it covers single gates with fixed chain stages, fan-out one, one input
 pattern, no temperature or aging; and all quantities were tightened together, so
 some (those the margin hardly depends on) could surely be looser.
+
+## Which sorting limits bind (`chain loosen`, `sim/loosen_results.txt`)
+Inhibit gate, copper oxide 0.2 cm2, S=0.9, N0=22 N1=31 N2=6 L=40. Everything at the
+x0.5 sorting limits except one quantity, which is widened by 2, 4 and 8 times
+(stopping at the first failure; margin must stay >= 0.5; 2 search starts, so
+slightly optimistic).
+
+| quantity | x0.5 limit | still works at | fails at |
+|---|---|---|---|
+| diode drop | +-7.5% | +-15% | +-30% |
+| disc area | +-5% | +-10% | +-20% |
+| disc knee voltage | +-5% | +-20% | +-40% |
+| core flux | +-3.9% | +-16% | +-31% |
+| drive current | +-5.6% | +-22% | +-44% |
+| inductance | +-7.5% | +-30% | +-60% |
+| core threshold | +-9% | +-38% | +-76% |
+| switching constant | +-3.7% | +-30% (largest tried) | not found |
+| loop resistance | +-21% | +-86% (largest tried) | not found |
+| disc capacitance | +-5% | +-40% (largest tried) | not found |
+
+So the binding quantities are the diode's: forward drop and disc area (equivalent
+to current density), then core flux. Switching constant, resistance and
+capacitance hardly matter, so my earlier worry about +-4% on core flux and
+switching constant was too strict for switching constant, and about 4 times too
+strict for flux if the diode is held tight. A better sorting plan is therefore:
+diode drop +-7%, disc area +-7%, others several times looser.
+Caveat: these are single-quantity tests with the rest at x0.5; several loosened
+together will cost more, and the margin gain from the diode quantities may be
+partly set by the fixed N0=22, which was not re-optimised.
+
+## Loosening several at once (`chain combined`, `chain between`)
+All the single-quantity limits together (flux +-16%, threshold +-38%, switching
+constant +-30%, drive +-22%, inductance +-30%, knee +-10%, capacitance +-40%,
+resistance +-86%, drop +-7.5%, disc area +-5%): all three gates FAIL (margin 0).
+The single-quantity limits do not add up.
+
+Going part way (geometric interpolation from the x0.5 limits, inhibit gate only,
+`sim/between_results.txt`):
+
+| fraction of the way | flux | drive | knee | margin |
+|---|---|---|---|---|
+| 0.25 | +-5.5% | +-7.8% | +-5.9% | 0.85 |
+| 0.5 | +-7.8% | +-11.1% | +-7.1% | 0.74 |
+| 0.75 | +-11.0% | +-15.7% | +-8.4% | fails |
+
+Drop stayed +-7.5% and disc area +-5% throughout. The halfway set works. Its flux
+and drive spreads equal the book's factory spreads; threshold, inductance,
+switching constant, resistance and capacitance sit between the x0.5 limits and
+the loose set (about +-9% to +-27% for threshold, +-11% to +-15% for L). A
+practical sorting target: book-grade cores and drivers, diode drop +-7.5%, disc
+area +-5%, knee +-7%. This is a single gate type and a local search.

@@ -1,0 +1,3 @@
+t=0.25: flux +-5.5% drop +-7.5% area +-5.0% drive +-7.8% knee +-5.9% -> margin 0.85
+t=0.5: flux +-7.8% drop +-7.5% area +-5.0% drive +-11.1% knee +-7.1% -> margin 0.74
+t=0.75: flux +-11.0% drop +-7.5% area +-5.0% drive +-15.7% knee +-8.4% -> margin 0.00

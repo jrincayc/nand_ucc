@@ -1,0 +1,14 @@
+
+== ge S=0.9: 0 of 324 pass at 0.5 ==
+N0=38 N1=31 N2=6 L=60 extra 0.5 Ni=10: margin 0.298
+N0=48 N1=40 N2=6 L=150 extra 0.5 Ni=12: margin 0.294
+N0=48 N1=40 N2=8 L=100 extra 0 Ni=12: margin 0.293
+N0=48 N1=52 N2=6 L=60 extra 0 Ni=12: margin 0.291
+N0=48 N1=52 N2=6 L=60 extra 0 Ni=8: margin 0.284
+
+== cu0.2 S=0.9: 0 of 324 pass at 0.5 ==
+N0=29 N1=40 N2=6 L=100 extra 0 Ni=12: margin 0.290
+N0=48 N1=31 N2=6 L=100 extra 0.5 Ni=8: margin 0.289
+N0=29 N1=52 N2=8 L=100 extra 0 Ni=8: margin 0.285
+N0=29 N1=52 N2=8 L=100 extra 0 Ni=10: margin 0.281
+N0=48 N1=31 N2=8 L=150 extra 0.5 Ni=12: margin 0.278

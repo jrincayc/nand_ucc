@@ -54,6 +54,8 @@ pub struct Circuit {
     pub set: Vec<usize>,                // cores written by the clock: constant ONE
     pub inputs: Vec<usize>,             // cores set directly
     pub outputs: Vec<usize>,            // all at the same depth
+    pub bit_of: Vec<usize>,             // which word bit drives inputs[j] (empty: j)
+    pub expect: Option<fn(u8, usize) -> bool>, // expected value per output, if they differ
 }
 
 /// A straight chain of `n` cores.
@@ -65,6 +67,8 @@ pub fn chain(d: Design, n: usize) -> Circuit {
         set: vec![],
         inputs: vec![0],
         outputs: vec![n - 1],
+        bit_of: vec![],
+        expect: None,
     }
 }
 
@@ -89,6 +93,8 @@ pub fn inhibit(d: Design, ni: f64, n1b: f64) -> Circuit {
         set: vec![],
         inputs: vec![0, 3],
         outputs: vec![10],
+        bit_of: vec![],
+        expect: None,
     }
 }
 
@@ -176,7 +182,8 @@ pub fn run(
     for phase in 0..2 * words.len() + out - 2 + out % 2 {
         if phase % 2 == 0 && phase / 2 < words.len() {
             for (j, &core) in c.inputs.iter().enumerate() {
-                net.phi[core] = ((words[phase / 2] >> j) & 1) as f64 * net.cores[core].flux;
+                let bj = c.bit_of.get(j).copied().unwrap_or(j);
+                net.phi[core] = ((words[phase / 2] >> bj) & 1) as f64 * net.cores[core].flux;
             }
         }
         for step in 0..(PHASE / DT) as usize {
@@ -196,9 +203,13 @@ pub fn run(
         if phase % 2 == (out - 1) % 2 && phase + 1 >= out {
             let b = (phase + 1 - out) / 2;
             if b < words.len() {
-                for &o in &c.outputs {
+                for (idx, &o) in c.outputs.iter().enumerate() {
                     let x = net.phi[o] / net.cores[o].flux;
-                    if logic(words[b]) {
+                    let want = match c.expect {
+                        Some(f) => f(words[b], idx),
+                        None => logic(words[b]),
+                    };
+                    if want {
                         one = one.min(x);
                     } else {
                         zero = zero.max(x);
@@ -481,6 +492,10 @@ fn spread(x: f64, cuox: bool) -> Spread {
 /// Smallest margin found by flipping one quantity of one part at a time,
 /// starting from several extreme builds. Stops below 0.5.
 fn worst(g: &Gate, d: Design, dd: Diode, sq: f64, w: Spread) -> f64 {
+    worst_n(g, d, dd, sq, w, 4)
+}
+
+fn worst_n(g: &Gate, d: Design, dd: Diode, sq: f64, w: Spread, starts: usize) -> f64 {
     let (_, c, words, logic) = g;
     let cuox = w.disc_area > 0.0;
     let vars = 5 * c.depth.len() + (3 + if cuox { 3 } else { 0 }) * c.loops.len();
@@ -490,7 +505,7 @@ fn worst(g: &Gate, d: Design, dd: Diode, sq: f64, w: Spread) -> f64 {
     };
     let mut lowest = 9.0f64;
     let mut rng = Rng(0x1890);
-    for start in 0..4 {
+    for start in 0..starts {
         let mut v: Vec<f64> = (0..vars)
             .map(|_| match start {
                 0 => 1.0,
@@ -558,4 +573,493 @@ fn percent_of(g: &Gate, d: Design, dd: Diode, sq: f64) -> usize {
     })
     .into_iter()
     .sum()
+}
+
+/// Widen one quantity at a time from the x0.5 copper oxide sorting limits.
+pub fn loosen() {
+    let base = Design { n0: 22.0, n1: 31.0, n2: 6.0, l: 40.0 };
+    let dd = diode("cu0.2");
+    let g = &gates(base)[0];
+    let b = spread(0.5, true);
+    println!("inhibit gate, cuox 0.2 cm2, S=0.9; all at x0.5 except one, widened by a factor m");
+    println!("(margin must stay >= 0.5; 2 search starts, so a little optimistic)");
+    type Set = fn(&mut Spread, f64);
+    let list: [(&str, f64, Set); 10] = [
+        ("flux", b.flux, |w, v| w.flux = v),
+        ("threshold", b.threshold, |w, v| w.threshold = v),
+        ("switch const", b.gs, |w, v| w.gs = v),
+        ("diode drop", b.diode, |w, v| w.diode = v),
+        ("resistance", b.r, |w, v| w.r = v),
+        ("inductance", b.l, |w, v| w.l = v),
+        ("drive", b.drive, |w, v| w.drive = v),
+        ("disc area", b.disc_area, |w, v| w.disc_area = v),
+        ("disc knee", b.disc_knee, |w, v| w.disc_knee = v),
+        ("disc capacit.", b.disc_cap, |w, v| w.disc_cap = v),
+    ];
+    for (name, unit, set) in list {
+        let mut best = 1.0;
+        let mut res = Vec::new();
+        for m in [2.0, 4.0, 8.0] {
+            if name == "resistance" && unit * m > 2.0 { break; }
+            let mut w = b;
+            set(&mut w, unit * m);
+            let x = worst_n(g, base, dd, 0.9, w, 2);
+            res.push(format!("x{m}: {x:.2}"));
+            if x < 0.5 { break; }
+            best = m;
+        }
+        println!("{name:<13} ok to x{best} (+-{:.1}%)   [{}]", 100.0 * unit * best * if name.starts_with("disc") { 1.0 } else { 1.0 }, res.join(", "));
+    }
+}
+
+/// All the loosened limits at once.
+pub fn combined() {
+    let base = Design { n0: 22.0, n1: 31.0, n2: 6.0, l: 40.0 };
+    let dd = diode("cu0.2");
+    let loose = Spread { flux: 2.0, threshold: 2.0, gs: 4.0, diode: 0.5, r: 2.0, l: 2.0, drive: 2.0, disc_area: 0.05, disc_knee: 0.1, disc_cap: 0.4 };
+    println!("combined loose limits: flux +-16%, threshold +-38%, switch const +-30%, drop +-7.5%, R +-86%, L +-30%, drive +-22%, disc area +-5%, knee +-10%, capacitance +-40%");
+    for g in gates(base) {
+        let m = worst_n(&g, base, dd, 0.9, loose, 2);
+        println!("{:<8} worst margin found {m:.2}", g.0);
+    }
+}
+
+/// Interpolate (geometrically) from the x0.5 limits (t=0) to the loose set (t=1).
+pub fn between() {
+    let base = Design { n0: 22.0, n1: 31.0, n2: 6.0, l: 40.0 };
+    let dd = diode("cu0.2");
+    let b = spread(0.5, true);
+    let loose = Spread { flux: 2.0, threshold: 2.0, gs: 4.0, diode: 0.5, r: 2.0, l: 2.0, drive: 2.0, disc_area: 0.05, disc_knee: 0.1, disc_cap: 0.4 };
+    let g = &gates(base)[0];
+    for t in [0.25, 0.5, 0.75] {
+        let f = |a: f64, z: f64| a * (z / a).powf(t);
+        let w = Spread { flux: f(b.flux, loose.flux), threshold: f(b.threshold, loose.threshold), gs: f(b.gs, loose.gs), diode: f(b.diode, loose.diode),
+            r: f(b.r, loose.r), l: f(b.l, loose.l), drive: f(b.drive, loose.drive), disc_area: f(b.disc_area, loose.disc_area),
+            disc_knee: f(b.disc_knee, loose.disc_knee), disc_cap: f(b.disc_cap, loose.disc_cap) };
+        let m = worst_n(g, base, dd, 0.9, w, 2);
+        println!("t={t}: flux +-{:.1}% drop +-{:.1}% area +-{:.1}% drive +-{:.1}% knee +-{:.1}% -> margin {m:.2}",
+            780.0 * w.flux / 100.0, 1500.0 * w.diode / 100.0, 100.0 * w.disc_area, 1110.0 * w.drive / 100.0, 100.0 * w.disc_knee);
+    }
+}
+
+// ---------------------------------------------------------------- full adder
+
+#[derive(Clone, Copy, PartialEq)]
+enum Kind {
+    Input,
+    Pass,
+    Or,
+    Inhibit,
+}
+
+pub struct Netlist {
+    pub depth: Vec<usize>,
+    pub name: Vec<String>,
+    pub kind: Vec<Kind>,
+    /// consumers of each core: (receiver, wound against the signal)
+    pub cons: Vec<Vec<(usize, bool)>>,
+    pub src: Vec<Vec<usize>>,
+    pub bit: Vec<usize>,
+    delayed: Vec<(usize, usize, usize)>,
+}
+
+impl Netlist {
+    fn new() -> Self {
+        Netlist { depth: vec![], name: vec![], kind: vec![], cons: vec![], src: vec![], bit: vec![], delayed: vec![] }
+    }
+    fn add(&mut self, name: &str, depth: usize, kind: Kind) -> usize {
+        self.depth.push(depth);
+        self.name.push(name.to_string());
+        self.kind.push(kind);
+        self.cons.push(vec![]);
+        self.src.push(vec![]);
+        self.bit.push(usize::MAX);
+        self.depth.len() - 1
+    }
+    /// The signal of `s` brought to depth `d` through pass cores.
+    fn at(&mut self, s: usize, d: usize) -> usize {
+        if self.depth[s] == d {
+            return s;
+        }
+        if let Some(&(_, _, c)) = self.delayed.iter().find(|x| x.0 == s && x.1 == d) {
+            return c;
+        }
+        let prev = self.at(s, d - 1);
+        let c = self.add(&format!("{}'", self.name[s]), d, Kind::Pass);
+        self.cons[prev].push((c, false));
+        self.src[c].push(prev);
+        self.delayed.push((s, d, c));
+        c
+    }
+    fn gate(&mut self, name: &str, kind: Kind, x: usize, y: usize) -> usize {
+        let d = self.depth[x].max(self.depth[y]) + 1;
+        let (xs, ys) = (self.at(x, d - 1), self.at(y, d - 1));
+        let g = self.add(name, d, kind);
+        self.cons[xs].push((g, false));
+        self.cons[ys].push((g, kind == Kind::Inhibit));
+        self.src[g] = vec![xs, ys];
+        g
+    }
+}
+
+#[derive(Clone)]
+enum E {
+    I(usize),
+    H(Box<E>, Box<E>),
+    O(Box<E>, Box<E>),
+}
+fn ei(b: usize) -> E { E::I(b) }
+fn eh(x: E, y: E) -> E { E::H(Box::new(x), Box::new(y)) }
+fn eo(x: E, y: E) -> E { E::O(Box::new(x), Box::new(y)) }
+fn eand(p: E, q: E) -> E { eh(p.clone(), eh(p, q)) }
+fn exor(p: E, q: E) -> E { eo(eh(p.clone(), q.clone()), eh(q, p)) }
+
+fn build(n: &mut Netlist, e: &E) -> usize {
+    match e {
+        E::I(b) => {
+            let c = n.add(["A", "B", "C"][*b], 0, Kind::Input);
+            n.bit[c] = *b;
+            c
+        }
+        E::H(x, y) => {
+            let (p, q) = (build(n, x), build(n, y));
+            n.gate("inh", Kind::Inhibit, p, q)
+        }
+        E::O(x, y) => {
+            let (p, q) = (build(n, x), build(n, y));
+            n.gate("or", Kind::Or, p, q)
+        }
+    }
+}
+
+/// share = true: one core per signal, a signal with several users fans out.
+/// share = false: every use rebuilds its own copy, so every loop has one receiver.
+pub fn full_adder_net(share: bool) -> (Netlist, usize, usize) {
+    let mut n = Netlist::new();
+    let (sum, cout);
+    if share {
+        let mk = |n: &mut Netlist, nm: &str, b: usize| { let c = n.add(nm, 0, Kind::Input); n.bit[c] = b; c };
+        let (a, b, c) = (mk(&mut n, "A", 0), mk(&mut n, "B", 1), mk(&mut n, "Cin", 2));
+        let ab = n.gate("A>B", Kind::Inhibit, a, b);
+        let ba = n.gate("B>A", Kind::Inhibit, b, a);
+        let x = n.gate("A^B", Kind::Or, ab, ba);
+        let cx = n.gate("C>x", Kind::Inhibit, c, x);
+        let xc = n.gate("x>C", Kind::Inhibit, x, c);
+        sum = n.gate("Sum", Kind::Or, cx, xc);
+        let a_b = n.gate("AB", Kind::Inhibit, a, ab);
+        let c_x = n.gate("Cx", Kind::Inhibit, c, cx);
+        cout = n.gate("Cout", Kind::Or, a_b, c_x);
+    } else {
+        let x = || exor(ei(0), ei(1));
+        sum = build(&mut n, &exor(ei(2), x()));
+        cout = build(&mut n, &eo(eand(ei(0), ei(1)), eand(ei(2), x())));
+    }
+    let d = n.depth[sum].max(n.depth[cout]);
+    let (sum, cout) = (n.at(sum, d), n.at(cout, d));
+    (n, sum, cout)
+}
+
+/// Turns on a loop whose source feeds `k` receivers: n1 times `scale(k)`.
+fn loop_turns(n1: f64, k: usize, extra: f64) -> f64 {
+    (n1 * (1.0 + extra * (k as f64 - 1.0))).round()
+}
+
+pub fn adder(d: Design, ni: f64, extra: f64, share: bool) -> Circuit {
+    let (n, sum, cout) = full_adder_net(share);
+    let mut loops = vec![];
+    for s in 0..n.depth.len() {
+        if n.cons[s].is_empty() {
+            continue;
+        }
+        let mut w = vec![(s, loop_turns(d.n1, n.cons[s].len(), extra))];
+        for &(t, rev) in &n.cons[s] {
+            w.push((t, if rev { -ni } else { d.n2 }));
+        }
+        loops.push(w);
+    }
+    Circuit {
+        depth: n.depth.clone(),
+        l: vec![d.l; loops.len()],
+        loops,
+        set: vec![],
+        inputs: (0..n.depth.len()).filter(|&i| n.kind[i] == Kind::Input).collect(),
+        bit_of: (0..n.depth.len()).filter(|&i| n.kind[i] == Kind::Input).map(|i| n.bit[i]).collect(),
+        outputs: vec![sum, cout],
+        expect: Some(|w, idx| {
+            let ones = (w & 1) + ((w >> 1) & 1) + ((w >> 2) & 1);
+            if idx == 0 { ones % 2 == 1 } else { ones >= 2 }
+        }),
+    }
+}
+
+const ADDER_WORDS: [u8; 24] = [0, 5, 3, 7, 1, 6, 2, 4, 7, 0, 6, 1, 5, 2, 3, 4, 7, 3, 0, 5, 2, 6, 1, 4];
+
+fn adder_corners(c: &Circuit, d: Design, dd: Diode, sq: f64, need: f64) -> f64 {
+    let f = |p| run(c, d, p, dd, sq, &ADDER_WORDS, |_| false, need);
+    let (o, z) = f(Parts::Corner(Corner::Slow));
+    if o - z < need {
+        return o - z;
+    }
+    let (o2, z2) = f(Parts::Corner(Corner::Fast));
+    o.min(o2) - z.max(z2)
+}
+
+fn adder_yield(c: &Circuit, d: Design, dd: Diode, sq: f64, w: Spread, builds: usize) -> usize {
+    parallel(builds, |s| {
+        let (o, z) = run(c, d, Parts::Random(s as u64 + 1, w), dd, sq, &ADDER_WORDS, |_| false, 0.5);
+        (o - z >= 0.5) as usize
+    })
+    .into_iter()
+    .sum()
+}
+
+pub fn adder_report() {
+    let (n, _, _) = full_adder_net(true);
+    let loops = n.cons.iter().filter(|c| !c.is_empty()).count();
+    let fan: Vec<usize> = n.cons.iter().map(|c| c.len()).filter(|&k| k > 0).collect();
+    println!("full adder: {} cores, {} loops, fan-outs {:?}, depth {}", n.depth.len(), loops, fan, n.depth.iter().max().unwrap());
+    std::fs::write("adder.svg", adder_svg(&n)).unwrap();
+    for (name, sq) in [("ge", 0.9), ("cu0.2", 0.9)] {
+        let dd = diode(name);
+        println!("\n== {name} S={sq} ==");
+        let mut cases = vec![];
+        for n0 in [29.0, 38.0] {
+            for l in [60.0, 100.0] {
+                for extra in [0.0, 0.5, 1.0] {
+                    cases.push((Design { n0, n1: 31.0, n2: 6.0, l }, extra));
+                }
+            }
+        }
+        let m = parallel(cases.len(), |i| {
+            let (d, e) = cases[i];
+            adder_corners(&adder(d, 8.0, e, true), d, dd, sq, 0.3)
+        });
+        let mut idx: Vec<usize> = (0..cases.len()).collect();
+        idx.sort_by(|&a, &b| m[b].total_cmp(&m[a]));
+        for &i in idx.iter().take(4) {
+            let (d, e) = cases[i];
+            println!("N0={} L={} extra turns per extra receiver {e}: corner margin {:.3}", d.n0, d.l, m[i]);
+        }
+        let (d, e) = cases[idx[0]];
+        if m[idx[0]] >= 0.5 {
+            let y = adder_yield(&adder(d, 8.0, e, true), d, dd, sq, BOOKWIDE, 30);
+            println!("best design: {y} of 30 random builds at book spreads work");
+            let w = Spread { flux: 1.5, threshold: 1.5, gs: 1.5, diode: 1.5, r: 1.5, l: 1.5, drive: 1.5, ..BOOKWIDE };
+            println!("                {} of 30 at 1.5 times the book spreads", adder_yield(&adder(d, 8.0, e, true), d, dd, sq, w, 30));
+        }
+    }
+}
+
+/// Boxes by clock depth, loops as lines to each receiver (dashed red: wound against).
+fn adder_svg(n: &Netlist) -> String {
+    let maxd = *n.depth.iter().max().unwrap();
+    let mut rows = vec![0usize; maxd + 1];
+    let mut pos = vec![(0.0f64, 0.0f64); n.depth.len()];
+    for i in 0..n.depth.len() {
+        let r = rows[n.depth[i]];
+        rows[n.depth[i]] += 1;
+        pos[i] = (70.0 + 120.0 * n.depth[i] as f64, 50.0 + 46.0 * r as f64);
+    }
+    let h = 50.0 + 46.0 * *rows.iter().max().unwrap() as f64 + 20.0;
+    let w = 70.0 + 120.0 * maxd as f64 + 90.0;
+    let mut s = format!("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {w} {h}' font-family='sans-serif' font-size='11'>\n<rect width='100%' height='100%' fill='white'/>\n");
+    s += "<text x='10' y='18' font-size='14'>Full adder from magnetic pulse-amplifier cores (inhibit and OR)</text>\n";
+    s += "<text x='10' y='33' fill='#555'>Boxes: cores, by clock depth. Lines: diode loops. Red dashed: winding wound against the signal (inhibit). Grey boxes: delay cores.</text>\n";
+    for t in 0..=maxd {
+        s += &format!("<text x='{}' y='{}' fill='#888' text-anchor='middle'>{}</text>\n", 70.0 + 120.0 * t as f64, h - 4.0, if t == 0 { "inputs".to_string() } else { format!("read {t}") });
+    }
+    for i in 0..n.depth.len() {
+        for &(t, rev) in &n.cons[i] {
+            let (x1, y1, x2, y2) = (pos[i].0 + 30.0, pos[i].1, pos[t].0 - 30.0, pos[t].1);
+            let (col, dash) = if rev { ("#c0392b", " stroke-dasharray='4 3'") } else { ("#2c5aa0", "") };
+            s += &format!("<path d='M{x1},{y1} C{},{y1} {},{y2} {x2},{y2}' fill='none' stroke='{col}' stroke-width='1.4'{dash}/>\n", x1 + 40.0, x2 - 40.0);
+        }
+    }
+    for i in 0..n.depth.len() {
+        let fill = match n.kind[i] {
+            Kind::Input => "#d5e8d4",
+            Kind::Pass => "#eeeeee",
+            Kind::Or => "#fff2cc",
+            Kind::Inhibit => "#dae8fc",
+        };
+        let label = match n.kind[i] { Kind::Or => format!("{} (or)", n.name[i]), Kind::Inhibit => format!("{} (inh)", n.name[i]), _ => n.name[i].clone() };
+        s += &format!("<rect x='{}' y='{}' width='60' height='24' rx='4' fill='{fill}' stroke='#333'/><text x='{}' y='{}' text-anchor='middle'>{label}</text>\n", pos[i].0 - 30.0, pos[i].1 - 12.0, pos[i].0, pos[i].1 + 4.0);
+    }
+    s + "</svg>\n"
+}
+
+pub fn adder_search() {
+    for (name, sq) in [("ge", 0.9), ("cu0.2", 0.9)] {
+        let dd = diode(name);
+        let mut cases = vec![];
+        for n0 in [29.0, 38.0, 48.0] {
+            for l in [60.0, 100.0, 150.0] {
+                for n1 in [31.0, 40.0, 52.0] {
+                    for n2 in [6.0, 8.0] {
+                        for extra in [0.0, 0.5] {
+                            for ni in [8.0, 10.0, 12.0] {
+                                cases.push((Design { n0, n1, n2, l }, extra, ni));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        let m = parallel(cases.len(), |i| {
+            let (d, e, ni) = cases[i];
+            adder_corners(&adder(d, ni, e, true), d, dd, sq, 0.3)
+        });
+        let mut idx: Vec<usize> = (0..cases.len()).collect();
+        idx.sort_by(|&a, &b| m[b].total_cmp(&m[a]));
+        println!("\n== {name} S={sq}: {} of {} pass at 0.5 ==", m.iter().filter(|&&x| x >= 0.5).count(), cases.len());
+        for &i in idx.iter().take(5) {
+            let (d, e, ni) = cases[i];
+            println!("N0={} N1={} N2={} L={} extra {e} Ni={ni}: margin {:.3}", d.n0, d.n1, d.n2, d.l, m[i]);
+        }
+        if m[idx[0]] >= 0.5 {
+            let (d, e, ni) = cases[idx[0]];
+            let c = adder(d, ni, e, true);
+            println!("best: {} of 30 random builds at book spreads", adder_yield(&c, d, dd, sq, BOOKWIDE, 30));
+            let w = Spread { flux: 1.5, threshold: 1.5, gs: 1.5, diode: 1.5, r: 1.5, l: 1.5, drive: 1.5, ..BOOKWIDE };
+            println!("      {} of 30 at 1.5x the book spreads", adder_yield(&c, d, dd, sq, w, 30));
+        }
+    }
+}
+
+static PROBE: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+
+fn node_value(w: u8, _idx: usize) -> bool {
+    let (n, _, _) = full_adder_net(true);
+    let mut v = vec![false; n.depth.len()];
+    for i in 0..n.depth.len() {
+        v[i] = match n.kind[i] {
+            Kind::Input => (w >> n.bit[i]) & 1 == 1,
+            Kind::Pass => v[n.src[i][0]],
+            Kind::Or => v[n.src[i][0]] || v[n.src[i][1]],
+            Kind::Inhibit => v[n.src[i][0]] && !v[n.src[i][1]],
+        };
+    }
+    v[PROBE.load(std::sync::atomic::Ordering::Relaxed)]
+}
+
+pub fn adder_debug() {
+    let d = Design { n0: 38.0, n1: 31.0, n2: 6.0, l: 60.0 };
+    let dd = diode("ge");
+    let (n, _, _) = full_adder_net(true);
+    let base = adder(d, 10.0, 0.5, true);
+    for i in 3..n.depth.len() {
+        PROBE.store(i, std::sync::atomic::Ordering::Relaxed);
+        let mut c = Circuit { depth: base.depth.clone(), loops: base.loops.clone(), l: base.l.clone(), set: vec![], inputs: base.inputs.clone(), bit_of: base.bit_of.clone(), outputs: vec![i], expect: Some(node_value) };
+        c.l = base.l.clone();
+        let f = |p| run(&c, d, p, dd, 0.9, &ADDER_WORDS, |_| false, -9.0);
+        let (o, z) = f(Parts::Corner(Corner::Slow));
+        let (o2, z2) = f(Parts::Corner(Corner::Fast));
+        println!("{:>6} depth {} fanout {}: slow ONE {:.2} ZERO {:.2} | fast ONE {:.2} ZERO {:.2}", n.name[i], n.depth[i], n.cons[i].len(), o, z, o2, z2);
+    }
+}
+
+fn adder_obj(c: &Circuit, d: Design, dd: Diode, sq: f64) -> f64 {
+    let f = |p| run(c, d, p, dd, sq, &ADDER_WORDS, |_| false, -9.0);
+    let (o, z) = f(Parts::Corner(Corner::Slow));
+    let (o2, z2) = f(Parts::Corner(Corner::Fast));
+    o.min(o2) - z.max(z2)
+}
+
+fn with_turns(base: &Circuit, t: &[f64]) -> Circuit {
+    let mut k = 0;
+    let loops = base
+        .loops
+        .iter()
+        .map(|lp| {
+            lp.iter()
+                .map(|&(c, n)| {
+                    let v = (c, n.signum() * t[k]);
+                    k += 1;
+                    v
+                })
+                .collect()
+        })
+        .collect();
+    Circuit { depth: base.depth.clone(), l: base.l.clone(), loops, set: vec![], inputs: base.inputs.clone(), bit_of: base.bit_of.clone(), outputs: base.outputs.clone(), expect: base.expect }
+}
+
+/// Coordinate descent on every winding of the adder, worst of slow and fast corner.
+pub fn adder_tune() {
+    for (name, sq, d) in [
+        ("ge", 0.9, Design { n0: 38.0, n1: 31.0, n2: 6.0, l: 60.0 }),
+        ("cu0.2", 0.9, Design { n0: 29.0, n1: 40.0, n2: 6.0, l: 100.0 }),
+    ] {
+        let dd = diode(name);
+        let base = adder(d, 10.0, 0.5, true);
+        let mut t: Vec<f64> = base.loops.iter().flat_map(|lp| lp.iter().map(|&(_, n)| n.abs())).collect();
+        let mut best = adder_obj(&with_turns(&base, &t), d, dd, sq);
+        println!("\n== {name} S={sq} start margin {best:.3} ==");
+        for sweep in 0..6 {
+            let mut improved = false;
+            for k in 0..t.len() {
+                let steps = [1.0, -1.0, 3.0, -3.0];
+                let m = parallel(4, |j| {
+                    let mut u = t.clone();
+                    u[k] = (u[k] + steps[j]).max(1.0);
+                    adder_obj(&with_turns(&base, &u), d, dd, sq)
+                });
+                let (j, &mv) = m.iter().enumerate().max_by(|a, b| a.1.total_cmp(b.1)).unwrap();
+                if mv > best + 1e-6 {
+                    t[k] = (t[k] + steps[j]).max(1.0);
+                    best = mv;
+                    improved = true;
+                }
+            }
+            println!("sweep {sweep}: margin {best:.3}");
+            if best >= 0.9 || !improved {
+                break;
+            }
+        }
+        let c = with_turns(&base, &t);
+        for (i, lp) in c.loops.iter().enumerate() {
+            println!("loop {i}: {:?}", lp);
+        }
+        if best >= 0.5 {
+            println!("{} of 30 random builds at book spreads", adder_yield(&c, d, dd, sq, BOOKWIDE, 30));
+            let w = Spread { flux: 1.5, threshold: 1.5, gs: 1.5, diode: 1.5, r: 1.5, l: 1.5, drive: 1.5, ..BOOKWIDE };
+            println!("{} of 30 at 1.5x book spreads", adder_yield(&c, d, dd, sq, w, 30));
+        }
+    }
+}
+
+pub fn adder_free() {
+    let (n, _, _) = full_adder_net(false);
+    let ins = n.kind.iter().filter(|&&k| k == Kind::Input).count();
+    let pass = n.kind.iter().filter(|&&k| k == Kind::Pass).count();
+    println!("fan-out-free adder: {} cores ({} inputs, {} pass/delay, {} gates), depth {}", n.depth.len(), ins, pass, n.depth.len() - ins - pass, n.depth.iter().max().unwrap());
+    std::fs::write("adder_free.svg", adder_svg(&n)).unwrap();
+    for (name, sq) in [("ge", 0.9), ("cu0.2", 0.9)] {
+        let dd = diode(name);
+        let mut cases = vec![];
+        for n0 in [22.0, 29.0] {
+            for l in [40.0, 60.0, 100.0] {
+                for ni in [8.0, 10.0] {
+                    cases.push((Design { n0, n1: 31.0, n2: 6.0, l }, ni));
+                }
+            }
+        }
+        let m = parallel(cases.len(), |i| {
+            let (d, ni) = cases[i];
+            adder_obj(&adder(d, ni, 0.0, false), d, dd, sq)
+        });
+        let mut idx: Vec<usize> = (0..cases.len()).collect();
+        idx.sort_by(|&a, &b| m[b].total_cmp(&m[a]));
+        println!("\n== {name} S={sq}: {} of {} pass at 0.5 ==", m.iter().filter(|&&x| x >= 0.5).count(), cases.len());
+        for &i in idx.iter().take(4) {
+            let (d, ni) = cases[i];
+            println!("N0={} N1=31 N2=6 L={} Ni={ni}: corner margin {:.3}", d.n0, d.l, m[i]);
+        }
+        let (d, ni) = cases[idx[0]];
+        if m[idx[0]] >= 0.5 {
+            let c = adder(d, ni, 0.0, false);
+            println!("best: {} of 30 random builds at book spreads", adder_yield(&c, d, dd, sq, BOOKWIDE, 30));
+            let w = Spread { flux: 1.5, threshold: 1.5, gs: 1.5, diode: 1.5, r: 1.5, l: 1.5, drive: 1.5, ..BOOKWIDE };
+            println!("      {} of 30 at 1.5x the book spreads", adder_yield(&c, d, dd, sq, w, 30));
+        }
+    }
 }

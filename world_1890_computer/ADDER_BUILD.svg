@@ -1,0 +1,107 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 944' font-family='sans-serif' font-size='11'>
+<rect width='100%' height='100%' fill='white'/>
+<text x='10' y='18' font-size='14'>Full adder from magnetic pulse-amplifier cores (inhibit and OR)</text>
+<text x='10' y='33' fill='#555'>Boxes: cores, by clock depth. Lines: diode loops. Red dashed: winding wound against the signal (inhibit). Grey boxes: delay cores.</text>
+<text x='70' y='940' fill='#888' text-anchor='middle'>inputs</text>
+<text x='190' y='940' fill='#888' text-anchor='middle'>read 1</text>
+<text x='310' y='940' fill='#888' text-anchor='middle'>read 2</text>
+<text x='430' y='940' fill='#888' text-anchor='middle'>read 3</text>
+<text x='550' y='940' fill='#888' text-anchor='middle'>read 4</text>
+<text x='670' y='940' fill='#888' text-anchor='middle'>read 5</text>
+<path d='M100,50 C140,50 120,142 160,142' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M100,96 C140,96 120,50 160,50' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M100,142 C140,142 120,50 160,50' fill='none' stroke='#c0392b' stroke-width='1.4' stroke-dasharray='4 3'/>
+<path d='M220,50 C260,50 240,50 280,50' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M100,188 C140,188 120,96 160,96' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M100,234 C140,234 120,96 160,96' fill='none' stroke='#c0392b' stroke-width='1.4' stroke-dasharray='4 3'/>
+<path d='M220,96 C260,96 240,50 280,50' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M340,50 C380,50 360,50 400,50' fill='none' stroke='#c0392b' stroke-width='1.4' stroke-dasharray='4 3'/>
+<path d='M220,142 C260,142 240,96 280,96' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M340,96 C380,96 360,50 400,50' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M460,50 C500,50 480,50 520,50' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M100,280 C140,280 120,188 160,188' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M100,326 C140,326 120,188 160,188' fill='none' stroke='#c0392b' stroke-width='1.4' stroke-dasharray='4 3'/>
+<path d='M220,188 C260,188 240,142 280,142' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M100,372 C140,372 120,234 160,234' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M100,418 C140,418 120,234 160,234' fill='none' stroke='#c0392b' stroke-width='1.4' stroke-dasharray='4 3'/>
+<path d='M220,234 C260,234 240,142 280,142' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M340,142 C380,142 360,96 400,96' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M100,464 C140,464 120,280 160,280' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M220,280 C260,280 240,188 280,188' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M340,188 C380,188 360,96 400,96' fill='none' stroke='#c0392b' stroke-width='1.4' stroke-dasharray='4 3'/>
+<path d='M460,96 C500,96 480,50 520,50' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M580,50 C620,50 600,96 640,96' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M100,510 C140,510 120,372 160,372' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M100,556 C140,556 120,326 160,326' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M100,602 C140,602 120,326 160,326' fill='none' stroke='#c0392b' stroke-width='1.4' stroke-dasharray='4 3'/>
+<path d='M220,326 C260,326 240,234 280,234' fill='none' stroke='#c0392b' stroke-width='1.4' stroke-dasharray='4 3'/>
+<path d='M220,372 C260,372 240,234 280,234' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M340,234 C380,234 360,234 400,234' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M100,648 C140,648 120,556 160,556' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M100,694 C140,694 120,510 160,510' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M100,740 C140,740 120,418 160,418' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M100,786 C140,786 120,418 160,418' fill='none' stroke='#c0392b' stroke-width='1.4' stroke-dasharray='4 3'/>
+<path d='M220,418 C260,418 240,280 280,280' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M100,832 C140,832 120,464 160,464' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M100,878 C140,878 120,464 160,464' fill='none' stroke='#c0392b' stroke-width='1.4' stroke-dasharray='4 3'/>
+<path d='M220,464 C260,464 240,280 280,280' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M340,280 C380,280 360,142 400,142' fill='none' stroke='#c0392b' stroke-width='1.4' stroke-dasharray='4 3'/>
+<path d='M220,510 C260,510 240,326 280,326' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M340,326 C380,326 360,142 400,142' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M460,142 C500,142 480,96 520,96' fill='none' stroke='#c0392b' stroke-width='1.4' stroke-dasharray='4 3'/>
+<path d='M220,556 C260,556 240,372 280,372' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M340,372 C380,372 360,188 400,188' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M460,188 C500,188 480,96 520,96' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M580,96 C620,96 600,50 640,50' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M460,234 C500,234 480,142 520,142' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<path d='M580,142 C620,142 600,50 640,50' fill='none' stroke='#2c5aa0' stroke-width='1.4'/>
+<rect x='40' y='38' width='60' height='24' rx='4' fill='#d5e8d4' stroke='#333'/><text x='70' y='54' text-anchor='middle'>C</text>
+<rect x='40' y='84' width='60' height='24' rx='4' fill='#d5e8d4' stroke='#333'/><text x='70' y='100' text-anchor='middle'>A</text>
+<rect x='40' y='130' width='60' height='24' rx='4' fill='#d5e8d4' stroke='#333'/><text x='70' y='146' text-anchor='middle'>B</text>
+<rect x='160' y='38' width='60' height='24' rx='4' fill='#dae8fc' stroke='#333'/><text x='190' y='54' text-anchor='middle'>inh (inh)</text>
+<rect x='40' y='176' width='60' height='24' rx='4' fill='#d5e8d4' stroke='#333'/><text x='70' y='192' text-anchor='middle'>B</text>
+<rect x='40' y='222' width='60' height='24' rx='4' fill='#d5e8d4' stroke='#333'/><text x='70' y='238' text-anchor='middle'>A</text>
+<rect x='160' y='84' width='60' height='24' rx='4' fill='#dae8fc' stroke='#333'/><text x='190' y='100' text-anchor='middle'>inh (inh)</text>
+<rect x='280' y='38' width='60' height='24' rx='4' fill='#fff2cc' stroke='#333'/><text x='310' y='54' text-anchor='middle'>or (or)</text>
+<rect x='160' y='130' width='60' height='24' rx='4' fill='#eeeeee' stroke='#333'/><text x='190' y='146' text-anchor='middle'>C'</text>
+<rect x='280' y='84' width='60' height='24' rx='4' fill='#eeeeee' stroke='#333'/><text x='310' y='100' text-anchor='middle'>C'</text>
+<rect x='400' y='38' width='60' height='24' rx='4' fill='#dae8fc' stroke='#333'/><text x='430' y='54' text-anchor='middle'>inh (inh)</text>
+<rect x='40' y='268' width='60' height='24' rx='4' fill='#d5e8d4' stroke='#333'/><text x='70' y='284' text-anchor='middle'>A</text>
+<rect x='40' y='314' width='60' height='24' rx='4' fill='#d5e8d4' stroke='#333'/><text x='70' y='330' text-anchor='middle'>B</text>
+<rect x='160' y='176' width='60' height='24' rx='4' fill='#dae8fc' stroke='#333'/><text x='190' y='192' text-anchor='middle'>inh (inh)</text>
+<rect x='40' y='360' width='60' height='24' rx='4' fill='#d5e8d4' stroke='#333'/><text x='70' y='376' text-anchor='middle'>B</text>
+<rect x='40' y='406' width='60' height='24' rx='4' fill='#d5e8d4' stroke='#333'/><text x='70' y='422' text-anchor='middle'>A</text>
+<rect x='160' y='222' width='60' height='24' rx='4' fill='#dae8fc' stroke='#333'/><text x='190' y='238' text-anchor='middle'>inh (inh)</text>
+<rect x='280' y='130' width='60' height='24' rx='4' fill='#fff2cc' stroke='#333'/><text x='310' y='146' text-anchor='middle'>or (or)</text>
+<rect x='40' y='452' width='60' height='24' rx='4' fill='#d5e8d4' stroke='#333'/><text x='70' y='468' text-anchor='middle'>C</text>
+<rect x='160' y='268' width='60' height='24' rx='4' fill='#eeeeee' stroke='#333'/><text x='190' y='284' text-anchor='middle'>C'</text>
+<rect x='280' y='176' width='60' height='24' rx='4' fill='#eeeeee' stroke='#333'/><text x='310' y='192' text-anchor='middle'>C'</text>
+<rect x='400' y='84' width='60' height='24' rx='4' fill='#dae8fc' stroke='#333'/><text x='430' y='100' text-anchor='middle'>inh (inh)</text>
+<rect x='520' y='38' width='60' height='24' rx='4' fill='#fff2cc' stroke='#333'/><text x='550' y='54' text-anchor='middle'>or (or)</text>
+<rect x='40' y='498' width='60' height='24' rx='4' fill='#d5e8d4' stroke='#333'/><text x='70' y='514' text-anchor='middle'>A</text>
+<rect x='40' y='544' width='60' height='24' rx='4' fill='#d5e8d4' stroke='#333'/><text x='70' y='560' text-anchor='middle'>A</text>
+<rect x='40' y='590' width='60' height='24' rx='4' fill='#d5e8d4' stroke='#333'/><text x='70' y='606' text-anchor='middle'>B</text>
+<rect x='160' y='314' width='60' height='24' rx='4' fill='#dae8fc' stroke='#333'/><text x='190' y='330' text-anchor='middle'>inh (inh)</text>
+<rect x='160' y='360' width='60' height='24' rx='4' fill='#eeeeee' stroke='#333'/><text x='190' y='376' text-anchor='middle'>A'</text>
+<rect x='280' y='222' width='60' height='24' rx='4' fill='#dae8fc' stroke='#333'/><text x='310' y='238' text-anchor='middle'>inh (inh)</text>
+<rect x='40' y='636' width='60' height='24' rx='4' fill='#d5e8d4' stroke='#333'/><text x='70' y='652' text-anchor='middle'>C</text>
+<rect x='40' y='682' width='60' height='24' rx='4' fill='#d5e8d4' stroke='#333'/><text x='70' y='698' text-anchor='middle'>C</text>
+<rect x='40' y='728' width='60' height='24' rx='4' fill='#d5e8d4' stroke='#333'/><text x='70' y='744' text-anchor='middle'>A</text>
+<rect x='40' y='774' width='60' height='24' rx='4' fill='#d5e8d4' stroke='#333'/><text x='70' y='790' text-anchor='middle'>B</text>
+<rect x='160' y='406' width='60' height='24' rx='4' fill='#dae8fc' stroke='#333'/><text x='190' y='422' text-anchor='middle'>inh (inh)</text>
+<rect x='40' y='820' width='60' height='24' rx='4' fill='#d5e8d4' stroke='#333'/><text x='70' y='836' text-anchor='middle'>B</text>
+<rect x='40' y='866' width='60' height='24' rx='4' fill='#d5e8d4' stroke='#333'/><text x='70' y='882' text-anchor='middle'>A</text>
+<rect x='160' y='452' width='60' height='24' rx='4' fill='#dae8fc' stroke='#333'/><text x='190' y='468' text-anchor='middle'>inh (inh)</text>
+<rect x='280' y='268' width='60' height='24' rx='4' fill='#fff2cc' stroke='#333'/><text x='310' y='284' text-anchor='middle'>or (or)</text>
+<rect x='160' y='498' width='60' height='24' rx='4' fill='#eeeeee' stroke='#333'/><text x='190' y='514' text-anchor='middle'>C'</text>
+<rect x='280' y='314' width='60' height='24' rx='4' fill='#eeeeee' stroke='#333'/><text x='310' y='330' text-anchor='middle'>C'</text>
+<rect x='400' y='130' width='60' height='24' rx='4' fill='#dae8fc' stroke='#333'/><text x='430' y='146' text-anchor='middle'>inh (inh)</text>
+<rect x='160' y='544' width='60' height='24' rx='4' fill='#eeeeee' stroke='#333'/><text x='190' y='560' text-anchor='middle'>C'</text>
+<rect x='280' y='360' width='60' height='24' rx='4' fill='#eeeeee' stroke='#333'/><text x='310' y='376' text-anchor='middle'>C'</text>
+<rect x='400' y='176' width='60' height='24' rx='4' fill='#eeeeee' stroke='#333'/><text x='430' y='192' text-anchor='middle'>C'</text>
+<rect x='520' y='84' width='60' height='24' rx='4' fill='#dae8fc' stroke='#333'/><text x='550' y='100' text-anchor='middle'>inh (inh)</text>
+<rect x='400' y='222' width='60' height='24' rx='4' fill='#eeeeee' stroke='#333'/><text x='430' y='238' text-anchor='middle'>inh'</text>
+<rect x='520' y='130' width='60' height='24' rx='4' fill='#eeeeee' stroke='#333'/><text x='550' y='146' text-anchor='middle'>inh'</text>
+<rect x='640' y='38' width='60' height='24' rx='4' fill='#fff2cc' stroke='#333'/><text x='670' y='54' text-anchor='middle'>or (or)</text>
+<rect x='640' y='84' width='60' height='24' rx='4' fill='#eeeeee' stroke='#333'/><text x='670' y='100' text-anchor='middle'>or'</text>
+</svg>

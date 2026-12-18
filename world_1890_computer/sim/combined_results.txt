@@ -1,0 +1,4 @@
+combined loose limits: flux +-16%, threshold +-38%, switch const +-30%, drop +-7.5%, R +-86%, L +-30%, drive +-22%, disc area +-5%, knee +-10%, capacitance +-40%
+inhibit  worst margin found 0.00
+or       worst margin found 0.00
+not      worst margin found 0.00
