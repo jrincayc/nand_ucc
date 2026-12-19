@@ -6,7 +6,11 @@ use super::net::{Core, Net};
 use super::{BOOK, MID};
 
 const DT: f64 = 0.05;
-const PHASE: f64 = 14.0;
+static PHASE_BITS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0x402C000000000000); // 14.0
+fn phase_us() -> f64 { f64::from_bits(PHASE_BITS.load(std::sync::atomic::Ordering::Relaxed)) }
+static DRIVE_LS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+static DRIVE_M: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0x3FF0000000000000); // 1.0
+static SINE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 #[derive(Clone, Copy)]
 pub enum Parts<'a> {
@@ -183,7 +187,7 @@ pub fn run(
         if phase / 2 < words.len() && (words[phase / 2] >> (3 + phase % 2)) & 1 == 1 {
             // clock stopped at this phase boundary: no drive at all for 20 phase lengths
             let zero_drive = vec![0.0; n];
-            for _ in 0..20 * (PHASE / DT) as usize {
+            for _ in 0..20 * (phase_us() / DT) as usize {
                 net.step(&zero_drive, DT);
             }
         }
@@ -196,9 +200,20 @@ pub fn run(
                 net.phi[core] = ((words[phase / 2] >> bj) & 1) as f64 * net.cores[core].flux;
             }
         }
-        for step in 0..(PHASE / DT) as usize {
+        let phase_len = phase_us();
+        let ls = f64::from_bits(DRIVE_LS.load(std::sync::atomic::Ordering::Relaxed));
+        let mult = f64::from_bits(DRIVE_M.load(std::sync::atomic::Ordering::Relaxed));
+        let i0 = MID[3] * d.n0 / 29.0;
+        let (mut cur, mut eback) = (0.0f64, 0.0f64);
+        for step in 0..(phase_len / DT) as usize {
             let t = (step as f64 + 0.5) * DT;
-            let pulse = (t / rise).min(1.0).min((12.0 - t).max(0.0));
+            let pulse = if ls > 0.0 {
+                // string driven from a half-sine voltage source behind inductance ls (uH), current cannot go negative (rectifier)
+                let w = std::f64::consts::PI / phase_len;
+                let vs = w * ls * i0 * (w * t).cos();
+                cur = (cur + DT / ls * (vs - eback)).max(0.0);
+                (cur / i0).min(4.0)
+            } else if SINE.load(std::sync::atomic::Ordering::Relaxed) { (std::f64::consts::PI * t / phase_len).sin().max(0.0) } else { (t / rise).min(1.0).min((phase_len - 2.0 - t).max(0.0)) };
             for k in 0..n {
                 drive[k] = if c.depth[k] % 2 == phase % 2 {
                     amps[k] * pulse
@@ -208,7 +223,18 @@ pub fn run(
                     0.0
                 };
             }
+            let before: Vec<f64> = if ls > 0.0 { net.phi.clone() } else { vec![] };
             net.step(&drive, DT);
+            if ls > 0.0 {
+                // reflected emf of the driven cores (29 turns each), times the number of identical cores in series
+                let mut e = 0.0;
+                for k in 0..n {
+                    if c.depth[k] % 2 == phase % 2 {
+                        e += -29.0 * (net.phi[k] - before[k]) / DT;
+                    }
+                }
+                eback = (e * mult).max(0.0);
+            }
         }
         if phase % 2 == (out - 1) % 2 && phase + 1 >= out {
             let b = (phase + 1 - out) / 2;
@@ -1441,5 +1467,80 @@ pub fn register_report() {
             let w = Spread { flux: 1.5, threshold: 1.5, gs: 1.5, diode: 1.5, r: 1.5, l: 1.5, drive: 1.5, ..BOOKWIDE };
             println!("      {} of 30 at 1.5x the book spreads", y(w));
         }
+    }
+}
+
+/// Clock waveform study: trapezoid pulse (12 us) against a half-sine (14 us) of the same peak, versus drive amplitude.
+pub fn clock_shape() {
+    let nw: usize = std::env::var("CLOCK_WORDS").ok().and_then(|v| v.parse().ok()).unwrap_or(140);
+    if let Ok(v) = std::env::var("CLOCK_PHASE") {
+        PHASE_BITS.store(v.parse::<f64>().unwrap().to_bits(), std::sync::atomic::Ordering::Relaxed);
+    }
+    let only_sine = std::env::var("CLOCK_SINE").is_ok();
+    let words: Vec<u8> = register_words(true)[..nw].to_vec();
+    let n0s: Vec<f64> = match std::env::var("CLOCK_N0") {
+        Ok(v) => v.split(',').map(|x| x.parse().unwrap()).collect(),
+        Err(_) => vec![14.0, 18.0, 22.0, 26.0, 29.0, 34.0, 38.0, 44.0, 50.0, 60.0, 70.0, 85.0],
+    };
+    for sine in [false, true] {
+        if only_sine && !sine { continue; }
+        SINE.store(sine, std::sync::atomic::Ordering::Relaxed);
+        for (name, l) in [("ge", 60.0), ("cu0.2", 60.0)] {
+            let dd = diode(name);
+            let m = parallel(n0s.len(), |i| {
+                let d = Design { n0: n0s[i], n1: 31.0, n2: 6.0, l };
+                mem_margin(&register_bit(d, 8.0, 31.0), d, dd, 0.9, &words)
+            });
+            let s: Vec<String> = n0s.iter().zip(&m).map(|(n, x)| format!("{n}:{x:.2}")).collect();
+            println!("{} {name} peak N0 -> margin: {}", if sine { "half-sine" } else { "trapezoid" }, s.join("  "));
+        }
+    }
+}
+
+/// Slower clock: same drive current, longer phase.
+pub fn clock_speed() {
+    let words: Vec<u8> = register_words(true)[..60].to_vec();
+    for ph in [14.0f64, 28.0, 56.0, 112.0] {
+        PHASE_BITS.store(ph.to_bits(), std::sync::atomic::Ordering::Relaxed);
+        for (sine, name, n0) in [(false, "ge", 32.0), (false, "cu0.2", 32.0), (true, "ge", 70.0), (true, "cu0.2", 65.0)] {
+            SINE.store(sine, std::sync::atomic::Ordering::Relaxed);
+            let d = Design { n0, n1: 31.0, n2: 6.0, l: 60.0 };
+            let m = mem_margin(&register_bit(d, 8.0, 31.0), d, diode(name), 0.9, &words);
+            println!("phase {ph} us ({:.1} kHz two-phase): {} {name} N0={n0}: margin {m:.2}", 1000.0 / (2.0 * ph), if sine { "half-sine" } else { "trapezoid" });
+        }
+    }
+}
+
+/// Half-sine tank source behind inductance Ls feeding the real core strings.
+pub fn clock_drive() {
+    let nw: usize = std::env::var("CLOCK_WORDS").ok().and_then(|v| v.parse().ok()).unwrap_or(60);
+    let words: Vec<u8> = register_words(true)[..nw].to_vec();
+    PHASE_BITS.store(28.0f64.to_bits(), std::sync::atomic::Ordering::Relaxed);
+    SINE.store(true, std::sync::atomic::Ordering::Relaxed);
+    let lss: Vec<f64> = match std::env::var("CLOCK_LS") {
+        Ok(v) => v.split(',').map(|x| x.parse().unwrap()).collect(),
+        Err(_) => vec![30.0, 100.0, 300.0, 1000.0, 3000.0, 10000.0],
+    };
+    if let Ok(v) = std::env::var("CLOCK_M") {
+        DRIVE_M.store(v.parse::<f64>().unwrap().to_bits(), std::sync::atomic::Ordering::Relaxed);
+    }
+    for (name, n0) in [("ge", 170.0), ("cu0.2", 130.0)] {
+        let dd = diode(name);
+        let m = parallel(lss.len(), |i| {
+            // each thread sets the statics; run both settings in sequence to keep it simple
+            let _ = i;
+            0.0
+        });
+        let _ = m;
+        let mut out = vec![];
+        for &ls in &lss {
+            DRIVE_LS.store(ls.to_bits(), std::sync::atomic::Ordering::Relaxed);
+            let d = Design { n0, n1: 31.0, n2: 6.0, l: 60.0 };
+            out.push(mem_margin(&register_bit(d, 8.0, 31.0), d, dd, 0.9, &words));
+        }
+        DRIVE_LS.store(0, std::sync::atomic::Ordering::Relaxed);
+        let ideal = { let d = Design { n0, n1: 31.0, n2: 6.0, l: 60.0 }; mem_margin(&register_bit(d, 8.0, 31.0), d, dd, 0.9, &words) };
+        let s: Vec<String> = lss.iter().zip(&out).map(|(l, x)| format!("{l}uH:{x:.2}")).collect();
+        println!("{name} N0={n0} (I0={:.2} A) phase 28 us: ideal source {ideal:.2}; source inductance -> margin: {}", MID[3] * n0 / 29.0, s.join("  "));
     }
 }

@@ -1,0 +1,2 @@
+ge N0=170 (I0=0.66 A) phase 28 us: ideal source 0.85; source inductance -> margin: 400uH:-0.11  1200uH:0.64  2400uH:0.86  4000uH:0.85  6000uH:0.85
+cu0.2 N0=130 (I0=0.50 A) phase 28 us: ideal source 0.85; source inductance -> margin: 400uH:-0.12  1200uH:-0.18  2400uH:0.80  4000uH:0.79  6000uH:0.80

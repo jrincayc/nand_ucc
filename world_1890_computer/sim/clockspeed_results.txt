@@ -1,0 +1,16 @@
+phase 14 us (35.7 kHz two-phase): trapezoid ge N0=32: margin 0.85
+phase 14 us (35.7 kHz two-phase): trapezoid cu0.2 N0=32: margin 0.81
+phase 14 us (35.7 kHz two-phase): half-sine ge N0=70: margin 0.86
+phase 14 us (35.7 kHz two-phase): half-sine cu0.2 N0=65: margin 0.85
+phase 28 us (17.9 kHz two-phase): trapezoid ge N0=32: margin 0.85
+phase 28 us (17.9 kHz two-phase): trapezoid cu0.2 N0=32: margin 0.80
+phase 28 us (17.9 kHz two-phase): half-sine ge N0=70: margin -0.13
+phase 28 us (17.9 kHz two-phase): half-sine cu0.2 N0=65: margin -0.17
+phase 56 us (8.9 kHz two-phase): trapezoid ge N0=32: margin 0.85
+phase 56 us (8.9 kHz two-phase): trapezoid cu0.2 N0=32: margin 0.80
+phase 56 us (8.9 kHz two-phase): half-sine ge N0=70: margin -0.11
+phase 56 us (8.9 kHz two-phase): half-sine cu0.2 N0=65: margin -0.15
+phase 112 us (4.5 kHz two-phase): trapezoid ge N0=32: margin 0.85
+phase 112 us (4.5 kHz two-phase): trapezoid cu0.2 N0=32: margin 0.80
+phase 112 us (4.5 kHz two-phase): half-sine ge N0=70: margin -0.09
+phase 112 us (4.5 kHz two-phase): half-sine cu0.2 N0=65: margin -0.09

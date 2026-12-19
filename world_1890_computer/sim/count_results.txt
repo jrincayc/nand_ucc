@@ -1,0 +1,32 @@
+netlist ../../isa/hackvn_cpu_level2.netlist.txt: 9 inputs, 52 flip-flops, 705 gates, peephole off
+  mapped nodes: Nand 597, Not 108
+  register loop length T = 90 phases (longest path 89)
+  cores: gates 1899, delay 8540, fan-out buffers 244, constant ONE 651 (for 1302 ONE inputs)
+  total 11334 cores
+  clock 35.7 kHz (phase 14 us): tick 1.26 ms = 794 ticks/s
+  clock 17.9 kHz (phase 28 us): tick 2.52 ms = 397 ticks/s
+  clock 8.9 kHz (phase 56 us): tick 5.04 ms = 198 ticks/s
+netlist ../../isa/hackvn_cpu_level2.netlist.txt: 9 inputs, 52 flip-flops, 705 gates, peephole on
+  mapped nodes: And 24, Nand 566, Not 70, Or 7
+  register loop length T = 84 phases (longest path 84)
+  cores: gates 1847, delay 8071, fan-out buffers 242, constant ONE 601 (for 1202 ONE inputs)
+  total 10761 cores
+  clock 35.7 kHz (phase 14 us): tick 1.18 ms = 850 ticks/s
+  clock 17.9 kHz (phase 28 us): tick 2.35 ms = 425 ticks/s
+  clock 8.9 kHz (phase 56 us): tick 4.70 ms = 213 ticks/s
+netlist ../../isa/acc8_cpu_level2.netlist.txt: 9 inputs, 62 flip-flops, 1203 gates, peephole off
+  mapped nodes: Nand 962, Not 241
+  register loop length T = 106 phases (longest path 106)
+  cores: gates 3127, delay 13433, fan-out buffers 423, constant ONE 1083 (for 2165 ONE inputs)
+  total 18066 cores
+  clock 35.7 kHz (phase 14 us): tick 1.48 ms = 674 ticks/s
+  clock 17.9 kHz (phase 28 us): tick 2.97 ms = 337 ticks/s
+  clock 8.9 kHz (phase 56 us): tick 5.94 ms = 168 ticks/s
+netlist ../../isa/acc8_cpu_level2.netlist.txt: 9 inputs, 62 flip-flops, 1203 gates, peephole on
+  mapped nodes: And 138, Nand 808, Not 71, Or 16
+  register loop length T = 88 phases (longest path 87)
+  cores: gates 2925, delay 11480, fan-out buffers 424, constant ONE 844 (for 1687 ONE inputs)
+  total 15673 cores
+  clock 35.7 kHz (phase 14 us): tick 1.23 ms = 812 ticks/s
+  clock 17.9 kHz (phase 28 us): tick 2.46 ms = 406 ticks/s
+  clock 8.9 kHz (phase 56 us): tick 4.93 ms = 203 ticks/s

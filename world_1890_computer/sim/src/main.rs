@@ -15,6 +15,8 @@ mod chain;
 mod cuox;
 mod gate;
 mod net;
+mod netcount;
+mod plane;
 
 #[derive(Clone, Copy)]
 struct Params {
@@ -223,6 +225,14 @@ fn main() {
             Some("adder8") => gate::adder_buf_debug(),
             Some("memory") => gate::memory_report(),
             Some("register") => gate::register_report(),
+            Some("clockshape") => gate::clock_shape(),
+            Some("clockspeed") => gate::clock_speed(),
+            Some("clockdrive") => gate::clock_drive(),
+            Some("count") => {
+                let a: Vec<String> = std::env::args().skip(3).collect();
+                netcount::run(&a[0], a.get(1).map(|x| x.as_str()) != Some("raw"));
+            }
+            Some("plane") => plane::run(),
             Some("sorting") => gate::sorting(),
             Some("fanout") => gate::fanout(),
             Some("narrow") => chain::wide(&[10.0, 25.0]),
