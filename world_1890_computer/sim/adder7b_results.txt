@@ -1,0 +1,15 @@
+buffered adder: 36 cores, depth 8, fan-outs above 1: [2, 2, 2, 2, 2, 2]
+
+== ge S=0.9: 0 of 32 pass at 0.5 ==
+N0=29 N1=31 N2=6 L=60 extra 0 Ni=8: corner margin 0.000
+N0=29 N1=31 N2=6 L=60 extra 0 Ni=10: corner margin 0.000
+N0=38 N1=31 N2=6 L=60 extra 0 Ni=8: corner margin 0.000
+N0=38 N1=31 N2=6 L=60 extra 0 Ni=10: corner margin 0.000
+
+== cu0.2 S=0.9: 1 of 32 pass at 0.5 ==
+N0=29 N1=31 N2=6 L=60 extra 0 Ni=8: corner margin 0.651
+N0=29 N1=31 N2=6 L=60 extra 0 Ni=10: corner margin 0.000
+N0=38 N1=31 N2=6 L=60 extra 0 Ni=8: corner margin 0.000
+N0=38 N1=31 N2=6 L=60 extra 0 Ni=10: corner margin 0.000
+best: 30 of 30 random builds at book spreads
+      27 of 30 at 1.5x the book spreads

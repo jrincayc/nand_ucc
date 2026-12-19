@@ -766,6 +766,36 @@ fn loop_turns(n1: f64, k: usize, extra: f64) -> f64 {
 
 pub fn adder(d: Design, ni: f64, extra: f64, share: bool) -> Circuit {
     let (n, sum, cout) = full_adder_net(share);
+    adder_from(n, sum, cout, d, ni, extra)
+}
+
+/// Shared adder, but each shared gate output first goes into a one-receiver buffer core that does the fan-out.
+pub fn full_adder_buf() -> (Netlist, usize, usize) {
+    // Every loop has at most two receivers: A and Cin are written into two input cores each,
+    // and each shared gate output goes through a one-receiver buffer core.
+    let mut n = Netlist::new();
+    let mk = |n: &mut Netlist, nm: &str, b: usize| { let c = n.add(nm, 0, Kind::Input); n.bit[c] = b; c };
+    let (a1, a2, b) = (mk(&mut n, "A", 0), mk(&mut n, "A2", 0), mk(&mut n, "B", 1));
+    let (c1, c2) = (mk(&mut n, "Cin", 2), mk(&mut n, "Cin2", 2));
+    let ab0 = n.gate("A>B", Kind::Inhibit, a1, b);
+    let ab = n.at(ab0, n.depth[ab0] + 1);
+    let ba = n.gate("B>A", Kind::Inhibit, b, a1);
+    let x0 = n.gate("A^B", Kind::Or, ab, ba);
+    let x = n.at(x0, n.depth[x0] + 1);
+    let cx0 = n.gate("C>x", Kind::Inhibit, c1, x);
+    let cx = n.at(cx0, n.depth[cx0] + 1);
+    let xc = n.gate("x>C", Kind::Inhibit, x, c1);
+    let mut sum = n.gate("Sum", Kind::Or, cx, xc);
+    let a_b = n.gate("AB", Kind::Inhibit, a2, ab);
+    let c_x = n.gate("Cx", Kind::Inhibit, c2, cx);
+    let mut cout = n.gate("Cout", Kind::Or, a_b, c_x);
+    let d = n.depth[sum].max(n.depth[cout]);
+    sum = n.at(sum, d);
+    cout = n.at(cout, d);
+    (n, sum, cout)
+}
+
+pub fn adder_from(n: Netlist, sum: usize, cout: usize, d: Design, ni: f64, extra: f64) -> Circuit {
     let mut loops = vec![];
     for s in 0..n.depth.len() {
         if n.cons[s].is_empty() {
@@ -928,8 +958,10 @@ pub fn adder_search() {
 
 static PROBE: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 
+static BUFMODE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
 fn node_value(w: u8, _idx: usize) -> bool {
-    let (n, _, _) = full_adder_net(true);
+    let (n, _, _) = if BUFMODE.load(std::sync::atomic::Ordering::Relaxed) { full_adder_buf() } else { full_adder_net(true) };
     let mut v = vec![false; n.depth.len()];
     for i in 0..n.depth.len() {
         v[i] = match n.kind[i] {
@@ -1061,5 +1093,141 @@ pub fn adder_free() {
             let w = Spread { flux: 1.5, threshold: 1.5, gs: 1.5, diode: 1.5, r: 1.5, l: 1.5, drive: 1.5, ..BOOKWIDE };
             println!("      {} of 30 at 1.5x the book spreads", adder_yield(&c, d, dd, sq, w, 30));
         }
+    }
+}
+
+/// Worst node margin over every core of the shared adder (both corners), plus a small mean term.
+fn node_obj(base: &Circuit, d: Design, dd: Diode, sq: f64, words: &[u8]) -> f64 {
+    let n = base.depth.len();
+    let mut worst = f64::MAX;
+    let mut sum = 0.0;
+    for i in 3..n {
+        PROBE.store(i, std::sync::atomic::Ordering::Relaxed);
+        let c = Circuit { depth: base.depth.clone(), loops: base.loops.clone(), l: base.l.clone(), set: vec![], inputs: base.inputs.clone(), bit_of: base.bit_of.clone(), outputs: vec![i], expect: Some(node_value) };
+        let m = parallel(2, |k| {
+            let (o, z) = run(&c, d, Parts::Corner(if k == 0 { Corner::Slow } else { Corner::Fast }), dd, sq, words, |_| false, -9.0);
+            (o, z)
+        });
+        let mg = m[0].0.min(m[1].0) - m[0].1.max(m[1].1);
+        worst = worst.min(mg);
+        sum += mg;
+    }
+    worst + 0.01 * sum / (n - 3) as f64
+}
+
+pub fn adder_opt() {
+    let words: Vec<u8> = ADDER_WORDS[..16].to_vec();
+    for (name, sq, d) in [
+        ("ge", 0.9, Design { n0: 38.0, n1: 31.0, n2: 6.0, l: 60.0 }),
+        ("cu0.2", 0.9, Design { n0: 29.0, n1: 31.0, n2: 6.0, l: 100.0 }),
+    ] {
+        let dd = diode(name);
+        let base = adder(d, 10.0, 0.0, true);
+        let mut t: Vec<f64> = base.loops.iter().flat_map(|lp| lp.iter().map(|&(_, n)| n.abs())).collect();
+        // free parameters: every winding of loops with more than one receiver, plus all inhibit windings
+        let mut free = vec![];
+        let mut k = 0;
+        for lp in &base.loops {
+            for (j, &(_, n)) in lp.iter().enumerate() {
+                if lp.len() > 2 || n < 0.0 || j == 0 && lp.len() > 2 {
+                    free.push(k);
+                }
+                k += 1;
+            }
+        }
+        let mut best = node_obj(&with_turns(&base, &t), d, dd, sq, &words);
+        println!("\n== {name}: {} free windings, start worst-node margin {best:.3} ==", free.len());
+        for sweep in 0..4 {
+            let mut improved = false;
+            for &k in &free {
+                let mut bk = (best, t[k]);
+                for st in [1.0, -1.0, 3.0, -3.0, 6.0, -6.0] {
+                    let v = (t[k] + st).max(1.0);
+                    let mut u = t.clone();
+                    u[k] = v;
+                    let m = node_obj(&with_turns(&base, &u), d, dd, sq, &words);
+                    if m > bk.0 + 1e-6 {
+                        bk = (m, v);
+                    }
+                }
+                if bk.1 != t[k] {
+                    t[k] = bk.1;
+                    best = bk.0;
+                    improved = true;
+                }
+            }
+            println!("sweep {sweep}: worst-node margin {best:.3}");
+            if best >= 0.9 || !improved {
+                break;
+            }
+        }
+        let c = with_turns(&base, &t);
+        for (i, lp) in c.loops.iter().enumerate() {
+            println!("loop {i}: {:?}", lp);
+        }
+        let m = adder_obj(&c, d, dd, sq);
+        println!("output corner margin on full words: {m:.3}");
+        if m >= 0.5 {
+            println!("{} of 30 random builds at book spreads", adder_yield(&c, d, dd, sq, BOOKWIDE, 30));
+            let w = Spread { flux: 1.5, threshold: 1.5, gs: 1.5, diode: 1.5, r: 1.5, l: 1.5, drive: 1.5, ..BOOKWIDE };
+            println!("{} of 30 at 1.5x book spreads", adder_yield(&c, d, dd, sq, w, 30));
+        }
+    }
+}
+
+pub fn adder_buf() {
+    let (n, _, _) = full_adder_buf();
+    let fan: Vec<usize> = n.cons.iter().map(|c| c.len()).filter(|&k| k > 1).collect();
+    println!("buffered adder: {} cores, depth {}, fan-outs above 1: {:?}", n.depth.len(), n.depth.iter().max().unwrap(), fan);
+    std::fs::write("adder_buf.svg", adder_svg(&n)).unwrap();
+    for (name, sq) in [("ge", 0.9), ("cu0.2", 0.9)] {
+        let dd = diode(name);
+        let mut cases = vec![];
+        for n0 in [22.0, 26.0, 29.0] {
+            for l in [40.0, 60.0] {
+                for n1 in [31.0] {
+                    for extra in [0.0] {
+                        for ni in [6.0, 8.0] {
+                            cases.push((Design { n0, n1, n2: 6.0, l }, extra, ni));
+                        }
+                    }
+                }
+            }
+        }
+        let m = parallel(cases.len(), |i| {
+            let (d, e, ni) = cases[i];
+            let (n, s, c) = full_adder_buf();
+            adder_obj(&adder_from(n, s, c, d, ni, e), d, dd, sq)
+        });
+        let mut idx: Vec<usize> = (0..cases.len()).collect();
+        idx.sort_by(|&a, &b| m[b].total_cmp(&m[a]));
+        println!("\n== {name} S={sq}: {} of {} pass at 0.5 ==", m.iter().filter(|&&x| x >= 0.5).count(), cases.len());
+        for &i in idx.iter().take(4) {
+            let (d, e, ni) = cases[i];
+            println!("N0={} N1={} N2=6 L={} extra {e} Ni={ni}: corner margin {:.3}", d.n0, d.n1, d.l, m[i]);
+        }
+        let (d, e, ni) = cases[idx[0]];
+        if m[idx[0]] >= 0.5 {
+            let (n, s, cc) = full_adder_buf();
+            let c = adder_from(n, s, cc, d, ni, e);
+            println!("best: {} of 30 random builds at book spreads", adder_yield(&c, d, dd, sq, BOOKWIDE, 30));
+            let w = Spread { flux: 1.5, threshold: 1.5, gs: 1.5, diode: 1.5, r: 1.5, l: 1.5, drive: 1.5, ..BOOKWIDE };
+            println!("      {} of 30 at 1.5x the book spreads", adder_yield(&c, d, dd, sq, w, 30));
+        }
+    }
+}
+
+pub fn adder_buf_debug() {
+    BUFMODE.store(true, std::sync::atomic::Ordering::Relaxed);
+    let d = Design { n0: 29.0, n1: 31.0, n2: 6.0, l: 60.0 };
+    let dd = diode("cu0.2");
+    let (n, s, c) = full_adder_buf();
+    let base = adder_from(n, s, c, d, 10.0, 0.0);
+    let (n, _, _) = full_adder_buf();
+    for i in 3..n.depth.len() {
+        PROBE.store(i, std::sync::atomic::Ordering::Relaxed);
+        let c = Circuit { depth: base.depth.clone(), loops: base.loops.clone(), l: base.l.clone(), set: vec![], inputs: base.inputs.clone(), bit_of: base.bit_of.clone(), outputs: vec![i], expect: Some(node_value) };
+        let m = parallel(2, |k| run(&c, d, Parts::Corner(if k == 0 { Corner::Slow } else { Corner::Fast }), dd, 0.9, &ADDER_WORDS, |_| false, -9.0));
+        println!("{:>6} depth {} fanout {} ({}): slow ONE {:.2} ZERO {:.2} | fast ONE {:.2} ZERO {:.2}", n.name[i], n.depth[i], n.cons[i].len(), n.cons[i].iter().map(|&(_, r)| if r { "inh" } else { "+" }).collect::<Vec<_>>().join(","), m[0].0, m[0].1, m[1].0, m[1].1);
     }
 }

@@ -31,8 +31,30 @@ Every signal that would fan out is rebuilt, so every loop has exactly one receiv
 
 So the adder costs roughly 5 times as many cores as the 9-gate logic suggests, but needs no new gate design.
 
+## Optimiser attempt (adder6)
+
+Coordinate descent on 20 windings (all fan-out loops and inhibit windings) with a smoother objective: the worst per-core margin over every core, both corners (`sdloop chain adder6`). Result for germanium: worst-core margin went from -0.06 to 0.007 in the first sweep, and the run was stopped after about 35 minutes (each evaluation simulates every core separately, about 15 minutes per sweep). It was not converging toward 0.5. Treat turn-count tuning alone as not enough: the fan-out-source gates (especially the OR A^B) likely need a structural change (for example a buffer core after each fan-out source, or fan-out only from plain delay cores).
+
+## Result 3: shared adder with buffer cores and fan-out limited to 2 DOES work
+
+(`sdloop chain adder7`, `adder8`; `sim/adder7*_results.txt`; diagram `ADDER_BUFFERED.svg`.)
+
+Probing the plain buffered version (`adder8`) showed two causes of failure: fast-corner ZERO noise builds up from stage to stage (0.09 at A>B, 0.55 at A^B'), and the gate fed by a fan-out-3 loop (C>x) fires weakly (fast ONE 0.24), so the gate it should inhibit (Cx) misfires. Fix:
+
+- every loop has at most 2 receivers: inputs A and Cin are each written into two input cores (cheap);
+- each shared gate output (A>B, A^B, C>x) first drives a one-receiver buffer core, and the buffer does the fan-out.
+
+36 cores, depth 8 (vs 49 cores, depth 5 for the copy version, 9 gates in the logic). Turns: N1=31, N2=6, inhibit 8, no fan-out turn scaling, L=60 uH, S=0.9.
+
+| Diode | N0 | Corner margin | Random builds, book spreads | Random builds, 1.5x book spreads |
+|---|---|---|---|---|
+| Germanium | 26 | 0.77 | 30 of 30 | 27 of 30 |
+| Copper oxide 0.2 cm2 | 26 | 0.67 | 30 of 30 | 27 of 30 |
+
+Not all settings work: 7 of 12 pass for each diode in the second grid (N0 22/26/29, L 40/60, Ni 6/8); L=40 and Ni=10 were worse. The first grid (N0 29/38, L 60/100) passed only for copper oxide at N0=29, Ni=8 (0.65). It costs 3 extra clock phases of latency and 13 fewer cores than the copy version. 30 builds is a small sample.
+
 ## Open
 
-- A better optimiser (smooth objective, per-gate margins) might find a fan-out design with fewer cores.
+- Fewer cores still: the buffers and delay cores are most of the 36.
 - Single 30-build yields are small samples; 1000-gate yields need the sorting limits in GATES.md.
 - Not modelled: clock skew, temperature, aging, wire resistance between cores.

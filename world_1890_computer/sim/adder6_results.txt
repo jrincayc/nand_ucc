@@ -1,0 +1,4 @@
+
+== ge: 20 free windings, start worst-node margin -0.064 ==
+sweep 0: worst-node margin 0.007
+(stopped by me after ~35 min: sweep 0 reached 0.007, no convergence toward 0.5)
