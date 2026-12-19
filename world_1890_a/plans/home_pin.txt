@@ -1,0 +1,2 @@
+STOCK brass rod d6, cut 14.3
+SET 1 lathe: face the ends

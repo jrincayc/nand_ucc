@@ -1,0 +1,4 @@
+MAT vulcanised fibre 1.5
+STOCK fibre strip 8 x 30 x 1.5
+SET 1 drill press: d3 hole
+NOTE insulates the leaf from the stop

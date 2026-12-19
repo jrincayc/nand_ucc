@@ -1,0 +1,5 @@
+MAT spring bronze strip 0.5
+STOCK bronze strip 8 x 30 x 0.5
+SET 1 drill press: d3 hole
+CHK strip flat
+NOTE end contact of the car stop; bent leaf stock; M3 screw stock

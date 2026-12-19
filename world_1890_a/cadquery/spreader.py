@@ -40,8 +40,8 @@ def check(name, items, pitch, xc, plate_y, zc, rot=0, var="fork_steady"):
     print(f"  spreader {mass:.1f} kg (with axis module envelope)")
 
 if __name__ == "__main__":
-    ts = lathe.tailstock(-480)
-    it = lathe.items()
+    ts = lathe.tailstock(-458)               # parking of README 91: saddle -150, tailstock -458, steady -300
+    it = lathe.items(-150, 0)
     base = {**it, **ts}
     st = lathe.steady(-300)
     base.update(st)

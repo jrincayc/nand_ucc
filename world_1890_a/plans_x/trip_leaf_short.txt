@@ -1,0 +1,7 @@
+STOCK BOX 0 0 0 8 0.5 10
+SET 1 drill_press
+HOLD vise
+LOCATE raw probe.extents
+TOOL drill3
+BORE y 4 0 5 3 0.5
+CHECK strip 8 x 10 x 0.5

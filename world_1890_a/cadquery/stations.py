@@ -54,6 +54,14 @@ def arm_dock(shift=0, lift=0, ext=0):
             "arm_pin": m("turn_pin").part.translate((0, 0, z0+60))}
     for i, (x, y) in enumerate(((92.388, 38.268), (-38.268, 92.388), (-92.388, -38.268), (38.268, -92.388))):   # rim dowels (step 101)
         out[f"rim_dowel{i}"] = m("rim_dowel").part.translate((x, y, z0+61.5))
+    # turntable home contact (step 107), built at angle 0 on +x then turned to angle 180 (-x)
+    cyc = lambda p: p.rotate((0, 0, 0), (1, 1, 1), 120)          # part (x, y, z) -> (z, x, y): length along x, width along y, thickness along z
+    home = {"home_pin": m("home_pin").part.translate((105, 0, z0+61.5+24)),
+            "home_post": m("home_post").part,
+            "home_fibre": cyc(m("trip_fibre").make(10)).translate((101, -4, 130.5)),
+            "home_leaf": cyc(m("trip_leaf").make(10)).translate((101, -4, 130))}
+    for k, p in home.items():
+        out[k] = p.rotate((0, 0, 0), (0, 0, 1), 180)
     for i, (x, y) in enumerate(((44, -14), (44, 14), (60, -14), (60, 14))):
         out[f"pin{i}"] = m("cpl_pin").part.translate((x, y, z0-4))
         out[f"pin_ins{i}"] = m("ins_bush").part.translate((x, y, z0))

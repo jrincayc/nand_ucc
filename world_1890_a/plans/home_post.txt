@@ -1,0 +1,3 @@
+STOCK steel block 24 x 24 x 68
+SET 1 shaper: relieve to the L
+SET 2 drill press: two d6.5 holes in the foot

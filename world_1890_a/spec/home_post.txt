@@ -1,0 +1,6 @@
+MAT mild steel block
+STOCK steel block 24 x 24 x 68
+SET 1 shaper: relieve to the L-shaped post
+SET 2 drill press: two d6.5 holes through the foot
+CHK foot flat, arm height 140
+NOTE home contact post of the turntable; bolts to the deck edge with two M6

@@ -55,12 +55,23 @@ def car(with_track=True):
         for s, x in (("l", -GAUGE), ("r", GAUGE)):
             out[f"track_rail_{s}"] = m("car_rail").part.translate((x, 210, BENCH))        # y_d -540..960: ends before the spindle drive feet (lathe z 165)
         for j, y in enumerate((-290, 290)):
-            out[f"track_hook_r{j}"] = hk.part.translate((428, y, BENCH))
+            out[f"track_hook_r{j}"] = (hk.make(True) if j == 0 else hk.part).translate((428, y, BENCH))
+            if j == 0:                          # step 108: the dock-seated contact under the arm of the hook at y_d -290 (the wheel bows the leaf)
+                tilt = lambda p: p.rotate((0, 0, 0), (1, 0, 0), 90)
+                out["seat_fibre"] = tilt(m("trip_fibre").part).translate((428-42, y+15, BENCH+106))
+                out["seat_leaf"] = tilt(m("trip_leaf").part).translate((428-42, y+15, BENCH+105.5))
             out[f"track_hook_l{j}"] = RZ(hk.part).translate((-428, y, BENCH))
         # end stops outside the rail ends (rails y_d -540..960); car side frames end 320 from the car centre, x +-290..350
         for s_, x in (("l", -350), ("r", 290)):
-            out[f"track_stop_{s_}_back"] = m("car_stop").part.translate((x, -540, BENCH))
-            out[f"track_stop_{s_}_front"] = m("car_stop").part.translate((x, 960, BENCH))
+            cs = m("car_stop")
+            ct = s_ == "r"                      # README step 106: the end contacts are on the right-hand stops
+            out[f"track_stop_{s_}_back"] = (cs.make("back") if ct else cs.part).translate((x, -540, BENCH))
+            out[f"track_stop_{s_}_front"] = (cs.make("front") if ct else cs.part).translate((x, 960, BENCH))
+            if ct:
+                out["trip_fibre_back"] = m("trip_fibre").part.translate((x+26, -540+38, BENCH+45))
+                out["trip_leaf_back"] = m("trip_leaf").part.translate((x+26, -540+39.5, BENCH+45))
+                out["trip_fibre_front"] = m("trip_fibre").part.translate((x+26, 960+0.5, BENCH+45))
+                out["trip_leaf_front"] = m("trip_leaf").part.translate((x+26, 960, BENCH+45))
     return out
 
 def check():
