@@ -180,8 +180,11 @@ pub fn run(
     let mut drive = vec![0.0; n];
     let out = c.depth[c.outputs[0]];
     for phase in 0..2 * words.len() + out - 2 + out % 2 {
-        if phase % 2 == 0 && phase / 2 < words.len() {
+        if phase / 2 < words.len() {
             for (j, &core) in c.inputs.iter().enumerate() {
+                if c.depth[core] % 2 != phase % 2 {
+                    continue;
+                }
                 let bj = c.bit_of.get(j).copied().unwrap_or(j);
                 net.phi[core] = ((words[phase / 2] >> bj) & 1) as f64 * net.cores[core].flux;
             }
@@ -1229,5 +1232,93 @@ pub fn adder_buf_debug() {
         let c = Circuit { depth: base.depth.clone(), loops: base.loops.clone(), l: base.l.clone(), set: vec![], inputs: base.inputs.clone(), bit_of: base.bit_of.clone(), outputs: vec![i], expect: Some(node_value) };
         let m = parallel(2, |k| run(&c, d, Parts::Corner(if k == 0 { Corner::Slow } else { Corner::Fast }), dd, 0.9, &ADDER_WORDS, |_| false, -9.0));
         println!("{:>6} depth {} fanout {} ({}): slow ONE {:.2} ZERO {:.2} | fast ONE {:.2} ZERO {:.2}", n.name[i], n.depth[i], n.cons[i].len(), n.cons[i].iter().map(|&(_, r)| if r { "inh" } else { "+" }).collect::<Vec<_>>().join(","), m[0].0, m[0].1, m[1].0, m[1].1);
+    }
+}
+
+// ---------------------------------------------------------------- memory cell
+
+/// One-bit ring memory: G1 = OR(G2, S), G2 = G1 and not R. Two cores, one clock cycle per trip round the ring.
+pub fn memory_cell(d: Design, ni: f64) -> Circuit {
+    Circuit {
+        depth: vec![2, 3, 3, 2],
+        loops: vec![
+            vec![(0, d.n1), (1, d.n2)],
+            vec![(1, d.n1), (0, d.n2)],
+            vec![(2, d.n1), (0, d.n2)],
+            vec![(3, d.n1), (1, -ni)],
+        ],
+        l: vec![d.l; 4],
+        set: vec![],
+        inputs: vec![2, 3],
+        bit_of: vec![0, 1],
+        outputs: vec![0],
+        expect: Some(|w, _| (w >> 2) & 1 == 1),
+    }
+}
+
+/// Words: bit0 = set, bit1 = reset, bit2 = bit expected in the ring after this cycle.
+pub fn memory_words() -> Vec<u8> {
+    let mut rng = Rng(0x1234_5678_9abc_def1);
+    let mut v = vec![];
+    let mut bit = false;
+    let mut push = |v: &mut Vec<u8>, op: u8, bit: &mut bool| {
+        if op == 1 { *bit = true; }
+        if op == 2 { *bit = false; }
+        v.push(op | ((*bit as u8) << 2));
+    };
+    for _ in 0..100 {
+        let r = rng.unit() * 0.5 + 0.5;
+        let op = if r < 0.6 { 0 } else if r < 0.8 { 1 } else { 2 };
+        push(&mut v, op, &mut bit);
+    }
+    push(&mut v, 1, &mut bit);
+    for _ in 0..300 { push(&mut v, 0, &mut bit); }
+    push(&mut v, 2, &mut bit);
+    for _ in 0..300 { push(&mut v, 0, &mut bit); }
+    v
+}
+
+fn mem_margin(c: &Circuit, d: Design, dd: Diode, sq: f64, words: &[u8]) -> f64 {
+    let f = |p| run(c, d, p, dd, sq, words, |_| false, -9.0);
+    let (o, z) = f(Parts::Corner(Corner::Slow));
+    let (o2, z2) = f(Parts::Corner(Corner::Fast));
+    o.min(o2) - z.max(z2)
+}
+
+pub fn memory_report() {
+    let words = memory_words();
+    println!("memory cell: 4 cores (2 in the ring, 2 input cores), {} cycles per test", words.len());
+    for (name, sq) in [("ge", 0.9), ("cu0.2", 0.9)] {
+        let dd = diode(name);
+        let mut cases = vec![];
+        for n0 in [22.0, 26.0, 29.0, 38.0] {
+            for l in [40.0, 60.0, 100.0] {
+                for ni in [6.0, 8.0, 10.0] {
+                    cases.push((Design { n0, n1: 31.0, n2: 6.0, l }, ni));
+                }
+            }
+        }
+        let m = parallel(cases.len(), |i| {
+            let (d, ni) = cases[i];
+            mem_margin(&memory_cell(d, ni), d, dd, sq, &words)
+        });
+        let mut idx: Vec<usize> = (0..cases.len()).collect();
+        idx.sort_by(|&a, &b| m[b].total_cmp(&m[a]));
+        println!("\n== {name} S={sq}: {} of {} pass at 0.5 ==", m.iter().filter(|&&x| x >= 0.5).count(), cases.len());
+        for &i in idx.iter().take(5) {
+            let (d, ni) = cases[i];
+            println!("N0={} N1=31 N2=6 L={} Ni={ni}: corner margin {:.3}", d.n0, d.l, m[i]);
+        }
+        let (d, ni) = cases[idx[0]];
+        if m[idx[0]] >= 0.5 {
+            let c = memory_cell(d, ni);
+            let y = |w| parallel(30, |s| {
+                let (o, z) = run(&c, d, Parts::Random(s as u64 + 1, w), dd, sq, &words, |_| false, 0.5);
+                (o - z >= 0.5) as usize
+            }).into_iter().sum::<usize>();
+            println!("best: {} of 30 random builds at book spreads", y(BOOKWIDE));
+            let w = Spread { flux: 1.5, threshold: 1.5, gs: 1.5, diode: 1.5, r: 1.5, l: 1.5, drive: 1.5, ..BOOKWIDE };
+            println!("      {} of 30 at 1.5x the book spreads", y(w));
+        }
     }
 }

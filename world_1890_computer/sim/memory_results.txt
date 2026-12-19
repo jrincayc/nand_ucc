@@ -1,0 +1,19 @@
+memory cell: 4 cores (2 in the ring, 2 input cores), 702 cycles per test
+
+== ge S=0.9: 24 of 36 pass at 0.5 ==
+N0=38 N1=31 N2=6 L=40 Ni=8: corner margin 0.979
+N0=38 N1=31 N2=6 L=40 Ni=10: corner margin 0.978
+N0=38 N1=31 N2=6 L=40 Ni=6: corner margin 0.963
+N0=29 N1=31 N2=6 L=40 Ni=10: corner margin 0.948
+N0=29 N1=31 N2=6 L=40 Ni=8: corner margin 0.946
+best: 30 of 30 random builds at book spreads
+      28 of 30 at 1.5x the book spreads
+
+== cu0.2 S=0.9: 21 of 36 pass at 0.5 ==
+N0=29 N1=31 N2=6 L=60 Ni=8: corner margin 0.980
+N0=29 N1=31 N2=6 L=60 Ni=10: corner margin 0.978
+N0=29 N1=31 N2=6 L=60 Ni=6: corner margin 0.977
+N0=38 N1=31 N2=6 L=60 Ni=8: corner margin 0.977
+N0=38 N1=31 N2=6 L=60 Ni=10: corner margin 0.977
+best: 30 of 30 random builds at book spreads
+      30 of 30 at 1.5x the book spreads
