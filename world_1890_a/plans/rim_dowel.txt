@@ -1,0 +1,2 @@
+STOCK silver steel rod d6
+SET 1 lathe, in a collet: face to 30 long

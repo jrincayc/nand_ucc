@@ -1,0 +1,14 @@
+STOCK BOX 45 1 -90 6 12 120
+SET 1 drill_press
+HOLD vise
+LOCATE face probe.3points
+TOOL drill5.5 ; drill4.5
+BOREV 45 7 -60 1 0 0 5.5 6
+BOREV 45 7 10 1 0 0 5.5 6
+BOREV 45 7 -80 1 0 0 4.5 6
+BOREV 45 7 -65 1 0 0 4.5 6
+BOREV 45 7 -50 1 0 0 4.5 6
+BOREV 45 7 -35 1 0 0 4.5 6
+BOREV 45 7 -20 1 0 0 4.5 6
+BOREV 45 7 -5 1 0 0 4.5 6
+CHECK pitch 15

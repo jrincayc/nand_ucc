@@ -1,0 +1,2 @@
+STOCK fibre sheet 0.8 thick
+SET 1 shears: cut two plates 16 x 11

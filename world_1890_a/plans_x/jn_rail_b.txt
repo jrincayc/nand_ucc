@@ -1,0 +1,6 @@
+STOCK BOX 245 -240 283 100 12 10
+SET 1 mill
+HOLD vise
+LOCATE raw probe.extents
+TOOL endmill
+CHECK fibre bar only; 10 studs

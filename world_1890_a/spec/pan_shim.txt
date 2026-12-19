@@ -1,0 +1,4 @@
+MAT mild steel flat
+STOCK steel flat 20x30x(h+1)
+SET 1 mill: face to height 11.2 (variant high 17.9)
+CHK block height

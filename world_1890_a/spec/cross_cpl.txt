@@ -1,0 +1,7 @@
+MAT steel bar d25
+TH none
+CD bores coaxial 0.05
+STOCK steel bar d25 l41
+SET 1 lathe: FACE; TURN d24; DRILL and BORE d15 x 20; DRILL d8 x 20
+SET 2 drill press: tap M5 radial and d3 taper pin cross hole (not drawn)
+CHK shaft fit

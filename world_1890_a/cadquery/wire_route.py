@@ -10,7 +10,7 @@ def build():
     sc = lathe.items(ZC, 0)
     sc.update(cp.fixed()); sc.update(cp.moving(ZC)); sc.update(gearbox.items()); sc.update(spindle_drive.items(0))
     jr = importlib.import_module("parts.jn_rail")
-    sc["jn_rail_a"] = jr.make(*jr.variants["a"]); sc["jn_rail_b"] = jr.make(*jr.variants["b"])
+    sc["jn_rail_a"] = jr.make(*jr.variants["a"][:4]); sc["jn_rail_b"] = jr.make(*jr.variants["b"][:4])
     return sc
 def mesh(sc):
     out = {}

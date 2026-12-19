@@ -1,0 +1,6 @@
+STOCK BOX 62 72 13 32 3 6
+SET 1 saw
+HOLD vise
+LOCATE raw probe.extents
+TOOL saw ; file
+CHECK strap 32 long

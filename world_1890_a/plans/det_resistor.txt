@@ -1,0 +1,3 @@
+STOCK stoneware tube od30 id16 l130
+SET 1 lathe: cut a spiral groove, pitch 1.0, 127 turns, 12 m of d0.3 iron wire laid in it, ends tied to two terminals
+CHK 17 ohm

@@ -1,7 +1,7 @@
 STOCK BOX -22 0 0 44 17 28
-SET 1 mill
+SET 1 grinder
 HOLD vise
 LOCATE raw probe.extents
-TOOL endmill.ball
+TOOL wheel
 BOREV 0 26.5 0 0 0 1 31 28
-CHECK groove 6 deep at the middle; fired stoneware ground, or cast in plaster and fired
+CHECK the tube seats without rocking

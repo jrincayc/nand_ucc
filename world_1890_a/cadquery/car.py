@@ -40,6 +40,7 @@ def car(with_track=True):
     out["car_stub"] = cq.Workplane().add(cq.Solid.makeCylinder(12.5, 24, cq.Vector(96, 362, ZB(60)), cq.Vector(1, 0, 0)))
     from modenv import mod_box
     out["car_module"] = mod_box((120, 362, ZB(60)), "-x")     # axis module 125 x 80 x 80
+    out["car_mbracket"] = m("car_mbracket").part.translate((0, 0, ZB(60)))   # step 101: the module's L bracket on the right frame's end
     # track conductor under the middle tie, shoe on the tie
     import math as _m
     strip = m("cond_strip").make(*m("cond_strip").variants["track"]).rotate((0, 0, 0), (1, 0, 0), -90)

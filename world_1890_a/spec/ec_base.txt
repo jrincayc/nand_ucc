@@ -1,0 +1,5 @@
+MAT vulcanised fibre block 33x20x20
+STOCK fibre block x33 y20 z20
+SET 1 mill: mill the column and shelf from the block
+SET 2 drill press: DRILL d3.2; DRILL 2x d4.5, COUNTERBORE d8 x4
+CHK holes at x 62, 70, 78 on z 16

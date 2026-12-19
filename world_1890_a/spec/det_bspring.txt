@@ -1,0 +1,4 @@
+MAT spring steel wire d0.9 (stock compression spring)
+STOCK stock spring od7 free 24, 8 active turns
+SET 1 buy: select the spring; grind the ends square
+CHK rate 3.6 N/mm, 6.4 N at 22.2

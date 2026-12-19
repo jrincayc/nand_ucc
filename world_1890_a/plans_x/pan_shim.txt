@@ -1,0 +1,7 @@
+STOCK BOX -10 0 0 20 12.2 30
+SET 1 mill
+HOLD vise
+LOCATE raw probe.extents
+TOOL facemill
+BOX -10 11.2 0 20 1 30
+CHECK height 11.2

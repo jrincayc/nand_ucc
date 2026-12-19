@@ -1,0 +1,4 @@
+MAT vulcanised fibre 0.8 sheet
+STOCK fibre sheet 16x11x0.8, two plates (lo, hi)
+SET 1 shear
+CHK plates 0.8 thick

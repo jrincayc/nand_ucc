@@ -4,3 +4,6 @@ from lib.features import *
 
 from lib.gear import helical
 part = helical(2.5, 90, 30, 18.4).cut(cyl(200, 30))
+
+for _x, _y in ((92.388, 38.268), (-38.268, 92.388), (-92.388, -38.268), (38.268, -92.388)):   # dowel holes d6 across the joint (step 101)
+    part = part.cut(cyl(6, 30, (_x, _y, 0)))

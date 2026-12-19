@@ -1,0 +1,5 @@
+MAT carbon (motor brush grade) rod d7.5
+CD tip coaxial with collar 0.1
+STOCK carbon rod d7.2 l12
+SET 1 lathe: TURN tip d6 x 5.2
+CHK slides in the d6.2 sleeve

@@ -1,0 +1,6 @@
+STOCK BOX -120 -240 283 300 12 10
+SET 1 mill
+HOLD vise
+LOCATE raw probe.extents
+TOOL endmill
+CHECK fibre bar only; 30 brass studs d4 x 8 are bought rod, drilled 3.3 tapped M4 and screwed in

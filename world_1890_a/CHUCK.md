@@ -42,3 +42,7 @@ Replaces the assumed 1 kN per jaw. Data: key torque 3 N.m (ARM.md 18, still an a
 - **Result at friction 0.15 in the worm, none in the slots:** 0.98 kN per jaw at pin radius 50, 0.91 kN at 38 and 1.8 kN at 26; at 0.10 / 0.20: 1.2 / 0.83 kN at radius 50. Friction at the pin in the slot and in the jaw guide (about 0.15) takes roughly another 25 to 35 percent: **about 0.6 to 0.9 kN per jaw for large work and the d80 spigot, up to 1.3 kN for small bar**. So 1 kN was a fair guess for the large jaw opening, slightly optimistic.
 - Grip torque against slipping on the d80 spigot (3 jaws at 0.7 kN, friction 0.15 on the bored seat): about 0.15 x 2.1 kN x 0.04 m = 12.6 N.m; on a d95 bar about 15 N.m. That is the limit for the cutting torque, far less than the spindle can deliver (hand: 70 N.m at 100 rpm for 750 W): finishing cuts only, or the detent has to take the torque (it is a notch pin, not a drive: not checked). Tooth load: 385 N on a module 2 tooth, about 36 MPa Lewis: fine.
 - Not done: bearing friction of the ring, the worm's thrust bearing, the real key torque, a measurement.
+
+### Key torque accepted (2026-12-18)
+Joshua accepted the 3 N.m key torque as the design value. The clamp force of section 3 therefore stands: about 0.6 to 0.9 kN per jaw at large openings (1.3 kN small bar), grip torque on the d80 spigot about 12 N.m, so disc work is finishing cuts only.
+

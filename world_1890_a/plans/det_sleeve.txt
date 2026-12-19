@@ -1,0 +1,2 @@
+STOCK fibre rod d8 l39.6
+SET 1 lathe, in a collet: drill d6.2 4.7 deep, bore d7.4 35 deep

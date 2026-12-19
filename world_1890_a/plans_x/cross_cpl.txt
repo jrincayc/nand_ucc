@@ -1,9 +1,12 @@
-STOCK CYL x -214 0 0 24 40
+STOCK CYL x -214.5 0 0 25 41
 SET 1 lathe
 HOLD chuck
 LOCATE od probe.runout 0.1 ; end
-TOOL facing ; drill ; boring
-FRAME x 0 0 0
-BOREV -214 0 0 1 0 0 15 20
-BOREV -194 0 0 1 0 0 8 20
-CHECK bore 15 H7-ish fit on the module shaft; bore 8 fit on the shank
+TOOL facing ; turning ; boring
+FRAME x -214 0 0
+FACE -0.5 0
+FACE 40 40.5
+TURN 0 40 24
+BORE x -214 0 0 15 20
+BORE x -194 0 0 8 20
+CHECK bores coaxial

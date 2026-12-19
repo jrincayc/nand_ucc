@@ -35,6 +35,9 @@ def items(r_pin):
     out["detent_spring"] = R(m("detent_spring").part, 86+7)
     for k in ("det_sleeve", "det_brush", "det_bspring", "det_bcap", "ec_rod", "ec_base", "ec_leaf", "ec_post", "ec_yoke", "ec_coil", "ec_chute"):                # economiser brush on the bracket's +y side (README step 64)
         out[k] = m(k).part
+    out["ec_chute_hi"] = m("ec_chute").make(*m("ec_chute").variants["hi"])
+    out["ec_button_leaf"] = m("ec_button").part                                        # carbon buttons, step 99
+    out["ec_button_post"] = m("ec_button").make(*m("ec_button").variants["post"])
     out["back_plate"] = chuck(m("chuck_back_plate").part)
     out["ring"] = chuck(ring.part.rotate(O, Z, turn).translate((0, 0, 18)))
     out["body"] = chuck(m("chuck_body").part)

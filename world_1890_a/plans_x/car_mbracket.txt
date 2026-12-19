@@ -1,0 +1,17 @@
+STOCK BOX 245 320 -40 105 82 80
+SET 1 mill
+HOLD vise
+LOCATE raw probe.extents
+TOOL endmill
+BOX 253 328 -40 97 74 80
+SET 2 drill_press
+HOLD vise
+LOCATE face probe.3points
+TOOL drill5.5 ; drill9
+BOREV 245 327 -35 1 0 0 5.5 8
+BOREV 245 397 -35 1 0 0 5.5 8
+BOREV 245 327 35 1 0 0 5.5 8
+BOREV 245 397 35 1 0 0 5.5 8
+BOREV 305 320 0 0 1 0 9 8
+BOREV 335 320 0 0 1 0 9 8
+CHECK bolt square 70 x 70 centred on y 362

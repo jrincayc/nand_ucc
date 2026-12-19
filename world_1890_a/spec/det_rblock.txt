@@ -1,0 +1,4 @@
+MAT stoneware (fired)
+STOCK fired stoneware block 44x17x28
+SET 1 grind: groove d31 along the length
+CHK tube seats without rocking

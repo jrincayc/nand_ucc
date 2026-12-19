@@ -5,4 +5,6 @@ LOCATE raw probe.extents
 TOOL drill5.5
 BOREV -347 -58 -25 1 0 0 5.5 8
 BOREV -347 -58 25 1 0 0 5.5 8
+BOREV -347 -66 -84.5 1 0 0 5.5 8
+BOREV -347 -50 -84.5 1 0 0 5.5 8
 CHECK two M5 holes for the module end face

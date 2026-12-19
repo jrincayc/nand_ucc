@@ -1,0 +1,6 @@
+STOCK ROD z 0 6 30
+SET 1 lathe
+HOLD collet
+LOCATE od collet ; end probe z
+TOOL facing
+CHECK d6 h6 x 30

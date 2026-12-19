@@ -1,0 +1,2 @@
+STOCK fibre block 33 x 20 x 20
+SET 1 mill: relieve the block above y 60 leaving the column x 88..94 (z 11..21) and the shelf x 84..88; SET 2 drill press: the three holes

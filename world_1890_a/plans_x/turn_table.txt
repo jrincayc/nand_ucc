@@ -13,4 +13,10 @@ HOLD table indexed
 LOCATE face probe.3points ; od probe.2points
 TOOL drill10.2 ; tap.M12
 AT z 0,45,90,135,180,225,270,315 BORE z 90 0 10 10.2 20
+SET 3 drill_press
+HOLD table indexed
+LOCATE bore probe axis
+TOOL drill ; ream6
+AT z 22.5,112.5,202.5,292.5 BORE z 100 0 0 6 30
+CHECK dowel holes reamed with the rim, positions +-0.05
 CHECK positions +-0.1 ; bore 60 +0.03/0 ; od 200 +0.06/+0.03

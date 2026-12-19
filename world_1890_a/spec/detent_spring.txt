@@ -1,0 +1,4 @@
+MAT spring steel wire d1.5 (stock compression spring)
+STOCK stock spring od24 free 15
+SET 1 buy: select, grind ends square
+CHK compresses to 7

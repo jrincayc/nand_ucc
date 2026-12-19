@@ -1,0 +1,6 @@
+STOCK BOX 62 62 13.5 26 0.2 5
+SET 1 shears
+HOLD hand
+LOCATE raw probe.extents
+TOOL shear
+CHECK strip 26 x 5 x 0.2

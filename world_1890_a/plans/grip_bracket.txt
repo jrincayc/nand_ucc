@@ -1,0 +1,3 @@
+STOCK steel block 25 x 80 x 80
+SET 1 shaper: relieve the block to a channel with two 8 mm plates and two webs
+SET 2 drill press: bore the stub clearance d28, drill the four module holes and two body holes

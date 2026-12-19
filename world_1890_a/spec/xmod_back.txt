@@ -1,4 +1,4 @@
 MAT mild steel flat
 STOCK steel flat 8x36x137.5
-SET 1 drilling: DRILL 2x d5.5 through at z +-25
+SET 1 drilling: DRILL 2x d5.5 through at z +-25; DRILL 2x d5.5 through at y -66 and -50 (screws into the arm)
 CHK holes match the module end face

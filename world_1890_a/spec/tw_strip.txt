@@ -1,0 +1,4 @@
+MAT vulcanised fibre 6 thick
+STOCK fibre block 120x12x6
+SET 1 drill press: DRILL 2x d5.5; DRILL 6x d4.5
+CHK pitch 15

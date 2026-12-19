@@ -1,0 +1,2 @@
+STOCK carbon rod d7.2 l12
+SET 1 lathe, in a collet: TURN the tip d6 x 5.2, leave the collar d7.2 x 6.8

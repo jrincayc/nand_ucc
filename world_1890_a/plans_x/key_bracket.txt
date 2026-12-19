@@ -1,0 +1,28 @@
+STOCK BOX -90 -40 -90 30 80 80
+SET 1 shaper
+HOLD table clamps
+LOCATE raw probe.extents
+TOOL planing
+BOX -82 -41 -91 14 6 82
+BOX -82 35 -91 14 6 82
+BOX -82 -27 -91 14 54 82
+BOX -82 -35 -91 14 70 11
+BOX -82 -35 -20 14 70 11
+BOX -68 -41 -91 8 6 82
+BOX -68 35 -91 8 6 82
+BOX -68 -35 -91 8 70 11
+BOX -68 -35 -20 8 70 11
+SET 2 drill_press
+HOLD table indexed
+LOCATE face probe.3points
+TOOL drill5.5 ; drill9 ; boring.head
+BORE x -90 0 -50 28 30
+BORE x -90 -35 -85 5.5 8
+BORE x -90 35 -85 5.5 8
+BORE x -90 -35 -15 5.5 8
+BORE x -90 35 -15 5.5 8
+BORE x -68 -22 -72 9 8
+BORE x -68 22 -72 9 8
+BORE x -68 -22 -28 9 8
+BORE x -68 22 -28 9 8
+CHECK module bolt square 70 x 70 about the key axis

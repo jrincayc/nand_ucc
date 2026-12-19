@@ -1,0 +1,2 @@
+STOCK stock spring od7 wire d0.9 free length 24
+SET 1 bench: select, grind both ends square, check length under 6.4 N is 22.2

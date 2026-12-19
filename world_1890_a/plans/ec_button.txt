@@ -1,0 +1,2 @@
+STOCK carbon rod d5 l2.5
+SET 1 lathe, in a collet: face to 2 long; braze (copper-silver) to the leaf at x 64

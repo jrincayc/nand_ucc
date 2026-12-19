@@ -1,0 +1,6 @@
+STOCK BOX 52 63 19.7 16 11 0.8
+SET 1 shear
+HOLD hand
+LOCATE raw probe.extents
+TOOL shear
+CHECK plate 0.8 thick, 16 x 11

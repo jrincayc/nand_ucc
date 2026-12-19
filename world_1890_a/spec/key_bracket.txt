@@ -1,0 +1,5 @@
+MAT mild steel block 30x80x80
+STOCK steel block 30 x 80 x 80
+SET 1 shaper: relieve to a channel, plates 8 thick and two 8 webs
+SET 2 drill press: d28 bore on the key axis, 4 x d5.5 (module, 70 square), 4 x d9 (M8 into the body; taps not drawn)
+CHK module bolt square 70 x 70 centred on the key axis

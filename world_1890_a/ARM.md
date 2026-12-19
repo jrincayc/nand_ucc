@@ -598,3 +598,52 @@ Hand calculation; nothing drawn (wedge, magnet bracket and spring are specified 
 **Drawn (README step 75):** plunger axis along y at x 127.5, z 108 (the ears are z 102..114), wedge end at y -47 released and 8 mm out braked; `brk_plunger` is forked (6 wide slot) to pass the ears' spring bolt; `brk_stand` (x 90..165, y -117..-80, z 40..94) carries the wide detent bracket bolt-face down; cup out at y -105 or further, 28.9 mm from the table rim; no overlaps in either state; 1.6 kg for stand, bracket and plunger.
 
 **Chip bin (README step 80, 2026-12-15):** the bin is now 150 x 120 x 160 (x -250..-100, z -835..-675), emptied by hand at lockout; the brush pushes chips along the same strip and the sweep poses are unchanged (bin pose tips at y -238, the floor top). Surfaces the brush cannot reach are cleaned by hand at lockout.
+
+## 26. Arm and car details closed by hand (2026-12-18, README step 100)
+
+Hand checks and specifications; nothing new is drawn except where said. Every number is an estimate.
+
+**26.1 Worm wheel strength (turntable rim, phosphor bronze, 90 teeth, transverse module 2.5, helix 18.4, 30 wide).** Normal module 2.37, pitch radius 112.5 mm, form factor about 0.14 for the 105 virtual teeth. Tooth force and Lewis stress with one tooth taking the whole load, and with two sharing it (the throated mesh carries about two):
+
+| Wheel torque | Where it comes from | Tangential force | One tooth | Two teeth |
+|---|---|---|---|---|
+| 35 N.m | light preload friction | 311 N | 31 MPa | 16 MPa |
+| 91 N.m | module at its rated 5.4 N.m, efficiency 0.75 | 809 N | 81 MPa | 41 MPa |
+| 130 N.m | heavy friction (section 8) | 1156 N | 116 MPa | 58 MPa |
+| 175 N.m | module at its 10.4 N.m peak | 1556 N | 156 MPa | 78 MPa |
+
+Phosphor bronze takes about 70 to 100 MPa in static bending, so the peak case (175 N.m) is marginal even with two teeth sharing, and the heavy-friction case (130 N.m) is only just inside it. **Decision: the turntable module's clutch is set to its rated 5.4 N.m (wheel torque 91 N.m at most).** The table then stalls if its friction ever exceeds 91 N.m; section 8's 35 N.m preload target is the design value, so the heavy end of the old range (130 N.m) must be avoided by setting the preload, not by a stronger drive. Section 25's "175 N.m available" is withdrawn.
+
+**26.2 Rim shrink fit (corrects section 25, weak point 1).** The old text called the fit "a first guess for a 100 mm bore": the bore is **200 mm** (the rim sits on the d200 disc), and the rim wall under its tooth roots (d219) is only 9.5 mm. Lame's equations, bronze rim (E 105 GPa) on a solid steel disc (E 200 GPa), friction 0.15 on a 30 mm face:
+
+| Diametral interference | Contact pressure | Rim hoop stress at the bore | Slip torque |
+|---|---|---|---|
+| 0.03 mm | 1.3 MPa | 15 MPa | 380 N.m |
+| 0.05 mm | 2.2 MPa | 25 MPa | 630 N.m |
+| 0.08 mm | 3.6 MPa | 40 MPa | 1010 N.m |
+
+**Specification: the existing plans stand (disc od 200 +0.06/+0.03, rim bore 200 -0.03/-0.06), an interference of 0.06 to 0.12 mm, not the 0.03 to 0.08 of the table above:** at 0.12 mm the contact pressure is 5.4 MPa and the rim's hoop stress 59 MPa (bronze yields above 150), and the slip torque is 760 to 1500 N.m, at least 8 times the 91 N.m limit of 26.1. Assembly: heat the rim in oil to about 100 degrees above the disc (200 mm times 18e-6 per K times 100 K is 0.36 mm of bore growth, 0.3 mm of clearance), slide it on and let it cool. Dowels (the part has none drawn): four d6 steel dowels reamed across the joint, 90 degrees apart, half in the rim and half in the disc: at 91 N.m the force on each is 91 / (0.1 x 4) = 230 N, bearing 230 / (6 x 15) = 2.6 MPa. The four dowels are drawn since 2026-12-19 (`rim_dowel`, README step 101).
+
+**26.3 Hob and throat (answers weak point 1 of section 25 as far as hand checks go).** The worm's pitch diameter is 30 (od 35, root 24, lead 31.416, 4 starts: tan(lead angle) = 31.416 / (pi x 30) = 0.3333, 18.43 degrees, equal to the rim's 18.4 degree helix). The rim is cut at the worm's centre distance 127.5 = (225 + 30) / 2. The hob is d36: its tip circle is 1 mm over the worm's, so the rim root cut is 127.5 - 18 = 109.5 radius, d219.0, against the nominal 218.75 (0.125 mm deeper), which gives the worm tip 0.25 mm of radial clearance. These numbers are consistent. **What cannot be shown by hand:** the rim is cut by indexing (the dividing head), not by generating (the rim turns with the hob in a hobbing machine), so each tooth space is the hob's thread section plunged to depth, not the envelope of the thread. Contact with the worm will start as short lines and run in; a bronze rim and hardened worm with abrasive paste (stock) for the first hours is the remedy, and the 26.1 stress figures should be read with the worse (one-tooth) column until the mesh is run in. Not provable without cutting one.
+
+**26.4 Bench and rail loading (answers the open dock support item).** The rails are 60 x 15 flat bars bolted every 250 mm onto the bench, on which the car carries 3.5 kN (arm, car, dock plate). At full reach the worst wheel load is about 1.7 kN (section 22: 0.9 kN at rest plus the overturning moment 1.11 kN.m over the 0.78 m wheel track, shared by two wheels, plus the 50 kg payload). That is spread by the 60 mm rail: about 0.35 MPa on a bench top under a 60 x 80 mm patch, and the rail is laid flat, so it does not bend between bolts. **Bench requirement (to state, since the bench is not designed): a rigid top (steel plate, cast iron or 40 mm hardwood on a frame) that takes 3.5 kN, rails flat to 0.3 mm over 1.5 m, and bolt holes tapped M8 at 250 pitch.** No design change.
+
+**26.5 Limit and home contacts (decided; contacts are stock, not drawn).** Each arm axis gets one home contact and no end contact: a spring-bronze leaf on a fibre mount (the lathe's `limit_collar` and `limit_leaf` family, README step 48), closed by a trip on the moving part; the far end is reached by count and the module's slip clutch protects it, as for the lathe shifters.
+
+| Axis | Contact | Mounted on | Tripped by | Wire |
+|---|---|---|---|---|
+| Lift | bottom home | column base | carriage nut at its lowest point | circuit S |
+| Boom | retracted home | boom tube root | ram | circuit S |
+| Wrist roll | roll zero | roll bracket (`mod_bracket`) | pin on the wrist arm | circuit S |
+| Turntable | home | frame (`tt_frame`) | plug on the rim of the disc | direct wire, frame earth return |
+| Car | two ends | `car_stop` blocks (bench) | car frame end | direct wire, rail and bench earth return |
+| Dock seated | one | dock hook | car tie | direct wire |
+
+The lift, boom and roll contacts all ride on the moving structure, so they are wired in parallel onto circuit S (the spare carrier, section 13); only one axis moves at a time, so the controller reads any closure as belonging to the axis it is driving. S is therefore not free for latch sensing while an axis moves (latch sensing happens at standstill). Turntable, car and dock contacts are on the stationary side and go directly to the controller. Total eight contacts, eight wires.
+
+**26.6 Other wires.** The wires from the tool coupling channel to the wrist pin bore: four d1.0 conductors, about 0.35 m (P1, P2, E, S), through the pin's centre bore into the collector. The wires of the car: from the track shoe under the middle tie to the dock posts' lower ends and to the car's module, four conductors; shoe to module about 0.8 m, shoe to dock posts about 1.0 m, fixed to the car frame with clips (no flexing, the shoe is on the car). A cover over the track conductor: a 2 mm fibre strip laid over the bars either side of the shoe's path is not fitted (the shoe runs in the groove; the strip is hard rubber and safety guards are out of scope in World 1890 A). **Cone spigot wires (lathe):** each of the four stations has two insulated cones, so eight d1.0 wires, each from the M4 lug on the spigot (under the plate) to a fibre terminal strip on the bench edge, about 1.5 m each, 12 m in all; return through the grounded pad and plate. The dock plate carries no cradle seat (the arm base seats on it by the latch), so no dock cradle contacts are needed: closed.
+
+**26.7 Module brackets.** The mounting rule of MODULE.md stands: four M5 through-bolts on the 70 x 70 square, bolt heads and washers on the end plates, the output shaft's pilot is the bracket's bore. The wrist roll already has its bracket (`mod_bracket`). The nut driver, key turner and car use the same bracket pattern: an 8 mm steel plate with four d5.5 holes on the 70 square and a d28 bore for the shaft pilot, welded or bolted to the host (gripper beam, spreader beam, car frame end); the car's bracket is drawn since README step 101 (`car_mbracket`, an L of two 8 mm plates, d5.5 on the 70 square and two d9 for M8 into the frame end); the nut driver and key turner brackets are specified here, not drawn, because their loads are small (the key turner 3 N.m at its shaft, the car module 2.4 N.m, the driver 4.2 N.m), and the module is still an envelope in the drawings.
+
+**26.8 Latch drive.** At the full-reach case the latch screw torque is 4.5 N.m, 84 percent of the module's rated 5.4. The margin of 16 percent is thin for a worn screw (friction 0.15 instead of 0.1 raises the torque about 20 percent, to 5.4 N.m: the rating). The clutch is set to 5.4 N.m and the arm is not to carry more than 45 kg at full reach (4.1 N.m at 45 kg, 76 percent). Accepted, as a stated load limit.
+

@@ -1,0 +1,7 @@
+STOCK CYL z 0 0 0 70 30
+SET 1 lathe
+HOLD mandrel
+LOCATE bore mandrel ; end probe z
+TOOL winding
+BORE z 0 0 0 40 30
+CHECK envelope: wound coil od70 bore40 length30

@@ -25,7 +25,7 @@ def items(zc=-330, c=0, nut_open=False, r_pin=50, station=0, shift=0, drive="N")
     out["pan_front"], out["pan_rear"] = (cp.make(*cp.variants[v]).translate((0, 20, 0)) for v in ("front", "rear"))   # +20: built in final y, the shift loop moves it down
     out["spacer"] = m("bed_spacer").part.translate((0, 0, -315))
     jr = m("jn_rail")                                                                                # head-end junction rails (README step 86), final y
-    out["jn_rail_a"], out["jn_rail_b"] = (jr.make(*jr.variants[v]).translate((0, 20, 0)) for v in ("a", "b"))   # +20: the shift loop moves it down
+    out["jn_rail_a"], out["jn_rail_b"] = (jr.make(*jr.variants[v][:4]).translate((0, 20, 0)) for v in ("a", "b"))   # +20: the shift loop moves it down
     for n, z in (("head", -99.9), ("tail", -679.9)):
         b = m("screw_bracket")
         out["bracket_"+n] = b.make(*b.variants[n]).translate((0, 0, z))

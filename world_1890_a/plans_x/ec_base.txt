@@ -1,0 +1,21 @@
+STOCK BOX 61 52 6 33 20 20
+SET 1 mill
+HOLD vise
+LOCATE raw probe.extents
+TOOL endmill
+BOX 61 60 6 23 12 20
+BOX 84 62 6 4 10 20
+BOX 84 60 6 4 2 5
+BOX 84 60 21 4 2 5
+BOX 88 60 6 6 12 5
+BOX 88 60 21 6 12 5
+SET 2 drill_press
+HOLD vise
+LOCATE face probe.3points
+TOOL drill3.2 ; drill4.5 ; counterbore8
+BOREV 70 52 16 0 1 0 3.2 8
+BOREV 62 52 16 0 1 0 4.5 8
+BOREV 78 52 16 0 1 0 4.5 8
+BOREV 62 56 16 0 1 0 8 4
+BOREV 78 56 16 0 1 0 8 4
+CHECK column and shelf stand, holes on z 16

@@ -1,0 +1,7 @@
+STOCK BOX 52.7 75.7 11.5 22.6 20.6 9
+SET 1 bench
+HOLD former
+LOCATE bar
+TOOL winding
+BOX 60 83 11 8 6 10
+CHECK envelope: coil around the bar 42 turns

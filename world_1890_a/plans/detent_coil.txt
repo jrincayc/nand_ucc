@@ -1,0 +1,2 @@
+STOCK paper bobbin od40 l30 with cheeks to od70; d0.8 enamelled copper wire
+SET 1 lathe, bobbin on a mandrel: wind 448 turns in 14 layers of 32, paper between layers

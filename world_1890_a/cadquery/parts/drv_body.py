@@ -7,6 +7,9 @@ part = box(-150, -60, 0, 365, 120, 40).union(box(60, -60, -30, 155, 120, 30))
 part = part.cut(box(62, -46, -5, 133, 107, 25))                # gear pocket, open to +y
 part = part.cut(cyl(30, 20, (105, 0, 20))).cut(cyl(30, 25, (105, 0, -30)))     # bush bores in roof and floor
 part = part.cut(cyl(12, 25, (162, 0, -30)))                    # pinion shaft hole through the floor
+for x in (127, 197):
+    for y in (-35, 35):
+        part = part.cut(cyl(4.2, 12, (x, y, -30)))               # M5 taps for the module's four through bolts (70 square about x 162)
 for x, y in ((-80, -50), (80, -50), (0, 50)):
     part = part.cut(cyl(16, 15, (x, y, 25)))                   # spigots of the two cones and the flat (tool seats)
 part = part.cut(cyl(14, 15, (0, 0, 25)))                       # M16 tapped hole for the pull stud

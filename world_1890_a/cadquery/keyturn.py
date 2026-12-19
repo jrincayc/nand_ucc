@@ -18,6 +18,7 @@ def keyturner(back=0):
            "key_key": to(m("drive_key").part.rotate(O, (1, 0, 0), 180).translate((0, 0, 72)), 30-24-back+0),
            "key_bush_rear": to(b[0].make(*b[1]), -60),
            "key_bush_front": to(b[0].make(*b[1]), 10),
+           "key_bracket": m("key_bracket").part,      # README step 103: channel between the module and the block
            "key_module": mod_box((-90, 0, ZA), "+x")}   # axis module (MODULE.md), shaft toward +x into the key shaft coupling
     return out
 

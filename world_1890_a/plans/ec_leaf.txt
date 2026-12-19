@@ -1,0 +1,2 @@
+STOCK bronze strip 0.2 x 5 x 26
+SET 1 shears and file: cut to length, file the ends; carbon button brazed on at x 64 (ec_button)

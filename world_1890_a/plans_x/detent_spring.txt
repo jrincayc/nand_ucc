@@ -1,0 +1,7 @@
+STOCK CYL z 0 0 0 24 7
+SET 1 bench
+HOLD none
+LOCATE bought
+TOOL none
+BORE z 0 0 0 21 7
+CHECK bought stock spring, drawn as a tube od24 id21 at 7

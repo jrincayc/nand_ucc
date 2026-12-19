@@ -1,0 +1,4 @@
+MAT carbon rod d5
+STOCK carbon rod d5 l2.5
+SET 1 lathe: FACE to length 2
+CHK length 2

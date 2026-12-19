@@ -1,0 +1,4 @@
+MAT mild steel block 105x82x80
+STOCK steel block 105 x 82 x 80
+SET 1 mill: relieve to the L; SET 2 drill: 4x d5.5 (module) and 2x d9 (frame)
+CHK bolt square 70 x 70 centred on the module shaft

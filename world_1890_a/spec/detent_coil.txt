@@ -1,0 +1,4 @@
+MAT enamelled copper wire d0.8, paper bobbin
+STOCK paper bobbin od70 id40 l30; d0.8 wire 448 turns, 14 layers of 32
+SET 1 lathe: wind on the bobbin
+CHK resistance and 448 turns

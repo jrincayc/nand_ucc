@@ -1,0 +1,7 @@
+STOCK BOX 60 62 5.5 8 27 21
+SET 1 mill
+HOLD vise
+LOCATE raw probe.extents
+TOOL slitting
+BOX 60 62 11.5 8 21 9
+CHECK U shape, pole gap 9

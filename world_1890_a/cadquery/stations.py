@@ -52,6 +52,8 @@ def arm_dock(shift=0, lift=0, ext=0):
             "arm_table": m("turn_table").part.translate((0, 0, z0+61.5)),
             "arm_rim": m("turn_rim").part.translate((0, 0, z0+61.5)),
             "arm_pin": m("turn_pin").part.translate((0, 0, z0+60))}
+    for i, (x, y) in enumerate(((92.388, 38.268), (-38.268, 92.388), (-92.388, -38.268), (38.268, -92.388))):   # rim dowels (step 101)
+        out[f"rim_dowel{i}"] = m("rim_dowel").part.translate((x, y, z0+61.5))
     for i, (x, y) in enumerate(((44, -14), (44, 14), (60, -14), (60, 14))):
         out[f"pin{i}"] = m("cpl_pin").part.translate((x, y, z0-4))
         out[f"pin_ins{i}"] = m("ins_bush").part.translate((x, y, z0))

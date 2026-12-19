@@ -1,0 +1,2 @@
+STOCK stoneware block 44 x 17 x 28, fired
+SET 1 grinding wheel: groove d31, axis 9.5 above the block top, along the 28 length

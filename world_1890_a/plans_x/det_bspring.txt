@@ -1,7 +1,7 @@
 STOCK CYL y 70 17.8 16 7 22.2
 SET 1 bench
-HOLD stock spring cut to length
-LOCATE free length 24 ; compress to 22.2
-TOOL spring winder
-BOREV 70 17.8 16 0 1 0 5.4 22.2
-CHECK od 7 ; wire d0.8 ; about 4 N at 22.2
+HOLD none
+LOCATE bought
+TOOL none
+BORE y 70 17.8 16 5.2 22.2
+CHECK bought stock spring, drawn as a tube od7 id5.2

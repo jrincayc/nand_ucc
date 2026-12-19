@@ -1,0 +1,2 @@
+STOCK steel bar d25 l41
+SET 1 lathe: face, turn d24, drill d15 20 deep from the module end, d8 20 deep from the screw end

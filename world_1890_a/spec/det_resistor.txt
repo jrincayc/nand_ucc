@@ -1,0 +1,4 @@
+MAT stoneware tube od30 id16 l130, d0.3 iron wire
+STOCK stoneware tube od30 id16 l130; iron wire d0.3 12 m
+SET 1 lathe: wind 127 turns in a groove of pitch 1.0
+CHK resistance 17 ohm (R about 1.41 ohm per metre)

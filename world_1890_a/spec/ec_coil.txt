@@ -1,0 +1,4 @@
+MAT enamelled copper wire d1.0, paper former
+STOCK former 8.4 long around the yoke back bar; wire d1.0 42 turns
+SET 1 wind by hand: 7 per layer, 6 layers, paper between
+CHK 390 ampere-turns at 9.3 A; resistance about 0.07 ohm

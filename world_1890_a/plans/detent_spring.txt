@@ -1,0 +1,2 @@
+STOCK stock compression spring od24 wire d1.5 free length 15
+SET 1 bench: select, grind both ends square; seats in the two d26 pockets

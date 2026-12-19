@@ -1,0 +1,3 @@
+STOCK steel block 105 x 82 x 80
+SET 1 mill: relieve the corner, leaving two 8 mm plates at right angles
+SET 2 drill press: four d5.5 holes on the 70 square in plate A, two d9 holes in plate B

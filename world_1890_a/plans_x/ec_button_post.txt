@@ -1,0 +1,6 @@
+STOCK CYL y 64 66.2 16 5 5.8
+SET 1 lathe
+HOLD collet
+LOCATE od collet ; end probe y
+TOOL facing
+CHECK button 5.8 long

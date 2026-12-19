@@ -1,0 +1,2 @@
+STOCK steel flat 20 x 30, height plus 1
+SET 1 mill: face the top to the height (11.2 low, 17.9 high)

@@ -1,8 +1,8 @@
 STOCK CYL y 70 6.4 16 8 39.6
 SET 1 lathe
 HOLD collet
-LOCATE od collet ; end probe
-TOOL facing ; drill6.2 ; drill7.4
+LOCATE od collet ; end probe y
+TOOL drill6.2 ; boring
 BOREV 70 6.4 16 0 1 0 6.2 4.7
 BOREV 70 11 16 0 1 0 7.4 35
-CHECK step at 4.6 from the end; brush slides
+CHECK collar stops on the step

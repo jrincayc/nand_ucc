@@ -1,0 +1,4 @@
+MAT phosphor bronze strip 0.2 thick
+STOCK strip 26x5x0.2
+SET 1 shear and file: cut to 26x5; drill nothing (clamped on the shelf by the screw)
+CHK flat, springs back

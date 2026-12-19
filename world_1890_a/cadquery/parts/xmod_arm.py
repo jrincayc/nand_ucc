@@ -3,3 +3,5 @@ from lib.features import *
 part = box(-339, -96, -89.5, 239, 56, 10).cut(box(-339, -96, -89.5, 231, 20, 10))
 for y in (-91, -81):
     part = part.cut(cyl(5.5, 8, (-108, y, -84.5), (1, 0, 0)))
+for y in (-66, -50):                  # M5 taps in the end (step 99): the back plate's two screws, along x, 12 deep, d4.2 tap drill
+    part = part.cut(cyl(4.2, 12, (-339, y, -84.5), (1, 0, 0)))

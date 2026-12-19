@@ -1,5 +1,5 @@
 MAT mild steel flat
 CD flange holes square to the arm 0.2
 STOCK steel flat 239x56x10
-SET 1 milling: face the lower edge back to the flange (231 x 20); DRILL 2x d5.5 through the flange
+SET 1 milling: face the lower edge back to the flange (231 x 20); DRILL 2x d5.5 through the flange; DRILL TAP 2x M5 x12 in the end face
 CHK flange against the saddle end face; two M5 holes line up

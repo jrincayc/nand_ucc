@@ -1,0 +1,5 @@
+MAT vulcanised fibre tube od8
+CD id 6.2 and 7.4 coaxial 0.1
+STOCK fibre rod d8 l39.6
+SET 1 lathe: DRILL d6.2 x 4.7; BORE d7.4 x 35
+CHK brush collar stops on the step at y 11

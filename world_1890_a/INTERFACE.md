@@ -36,7 +36,7 @@ Other actuators: main drive motor 750 W, 110 V (MOTOR.md; speed by a Ward-Leonar
 | Touch probe (lathe turret) | in the world rules; holder drawn | lathe |
 | Tool identity (circuit S) | architecture only | tool coupling contacts |
 | Dock seated (circuit S or a trip contact) | not designed | dock plate |
-| End-of-travel for lift, boom, car, turntable home | **none drawn**; each axis needs a stock trip contact (spring lever and contact), car stops are drawn (`car_stop`) but not the switch | ARM.md weak points |
+| End-of-travel for lift, boom, roll, car, turntable home | **decided, stock contacts not drawn** (ARM.md 26.5): eight home contacts; lift, boom and roll in parallel on circuit S (one axis moves at a time), turntable, car and dock-seated direct | ARM.md 26.5 |
 | Latch open/closed | none; can be inferred from pulse count and stall | latch screws |
 | Chuck key slot found | inferred from the key torque dropping | key turner |
 | Bolt head found | inferred from the spindle stopping and the spring giving (10 mm float) | nut driver |

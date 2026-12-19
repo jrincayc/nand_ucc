@@ -1,0 +1,4 @@
+MAT silver steel rod d6
+STOCK rod d6 l30
+SET 1 lathe: face to 30; chamfer 0.5
+CHK d6 h6, 30 long

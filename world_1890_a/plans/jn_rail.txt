@@ -1,0 +1,2 @@
+STOCK fibre bar 12 x 10 x 300; brass rod d4
+SET 1 drill press: holes d3.3 tapped M4 on the centre line at pitch 10, brass studs 8 long screwed in

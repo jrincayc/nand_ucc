@@ -1,0 +1,2 @@
+STOCK fibre block 6 x 12 x 120
+SET 1 drill press: two clearance holes d5.5 at z -60 and 10, six d4.5 terminal stud holes at pitch 15 from z -80

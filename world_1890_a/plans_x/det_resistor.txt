@@ -1,0 +1,10 @@
+STOCK CYL z 0 0 0 30.6 130
+SET 1 lathe
+HOLD chuck
+LOCATE od probe.runout 0.2 ; end
+TOOL turning ; boring
+FRAME z 0 0 0
+TURN 0 1.5 30
+TURN 128.5 130 30
+BORE z 0 0 0 16 130
+CHECK envelope: tube od30 id16 plus a wire layer od30.6 over 127

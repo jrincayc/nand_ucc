@@ -12,6 +12,7 @@ def gripper(zb, s=0, variant="bar", edge=100, rot=0):
     j = jaw.make_rim() if variant == "rim" else jaw.make(*jaw.variants[variant])
     scr = m("grip_screw").part.rotate((0, 0, 0), (0, 1, 0), -90).translate((205, 0, 12.5))
     out = {"grip_body": m("grip_body").part, "grip_screw": scr,
+           "grip_bracket": m("grip_bracket").part,         # README step 104
            "grip_module": mod_box((205, 0, 12.5), "-x"),   # axis module (MODULE.md), shaft on the end face at x 205
            "jaw_p": j.translate((edge+1+s, 0, 0)),
            "jaw_n": j.rotate((0, 0, 0), (0, 0, 1), 180).translate((-edge-1-s, 0, 0))}

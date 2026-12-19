@@ -1,0 +1,4 @@
+MAT vulcanised fibre bar 12x10; brass rod d4
+STOCK fibre bar 300x12x10 (variant b 100); brass studs d4 x 8, 30 (10 for b)
+SET 1 drill press: drill d3.3 and tap M4 at pitch 10; screw in the studs with shellac
+CHK stud pitch 10

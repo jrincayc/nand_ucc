@@ -1,0 +1,2 @@
+STOCK plain iron flat 8 x 6
+SET 1 hacksaw three lengths, file square, join by two rivets at the back bar, or forge-weld; legs x 60..68, 27 long, pole faces 9 mm apart

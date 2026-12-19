@@ -13,4 +13,12 @@ def mod_box(face, axis):
     lo = [face[i]-W/2 for i in range(3)]
     if k == "xyz".index(axis[1]):
         lo[k] = face[k]-L if sign > 0 else face[k]
-    return cq.Workplane().box(*dims, centered=False).translate(tuple(lo))
+    b = cq.Workplane().box(*dims, centered=False).translate(tuple(lo))
+    # four d5.5 through holes along the length on the 70 x 70 square (README step 102)
+    d = [0, 0, 0]; d[k] = 1
+    o = [i for i in range(3) if i != k]
+    for a in (-35, 35):
+        for c in (-35, 35):
+            p = [0, 0, 0]; p[k] = lo[k] - 1; p[o[0]] = face[o[0]] + a; p[o[1]] = face[o[1]] + c
+            b = b.cut(cq.Workplane().add(cq.Solid.makeCylinder(2.75, L + 2, cq.Vector(*p), cq.Vector(*d))))
+    return b

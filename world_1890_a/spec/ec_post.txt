@@ -1,0 +1,4 @@
+MAT bronze strap 3 thick
+STOCK strap 32x3x6
+SET 1 file: cut to 32 long; drill none
+CHK terminal end at x 94

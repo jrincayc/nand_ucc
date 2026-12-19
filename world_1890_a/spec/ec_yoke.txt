@@ -1,0 +1,4 @@
+MAT plain soft iron bar 6x8, flat
+STOCK iron bar 8x6 about 90
+SET 1 forge and file: bend a U, legs 27 long
+CHK pole faces 9 apart
