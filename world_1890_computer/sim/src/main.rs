@@ -222,6 +222,7 @@ fn main() {
             Some("adder7") => gate::adder_buf(),
             Some("adder8") => gate::adder_buf_debug(),
             Some("memory") => gate::memory_report(),
+            Some("register") => gate::register_report(),
             Some("sorting") => gate::sorting(),
             Some("fanout") => gate::fanout(),
             Some("narrow") => chain::wide(&[10.0, 25.0]),

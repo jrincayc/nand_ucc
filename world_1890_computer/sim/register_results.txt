@@ -1,0 +1,23 @@
+ring cell with clock stops (before even and before odd phase): 
+  ge: corner margin 0.979
+  cu0.2: corner margin 0.980
+
+register bit: 13 cores (5 inputs, 8 others), 526 cycles
+
+== ge S=0.9: 15 of 27 pass at 0.5 ==
+N0=29 N1=31 N2=6 L=60 Ni=8 G1 loop turns 31: corner margin 0.850
+N0=26 N1=31 N2=6 L=40 Ni=8 G1 loop turns 31: corner margin 0.847
+N0=29 N1=31 N2=6 L=40 Ni=8 G1 loop turns 31: corner margin 0.843
+N0=38 N1=31 N2=6 L=60 Ni=8 G1 loop turns 31: corner margin 0.842
+N0=38 N1=31 N2=6 L=40 Ni=8 G1 loop turns 31: corner margin 0.834
+best: 30 of 30 random builds at book spreads
+      29 of 30 at 1.5x the book spreads
+
+== cu0.2 S=0.9: 16 of 27 pass at 0.5 ==
+N0=29 N1=31 N2=6 L=60 Ni=8 G1 loop turns 31: corner margin 0.819
+N0=26 N1=31 N2=6 L=60 Ni=8 G1 loop turns 36: corner margin 0.818
+N0=29 N1=31 N2=6 L=60 Ni=8 G1 loop turns 36: corner margin 0.814
+N0=26 N1=31 N2=6 L=40 Ni=8 G1 loop turns 31: corner margin 0.810
+N0=38 N1=31 N2=6 L=60 Ni=8 G1 loop turns 36: corner margin 0.808
+best: 29 of 30 random builds at book spreads
+      27 of 30 at 1.5x the book spreads

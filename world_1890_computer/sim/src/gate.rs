@@ -180,6 +180,13 @@ pub fn run(
     let mut drive = vec![0.0; n];
     let out = c.depth[c.outputs[0]];
     for phase in 0..2 * words.len() + out - 2 + out % 2 {
+        if phase / 2 < words.len() && (words[phase / 2] >> (3 + phase % 2)) & 1 == 1 {
+            // clock stopped at this phase boundary: no drive at all for 20 phase lengths
+            let zero_drive = vec![0.0; n];
+            for _ in 0..20 * (PHASE / DT) as usize {
+                net.step(&zero_drive, DT);
+            }
+        }
         if phase / 2 < words.len() {
             for (j, &core) in c.inputs.iter().enumerate() {
                 if c.depth[core] % 2 != phase % 2 {
@@ -1312,6 +1319,120 @@ pub fn memory_report() {
         let (d, ni) = cases[idx[0]];
         if m[idx[0]] >= 0.5 {
             let c = memory_cell(d, ni);
+            let y = |w| parallel(30, |s| {
+                let (o, z) = run(&c, d, Parts::Random(s as u64 + 1, w), dd, sq, &words, |_| false, 0.5);
+                (o - z >= 0.5) as usize
+            }).into_iter().sum::<usize>();
+            println!("best: {} of 30 random builds at book spreads", y(BOOKWIDE));
+            let w = Spread { flux: 1.5, threshold: 1.5, gs: 1.5, diode: 1.5, r: 1.5, l: 1.5, drive: 1.5, ..BOOKWIDE };
+            println!("      {} of 30 at 1.5x the book spreads", y(w));
+        }
+    }
+}
+
+// ---------------------------------------------------------------- one-bit register
+
+/// Write-enabled register bit: R = W and not D, S = W and D = W and not R (inhibit gates),
+/// ring G1/G2 as in `memory_cell`, plus a reader core Q fed by the ring (fan-out 2 on G1's loop) and a next-stage core Z.
+/// bit0 = D, bit1 = W. Inputs are duplicated so no input loop has two receivers.
+pub fn register_bit(d: Design, ni: f64, n1_fan: f64) -> Circuit {
+    // cores: 0 G1(4) 1 G2(3) 2 Q(3) 3 Z(4) 4 Ra(2) 5 Rb(2) 6 S(3) 7 W3'(2)
+    //        8 W1 9 D1 10 W2 11 D2 12 W3 (inputs, depth 1)
+    Circuit {
+        depth: vec![4, 3, 3, 4, 2, 2, 3, 2, 1, 1, 1, 1, 1],
+        loops: vec![
+            vec![(0, n1_fan), (1, d.n2), (2, d.n2)],
+            vec![(1, d.n1), (0, d.n2)],
+            vec![(2, d.n1), (3, d.n2)],
+            vec![(4, d.n1), (1, -ni)],
+            vec![(5, d.n1), (6, -ni)],
+            vec![(6, d.n1), (0, d.n2)],
+            vec![(7, d.n1), (6, d.n2)],
+            vec![(8, d.n1), (4, d.n2)],
+            vec![(9, d.n1), (4, -ni)],
+            vec![(10, d.n1), (5, d.n2)],
+            vec![(11, d.n1), (5, -ni)],
+            vec![(12, d.n1), (7, d.n2)],
+        ],
+        l: vec![d.l; 12],
+        set: vec![],
+        inputs: vec![8, 9, 10, 11, 12],
+        bit_of: vec![1, 0, 1, 0, 1],
+        outputs: vec![2],
+        expect: Some(|w, _| (w >> 2) & 1 == 1),
+    }
+}
+
+/// bit0 = D, bit1 = W, bit2 = bit read from the ring in this cycle (the state before this word's write),
+/// bit3/bit4 = clock stopped before the even / odd phase of this cycle.
+pub fn register_words(idle: bool) -> Vec<u8> {
+    let mut rng = Rng(0x0fed_cba9_8765_4321);
+    let mut v: Vec<u8> = vec![];
+    let mut state = false;
+    let mut push = |v: &mut Vec<u8>, dbit: u8, wbit: u8, state: &mut bool, flags: u8| {
+        v.push(dbit | (wbit << 1) | ((*state as u8) << 2) | flags);
+        if wbit == 1 {
+            *state = dbit == 1;
+        }
+    };
+    for _ in 0..120 {
+        let r = rng.unit() * 0.5 + 0.5;
+        let (dbit, wbit) = if r < 0.35 { (if rng.unit() > 0.0 { 1 } else { 0 }, 0) } else if r < 0.7 { (1, 1) } else { (0, 1) };
+        push(&mut v, dbit, wbit, &mut state, 0);
+    }
+    for (dbit, _) in [(1u8, 0), (0u8, 0)] {
+        push(&mut v, dbit, 1, &mut state, 0);
+        for i in 0..200 {
+            let flags = if idle { if i % 7 == 0 { 8 } else if i % 7 == 3 { 16 } else { 0 } } else { 0 };
+            push(&mut v, 1 - dbit, 0, &mut state, flags); // data input is the opposite bit but W = 0
+        }
+    }
+    for _ in 0..4 {
+        push(&mut v, 0, 0, &mut state, 0);
+    }
+    v
+}
+
+pub fn register_report() {
+    // 1) the ring alone, with clock stops
+    {
+        let mut words = memory_words();
+        for i in 101..words.len() {
+            if i % 7 == 0 { words[i] |= 8; } else if i % 7 == 3 { words[i] |= 16; }
+        }
+        println!("ring cell with clock stops (before even and before odd phase): ");
+        for (name, d, ni, sq) in [("ge", Design { n0: 38.0, n1: 31.0, n2: 6.0, l: 40.0 }, 8.0, 0.9), ("cu0.2", Design { n0: 29.0, n1: 31.0, n2: 6.0, l: 60.0 }, 8.0, 0.9)] {
+            let m = mem_margin(&memory_cell(d, ni), d, diode(name), sq, &words);
+            println!("  {name}: corner margin {m:.3}");
+        }
+    }
+    // 2) the whole register bit
+    let words = register_words(true);
+    println!("\nregister bit: 13 cores (5 inputs, 8 others), {} cycles", words.len());
+    for (name, sq) in [("ge", 0.9), ("cu0.2", 0.9)] {
+        let dd = diode(name);
+        let mut cases = vec![];
+        for n0 in [26.0, 29.0, 38.0] {
+            for l in [40.0, 60.0, 100.0] {
+                for fan in [31.0, 36.0, 40.0] {
+                    cases.push((Design { n0, n1: 31.0, n2: 6.0, l }, 8.0, fan));
+                }
+            }
+        }
+        let m = parallel(cases.len(), |i| {
+            let (d, ni, fan) = cases[i];
+            mem_margin(&register_bit(d, ni, fan), d, dd, sq, &words)
+        });
+        let mut idx: Vec<usize> = (0..cases.len()).collect();
+        idx.sort_by(|&a, &b| m[b].total_cmp(&m[a]));
+        println!("\n== {name} S={sq}: {} of {} pass at 0.5 ==", m.iter().filter(|&&x| x >= 0.5).count(), cases.len());
+        for &i in idx.iter().take(5) {
+            let (d, ni, fan) = cases[i];
+            println!("N0={} N1=31 N2=6 L={} Ni={ni} G1 loop turns {fan}: corner margin {:.3}", d.n0, d.l, m[i]);
+        }
+        let (d, ni, fan) = cases[idx[0]];
+        if m[idx[0]] >= 0.5 {
+            let c = register_bit(d, ni, fan);
             let y = |w| parallel(30, |s| {
                 let (o, z) = run(&c, d, Parts::Random(s as u64 + 1, w), dd, sq, &words, |_| false, 0.5);
                 (o - z >= 0.5) as usize
