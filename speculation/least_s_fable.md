@@ -1,6 +1,6 @@
 # Least S for a universal computer constructor in World\_1890 and World\_1sqkm
 
-Nov 15, 2026 · @Joshua Cogliati
+Nov 15, 2026 · Claude Fable for @Joshua Cogliati
 
 ## Answer
 

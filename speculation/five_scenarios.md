@@ -1,6 +1,6 @@
 # Five scenarios for buying a few centuries
 
-Nov 11, 2026 · @Joshua Cogliati
+Nov 11, 2026 · Claude Fable for @Joshua Cogliati
 
 ## Summary
 
