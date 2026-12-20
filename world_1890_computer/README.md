@@ -6,15 +6,23 @@ Technology rule: nothing newer than 1975, built from 1890s stock and processes.
 - BRAINSTORM.md : options for logic, diodes, cores, clock power, memory and verification.
 - MATERIALS_1890.md : what is available, processes needed, external storage.
 - MEYERHOFF_NOTES.md : unverified notes from the 1960 book.
+- MODEL.md : the equations and circuits the simulator solves.
+- TOLERANCES.md, RECTIFIERS.md, EXPERIMENT_COPPER_OXIDE.md : spreads, diode data, a copper oxide test.
+- GATES.md, ADDER.md : inhibit/OR/NOT gates, fan-out, the full adder (SVGs included).
+- MEMORY.md, REGISTER.md : the two-core ring and the 13-core register bit.
+- CLOCK.md : drive waveform, frequency, finite source impedance.
+- COUNT.md : core count for a whole CPU (10,761 cores for Hack-vN).
+- MEMORY_PLANE.md, SENSE.md : coincident-current plane numbers; the sense chain.
+- ROM.md : diode-matrix ROM (MCROM), first estimate.
 
-Status (2026-12-15): discussion only. Nothing is designed yet; one book circuit is partly simulated.
+Status (2026-12-19): gates, adder, memory, register, clock, CPU count and a working
+sense chain (germanium) are simulated. Copper-oxide sense chain, ROM and the
+CPU itself are open.
 
 ## Code
 Compiled code in this project is Rust, dependency-free where possible, unless
 there is a compelling reason otherwise.
 
-* `sim/` -- ONE-transfer tolerance study of the book's single-diode loop
-  (`cargo run --release`). See TOLERANCES.md.
-
-See MODEL.md for the equations and RECTIFIERS.md for copper oxide data.
-See GATES.md for the chain search and the first logic gate.
+* `sim/` -- the `sdloop` simulator (`cargo build --release`, then `sdloop chain <name>`;
+  the names are listed in `sim/src/main.rs`). Result files are `sim/*_results.txt`
+  and `sim/sense_*.txt`.

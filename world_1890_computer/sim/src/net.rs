@@ -40,13 +40,14 @@ pub struct Net {
     pub phi: Vec<f64>,  // irreversible flux
     pub psi: Vec<f64>,  // reversible flux
     pub i: Vec<f64>,    // loop currents
+    pub emf: Vec<f64>,  // injected source emf per loop (V), e.g. a sense wire
     v: Vec<f64>,        // diode voltages
 }
 
 impl Net {
     pub fn new(cores: Vec<Core>, loops: Vec<Vec<(usize, f64)>>, diode: Diode, k: f64, r: f64, l: f64) -> Self {
         let (n, m) = (cores.len(), loops.len());
-        Net { cores, loops, diode: vec![diode; m], k: vec![k; m], r: vec![r; m], l: vec![l; m], phi: vec![0.0; n], psi: vec![0.0; n], i: vec![0.0; m], v: vec![0.0; m] }
+        Net { cores, loops, diode: vec![diode; m], k: vec![k; m], r: vec![r; m], l: vec![l; m], phi: vec![0.0; n], psi: vec![0.0; n], i: vec![0.0; m], emf: vec![0.0; m], v: vec![0.0; m] }
     }
 
     /// Advance by `dt`; `drive[c]` is the driver ampere-turns on core c.
@@ -71,7 +72,7 @@ impl Net {
                 let residual = |x: f64| {
                     let vd = diode.volts(x, self.k[m]);
                     let cur = x + cap * (vd - self.v[m]) / dt;
-                    let mut e = -vd - self.r[m] * cur - self.l[m] * (cur - self.i[m]) / dt;
+                    let mut e = self.emf[m] - vd - self.r[m] * cur - self.l[m] * (cur - self.i[m]) / dt;
                     for &(c, n) in w {
                         let core = &self.cores[c];
                         let f = mmf[c] + n * cur;

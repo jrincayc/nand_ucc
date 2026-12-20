@@ -90,9 +90,13 @@ Only against the book's own design numbers: switching time 6.44 us (book 6) slow
 compared with a measured circuit. The ZERO model has no independent check.
 
 ## Not modelled
-Inverse noise (B driving current back toward A), back-loop loading, winding
-leakage and stray capacitance, diode reverse behaviour, temperature, eddy
-currents, driver impedance, chains longer than one step, clock phases.
+Winding leakage and stray capacitance, temperature, eddy currents, flux decay
+in a core left idle (a stopped clock is only tested at phase boundaries),
+rectifier forward drop and recovery in the clock strings, winding resistance of
+the driven strings, coupling between strings, two clock phases made from one
+sine source. The sections below add what was built after the first version
+(inverse noise, back-loop loading, chains, clock phases and driver impedance are
+now modelled; see them for what exactly).
 
 ## Copper oxide disc (`sim/src/cuox.rs`)
 The germanium diode is replaced by a junction with a capacitor across it, for a
@@ -131,3 +135,68 @@ on alternate 14 us phases (pulse 12 us, rise 2 us slow or 1 us fast, fall 1 us).
 Slow corner: high F0 and Gs, low drive, high diode drop and R. Fast corner: the
 reverse, with F0 = the noise threshold 0.15 At. All cores are identical, at
 middle flux. This checks the circuit, but has not been compared with hardware.
+
+## Gates, fan-out and circuits (`sim/src/gate.rs`)
+A circuit is a list of cores, each with a depth (0, 1, 2, ...), and a list of loops.
+Each loop has one diode, a resistance R (same spread as above), an inductance L
+(60 uH default, spread 15%) and a set of windings `(core, turns)`. Turns are
+signed: a negative turn count is a winding wound the other way, so the loop
+current pushes that core toward ZERO.
+
+* **Pass / OR**: several loops wound on one receiving core with the same sense.
+  Any input ONE writes it.
+* **Inhibit** (A and not B): B's loop is wound reversed (Ni turns) on the gate
+  core. B ONE cancels A's write by the reversed mmf; the gate stays ZERO.
+* **NOT** = inhibit(ONE, x). **AND** = inhibit(x, inhibit(x, y)). **NAND** = OR(NOT a, NOT b).
+  ONE constants are cores kept at flux Phi_s by the circuit (`set`), driven with the
+  opposite sign so they refill every cycle.
+* **Fan-out**: a loop carries one output winding on the sender and one input
+  winding per receiver. Measured limit: <= 2 receivers per loop. Three, or two
+  where one is an OR gate, fails in the fast corner (noise accumulated in the
+  receiver that should stay ZERO). Circuits with more users insert buffer
+  cores (one receiver each).
+* **Clock**: a core of depth d is driven in phase d mod 2. Inputs are written at
+  the start of the phase whose parity equals the input core's depth parity, so
+  a word is injected as cores of both parities see their inputs in the right
+  phase. A circuit therefore needs 2 phases per depth step of its longest path
+  and every path to a gate must have equal depth (delay cores balance them).
+* **Idle**: bits 3 and 4 of a test word stop the clock (zero drive on all cores)
+  for 20 phase lengths before an even or odd phase, to check that a flux pattern
+  survives. There is no decay in the model, so this only tests that the stored
+  state is a state of the circuit, not that a real core keeps its flux.
+* **Test method**: a fixed word list (24 words for the adder) is run through
+  the circuit and `run()` returns the smallest ONE and the largest ZERO flux
+  (fractions of Phi_s) over all outputs. Margin = smallest ONE - largest ZERO.
+  Builds are random at book spreads (flux, F0, Gs, drive, diode drop, R, L, squareness)
+  and at 1.5x spreads; yield = fraction of builds with margin >= 0.5.
+
+## Drive waveform and source impedance (`gate.rs`, `clock_shape`, `clock_drive`)
+Default drive: trapezoid, 2 us rise, flat, 2 us fall, over one phase (14 us).
+`SINE`: half-sine over the phase instead. Peak ampere-turns are N0 x 0.1125 A.
+
+Finite source impedance: the string of cores sharing a clock winding is driven
+by a half-sine voltage source behind an inductance Ls through an ideal rectifier
+(current cannot go negative):
+
+    Ls di/dt = vs(t) - e_back,   vs = w Ls I0 cos(w t),   w = pi / phase
+    e_back = -29 sum_k dPhi_k/dt  over the driven cores, times `m` (identical strings)
+
+where I0 is the intended peak current. The reflected emf is that of the 29-turn
+windings only; winding resistance, rectifier drop and recovery, and string
+coupling are not in it. Results are in CLOCK.md.
+
+## Registers and memory harness (`memory_cell`, `register_bit`)
+The memory ring and the register bit are `Circuit`s with `set`, `inputs`, `bit_of`
+(which word bit feeds each input core) and `expect` (expected value per output).
+Their margins and yields are in MEMORY.md and REGISTER.md.
+
+## Core counts (`sim/src/netcount.rs`)
+Not a physical model: a mapper from a NAND netlist to inhibit/OR cores with
+delay balancing, fan-out buffers and ONE constants. See COUNT.md.
+
+## Core plane data (`sim/src/plane.rs`)
+Not simulated. Output voltages of a coincident-current plane come from the
+book's equation 23.3 and Goodman's table for the S-1 ferrite core, because the
+core model in `net.rs` has the same half-select noise for ONE and ZERO cores
+(its reversible flux does not depend on stored state), so it cannot predict the
+noise that limits the plane size. See MEMORY_PLANE.md.

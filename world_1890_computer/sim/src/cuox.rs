@@ -20,6 +20,8 @@ pub enum Diode {
     /// The book's germanium curve, no leakage or capacitance (for checking).
     Germanium,
     Cuox(Disc),
+    /// No diode: a plain bipolar winding loop (sense wire).
+    Short,
 }
 
 impl Diode {
@@ -28,6 +30,7 @@ impl Diode {
             Diode::Germanium => {
                 if x > 0.0 { k * diode_volts(x) } else { x * 1e7 }
             }
+            Diode::Short => 0.0,
             Diode::Cuox(d) => {
                 if x > 0.0 {
                     k * (d.vk * (1.0 - (-x / (0.005 * d.area)).exp()) + x * d.rs / d.area)
@@ -39,7 +42,7 @@ impl Diode {
     }
     pub fn farads(&self) -> f64 {
         match *self {
-            Diode::Germanium => 0.0,
+            Diode::Germanium | Diode::Short => 0.0,
             Diode::Cuox(d) => d.cap * d.area, // uF
         }
     }

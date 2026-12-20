@@ -17,6 +17,7 @@ mod gate;
 mod net;
 mod netcount;
 mod plane;
+mod sense;
 
 #[derive(Clone, Copy)]
 struct Params {
@@ -233,6 +234,9 @@ fn main() {
                 netcount::run(&a[0], a.get(1).map(|x| x.as_str()) != Some("raw"));
             }
             Some("plane") => plane::run(),
+            Some("sense") => sense::report(),
+            Some("sensetry") => sense::try_ge_design(),
+            Some("sensesearch") => sense::run_search(),
             Some("sorting") => gate::sorting(),
             Some("fanout") => gate::fanout(),
             Some("narrow") => chain::wide(&[10.0, 25.0]),
