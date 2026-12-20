@@ -1,0 +1,4 @@
+MAT hard fibre rod d12
+STOCK fibre rod d12 x 29
+SET 1 lathe: face to length
+NOTE stud of the lift and boom home contacts; M5 screw stock

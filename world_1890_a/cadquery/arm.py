@@ -24,6 +24,9 @@ def column(lift=0):
     for i, y in enumerate((-80, 80)):
         out[f"col_rod{i}"] = m("col_rod").part.translate((-60, y, 5))
         out[f"col_bush{i}"] = m("col_bush").part.translate((-60, y, zc))
+    cyc = lambda p: p.rotate((0, 0, 0), (1, 1, 1), 120)          # step 109: leaf length along x, width along y, thickness along z
+    out["home_stud_lift"] = m("home_stud").part.translate((-60, 35, 25))
+    out["home_leaf_lift"] = cyc(m("trip_leaf").make(10)).translate((-65, 31, 54))     # 0.5 under the carriage bottom (z 55) at lift 0
     import modules
     out.update(modules.lift_module())
     return out
@@ -60,6 +63,13 @@ def boom(lift=0, ext=0):
         out[f"boom_bar{k}"] = mv(ry(m("cond_bar").make(*m("cond_bar").variants["boom"])), 461, 87, -21+7.5+9*k)
     out["ram_shoe"] = mv(m("brush_bar").make(*m("brush_bar").variants["shoe_boom"]).rotate((0, 0, 0), (0, 0, 1), -90), xr+76, 84, -21.5)
     out["wrist_brush_bar"] = mv(m("brush_bar").part.rotate((0, 0, 0), (0, 0, 1), 180), xa+54, 0, -200)
+    cyc = lambda p: p.rotate((0, 0, 0), (1, 1, 1), 120)
+    out["home_stud_boom"] = mv(m("home_stud").part.rotate((0, 0, 0), (0, 1, 0), 90), 30, 0, 45)          # fixed to the boom flange, step 109
+    out["home_leaf_boom"] = mv(m("trip_leaf").make(10).rotate((0, 0, 0), (0, 0, 1), -90), 59, 4, 40)   # 0.5 short of the ram foot at ext 0
+    pin = m("home_pin")
+    out["roll_pin"] = mv(pin.make(*pin.variants["roll"]), xa+80, 65, -260)                               # in the wrist head, 0.5 under the roll leaf
+    out["roll_fibre"] = mv(cyc(m("trip_fibre").make(10)), xa+80-5, 61, -253.5)
+    out["roll_leaf"] = mv(cyc(m("trip_leaf").make(10)), xa+80-5, 61, -254)
     import modules
     out.update(modules.boom_drive(zc))
     out.update(modules.roll_drive(xa, zc))

@@ -20,6 +20,10 @@ BORE z -125 -51 0 12 40
 BORE z -125 -38 0 12 40
 BORE z -125 38 0 12 40
 BORE z -125 51 0 12 40
+BORE x -60 -22 -72 6.8 14
+BORE x -60 -22 -28 6.8 14
+BORE x -60 22 -72 6.8 14
+BORE x -60 22 -28 6.8 14
 CHECK key bore 24 +0.02/0 ; bore axis 50 below the main block +-0.05
 BORE z -60 -50 0 16 12
 BORE z -60 50 0 16 12

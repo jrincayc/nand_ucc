@@ -1,0 +1,2 @@
+STOCK fibre rod d12, cut 29
+SET 1 lathe: face the ends

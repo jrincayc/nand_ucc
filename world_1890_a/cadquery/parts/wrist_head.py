@@ -11,3 +11,4 @@ for x in (-g, g):
     for y in (-g, g):
         part = part.cut(cyl(10.2, 20, (x, y, 0)))              # M12 for the tool plate
 part = part.cut(cyl(10, 30, (0, 0, 0)))                       # wire hole from the tool coupling to the pin bore
+part = part.cut(cyl(6, 5, (0, 65, 25)))                       # hole for the roll home pin (step 109): blind d6 x 5 from the top at r 65, angle 90

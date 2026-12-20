@@ -9,6 +9,8 @@ BOX -101 -171 -13 202 1 14
 BOX -101 170 -13 202 1 14
 BOX -101 -171 -13 202 342 1
 BOX -101 -171 0 202 342 1
+BOX -101 -154 -12 41 8 4
+BOX -101 146 -12 41 8 4
 SET 2 drill_press
 HOLD table indexed
 LOCATE face probe.3points ; side probe.2points ; end

@@ -11,3 +11,4 @@ part = part.cut(cyl(16.1, 20, (-60, 0, 5)))                    # screw journal s
 part = part.cut(cyl(100, 25, (0, 0, 0)))                         # clears the pivot pin end, nut and washer
 for x in (-100, -20):
     part = part.cut(cyl(8.5, 20, (x, 110, 17.5), (0, -1, 0)))     # M10 for the conductor bracket
+part = part.cut(cyl(4.2, 10, (-60, 35, 15)))                          # M5 tap for the lift home stud (step 112)

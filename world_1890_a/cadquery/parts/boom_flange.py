@@ -8,3 +8,4 @@ for y in (-50, 50):
         part = part.cut(cyl(13, 20, (20, y, z), (1, 0, 0)))    # M12 into the carriage
 part = part.cut(cyl(170, 10, (30, 0, 0), (1, 0, 0)))           # tube counterbore
 part = part.cut(cyl(16.1, 20, (20, 0, 0), (1, 0, 0)))          # screw journal
+part = part.cut(cyl(4.2, 8, (22, 0, 45), (1, 0, 0)))            # M5 tap for the boom home stud (step 112), from the face at x 30

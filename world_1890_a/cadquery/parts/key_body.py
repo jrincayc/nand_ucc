@@ -11,3 +11,6 @@ for y in (-51, -38, 38, 51):
     part = part.cut(cyl(12, 40, (-125, y, 0)))                  # sleeves of the four contact posts
 for y in (-50, 50):
     part = part.cut(cyl(16, 12, (-60, y, 0)))                   # holes for the stand cones (tool stand)
+for _y in (-22, 22):
+    for _z in (-72, -28):
+        part = part.cut(cyl(6.8, 14, (-60, _y, _z), (1, 0, 0)))    # M8 taps for the module bracket (step 112)

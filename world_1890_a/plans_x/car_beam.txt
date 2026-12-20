@@ -8,4 +8,6 @@ BORE x -30 290 25 35 60
 BORE x -30 -208 25 11 60
 BORE x -30 0 25 11 60
 BORE x -30 208 25 11 60
+BORE y -15 -320 25 6.8 10
+BORE y 15 -320 25 6.8 10
 CHECK bearing bores 35 +0.03/0 ; coaxial 0.1 ; bottom flat 0.1

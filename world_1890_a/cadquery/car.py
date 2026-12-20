@@ -51,6 +51,14 @@ def car(with_track=True):
     sh = m("brush_bar")
     shoe = sh.make(*sh.variants["shoe_col"]).rotate((0, 0, 0), (0, 1, 0), -90)
     out["car_shoe"] = shoe.translate((221.5, 0, ZB(11)))
+    # step 111: car wires, four conductors (P1, P2, E, S) from the four brush leads of the shoe (pitch 9, x 185.5..212.5, assumed) to the lower ends of the dock posts
+    # (x 44|60, y +-14) over the middle tie, and the same four to the module's -y face (y 322); d1.0 with insulation, clipped to the car, no flexing.
+    import wire_route
+    xs_ = (185.5, 194.5, 203.5, 212.5); pp_ = ((44, -14), (44, 14), (60, -14), (60, 14))
+    for i, (xi, (xp, yp)) in enumerate(zip(xs_, pp_)):
+        yi, z = -24-3*i, -50-3*i                     # car frame: dock plate top z 0, middle tie top -65, shoe leads at z -120
+        out[f"car_wire_post{i}"] = wire_route.tube([(xi, -15, -120), (xi, yi, -120), (xi, yi, z), (xp, yi, z), (xp, yp, z), (xp, yp, -36.9)])
+        out[f"car_wire_mod{i}"] = wire_route.tube([(xi+2, 15, -127), (xi+2, 321, -127)])
     if with_track:
         for s, x in (("l", -GAUGE), ("r", GAUGE)):
             out[f"track_rail_{s}"] = m("car_rail").part.translate((x, 210, BENCH))        # y_d -540..960: ends before the spindle drive feet (lathe z 165)

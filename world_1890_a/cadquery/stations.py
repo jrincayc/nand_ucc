@@ -21,6 +21,11 @@ def station(v="long"):
            "pad": m("seat_pad").part.translate((60, 0, 0)),
            "sleeve0": m("st_sleeve").part.translate((-60, -za, 0)),
            "sleeve1": m("st_sleeve").part.translate((-60, za, 0))}
+    strip = m("stn_strip")                                 # step 110: terminal strip on the bench beside the -x edge, two d1.0 wires from the cone spigots
+    out["strip"] = strip.make(*strip.variants["short"]) if v == "short" else strip.part
+    import wire_route
+    for i, y in enumerate((-za, za)):
+        out[f"wire{i}"] = wire_route.tube([(-65.5, y, -9), (-108, y, -9), (-108, y, -3), (-120, y, -3), (-120, y, -6)])
     up = m("seat_pad").make.__defaults__[1]
     out["cradle"] = cradle.make(*seat).translate((0, 0, up))
     for i, y in enumerate((-seat[2], seat[2])):

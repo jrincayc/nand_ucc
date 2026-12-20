@@ -1,0 +1,10 @@
+STOCK BOX -126 -70 -12 12 140 6
+SET 1 drill_press
+HOLD vise
+LOCATE raw probe.extents
+TOOL drill4.5 ; drill5.5
+BORE z -120 -55 -12 5.5 6
+BORE z -120 55 -12 5.5 6
+BORE z -120 -50 -12 4.5 6
+BORE z -120 50 -12 4.5 6
+CHECK bar 140 x 12 x 6
