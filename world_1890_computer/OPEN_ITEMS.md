@@ -1,0 +1,41 @@
+# Open items: the world_1890_a computer (2026-12-20)
+
+(The arm/lathe list is the project doc OPEN_ITEMS.md; this one is only for the computer.)
+
+## Decided / done (for orientation)
+Parallel magnetic pulse-amplifier logic with germanium or other diodes, two-phase clock (14 us phase),
+2-input inhibit/OR cores, word-organised metal-core RAM (RAM_LSM.md), native-mapped CPU (NATIVE_MAP.md:
+Hack-vN 4,555 cores, T = 38).
+
+## Open: CPU logic
+1. Carry and address-path structure: done for Hack-vN (NATIVE_CARRY.md: 3,932 cores, T = 32). Not yet
+   for ACC8. The remaining path needs an ISA change (registered flags / branch delay) to shorten.
+2. Fan-out buffers (273 for Hack-vN) not optimised; a core with a split output winding is not simulated.
+3. Per-register hold circuits, bit-serial datapath, DC-bias ONE: listed in COUNT.md, none tried.
+4. Mapper is a tree cost per cone; DAG sharing inside cones would lower the count a little.
+5. Whole-CPU timing and tolerance run: only gates, adder, register bit, memory cell and the sense chain
+   were simulated, never the full netlist.
+6. The Hack-vN instruction set vs. the replication program: how many ticks per replication step.
+
+## Open: memory
+7. Creep of cores under repeated sub-threshold current: needs hardware (EXPERIMENT_CORE_CREEP.md, Joshua).
+8. Power drivers for the RAM select matrix and the bias supply: estimated only (RAM_LSM.md).
+9. Select cores' reversible-flux noise from the 255 other words; word-to-word coupling.
+10. Search at 1.5x spreads for RAM designs with low disturb and a wider write window (the write window
+    is narrow: only nominal write drive passed).
+11. ROM as diodes on a wire grid (MCROM, ROM.md): the sense and drive side not simulated.
+12. Power-off storage and its refresh/backup.
+
+## Open: materials and parts
+13. Copper-oxide rectifiers: measurements (EXPERIMENT_COPPER_OXIDE.md, Joshua, not yet done). The Cu2O sense
+    chain fails at these signal sizes even with 0.4 V input; germanium works. Selection diodes in copper
+    oxide need about 4.8 cm2 each (256 of them).
+14. Core material: ultrathin 4-79 Mo-permalloy tape-wound cores assumed from the book; the 1890 route to
+    the alloy and to tape that thin is not worked out, nor are ferrite substitutes for the plane.
+15. Real spreads of cores and diodes vs. the book's spreads.
+
+## Open: system
+16. Clock source (LC oscillator idea) and the clock distribution network are not counted.
+17. External tape or card reader and writer, and the I/O (cost to be counted as machine need).
+18. One computer per machine or one for the shop (SHOP_COMPUTER_NEEDS.md in the project).
+19. Count and information cost of the whole computer in bits for ESTIMATE.md.

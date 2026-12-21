@@ -12,6 +12,8 @@ Technology rule: nothing newer than 1975, built from 1890s stock and processes.
 - MEMORY.md, REGISTER.md : the two-core ring and the 13-core register bit.
 - CLOCK.md : drive waveform, frequency, finite source impedance.
 - COUNT.md : core count for a whole CPU (10,761 cores for Hack-vN from NAND).
+- NATIVE_CARRY.md : prefix-carry ALU and incrementer; Hack-vN 3,932 cores, T = 32.
+- OPEN_ITEMS.md : what is still open for the computer.
 - NATIVE_MAP.md : native inhibit/OR remap of the CPU: 4,555 cores, T = 38 (Hack-vN); 6,701 (ACC8).
 - MEMORY_PLANE.md, SENSE.md : coincident-current plane numbers; the sense chain.
 - ROM.md : diode-matrix ROM (MCROM), first estimate.
