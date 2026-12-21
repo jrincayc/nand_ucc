@@ -109,3 +109,8 @@ Subtracting the cells and the hold muxes they replace (about 140 gates) the net 
 (15 percent), possibly less. Worth doing only after the clock design (CLOCK.md) offers more than two phases.
 Cheaper steps first: reduce buffers (302) by letting a core carry a third receiver winding where the
 simulation allows it, and retiming reconvergent paths (880).
+
+## Mapper search is saturated
+Finer weight sweep (12 values of w) and 4, 10, 30 or 100 cuts kept per node (`NATIVE_CUTS`): the best result
+stays 2,950 to 2,968 cores at T = 26 for the registered-flag CPU. Further gains must come from structure
+(the circuit written differently, stored-cell registers, wider fan-out), not from the cut search.

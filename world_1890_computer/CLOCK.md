@@ -64,3 +64,33 @@ What this means for the tank:
 - (Done above: finite source impedance.) Remaining: rectifier drop, winding resistance, coupling between strings.
 - Frequency and amplitude noise from arc or alternator, wiring inductance, and loading of the rectifiers.
 - Power: about 5 W for 150 cores at 35.7 kHz in the simple estimate above; the sine needs more peak current at lower frequency, but the energy per switch is set by the core, not the drive, so total power should be similar. Not computed.
+
+## Multi-phase clock study for stored-cell registers (2026-12-20; estimates plus the mapper, nothing new simulated)
+
+Question from NATIVE_CARRY.md: would stored-cell registers (REGISTER.md) need more than two clock phases?
+
+**No.** The register bit of REGISTER.md is a 2-core ring that circulates once per two-phase cycle, with a write at any cycle and a read at any cycle (tested with random write/read words and with clock stops). Its output Q is the stored bit on every cycle, so a consumer reads it at whatever depth it needs, with only the parity of its phase to respect. No third phase is needed.
+
+What it does need:
+1. **A tick strobe.** Every core in the logic evaluates every phase. With ring registers the logic is a continuously evaluated circuit of the current register contents, so a write enable would repeat every cycle (PC <= PC+1 again and again). Writes must be ANDed with a one-shot pulse once per tick (T = 26 phases), taken from a delay chain of about 26 cores with one tap per register, driven by a small ring counter of period T (about 13 cores) or by an existing state bit. About 40 cores.
+2. **Write after last read.** The register must change only after its last consumer has read the old value in this tick (the mapper's `lastread`, plus the 2 to 3 phases of write gate and ring core).
+
+Mapper experiment (`NATIVE_RING=<margin>`): the register input is padded only to `lastread + margin`, not to T.
+Hack-vN with registered flags: 2,950 cores -> 2,211 (margin 0), 2,217 (1), 2,248 (3), 2,283 (5). Without registered flags
+the prefix-carry CPU: 3,932 -> 3,375 at margin 3. These counts leave out the ring registers themselves.
+
+Cost of the ring registers: about 9 cores per bit (ring 2, reader 1, R/S gates 3, delay 1, shared copies 2)
+for 55 bits = about 500, minus the hold muxes they replace (about 2 cores per bit, 110), plus the strobe (about 40).
+**Net: about 2,950 - 700 + 430 = about 2,700 cores, a saving of about 250 (8 percent).** Less than the 450 guessed
+earlier, because the padding is not removed entirely. Not worth the design risk until nothing larger remains.
+
+### Size of the clock network (hand estimate from the numbers above)
+- Choke per core about 40 to 50 uH, strings of 20 to 40 cores (about 1.5 mH, 85 V peak at 17.9 kHz, 0.5 A),
+  so the 2,950 logic cores need about 100 strings fed from one sine source of roughly 50 A peak at 85 V.
+  The RAM is driven through its select matrix, not by the clock strings.
+- Power: 1 uJ per core switch (above). Every logic core switching every phase would be about 35 mW per core,
+  about 100 W; only cores whose signal is ONE switch, so 30 to 50 W is a guess, not a result. Fraction of cores
+  that switch has not been measured; it can be counted from a simulation of the netlist.
+- Winding labour is probably the larger cost: about 29 clock + 31 output + 6 per input turns, about 70 turns per core
+  x 3,000 logic cores = about 200,000 turns on small cores (hand winding, or a winding machine, which is another
+  machine to build and to count). Not in any current estimate.

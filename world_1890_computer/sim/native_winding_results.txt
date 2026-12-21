@@ -1,0 +1,14 @@
+== hackvn_flags
+winding count (N0=29 clock, N1=31 output, N2=6 input, Ni=8 inhibit):
+  inhibit and NOT cores       446 cores x 4 windings, 74 turns each = 33004 turns
+  OR cores                    237 cores x 4 windings, 72 turns each = 17064 turns
+  delay and buffer cores     2243 cores x 3 windings, 66 turns each = 148038 turns
+  constant-ONE cores           24 cores x 2 windings, 60 turns each = 1440 turns
+  total 2950 cores, 9509 windings, 199546 turns
+== acc8_fast
+winding count (N0=29 clock, N1=31 output, N2=6 input, Ni=8 inhibit):
+  inhibit and NOT cores       751 cores x 4 windings, 74 turns each = 55574 turns
+  OR cores                    494 cores x 4 windings, 72 turns each = 35568 turns
+  delay and buffer cores     4404 cores x 3 windings, 66 turns each = 290664 turns
+  constant-ONE cores          101 cores x 2 windings, 60 turns each = 6060 turns
+  total 5750 cores, 18394 windings, 387866 turns

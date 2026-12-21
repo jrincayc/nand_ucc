@@ -148,6 +148,8 @@ pub struct Result {
     pub d_src: usize,
     pub d_int: usize,
     pub pad: usize,
+    pub n_inh: usize,
+    pub n_or: usize,
     pub src_len: Vec<usize>,
     pub sink_pad: Vec<(usize, usize)>,
     pub int_hist: Vec<usize>,
@@ -164,6 +166,8 @@ struct Net {
     first: usize,
     total: usize,
     gates: Vec<(usize, usize)>, // per node >= first: (a, b)
+    dff_d: Vec<usize>,
+    nin: usize,
     sinks: Vec<usize>,
     fo: Vec<usize>,
 }
@@ -212,7 +216,7 @@ fn load(path: &str) -> Net {
     }
     sinks.sort();
     sinks.dedup();
-    Net { nsrc, first, total, gates, sinks, fo }
+    Net { nsrc, first, total, gates, dff_d, nin, sinks, fo }
 }
 
 fn map(net: &Net, lib: &Lib, kmax: usize, w: f64, verify: bool) -> Result {
@@ -271,7 +275,7 @@ fn map(net: &Net, lib: &Lib, kmax: usize, w: f64, verify: bool) -> Result {
         af[n] = ar_area;
         arr[n] = ar_arr;
         best[n] = Some(bc);
-        uniq.truncate(10);
+        uniq.truncate(std::env::var("NATIVE_CUTS").ok().and_then(|v| v.parse().ok()).unwrap_or(10));
         let mut keep = uniq;
         keep.push(Cut { leaves: vec![n], tt: VAR[0] });
         cuts[n] = keep;
@@ -368,6 +372,7 @@ fn map(net: &Net, lib: &Lib, kmax: usize, w: f64, verify: bool) -> Result {
     let nc = cores.len();
     let mut level = vec![0usize; nc];
     let (mut gates, mut nots) = (0usize, 0usize);
+    let (mut n_inh, mut n_or) = (0usize, 0usize);
     for i in net.nsrc..nc {
         let c = &cores[i];
         match c.k {
@@ -377,6 +382,7 @@ fn map(net: &Net, lib: &Lib, kmax: usize, w: f64, verify: bool) -> Result {
             }
             _ => {
                 gates += 1;
+                if c.k == K::Inh { n_inh += 1 } else { n_or += 1 }
                 level[i] = level[c.a].max(level[c.b]) + 1;
             }
         }
@@ -394,10 +400,25 @@ fn map(net: &Net, lib: &Lib, kmax: usize, w: f64, verify: bool) -> Result {
             taps[c.b].push(need - level[c.b]);
         }
     }
+    let ring = std::env::var("NATIVE_RING").is_ok();
     if std::env::var("NATIVE_NOPAD").is_err() {
+        let mut is_dff = vec![false; total];
+        let mut need_w = vec![0usize; nc];
+        if ring {
+            for (j, &d) in net.dff_d.iter().enumerate() {
+                is_dff[d] = true;
+                let src = net.nin + j;
+                let lastread = taps[src].iter().cloned().max().unwrap_or(0);
+                let c = cid[d];
+                need_w[c] = need_w[c].max(lastread + std::env::var("NATIVE_RING").ok().and_then(|v| v.parse::<usize>().ok()).unwrap_or(0));
+            }
+        }
         for &s in &net.sinks {
             let c = cid[s];
-            taps[c].push(t - level[c]);
+            let target = if ring && is_dff[s] { need_w[c].min(t) } else { t };
+            if target > level[c] {
+                taps[c].push(target - level[c]);
+            }
         }
     }
     let (mut delay, mut buffers) = (0usize, 0usize);
@@ -426,7 +447,7 @@ fn map(net: &Net, lib: &Lib, kmax: usize, w: f64, verify: bool) -> Result {
             }
         }
     }
-    Result { gates, nots, delay, buffers, ones: (nots + 1) / 2, t, tmax, d_src, d_int, pad, src_len, sink_pad: net.sinks.iter().map(|&s| (s, t - level[cid[s]])).collect(), int_hist }
+    Result { gates, nots, delay, buffers, ones: (nots + 1) / 2, t, tmax, d_src, d_int, pad, n_inh, n_or, src_len, sink_pad: net.sinks.iter().map(|&s| (s, t - level[cid[s]])).collect(), int_hist }
 }
 
 pub fn run(path: &str) {
@@ -440,7 +461,7 @@ pub fn run(path: &str) {
     println!("{:>2} {:>5} | {:>6} {:>5} {:>6} {:>6} {:>5} {:>7} | {:>3} {:>4}", "k", "w", "gates", "NOTs", "delay", "buffer", "ONE", "total", "T", "path");
     let mut best: Option<(usize, usize, f64, Result)> = None;
     for k in [2usize, 3, 4] {
-        for w in [0.0, 0.5, 1.0, 2.0, 4.0, 10.0, 40.0] {
+        for w in [0.0, 0.5, 1.0, 2.0, 3.0, 4.0, 6.0, 8.0, 10.0, 14.0, 20.0, 40.0] {
             let r = map(&net, &lib, k, w, true);
             println!("{k:>2} {w:>5.1} | {:>6} {:>5} {:>6} {:>6} {:>5} {:>7} | {:>3} {:>4}", r.gates, r.nots, r.delay, r.buffers, r.ones, r.total(), r.t, r.tmax);
             if best.as_ref().map_or(true, |b| r.total() < b.3.total()) {
@@ -449,6 +470,24 @@ pub fn run(path: &str) {
         }
     }
     let b = best.unwrap();
+    if std::env::var("NATIVE_WIND").is_ok() {
+        let r = &b.3;
+        let (n0, n1, n2, ni) = (29usize, 31usize, 6usize, 8usize);
+        let inh = r.n_inh + r.nots;
+        let rows = [
+            ("inhibit and NOT cores", inh, 4usize, n0 + n1 + n2 + ni),
+            ("OR cores", r.n_or, 4, n0 + n1 + 2 * n2),
+            ("delay and buffer cores", r.delay + r.buffers, 3, n0 + n1 + n2),
+            ("constant-ONE cores", r.ones, 2, n0 + n1),
+        ];
+        let (mut tc, mut tw, mut tt) = (0, 0, 0);
+        println!("winding count (N0={n0} clock, N1={n1} output, N2={n2} input, Ni={ni} inhibit):");
+        for (name, n, w, t) in rows {
+            println!("  {name:<24} {n:>6} cores x {w} windings, {t} turns each = {} turns", n * t);
+            tc += n; tw += n * w; tt += n * t;
+        }
+        println!("  total {tc} cores, {tw} windings, {tt} turns");
+    }
     println!("best config: delay cores on chains from the {} sources {}, from internal cores {}; sum of sink padding (t - level) {}", net.nsrc, b.3.d_src, b.3.d_int, b.3.pad);
     if std::env::var("NATIVE_DETAIL").is_ok() {
         println!("delay cores on chains from each source (source index: length):");
