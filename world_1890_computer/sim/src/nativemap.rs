@@ -148,6 +148,9 @@ pub struct Result {
     pub d_src: usize,
     pub d_int: usize,
     pub pad: usize,
+    pub src_len: Vec<usize>,
+    pub sink_pad: Vec<(usize, usize)>,
+    pub int_hist: Vec<usize>,
 }
 
 impl Result {
@@ -391,12 +394,16 @@ fn map(net: &Net, lib: &Lib, kmax: usize, w: f64, verify: bool) -> Result {
             taps[c.b].push(need - level[c.b]);
         }
     }
-    for &s in &net.sinks {
-        let c = cid[s];
-        taps[c].push(t - level[c]);
+    if std::env::var("NATIVE_NOPAD").is_err() {
+        for &s in &net.sinks {
+            let c = cid[s];
+            taps[c].push(t - level[c]);
+        }
     }
     let (mut delay, mut buffers) = (0usize, 0usize);
     let (mut d_src, mut d_int) = (0usize, 0usize);
+    let mut src_len = vec![0usize; net.nsrc];
+    let mut int_hist = vec![0usize; 8];
     let pad: usize = net.sinks.iter().map(|&s| t - level[cid[s]]).sum();
     for s in 0..nc {
         if taps[s].is_empty() {
@@ -406,8 +413,10 @@ fn map(net: &Net, lib: &Lib, kmax: usize, w: f64, verify: bool) -> Result {
         delay += smax;
         if s < net.nsrc {
             d_src += smax;
+            src_len[s] = smax;
         } else {
             d_int += smax;
+            int_hist[(smax / 2).min(7)] += smax;
         }
         for k in 0..=smax {
             let n_k = taps[s].iter().filter(|&&x| x == k).count();
@@ -417,7 +426,7 @@ fn map(net: &Net, lib: &Lib, kmax: usize, w: f64, verify: bool) -> Result {
             }
         }
     }
-    Result { gates, nots, delay, buffers, ones: (nots + 1) / 2, t, tmax, d_src, d_int, pad }
+    Result { gates, nots, delay, buffers, ones: (nots + 1) / 2, t, tmax, d_src, d_int, pad, src_len, sink_pad: net.sinks.iter().map(|&s| (s, t - level[cid[s]])).collect(), int_hist }
 }
 
 pub fn run(path: &str) {
@@ -441,5 +450,14 @@ pub fn run(path: &str) {
     }
     let b = best.unwrap();
     println!("best config: delay cores on chains from the {} sources {}, from internal cores {}; sum of sink padding (t - level) {}", net.nsrc, b.3.d_src, b.3.d_int, b.3.pad);
+    if std::env::var("NATIVE_DETAIL").is_ok() {
+        println!("delay cores on chains from each source (source index: length):");
+        let mut v: Vec<(usize, usize)> = b.3.src_len.iter().cloned().enumerate().filter(|x| x.1 > 0).collect();
+        v.sort_by(|a, c| c.1.cmp(&a.1));
+        for (i, l) in v.iter().take(40) { println!("  src {i}: {l}"); }
+        println!("sink padding (t - level) by sink index:");
+        for (i, l) in &b.3.sink_pad { if *l > 0 { println!("  sink w{i}: {l}"); } }
+        println!("internal delay cores by chain length (bins of 2): {:?}", b.3.int_hist);
+    }
     println!("best: k={} w={} total {} cores, T = {} phases (verified on 12,800 random vectors)", b.0, b.2, b.3.total(), b.3.t);
 }

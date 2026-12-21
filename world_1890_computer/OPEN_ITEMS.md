@@ -8,8 +8,10 @@ Parallel magnetic pulse-amplifier logic with germanium or other diodes, two-phas
 Hack-vN 4,555 cores, T = 38).
 
 ## Open: CPU logic
-1. Carry and address-path structure: done for Hack-vN (NATIVE_CARRY.md: 3,932 cores, T = 32). Not yet
-   for ACC8. The remaining path needs an ISA change (registered flags / branch delay) to shorten.
+1. Carry and address-path structure: done for Hack-vN (NATIVE_CARRY.md: 3,932 cores, T = 32). ACC8 too (5,761 cores, T = 32). Registered flags (ISA change, jump target is A after the instruction) done for Hack-vN: 2,950 cores, T = 26; not for ACC8.
+1b. Delay breakdown of the 2,950-core CPU (NATIVE_CARRY.md): end padding to T about 810, reconvergent
+   balancing about 880, buffers 302. Stored-cell registers with a multi-phase clock could save about 450;
+   not designed.
 2. Fan-out buffers (273 for Hack-vN) not optimised; a core with a split output winding is not simulated.
 3. Per-register hold circuits, bit-serial datapath, DC-bias ONE: listed in COUNT.md, none tried.
 4. Mapper is a tree cost per cone; DAG sharing inside cones would lower the count a little.

@@ -1,0 +1,124 @@
+library: 10772 of 65536 four-variable functions with cost <= 12 half-cores, built in 0.0s
+netlist ../../isa/hackvn_flags.netlist.txt: 64 sources, 764 NAND gates, 56 sinks
+ k     w |  gates  NOTs  delay buffer   ONE   total |   T path
+ 2   0.0 |    603   449   3422    268   225    4967 |  44   44
+ 2   0.5 |    603   448   3398    267   224    4940 |  44   44
+ 2   1.0 |    603   447   3353    266   224    4893 |  44   43
+ 2   2.0 |    603   445   3353    268   223    4892 |  44   43
+ 2   4.0 |    607   440   3321    277   220    4865 |  44   43
+ 2  10.0 |    609   440   3320    277   220    4866 |  44   43
+ 2  40.0 |    609   438   3311    278   219    4855 |  44   43
+ 3   0.0 |    602    90   2593    266    45    3596 |  32   31
+ 3   0.5 |    602    90   2514    262    45    3513 |  32   31
+ 3   1.0 |    602    88   2338    264    44    3336 |  30   30
+ 3   2.0 |    607    77   2344    275    39    3342 |  30   30
+ 3   4.0 |    610    64   2083    288    32    3077 |  28   27
+ 3  10.0 |    619    58   1952    295    29    2953 |  26   26
+ 3  40.0 |    619    58   1952    295    29    2953 |  26   26
+ 4   0.0 |    599    79   2641    273    40    3632 |  32   32
+ 4   0.5 |    601    81   2343    267    41    3333 |  30   30
+ 4   1.0 |    601    78   2282    269    39    3269 |  30   29
+ 4   2.0 |    606    65   2288    280    33    3272 |  30   29
+ 4   4.0 |    625    53   2071    303    27    3079 |  28   27
+ 4  10.0 |    636    47   1940    303    24    2950 |  26   26
+ 4  40.0 |    638    47   1943    301    24    2953 |  26   26
+best config: delay cores on chains from the 64 sources 249, from internal cores 1691; sum of sink padding (t - level) 810
+delay cores on chains from each source (source index: length):
+  src 59: 22
+  src 49: 18
+  src 50: 16
+  src 8: 12
+  src 9: 5
+  src 10: 5
+  src 11: 5
+  src 12: 5
+  src 13: 5
+  src 14: 5
+  src 15: 5
+  src 16: 5
+  src 17: 5
+  src 18: 5
+  src 19: 5
+  src 20: 5
+  src 21: 5
+  src 22: 5
+  src 23: 5
+  src 24: 5
+  src 25: 5
+  src 26: 5
+  src 27: 5
+  src 28: 5
+  src 29: 5
+  src 30: 5
+  src 31: 5
+  src 32: 5
+  src 33: 5
+  src 34: 5
+  src 51: 3
+  src 0: 2
+  src 1: 2
+  src 2: 2
+  src 3: 2
+  src 4: 2
+  src 35: 2
+  src 36: 2
+  src 37: 2
+  src 38: 2
+sink padding (t - level) by sink index:
+  sink w222: 20
+  sink w226: 23
+  sink w228: 25
+  sink w232: 22
+  sink w236: 22
+  sink w238: 25
+  sink w497: 7
+  sink w519: 3
+  sink w611: 16
+  sink w613: 16
+  sink w615: 16
+  sink w617: 15
+  sink w619: 15
+  sink w621: 14
+  sink w623: 14
+  sink w625: 14
+  sink w627: 14
+  sink w629: 13
+  sink w631: 13
+  sink w633: 13
+  sink w635: 13
+  sink w650: 9
+  sink w659: 7
+  sink w668: 5
+  sink w677: 2
+  sink w686: 3
+  sink w704: 1
+  sink w713: 1
+  sink w722: 13
+  sink w731: 12
+  sink w740: 12
+  sink w749: 12
+  sink w758: 12
+  sink w763: 13
+  sink w766: 11
+  sink w769: 9
+  sink w772: 6
+  sink w775: 7
+  sink w778: 4
+  sink w781: 5
+  sink w784: 5
+  sink w789: 23
+  sink w792: 23
+  sink w795: 23
+  sink w798: 23
+  sink w801: 23
+  sink w804: 23
+  sink w807: 23
+  sink w810: 23
+  sink w813: 24
+  sink w816: 24
+  sink w819: 24
+  sink w822: 24
+  sink w825: 24
+  sink w827: 24
+internal delay cores by chain length (bins of 2): [36, 87, 78, 65, 89, 164, 214, 958]
+best: k=4 w=10 total 2950 cores, T = 26 phases (verified on 12,800 random vectors)
