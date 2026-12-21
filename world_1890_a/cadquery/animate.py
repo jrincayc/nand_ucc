@@ -10,7 +10,7 @@ finite differences of the real part builders (all of these are pure translations
 drawn in its first position).  The wrist roll and the gripper opening are fixed per picture, so the tool is built for
 each of them once.  The turned stock is revolved from the cutting path every frame.
 Not shown: the tailstock and steady, the conductor wires, the tool stands.
-The path is checked: `--exact 5` runs an OpenCascade clash test of the moving arm, tool, cradle and bar against the lathe and stations every 5th frame of the arm moves (about 4 minutes); the last run found none (frames at the station pose, where the empty cradle rests in the station V-blocks by 190 to 380 mm3, and the lifts at the station are not tested). Between the tested frames and between the test's frames a clash of less than 5 frames could be missed.
+The path is checked: `--exact 2` runs an OpenCascade clash test of the moving arm, tool, gripped bar or part and the chuck-held bar or part against the lathe and stations at every 2nd arm frame (255 frames, about 10 minutes); the last run (README step 119) found no clash, including the pick-up from the station vees, the load, the unload and the put-down. A clash lasting less than 2 frames could be missed. The arm frames with the saddle cutting are not tested (the arm is parked then). The gripper has the bar pad jaws and takes the d95 bar straight from the station vees at its centre, closes on the d70 turned part at the same place, and puts the part into the output station (turntable the long way round, to -270).
 """
 import argparse, math, os, pickle, subprocess, sys
 sys.dont_write_bytecode = True
@@ -44,7 +44,10 @@ C_CLEAR = 40.0
 FEED = (-430.0, -167.0)                 # saddle zc at the start and end of a cut
 PARK_Z = -620.0
 R_OPEN, R_SHUT = 50.0, 45.5            # jaw pin radius: open limit; closed on d95 (outer step face at R_p + 2 = bar radius, CHUCK.md)
+PHI_O = -270.0                           # the output station (turntable +90) reached the long way round, so the wrist roll (tracking -180 - phi) goes from -12 to +90 and stays inside +-180
 PHI_S, EXT_S = -90.0, 0.0               # arm over the station direction, boom in
+J_OPEN, J_BAR, J_PART = 33.0, 0.0, -14.4   # gripper jaw opening s (README step 119): open; closed on the d95 bar (pad apex 54.85 from the axis); closed on the d70 turned part (apex 40.4, s = -14.435 exactly; 0.03 mm short)
+PAD_PC, PAD_EDGE = 70.0, 39              # bar pad jaws: bar axis under the body bottom, `edge` argument of gripper() (leg face at 40 + s)
 
 def ease(t): return 0.5-0.5*math.cos(math.pi*t)
 def lerp(a_, b_, t): return a_+(b_-a_)*t
@@ -57,24 +60,25 @@ def solve_final(zc_bar=None):
     xd, yd = -stations.DOCK[0], -(zc_bar-stations.DOCK[1])
     R = math.hypot(xd, yd); th = math.degrees(math.atan2(yd, xd)); ext = R-610
     roll = -th if abs(th) <= 90 else 180-th if th > 0 else -180-th
-    d = 95; wk = gripper.work("long", d); zw = wk.val().BoundingBox().zmax-d/2
-    up = m("seat_pad").make.__defaults__[1]; drop = m("grip_jaw").variants["bar"][0]
-    zb = up-2-12+drop; yb = zb-zw
+    d = 95; wk = gripper.work("long", d); zw = wk.val().BoundingBox().zmax-d/2          # bar axis above the station plate face, bar resting in the vees
+    yb = PAD_PC                                                                        # body bottom above the bar axis
     z0 = m("seat_pad").make(*m("seat_pad").variants["dock"]).val().BoundingBox().zmax
-    t0 = arm.tool(0, ext, roll, "bar", 0, 100)
+    t0 = arm.tool(0, ext, roll, "barpad", 0, PAD_EDGE)
     zbot0 = t0["grip_body"].val().BoundingBox().zmin+z0+91.5+stations.DRUM
     lift = (yb-stations.DOCKY)-zbot0
     assert 0 <= lift <= arm.TRAVEL and 0 <= ext <= arm.EXT, (lift, ext)
-    return dict(phi=th, ext=ext, roll=roll, lift=lift, zw=zw, z0=z0)
+    lift_pick = lift+(stations.BENCH+12+zw)                                            # the bar axis at the station (plate face at BENCH + 12) instead of at the chuck axis (y 0)
+    return dict(phi=th, ext=ext, roll=roll, lift=lift, zw=zw, z0=z0, lift_pick=lift_pick)
 
 LIFT_SWING = 450.0                       # lift while swinging over the headstock (arm travel is 500)
 
 def script(F, Wp):
     """list of frames: dict(phi, ext, lift, jaws, zc, c, carry, bar, cut, active)
-    carry: 'full' cradle with bar, 'empty', 'part' cradle with the finished part; bar: 'carried' | 'chuck'"""
+    carry: 'full' bar in the gripper, 'empty', 'part' finished part in the gripper; bar: 'carried' | 'chuck' | 'placed' (resting in the station vees)"""
     fr = []
     L = F["lift"]
-    cur = dict(phi=PHI_S, ext=EXT_S, lift=L, jaws=0.0, zc=PARK_Z, c=0.0, r=R_OPEN)
+    LP = F["lift_pick"]
+    cur = dict(phi=PHI_S, ext=EXT_S, lift=LP, jaws=J_OPEN, zc=PARK_Z, c=0.0, r=R_OPEN)
     st = {}
     def add(n, **kw):
         nonlocal cur
@@ -95,20 +99,19 @@ def script(F, Wp):
         add(20, lift=Wp["lift"])                                    # down to the chuck axis height
         add(14, phi=F["phi"], ext=F["ext"], lift=F["lift"], lin=True)   # last 70 mm along the bar axis
         hold(4)
-    def from_chuck():
-        # KNOWN CLASH (README step 118): the cradle (370 long) is under the bar the chuck now holds, and the gripper body is above the bar, so
-        # lifting or dropping the arm drives the cradle or the gripper into the bar.  How the cradle leaves is not designed; this only keeps the picture moving.
-        add(14, phi=Wp["phi"], ext=Wp["ext"], lift=Wp["lift"], lin=True)
+    def from_chuck(phi_to=PHI_S):
+        add(14, phi=Wp["phi"], ext=Wp["ext"], lift=Wp["lift"], lin=True)    # back along the bar axis, jaws open or holding the part
         add(20, lift=LIFT_SWING)
-        add(45, phi=PHI_S, ext=EXT_S, lift=LIFT_SWING)
-        add(20, lift=L)
+        add(45 if phi_to == PHI_S else 70, phi=phi_to, ext=EXT_S, lift=LIFT_SWING)
     st.update(carry="full", bar="carried", cut=0)
-    hold(8); to_chuck()
+    hold(8)
+    add(10, jaws=J_BAR)                                             # the gripper closes on the d95 bar lying in the station vees
+    to_chuck()
     add(10, r=R_SHUT)                                               # the chuck closes on the bar
     st.update(carry="empty", bar="chuck", cut=0)                    # the chuck holds the bar; the gripper opens
-    add(8, jaws=33.0)
+    add(8, jaws=J_OPEN)
     from_chuck()
-    add(4, jaws=0.0)
+    add(20, lift=L)
     for i, r in enumerate(PASS_R):
         c_cut = r-10.0
         n = st["cut"]
@@ -121,9 +124,14 @@ def script(F, Wp):
     add(6, c=0.0)
     to_chuck()
     hold(2)
-    st.update(carry="part", bar="carried")                          # the part is in the cradle and the chuck opens
+    add(8, jaws=J_PART)                                             # the gripper closes on the turned d70 part (it needs jaw travel to s = -14.4, thread zone from 25)
+    st.update(carry="part", bar="carried")                          # the part is in the gripper and the chuck opens
     add(10, r=R_OPEN)
-    from_chuck()
+    from_chuck(PHI_O)
+    add(20, lift=LP)                                                # lowered into the output station's vees
+    st.update(bar="placed")
+    add(8, jaws=J_OPEN)
+    add(20, lift=LIFT_SWING)
     hold(10)
     return fr
 
@@ -193,17 +201,15 @@ def build_cache(F):
     S = {k: {"mesh": tess(p)} for k, p in stations.items(arm=False).items()}
     print("building the arm (three builds of about 30 s each) ..."); sys.stdout.flush()
     A = fd(lambda lift, ext: stations.arm_dock(0, lift, ext), dict(lift=0.0, ext=0.0), dict(lift=100.0, ext=100.0))
-    print("building the tool and the cradle ..."); sys.stdout.flush()
+    print("building the tool ..."); sys.stdout.flush()
     T = {}
     z0 = F["z0"]
-    for j in (0.0, 16.0, 33.0):
-        t = arm.tool(0, 0, F["roll"], "bar", j, 100)
+    for j in (J_PART, J_BAR, 16.0, J_OPEN):
+        t = arm.tool(0, 0, F["roll"], "barpad", j, PAD_EDGE)
         T[j] = {k: {"mesh": tess(q.translate((0, 0, z0+91.5+stations.DRUM)))} for k, q in t.items()}
-    st = stations.station("long")
-    C = {k: {"mesh": tess(st[k])} for k in ("cradle", "vee0", "vee1")}
     bad = [(k, n) for D in (L, A) for k, o in D.items() for n, v in o["d"].items() if v is None]
     print("parts that change shape with the motion (drawn in the first position):", sorted({k for k, n in bad}))
-    return dict(L=L, S=S, A=A, T=T, C=C, F=F)
+    return dict(L=L, S=S, A=A, T=T, F=F)
 
 cache_file = os.path.join(a.out, "anim_cache.pkl")
 F = solve_final()
@@ -232,19 +238,16 @@ TO_LATHE = Tm(*DOCK) @ RX
 STAT = ("arm_base", "arm_slide", "arm_screw", "arm_deck", "arm_ring", "arm_pin", "pin", "pin_ins", "turn_", "tt_", "mod_latch", "dock_")
 def stationary(k): return k.startswith(STAT) and k != "turn_brush_bar"
 
-# the cradle and the bar sit where chuck_load.py puts them at the chuck; find them relative to the gripper
 zw = F["zw"]
-C_L = Tm(0, -zw, BAR_ZC) @ RX
 ROLL = lambda ph: -180.0-ph                      # the wrist roll that keeps the bar axis along the lathe z
 def TOOLM(ph, ex, li):
     """tool placed on the cached tool meshes (built at ext 0, lift 0, roll F.roll): turntable, boom, lift and a roll about the wrist axis at x 610+ext"""
     return TO_LATHE @ Rz(ph) @ Tm(610+ex, 0, li) @ Rz(ROLL(ph)-F["roll"]) @ Tm(-610, 0, 0)
 M_tool_F = TOOLM(F["phi"], F["ext"], F["lift"])
-A_REL = np.linalg.inv(M_tool_F) @ C_L
-def carried(phi, ext, lift): return TOOLM(phi, ext, lift) @ A_REL
-def bar_carried(phi, ext, lift):
-    """the bar axis in the cradle frame (station frame: axis y at height zw) -> through A_REL"""
-    return carried(phi, ext, lift)
+def carried(phi, ext, lift):
+    """a shape drawn as at the chuck pose (bar on the lathe axis, gripper holding it at its centre) -> the same shape carried by the gripper at this pose"""
+    return TOOLM(phi, ext, lift) @ np.linalg.inv(M_tool_F)
+PLACED = carried(PHI_O, EXT_S, F["lift_pick"])           # where the finished part is put down in the station vees
 
 # ---------------------------------------------------------------- VTK
 from vtkmodules.vtkCommonCore import vtkPoints
@@ -279,7 +282,7 @@ def set_matrix(ac, M):
         for j in range(4): vm.SetElement(i, j, float(M[i, j]))
     tr = vtkTransform(); tr.SetMatrix(vm); ac.SetUserTransform(tr)
 
-COL = dict(lathe=(0.62, 0.66, 0.72), station=(0.45, 0.55, 0.7), arm=(0.9, 0.55, 0.2), tool=(0.8, 0.3, 0.2), cradle=(0.55, 0.4, 0.25), stock=(0.85, 0.85, 0.9))
+COL = dict(lathe=(0.62, 0.66, 0.72), station=(0.45, 0.55, 0.7), arm=(0.9, 0.55, 0.2), tool=(0.8, 0.3, 0.2), stock=(0.85, 0.85, 0.9))
 ren = vtkRenderer(); ren.SetBackground(0.97, 0.97, 0.98); ren.SetBackground2(0.8, 0.85, 0.92); ren.GradientBackgroundOn()
 win = vtkRenderWindow(); win.SetOffScreenRendering(1); win.AddRenderer(ren); win.SetSize(W, H); win.SetMultiSamples(4)
 
@@ -287,10 +290,8 @@ lathe_act = {k: actor(poly(o["mesh"]), COL["lathe"]) for k, o in cache["L"].item
 st_act = {k: actor(poly(o["mesh"]), COL["station"]) for k, o in cache["S"].items() if len(o["mesh"][1])}
 arm_act = {k: actor(poly(o["mesh"]), COL["arm"]) for k, o in cache["A"].items() if len(o["mesh"][1])}
 tool_act = {j: {k: actor(poly(o["mesh"]), COL["tool"]) for k, o in D.items() if len(o["mesh"][1])} for j, D in cache["T"].items()}
-cr_act = {k: actor(poly(o["mesh"]), COL["cradle"]) for k, o in cache["C"].items() if len(o["mesh"][1])}
 for D in (lathe_act, st_act, arm_act): [ren.AddActor(x) for x in D.values()]
 for J in tool_act.values(): [ren.AddActor(x) for x in J.values()]
-[ren.AddActor(x) for x in cr_act.values()]
 for x in st_act.values(): set_matrix(x, np.eye(4))
 stock_ac = [None]
 cam = ren.GetActiveCamera()
@@ -316,20 +317,12 @@ def draw(i, f, path):
     j = min(tool_act, key=lambda q: abs(q-f["jaws"])); vis_tool(j)
     for x in tool_act[j].values(): set_matrix(x, TOOLM(ph, ex, li))
     Mc = carried(ph, ex, li)
-    for x in cr_act.values(): set_matrix(x, Mc); x.SetVisibility(True)
     if stock_ac[0] is not None: ren.RemoveActor(stock_ac[0])
     sol = stock_solid(f["cut"], f["zc"], f["active"])
     ac = actor(poly(tess(sol, 0.4)), COL["stock"])
-    # at the chuck the stock lies along the lathe z as drawn; while carried it sits in the cradle (station frame: axis y at zw, x 0)
-    if f["bar"] == "carried":
-        # the stock is built about the lathe z axis: move to the station frame cradle location (axis y, height zw), then carry
-        ac_M = Mc @ np.linalg.inv(C_L)
-    else:
-        ac_M = np.eye(4)
-    if f["carry"] == "empty" or (f["carry"] == "full" and False): pass
+    # at the chuck the stock lies along the lathe z as drawn (the gripper holds it at its centre); carried, it moves with the gripper
+    ac_M = Mc if f["bar"] == "carried" else PLACED if f["bar"] == "placed" else np.eye(4)
     set_matrix(ac, ac_M); ren.AddActor(ac); stock_ac[0] = ac
-    if f["carry"] == "empty" and f["bar"] == "chuck":
-        pass
     ren.ResetCameraClippingRange()
     win.Render()
     wf = vtkWindowToImageFilter(); wf.SetInput(win); wf.ReadFrontBufferOff(); wf.Update()
@@ -359,8 +352,6 @@ def screen(step):
         j = min(cache["T"], key=lambda q: abs(q-f["jaws"]))
         for k, o in cache["T"][j].items():
             if len(o["mesh"][1]): mov.append(("tool."+k, world_bb(o["mesh"][0], TOOLM(ph, ex, li))))
-        for k, o in cache["C"].items():
-            if len(o["mesh"][1]): mov.append(("cradle."+k, world_bb(o["mesh"][0], carried(ph, ex, li))))
         for name, (lo, hi) in mov:
             for sn, (slo, shi) in static:
                 if np.all(lo < shi-0.5) and np.all(slo < hi-0.5):
@@ -397,13 +388,16 @@ def exact(step):
     shut = {k: v for k, v in lathe.items(PARK_Z, 0.0, False, R_SHUT).items() if k in ("jaw0", "jaw1", "jaw2", "pin0", "pin1", "pin2", "ring")}
     worlds = {True: world, False: {**world, **{"lathe."+k: v for k, v in shut.items()}}}
     A0 = stations.arm_dock(0, F["lift"], 0.0)
-    st = stations.station("long")
     bar_w = cq.Workplane().add(cq.Solid.makeCylinder(BAR_D/2, 370, cq.Vector(0, 0, BAR_ZC-185), cq.Vector(0, 0, 1)))
+    part_w = stock_solid(len(PASS_R), PARK_Z, False)                                  # the finished part, drawn as at the chuck
+    def carried_shape(sh_lathe, ph, ex, li):          # a shape drawn as at the chuck pose -> carried by the gripper at this pose
+        return carry_to(inv_tool(sh_lathe), ph, ex, li)
+    placed_w = carried_shape(part_w.val(), PHI_O, EXT_S, F["lift_pick"])
     wbbs = {o: {k: v.val().BoundingBox() for k, v in w.items()} for o, w in worlds.items()}
     def boxes(b1, b2): return not (b1.xmin > b2.xmax or b2.xmin > b1.xmax or b1.ymin > b2.ymax or b2.ymin > b1.ymax or b1.zmin > b2.zmax or b2.zmin > b1.zmax)
     tools = {}
     bad = {}
-    todo = [i for i, f in enumerate(frames) if f["zc"] == PARK_Z and (f["phi"] != PHI_S or f["ext"] != EXT_S)]
+    todo = [i for i, f in enumerate(frames) if f["zc"] == PARK_Z and not f["active"]]
     todo = todo[::step]+[todo[-1]]
     for i in todo:
         f = frames[i]; ph, ex, li = f["phi"], f["ext"], f["lift"]
@@ -413,20 +407,19 @@ def exact(step):
             o = cache["A"].get(k); v = o["d"].get("ext") if o else None
             v = np.zeros(3) if v is None else v*ex
             mov["arm."+k] = fwd(p.val(), ph, v)
-        j = 0.0 if f["jaws"] < 8 else 16.0 if f["jaws"] < 25 else 33.0
-        for k, p in arm.tool(0, 0, F["roll"], "bar", j, 100).items():              # base tool, then roll about the wrist axis
+        j = min((J_PART, J_BAR, 16.0, J_OPEN), key=lambda q: abs(q-f["jaws"]))
+        for k, p in arm.tool(0, 0, F["roll"], "barpad", j, PAD_EDGE).items():      # base tool, then roll about the wrist axis
             mov["tool."+k] = carry_to(p.translate((0, 0, F["z0"]+91.5+stations.DRUM)).val(), ph, ex, li)
-        def carry(sh_lathe):          # a shape placed as at the chuck pose (C_L applied) -> carried by the gripper
-            return carry_to(inv_tool(sh_lathe), ph, ex, li)
-        for k in ("cradle", "vee0", "vee1"):
-            mov["cradle."+k] = carry(st[k].val().rotate(V0, VX, -90).translate(vec(0, -zw, BAR_ZC)))
+        obj = bar_w if f["cut"] == 0 else part_w                                       # the raw bar before the first pass, the turned part after (frames with the saddle at work are not tested)
         if f["bar"] == "carried":
-            mov["bar"] = carry(bar_w.val())
+            mov["bar"] = carried_shape(obj.val(), ph, ex, li)
         hit = []
         opened = f["r"] > 48
         world = dict(worlds[opened]); wbb = dict(wbbs[opened])
         if f["bar"] == "chuck":
-            world["bar_in_chuck"] = bar_w; wbb["bar_in_chuck"] = bar_w.val().BoundingBox()
+            world["bar_in_chuck"] = obj; wbb["bar_in_chuck"] = obj.val().BoundingBox()
+        if f["bar"] == "placed":
+            world["part_placed"] = cq.Workplane().add(placed_w); wbb["part_placed"] = placed_w.BoundingBox()
         for n, sh in mov.items():
             b = sh.BoundingBox()
             for wn, wb in wbb.items():
@@ -435,7 +428,7 @@ def exact(step):
                 except Exception: v = -1
                 if v > 0.5: hit.append((n, wn, round(v, 1)))
         for h in hit: bad.setdefault(h[:2], []).append((i, h[2]))
-        print("frame", i, "phi %.1f ext %.1f jaws %.0f" % (ph, ex, f["jaws"]), "clashes", hit); sys.stdout.flush()
+        print("frame", i, "phi %.1f ext %.1f lift %.0f jaws %.1f bar %s" % (ph, ex, li, f["jaws"], f["bar"]), "clashes", hit); sys.stdout.flush()
     print("TOTAL pairs in clash:", {k: (v[0][0], v[-1][0], max(x for _, x in v)) for k, v in bad.items()})
 if a.exact:
     exact(a.exact); sys.exit()

@@ -18,7 +18,7 @@ STANDS = {"gripper_bar": ("grip", "gripper_bar", "gripper_bar", 100, 0),
 def tool(name):
     """the tool as parked: jaws open, in the tool frame (body bottom z=0)."""
     out = {"tool_"+k: p for k, p in coupling.tool_half().items()}
-    if name == "gripper_bar": g = gripper.gripper(0, 33, "bar", 100)
+    if name == "gripper_bar": g = gripper.gripper(0, 33, "barpad", 39)      # README step 119: bar pad jaws (the cradle hook jaws "bar" are retired)
     elif name == "gripper_disc": g = gripper.gripper(0, 33, "disc", 100)
     elif name == "spreader_tail": g = gripper.gripper(0, 30, "fork_tail", 55+11+30-1)
     elif name == "spreader_steady": g = gripper.gripper(0, 30, "fork_steady", 75+11+30-1)

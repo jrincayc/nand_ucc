@@ -1,4 +1,4 @@
-# Cradle gripper: placement and pick checks in the station plate frame (x across, y along, z up from the station face).
+# Gripper: placement and pick checks in the station plate frame (x across, y along, z up from the station face). Variants: bar (cradle hook jaws, retired for bars in README step 119: stale), disc (cradle, short), rim (disc pipe grip), barpad (pipe grip on the d95 bar itself, step 119), fork_*.
 import importlib, math
 import cadquery as cq
 import stations
@@ -76,3 +76,25 @@ def check_rim(edge=100, pc=130):
     g = gripper(zb, 10, "rim", edge)
     for k in ("jaw_p", "jaw_n"):
         print(f"  {k}: to disc {g[k].val().distance(wk.val()):.2f}, to vee0/1 {g[k].val().distance(st['vee0'].val()):.2f}/{g[k].val().distance(st['vee1'].val()):.2f}")
+
+
+def check_pad(d=95, edge=39, pc=70):
+    """bar pad jaws (README step 119) on the d95 bar lying in the long station's vees, no cradle in the gripper: python -c "import gripper; gripper.check_pad()"
+    the body bottom is pc above the bar axis; jaws closed on the bar at s = 0, on a d70 part at s = -14.4, open at 33."""
+    st = stations.station("long")
+    wk = work("long", d)
+    zw = wk.val().BoundingBox().zmax-d/2
+    for s in (33, 0):
+        g = gripper(zw+pc, s, "barpad", edge)
+        ov = [(gk, k, round(gp.val().intersect(p.val()).Volume(), 1)) for gk, gp in g.items()
+              for k, p in list(st.items())+[("work", wk)] if gp.val().intersect(p.val()).Volume() > 0.5]
+        print(f"  jaws {s:2d}: overlaps {ov}; pad to bar {min(g[k].val().distance(wk.val()) for k in ('jaw_p', 'jaw_n')):.2f}, body to bar {g['grip_body'].val().distance(wk.val()):.1f}")
+    g = gripper(zw+pc+30, 0, "barpad", edge)                      # the bar lifted 30 with the gripper: bar and gripper clear the vees and the cradle plate
+    wl = wk.translate((0, 0, 30))
+    print("  lifted 30:", [(k, round(p.val().intersect(wl.val()).Volume(), 1)) for k, p in st.items() if p.val().intersect(wl.val()).Volume() > 0.5],
+          [(a, k, round(p.val().intersect(q.val()).Volume(), 1)) for a, p in g.items() for k, q in st.items() if p.val().intersect(q.val()).Volume() > 0.5])
+    r = 35
+    wp = cq.Workplane().add(cq.Solid.makeCylinder(r, 257, cq.Vector(0, -128, zw), cq.Vector(0, 1, 0)))
+    g = gripper(zw+pc, -14.4, "barpad", edge)
+    print("  d70 part, jaws -14.4: overlaps", [(k, round(p.val().intersect(wp.val()).Volume(), 1)) for k, p in g.items() if p.val().intersect(wp.val()).Volume() > 0.5],
+          "pad to part", round(min(g[k].val().distance(wp.val()) for k in ("jaw_p", "jaw_n")), 3))

@@ -5,7 +5,7 @@ import lathe
 m = lambda n: importlib.import_module("parts."+n)
 BENCH = -240
 DOCKY = BENCH+150                                   # height of the dock plate top: the dock plate is on the rail car (section 21), 150 above the bench
-PLACE = {"in": (720, 210), "out": (720, -990)}      # x, z of each station: 600 from the dock, the arm's nearest reach
+PLACE = {"in": (720, 220), "out": (720, -1000)}      # x, z of each station: 610 from the dock, the arm's nearest reach (README 121; was 600, ext -10)
 DOCK = (720, -390)                                  # provisional: the arm is not designed
 
 DRUM = 90                                           # height of the collector drum under the column

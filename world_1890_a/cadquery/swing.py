@@ -67,7 +67,7 @@ def keys():
     p = pose(24.2, zc, 118, "key", 0, "chuck key", -1)
     if p: clash(p, world, "chuck key")
 
-PICK = {"gripper_bar": ("bar", 100, 33, "grip_body", 0), "gripper_disc": ("disc", 100, 33, "grip_body", 0),
+PICK = {"gripper_bar": ("barpad", 39, 33, "grip_body", 0), "gripper_disc": ("disc", 100, 33, "grip_body", 0),
         "spreader_tail": ("fork_tail", 65, 30, "grip_body", 0), "spreader_steady": ("fork_steady", 85, 30, "grip_body", 0),
         "driver": ("driver", 100, 0, "drv_body", 30), "key": ("key", 100, 0, "key_body", 80), "brush": ("brush", 100, 0, "brush_body", 100)}
 

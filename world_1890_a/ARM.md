@@ -647,3 +647,8 @@ The lift, boom and roll contacts all ride on the moving structure, so they are w
 
 **26.8 Latch drive.** At the full-reach case the latch screw torque is 4.5 N.m, 84 percent of the module's rated 5.4. The margin of 16 percent is thin for a worn screw (friction 0.15 instead of 0.1 raises the torque about 20 percent, to 5.4 N.m: the rating). The clutch is set to 5.4 N.m and the arm is not to carry more than 45 kg at full reach (4.1 N.m at 45 kg, 76 percent). Accepted, as a stated load limit.
 
+## Gripper on the bar itself (README step 119, 2026-12-21)
+
+The bar gripper no longer lifts a cradle. `grip_jaw:barpad` closes a 120 degree V pad on the d95 bar (and, at s -14.4, on the d70 turned part) at its centre while the bar lies in the station vees or sits in the chuck; the cradle plate and vees stay on the station. The pad is the pipe grip of the disc gripper scaled to the bar: leg face at 40 + s, pad 70 high, bar axis 70 below the body bottom (22.5 clear). No new part type (a `grip_jaw` variant). The gripper screw's thread zone is 25 to 164 from the centre (was 65). The grip is by friction: for the 20.6 kg bar the estimate is 0.67 kN per jaw at friction 0.15 (no margin) and 1.35 kN with a factor 2, about 2.8 N.m at the screw (estimates, by hand), against the 1.0 N.m guessed in the open list. Checks: `gripper.check_pad()`, `stands.check('gripper_bar')`, `swing.py pickups only gripper_bar`, and `animate.py --exact 2` (no clash in the whole load, turn and unload cycle).
+
+Serrated pads (README step 120, Joshua's choice over a higher clamp force): 34 V grooves on the pad faces, friction taken as 0.4 (assumed); the estimate becomes about 0.5 kN per jaw, about 1.0 N.m at the screw, for a factor 2, so the 1.0 N.m guess stands.

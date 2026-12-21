@@ -1,4 +1,4 @@
-# Long cradle (bar) with the gripper swung to the chuck (README step 59): usage  CC=60 python chuck_load.py -228   (work centre z; saddle parked at -480, cross slide c from CC)
+# STALE since README step 119 (the gripper takes the bar itself, see animate.py): long cradle (bar) with the hook gripper swung to the chuck (README step 59): usage  CC=60 python chuck_load.py -228   (work centre z; saddle parked at -480, cross slide c from CC)
 import sys, math; sys.path.insert(0,'.')
 import importlib, cadquery as cq
 CC=float(__import__("os").environ.get("CC","0"))
