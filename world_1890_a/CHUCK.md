@@ -46,3 +46,10 @@ Replaces the assumed 1 kN per jaw. Data: key torque 3 N.m (ARM.md 18, still an a
 ### Key torque accepted (2026-12-18)
 Joshua accepted the 3 N.m key torque as the design value. The clamp force of section 3 therefore stands: about 0.6 to 0.9 kN per jaw at large openings (1.3 kN small bar), grip torque on the d80 spigot about 12 N.m, so disc work is finishing cuts only.
 
+
+## Correction from the animation (2026-12-21, README step 118)
+
+An exact clash test of the loaded bar against the jaws at their open and closed positions shows:
+- **The free outer step of the jaw is 12 mm high (lathe z -68 to -56), not 26.** The inner step (radius R_p - 20 = 25.5 to 30) fills z -56 to -42 beside it, so a bar can only be gripped on the outer face over z -68 to -56. Section 1 above (26 mm line contact, Hertz half-width 0.14 mm, peak 170 MPa) assumed 26 mm.
+- Hand rescale with 12 mm: the load per length is 83 N/mm against 38, so the peak pressure rises by about the square root of 2.2, from 170 to about **250 MPa** (estimate, not recomputed), close to the yield of mild steel. The d80 bored seat (arc width 28.2, height now 12) has 340 mm2 per jaw, not 733: 3 MPa instead of 1.4.
+- The loading pose of `chuck_load.py` (work centre z -228, bar end z -43) puts the bar end 13 mm into the inner step: 3,259 mm3 overlap per jaw at the open limit. The bar end must be at z -57 or shorter (work centre z -242 for the 370 bar; the animation uses it): no overlap, 11 mm of grip.
