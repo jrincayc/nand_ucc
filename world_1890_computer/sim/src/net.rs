@@ -41,13 +41,14 @@ pub struct Net {
     pub psi: Vec<f64>,  // reversible flux
     pub i: Vec<f64>,    // loop currents
     pub emf: Vec<f64>,  // injected source emf per loop (V), e.g. a sense wire
+    pub mult: Vec<f64>, // identical cores represented by one entry (emf only; mmf is per core)
     v: Vec<f64>,        // diode voltages
 }
 
 impl Net {
     pub fn new(cores: Vec<Core>, loops: Vec<Vec<(usize, f64)>>, diode: Diode, k: f64, r: f64, l: f64) -> Self {
         let (n, m) = (cores.len(), loops.len());
-        Net { cores, loops, diode: vec![diode; m], k: vec![k; m], r: vec![r; m], l: vec![l; m], phi: vec![0.0; n], psi: vec![0.0; n], i: vec![0.0; m], emf: vec![0.0; m], v: vec![0.0; m] }
+        Net { cores, loops, diode: vec![diode; m], k: vec![k; m], r: vec![r; m], l: vec![l; m], phi: vec![0.0; n], psi: vec![0.0; n], i: vec![0.0; m], emf: vec![0.0; m], mult: vec![1.0; n], v: vec![0.0; m] }
     }
 
     /// Advance by `dt`; `drive[c]` is the driver ampere-turns on core c.
@@ -77,7 +78,7 @@ impl Net {
                         let core = &self.cores[c];
                         let f = mmf[c] + n * cur;
                         let new = core.switched(self.phi[c], f, dt) + core.reversible(f);
-                        e -= n * (new - self.phi[c] - self.psi[c]) / dt;
+                        e -= n * self.mult[c] * (new - self.phi[c] - self.psi[c]) / dt;
                     }
                     (e, cur, vd)
                 };

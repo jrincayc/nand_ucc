@@ -1,0 +1,8 @@
+nominal: ONE emf 0.221 V, ZERO emf 0.010 V, left 0.000, write ONE 1.000 ZERO 0.000, unsel ONE 1.000 ZERO 0.000, disturb 0.71, iw read 0.583 A, iw write 0.279..0.279 A, margin 0.29
+spreads x1: 12/12 builds pass, worst margin 0.19, smallest ONE emf 0.166 V, largest ZERO emf 0.012 V
+ff->00: margin 0.29 s_mid 1.000 s_end 0.000 left 0.000 w_one 1.000 w_zero 0.000 dist 0.71 iw 0.279..0.279
+00->ff: margin 0.30 s_mid 1.000 s_end 0.000 left 0.000 w_one 1.000 w_zero 0.000 dist 0.70 iw 0.279..0.279
+aa->55: margin 0.29 s_mid 1.000 s_end 0.000 left 0.000 w_one 1.000 w_zero 0.000 dist 0.71 iw 0.279..0.279
+55->aa: margin 0.29 s_mid 1.000 s_end 0.000 left 0.000 w_one 1.000 w_zero 0.000 dist 0.71 iw 0.279..0.279
+ff->ff: margin 0.30 s_mid 1.000 s_end 0.000 left 0.000 w_one 1.000 w_zero 0.000 dist 0.70 iw 0.279..0.279
+00->00: margin 0.29 s_mid 1.000 s_end 0.000 left 0.000 w_one 1.000 w_zero 0.000 dist 0.71 iw 0.279..0.279

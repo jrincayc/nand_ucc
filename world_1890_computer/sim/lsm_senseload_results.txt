@@ -1,0 +1,10 @@
+rs=0.5
+spreads x1: 0/12 builds pass, worst margin -0.33, smallest ONE emf 0.313 V, largest ZERO emf 0.018 V
+rs=1
+spreads x1: 6/12 builds pass, worst margin -0.17, smallest ONE emf 0.313 V, largest ZERO emf 0.018 V
+rs=2
+spreads x1: 12/12 builds pass, worst margin 0.53, smallest ONE emf 0.314 V, largest ZERO emf 0.018 V
+rs=20
+spreads x1: 12/12 builds pass, worst margin 0.53, smallest ONE emf 0.320 V, largest ZERO emf 0.018 V
+rs=200
+spreads x1: 12/12 builds pass, worst margin 0.53, smallest ONE emf 0.327 V, largest ZERO emf 0.018 V

@@ -11,9 +11,13 @@ Technology rule: nothing newer than 1975, built from 1890s stock and processes.
 - GATES.md, ADDER.md : inhibit/OR/NOT gates, fan-out, the full adder (SVGs included).
 - MEMORY.md, REGISTER.md : the two-core ring and the 13-core register bit.
 - CLOCK.md : drive waveform, frequency, finite source impedance.
-- COUNT.md : core count for a whole CPU (10,761 cores for Hack-vN).
+- COUNT.md : core count for a whole CPU (10,761 cores for Hack-vN from NAND).
+- NATIVE_MAP.md : native inhibit/OR remap of the CPU: 4,555 cores, T = 38 (Hack-vN); 6,701 (ACC8).
 - MEMORY_PLANE.md, SENSE.md : coincident-current plane numbers; the sense chain.
 - ROM.md : diode-matrix ROM (MCROM), first estimate.
+- CORES.md : what the cores can be made of (tape, plated wire, ferrite) and how poor they may be.
+- EXPERIMENT_CORE_CREEP.md : home experiment: does a square-loop core creep under repeated sub-threshold pulses?
+- RAM_LSM.md : word-organised metal-core RAM (256 x 8), simulated: signals, windows, count.
 
 Status (2026-12-19): gates, adder, memory, register, clock, CPU count and a working
 sense chain (germanium) are simulated. Copper-oxide sense chain, ROM and the

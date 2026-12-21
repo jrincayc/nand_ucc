@@ -32,7 +32,7 @@ Speed: one CPU tick = T phases. Hack-vN with T=84: 17.9 kHz clock (28 us phase):
 
 ## Where the count can come down (not done)
 
-- A better mapping: use inhibit/OR natively (a NAND-optimised netlist is the wrong starting point). Likely 1.5x to 2x fewer gate cores. The 8000 delay cores do not shrink with that.
+- A better mapping: use inhibit/OR natively. Done in NATIVE_MAP.md: 4,555 cores at T = 38 for Hack-vN (6,701 for ACC8). The gain came mostly from the shorter critical path, which cut the delay cores.
 - Reduce the critical path (carry lookahead or shorter ripple chains) so T falls: delay cores scale with T times the number of live signals.
 - Allow different loop lengths (a register with its own hold gate and a slower clock phase) so short paths need no balancing: costs a hold circuit per register bit (the register bit measured in REGISTER.md is about 9 cores), only 52 of them here.
 - Bit-serial CPU: fewer gates, 8x more ticks per instruction; delay cores go down roughly with the number of signals in flight.

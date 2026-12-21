@@ -1,0 +1,23 @@
+start score -0.054
+it 1: score -0.053 rw 2.43 fr 4.93 dr 8.00 dw 2.40 fb 0.097 tr 36.0
+it 4: score -0.016 rw 2.39 fr 4.93 dr 8.00 dw 2.40 fb 0.100 tr 36.0
+it 7: score 0.393 rw 2.39 fr 4.78 dr 8.00 dw 2.40 fb 0.112 tr 36.0
+it 12: score 0.396 rw 2.39 fr 4.78 dr 8.00 dw 2.40 fb 0.111 tr 36.0
+it 16: score 0.403 rw 2.39 fr 4.94 dr 7.83 dw 2.40 fb 0.110 tr 36.0
+it 19: score 0.462 rw 2.39 fr 5.37 dr 7.87 dw 2.40 fb 0.099 tr 36.0
+it 22: score 0.462 rw 2.39 fr 5.70 dr 7.18 dw 2.40 fb 0.099 tr 36.0
+it 25: score 0.462 rw 2.33 fr 6.11 dr 7.18 dw 2.40 fb 0.099 tr 35.2
+it 26: score 0.481 rw 2.33 fr 5.61 dr 6.71 dw 2.40 fb 0.096 tr 35.2
+it 27: score 0.496 rw 2.33 fr 5.61 dr 6.71 dw 2.40 fb 0.093 tr 35.2
+it 31: score 0.496 rw 2.17 fr 5.85 dr 6.71 dw 2.40 fb 0.093 tr 35.2
+it 32: score 0.510 rw 2.17 fr 6.06 dr 6.71 dw 2.40 fb 0.090 tr 36.9
+it 37: score 0.510 rw 2.17 fr 6.06 dr 7.36 dw 2.40 fb 0.090 tr 36.9
+it 42: score 0.561 rw 2.17 fr 6.06 dr 7.36 dw 2.40 fb 0.081 tr 36.9
+it 46: score 0.561 rw 2.18 fr 6.06 dr 7.36 dw 2.40 fb 0.081 tr 36.9
+it 54: score 0.561 rw 2.18 fr 6.06 dr 6.57 dw 2.40 fb 0.081 tr 36.8
+it 65: score 0.589 rw 2.18 fr 6.06 dr 6.57 dw 2.34 fb 0.076 tr 40.3
+it 68: score 0.589 rw 2.13 fr 6.06 dr 6.57 dw 2.34 fb 0.076 tr 38.4
+it 75: score 0.628 rw 2.13 fr 6.06 dr 6.57 dw 2.34 fb 0.069 tr 38.4
+it 101: score 0.628 rw 2.13 fr 5.84 dr 5.92 dw 2.34 fb 0.069 tr 38.4
+it 104: score 0.628 rw 2.13 fr 5.97 dr 5.92 dw 2.34 fb 0.069 tr 37.3
+it 139: score 0.628 rw 2.10 fr 5.77 dr 5.92 dw 2.34 fb 0.069 tr 37.3

@@ -1,0 +1,9 @@
+== A at spreads x1.0
+nominal: ONE emf 0.231 V, ZERO emf 0.016 V, left 0.000, write ONE 1.000 ZERO 0.005, unsel ONE 1.000 ZERO 0.000, disturb 0.46, iw read 0.949 A, iw write 0.268..0.268 A, margin 0.54
+spreads x1: 12/12 builds pass, worst margin 0.47, smallest ONE emf 0.183 V, largest ZERO emf 0.019 V
+== A at spreads x1.5
+  seed 10 fails: margin -0.00 s_mid 1.000 s_end 0.054 left 0.000 w_one 1.000 w_zero 0.000 u_one 1.000 u_zero 0.000
+spreads x1.5: 8/12 builds pass, worst margin -0.13, smallest ONE emf 0.161 V, largest ZERO emf 0.021 V
+== A at spreads x2.0
+  seed 10 fails: margin -0.09 s_mid 1.000 s_end 0.138 left 0.017 w_one 1.000 w_zero 0.017 u_one 1.000 u_zero 0.000
+spreads x2: 6/12 builds pass, worst margin -0.25, smallest ONE emf 0.141 V, largest ZERO emf 0.023 V

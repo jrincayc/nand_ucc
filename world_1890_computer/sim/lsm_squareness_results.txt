@@ -1,0 +1,10 @@
+sq=0.95
+spreads x1: 12/12 builds pass, worst margin 0.19, smallest ONE emf 0.162 V, largest ZERO emf 0.006 V
+sq=0.9
+spreads x1: 12/12 builds pass, worst margin 0.19, smallest ONE emf 0.166 V, largest ZERO emf 0.012 V
+sq=0.85
+spreads x1: 11/12 builds pass, worst margin -0.01, smallest ONE emf 0.172 V, largest ZERO emf 0.018 V
+sq=0.8
+spreads x1: 7/12 builds pass, worst margin -0.07, smallest ONE emf 0.177 V, largest ZERO emf 0.025 V
+sq=0.7
+spreads x1: 1/12 builds pass, worst margin -0.22, smallest ONE emf 0.188 V, largest ZERO emf 0.040 V

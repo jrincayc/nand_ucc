@@ -200,3 +200,18 @@ book's equation 23.3 and Goodman's table for the S-1 ferrite core, because the
 core model in `net.rs` has the same half-select noise for ONE and ZERO cores
 (its reversible flux does not depend on stored state), so it cannot predict the
 noise that limits the plane size. See MEMORY_PLANE.md.
+
+## Sense chain and core-material studies
+`sim/src/sense.rs` adds a loop with no diode (`Diode::Short`) and an injected emf per
+loop (`Net.emf`); see SENSE.md. `gate.rs` has a `GS_SCALE` multiplier on the
+switching constant Gs of every core, used with `PHASE_BITS` for the slower-material
+runs and a squareness sweep (`coresquare`, `corematerial`, `corematerial2`,
+`corematerial3`); see CORES.md. Small cores are scaled geometrically: flux ~ s^2,
+threshold and Gs ~ s (same material, smaller path and section).
+
+## Word-organised memory (`sim/src/lsm.rs`)
+One read-then-write cycle of one word: select core S, 8 memory cores, per bit a sense loop that also
+contains two cores of multiplicity 127.5 (the other 255 words of the plane, stored ONE and ZERO),
+information current as a prescribed ampere-turn drive on memory and unselected cores. `Net.mult`
+multiplies a core's emf contribution. Diode-free loops (`Diode::Short`). See RAM_LSM.md.
+Test: `sdloop chain lsm [name=value ...] [scan|grid|chain|cuchain|words|trace]`.

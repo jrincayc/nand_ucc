@@ -1,0 +1,16 @@
+ge squareness S=0.95: margins at N0 [22.0, 26.0, 29.0, 34.0] = [0.82, 0.83, 0.73, 0.0]; best 0.83
+ge squareness S=0.9: margins at N0 [22.0, 26.0, 29.0, 34.0] = [0.77, 0.77, 0.0, 0.0]; best 0.77
+ge squareness S=0.85: margins at N0 [22.0, 26.0, 29.0, 34.0] = [0.7, 0.0, 0.0, 0.0]; best 0.70
+ge squareness S=0.8: margins at N0 [22.0, 26.0, 29.0, 34.0] = [0.6, 0.0, 0.0, 0.0]; best 0.60
+ge squareness S=0.7: margins at N0 [22.0, 26.0, 29.0, 34.0] = [0.0, 0.0, 0.0, 0.0]; best 0.00
+ge squareness S=0.6: margins at N0 [22.0, 26.0, 29.0, 34.0] = [0.0, 0.0, 0.0, 0.0]; best 0.00
+cu0.2 squareness S=0.95: margins at N0 [22.0, 26.0, 29.0, 34.0] = [-0.17, 0.82, 0.8, -1.0]; best 0.82
+cu0.2 squareness S=0.9: margins at N0 [22.0, 26.0, 29.0, 34.0] = [-0.3, 0.67, 0.65, 0.0]; best 0.67
+cu0.2 squareness S=0.85: margins at N0 [22.0, 26.0, 29.0, 34.0] = [0.51, 0.47, 0.0, 0.0]; best 0.51
+cu0.2 squareness S=0.8: margins at N0 [22.0, 26.0, 29.0, 34.0] = [-0.25, 0.0, 0.0, 0.0]; best 0.00
+cu0.2 squareness S=0.7: margins at N0 [22.0, 26.0, 29.0, 34.0] = [0.0, 0.0, 0.0, -0.42]; best 0.00
+cu0.2 squareness S=0.6: margins at N0 [22.0, 26.0, 29.0, 34.0] = [-0.27, 0.0, 0.0, 0.0]; best 0.00
+
+real	2m9.970s
+user	4m18.290s
+sys	0m0.036s

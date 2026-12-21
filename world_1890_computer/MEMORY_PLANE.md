@@ -1,5 +1,8 @@
 # Core plane (coincident-current) memory: how big can a plane be, and can the logic read it?
 
+See CORES.md for the choice of core material (the logic cores are metal tape, not ferrite).
+
+
 Tool: `sim/src/plane.rs` (`sdloop chain plane`), output `sim/plane_results.txt`.
 Source of the numbers: Meyerhoff, ch. 23 "The Coincident-Current Memory" (H. C. Goodman), eq. 23.3 and table 23.2, a 1950s ferrite core (General Ceramics S-1, size 294). Not our material: ferrite made from 1890 stock is the largest open risk (TECH_GAPS G16). The simulator in `net.rs` cannot be used for the half-select noise: its reversible flux is the same for a ONE and a ZERO, but the noise that limits a plane is the *difference* between them (the book's "delta voltage"), so the measured book numbers are used.
 

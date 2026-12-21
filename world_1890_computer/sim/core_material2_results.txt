@@ -1,0 +1,5 @@
+Gs x2 phase 28 us (17.9 kHz) ge, turns x2: best margin 0.00 at N0=26 N1=62 N2=12 L=60; 0 of 12 designs pass
+Gs x2 phase 28 us (17.9 kHz) cu0.2, turns x2: best margin 0.00 at N0=26 N1=62 N2=12 L=60; 0 of 12 designs pass
+Gs x4 phase 56 us (8.9 kHz) ge, turns x4: best margin 0.00 at N0=26 N1=124 N2=24 L=240; 0 of 12 designs pass
+Gs x4 phase 56 us (8.9 kHz) cu0.2, turns x4: best margin 0.00 at N0=26 N1=124 N2=24 L=240; 0 of 12 designs pass
+Gs x8 phase 112 us (4.5 kHz) ge, turns x8: best margin 0.00 at N0=26 N1=248 N2=48 L=60; 0 of 12 designs pass

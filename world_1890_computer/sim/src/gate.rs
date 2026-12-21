@@ -7,6 +7,8 @@ use super::{BOOK, MID};
 
 const DT: f64 = 0.05;
 static PHASE_BITS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0x402C000000000000); // 14.0
+static GS_SCALE: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0x3FF0000000000000); // 1.0
+fn gs_scale() -> f64 { f64::from_bits(GS_SCALE.load(std::sync::atomic::Ordering::Relaxed)) }
 fn phase_us() -> f64 { f64::from_bits(PHASE_BITS.load(std::sync::atomic::Ordering::Relaxed)) }
 static DRIVE_LS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 static DRIVE_M: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0x3FF0000000000000); // 1.0
@@ -146,7 +148,7 @@ pub fn run(
                 Parts::Corner(Corner::Fast) => 0.15,
                 Parts::Random(..) | Parts::Set(..) => (0.185 + 0.035 * w.threshold * pick(0.0)).max(0.02),
             };
-            let gs = MID[2] * (1.0 + BOOK[2] * w.gs * pick(1.0)).max(0.2);
+            let gs = gs_scale() * MID[2] * (1.0 + BOOK[2] * w.gs * pick(1.0)).max(0.2);
             let squareness = match parts {
                 Parts::Random(..) | Parts::Set(..) => sq + 0.025 * (1.0 + pick(0.0)),
                 _ => sq,
@@ -1542,5 +1544,105 @@ pub fn clock_drive() {
         let ideal = { let d = Design { n0, n1: 31.0, n2: 6.0, l: 60.0 }; mem_margin(&register_bit(d, 8.0, 31.0), d, dd, 0.9, &words) };
         let s: Vec<String> = lss.iter().zip(&out).map(|(l, x)| format!("{l}uH:{x:.2}")).collect();
         println!("{name} N0={n0} (I0={:.2} A) phase 28 us: ideal source {ideal:.2}; source inductance -> margin: {}", MID[3] * n0 / 29.0, s.join("  "));
+    }
+}
+
+/// Core material study: a slower material (thicker tape, larger Gs) needs a slower clock.
+/// Buffered adder, corner margin, Gs scaled by k with the phase length scaled by k.
+pub fn core_material() {
+    for k in [1.0f64, 2.0, 4.0, 8.0, 16.0] {
+        GS_SCALE.store(k.to_bits(), std::sync::atomic::Ordering::Relaxed);
+        PHASE_BITS.store((14.0 * k).to_bits(), std::sync::atomic::Ordering::Relaxed);
+        for name in ["ge", "cu0.2"] {
+            let dd = diode(name);
+            let mut cases = vec![];
+            for n0 in [22.0, 26.0, 29.0, 34.0, 40.0] {
+                for l in [60.0, 60.0 * k] {
+                    cases.push(Design { n0, n1: 31.0, n2: 6.0, l });
+                }
+            }
+            let m = parallel(cases.len(), |i| {
+                let d = cases[i];
+                let (n, s, c) = full_adder_buf();
+                adder_obj(&adder_from(n, s, c, d, 8.0, 0.0), d, dd, 0.9)
+            });
+            let mut idx: Vec<usize> = (0..cases.len()).collect();
+            idx.sort_by(|&a, &b| m[b].total_cmp(&m[a]));
+            let d = cases[idx[0]];
+            println!("Gs x{k} phase {} us ({:.1} kHz) {name}: best margin {:.2} at N0={} L={}; {} of {} designs pass", 14.0 * k, 1000.0 / (28.0 * k), m[idx[0]], d.n0, d.l, m.iter().filter(|&&x| x >= 0.5).count(), m.len());
+        }
+    }
+}
+
+/// As core_material, but the windings are scaled up with the slower material: N1, N2, Ni by k
+/// (the emf per turn falls as 1/k, so the turns must rise to stay above the diode drop).
+pub fn core_material_turns() {
+    for k in [2.0f64, 4.0, 8.0] {
+        GS_SCALE.store(k.to_bits(), std::sync::atomic::Ordering::Relaxed);
+        PHASE_BITS.store((14.0 * k).to_bits(), std::sync::atomic::Ordering::Relaxed);
+        for name in ["ge", "cu0.2"] {
+            let dd = diode(name);
+            let mut cases = vec![];
+            for n0m in [1.0, k] {
+                for n0 in [26.0, 34.0, 44.0] {
+                    for l in [60.0, 60.0 * k] {
+                        cases.push((Design { n0: n0 * n0m, n1: 31.0 * k, n2: 6.0 * k, l }, 8.0 * k));
+                    }
+                }
+            }
+            let m = parallel(cases.len(), |i| {
+                let (d, ni) = cases[i];
+                let (n, s, c) = full_adder_buf();
+                adder_obj(&adder_from(n, s, c, d, ni, 0.0), d, dd, 0.9)
+            });
+            let mut idx: Vec<usize> = (0..cases.len()).collect();
+            idx.sort_by(|&a, &b| m[b].total_cmp(&m[a]));
+            let (d, _) = cases[idx[0]];
+            println!("Gs x{k} phase {} us ({:.1} kHz) {name}, turns x{k}: best margin {:.2} at N0={} N1={} N2={} L={}; {} of {} designs pass", 14.0 * k, 1000.0 / (28.0 * k), m[idx[0]], d.n0, d.n1, d.n2, d.l, m.iter().filter(|&&x| x >= 0.5).count(), m.len());
+        }
+    }
+}
+
+/// Slower material, compensated by more drive: Gs x k, original turns, drive N0 swept up to ~k x the book's,
+/// at the book's phase (14 us) and at k x 14 us.
+pub fn core_material_drive() {
+    for k in [2.0f64, 4.0, 8.0] {
+        GS_SCALE.store(k.to_bits(), std::sync::atomic::Ordering::Relaxed);
+        for ph in [14.0, 14.0 * k] {
+            PHASE_BITS.store(ph.to_bits(), std::sync::atomic::Ordering::Relaxed);
+            for name in ["ge", "cu0.2"] {
+                let dd = diode(name);
+                let n0s = [26.0, 40.0, 60.0, 90.0, 130.0, 200.0];
+                let m = parallel(n0s.len(), |i| {
+                    let d = Design { n0: n0s[i], n1: 31.0, n2: 6.0, l: 60.0 };
+                    let (n, s, c) = full_adder_buf();
+                    adder_obj(&adder_from(n, s, c, d, 8.0, 0.0), d, dd, 0.9)
+                });
+                let s: Vec<String> = n0s.iter().zip(&m).map(|(n, x)| format!("{n}:{x:.2}")).collect();
+                println!("Gs x{k} phase {ph} us {name}: N0 -> margin  {}", s.join("  "));
+            }
+        }
+    }
+}
+
+/// Poorer squareness (a cheaper tape or a bad ferrite): buffered adder corner margin versus S.
+pub fn core_squareness() {
+    GS_SCALE.store(1.0f64.to_bits(), std::sync::atomic::Ordering::Relaxed);
+    PHASE_BITS.store(14.0f64.to_bits(), std::sync::atomic::Ordering::Relaxed);
+    for name in ["ge", "cu0.2"] {
+        let dd = diode(name);
+        let sqs = [0.95, 0.9, 0.85, 0.8, 0.7, 0.6];
+        let n0s = [22.0, 26.0, 29.0, 34.0];
+        let m = parallel(sqs.len() * n0s.len(), |i| {
+            let (sq, n0) = (sqs[i / n0s.len()], n0s[i % n0s.len()]);
+            let d = Design { n0, n1: 31.0, n2: 6.0, l: 60.0 };
+            let (n, s, c) = full_adder_buf();
+            adder_obj(&adder_from(n, s, c, d, 8.0, 0.0), d, dd, sq)
+        });
+        for (j, sq) in sqs.iter().enumerate() {
+            let row = &m[j * n0s.len()..(j + 1) * n0s.len()];
+            let best = row.iter().cloned().fold(f64::MIN, f64::max);
+            println!("{name} squareness S={sq}: margins at N0 {:?} = {:?}; best {best:.2}", n0s, row.iter().map(|x| (x * 100.0).round() / 100.0).collect::<Vec<_>>());
+        }
     }
 }

@@ -1,0 +1,5 @@
+sense line inductance 5.1 uH; chain output flux fraction (ONE should be >= 0.9, ZERO <= 0.1)
+diode       rs  nominal ONE/ZERO  10 builds: min ONE        max ZERO
+ge         0.7   1.000 /  0.000           1.000           0.000
+ge         2.0   1.000 /  0.000           1.000           0.000
+ge         5.0   1.000 /  0.000           0.000           0.000

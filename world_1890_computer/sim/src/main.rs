@@ -14,6 +14,8 @@
 mod chain;
 mod cuox;
 mod gate;
+mod lsm;
+mod nativemap;
 mod net;
 mod netcount;
 mod plane;
@@ -223,6 +225,10 @@ fn main() {
             Some("adder5") => gate::adder_free(),
             Some("adder6") => gate::adder_opt(),
             Some("adder7") => gate::adder_buf(),
+            Some("corematerial") => gate::core_material(),
+            Some("corematerial3") => gate::core_material_drive(),
+            Some("coresquare") => gate::core_squareness(),
+            Some("corematerial2") => gate::core_material_turns(),
             Some("adder8") => gate::adder_buf_debug(),
             Some("memory") => gate::memory_report(),
             Some("register") => gate::register_report(),
@@ -233,7 +239,12 @@ fn main() {
                 let a: Vec<String> = std::env::args().skip(3).collect();
                 netcount::run(&a[0], a.get(1).map(|x| x.as_str()) != Some("raw"));
             }
+            Some("native") => {
+                let a: Vec<String> = std::env::args().skip(3).collect();
+                nativemap::run(&a[0]);
+            }
             Some("plane") => plane::run(),
+            Some("lsm") => lsm::run(),
             Some("sense") => sense::report(),
             Some("sensetry") => sense::try_ge_design(),
             Some("sensesearch") => sense::run_search(),

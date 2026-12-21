@@ -67,6 +67,11 @@ fn build(p: &P, diode: Diode, seed: u64) -> (Net, Vec<f64>) {
 
 /// Flux fraction of core k at the end of phase k (the phase in which it is set), plus peak input mmf / threshold.
 pub fn run_peaks(p: &P, diode: Diode, seed: u64, vpeak: f64, verbose: bool) -> ([f64; NC], [f64; NC]) {
+    run_wave(p, diode, seed, &|t| if t < WS { vpeak * (std::f64::consts::PI * t / WS).sin() } else { 0.0 }, verbose)
+}
+
+/// Same, with the injected sense emf (V) given as a function of time (us) in the first phase.
+pub fn run_wave(p: &P, diode: Diode, seed: u64, wave: &dyn Fn(f64) -> f64, verbose: bool) -> ([f64; NC], [f64; NC]) {
     let (mut net, amps) = build(p, diode, seed);
     let nin = [0.0, p.inn[0], p.inn[1], p.inn[2], 4.0];
     let mut drive = vec![0.0; NC];
@@ -79,7 +84,7 @@ pub fn run_peaks(p: &P, diode: Diode, seed: u64, vpeak: f64, verbose: bool) -> (
             for k in 0..NC {
                 drive[k] = if k % 2 == (phase + 1) % 2 { amps[k] * pulse } else { 0.0 };
             }
-            net.emf[0] = if phase == 0 && t < WS { vpeak * (std::f64::consts::PI * t / WS).sin() } else { 0.0 };
+            net.emf[0] = if phase == 0 { wave(t) } else { 0.0 };
             net.step(&drive, DT);
             for j in 0..NC {
                 pi[j] = pi[j].max(net.i[j].abs());

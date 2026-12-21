@@ -1,0 +1,207 @@
+# Word-organised (linear-select) metal-core RAM
+
+Question (Joshua): simulate a word-organised metal-core RAM, as a way round the coincident-current
+plane (MEMORY_PLANE.md, SENSE.md).
+
+## Summary
+
+* A 256 x 8 memory built only from our own metal-tape cores (the same 0.32 uWb, 0.21 At,
+  Gs 0.5075 core as the logic) **works in the model at the book's spreads** (12 of 12 builds;
+  see the table for tighter and looser cases). No ferrite, and no half-select noise.
+* It reads out **0.17 to 0.22 V** per ONE (open circuit, one sense turn) against 0.073 V for the
+  plane's worst case, and **0.012 V** for a ZERO (plane: 0.024 V). The germanium sense chain of
+  SENSE.md accepts it with a 5 ohm sense line. The copper-oxide chain designs still fail, even at
+  0.4 V, so the chain's later stages are the problem, not the signal.
+* After a search (see Retuned designs) it works for tape up to Gs x3 as well, with the information
+  current at 0.33 to 0.46 of F0 instead of 0.71.
+* It is **not free.** The write has a narrow window: of the write drive (the bias that returns the
+  select core to ZERO) only the nominal value passed, with 0.85 and 1.15 times failing; the
+  information current passes at 0.85 to 1.15 times; and the cores must be square (S >= 0.9). The select core (256 of them) is 3.2 times the flux of a
+  logic core. Slower tape needed a retune (done, see below).
+* About 2,400 cores and 256 to 512 diodes for 256 bytes; three or four wires through each memory core.
+
+## Structure (book ch. 24)
+
+Each word has a **select core** S. Its output winding (ns2 = 8 turns) is one loop through
+the 8 memory cores of the word (nw = 1 turn each), with a swamping resistor. Read: S is driven
+ZERO -> ONE; its output current drives the word's cores toward ZERO; a stored ONE switches and
+induces an emf in that bit's **sense winding**. Reading is destructive. Write: S is driven
+back ONE -> ZERO and its output current now drives the word toward ONE, at 2/3 of the full
+select mmf; the **information winding** carries +1/3 (for a ONE) or -1/3 (for a ZERO), so a ONE gets the
+full mmf and a ZERO only 1/3. Cores in other words see only the information current, 1/3 of
+full, and no word current. (The book's second write method, section 24.1.)
+
+Selection: the book's core-diode technique (Fig. 24.5). Each S has a drive winding fed
+through a diode in a row/column diode matrix (so only the selected core gets current), a
+common DC bias winding, and the output winding. The drive overcomes the bias and sets S to
+ONE; when the drive stops the bias returns S to ZERO and that return is the write.
+The anticoincidence scheme (Fig. 24.4) needs row and column drive to cancel to within F0, which
+is about 4 % of the read drive here, so I did not use it.
+
+## What the model is (`sim/src/lsm.rs`, `sdloop chain lsm`)
+
+One word cycle on `Net` (net.rs; new `mult` field lets one core stand for many identical
+unselected ones): read at 0 us, write window at 16 us, 12 us pulses (1 us edges).
+
+* Cores: S, 8 memory cores, and per bit two unselected-cores (one stored ONE, one ZERO), each with
+  multiplicity 127.5, standing for the other 255 words of the bit plane. They sit in the bit's
+  sense loop (1 turn each) and get the information current.
+* Loops: word loop (S 8 turns, memory 1 turn each, R = 3.5 ohm swamp, 1 uH); per bit a sense loop
+  (2 ohm, 1 uH + the cores' own inductance), diode-free.
+* Information current, read/write drive of S: ideal current sources (ampere-turns). The bias
+  is the write drive of S (2.5 At, in the model a pulse of 12 us).
+* Book spreads on flux, F0, Gs, drives (+-11.1 %), plus +-20 % on the resistances.
+  Spreads times 1.5 and 2 widen all of them. Test words: ff->00, 00->ff, aa->55, 55->aa, ff->ff, 00->00.
+* Passing: after read every core is at ZERO (<= 0.05 left); after write ONE >= 0.95 and ZERO <= 0.05;
+  unselected cores unchanged (>= 0.95 / <= 0.05); S fully returned to ZERO and fully set to ONE.
+  Margin (positive when passing) = 1 - largest disturbing mmf / threshold on an unselected core.
+* Not modelled: creep (cumulative partial switching below threshold); drivers (current sources,
+  bias supply, diode matrix, row/column switches); coupling between words and between bit planes;
+  wire resistance beyond the one lumped value; temperature; a stray emf from the 255 other
+  select cores' reversible flux.
+
+## Design point
+
+First design point (hand pick; see Retuned designs for the better ones). Memory core: 0.32 uWb, 0.21 At, Gs 0.5075 (the logic core). Select core: 3.2 x the flux (about
+1.0 uWb; wider tape or more wraps, same F0 and Gs). ns2 = 8, nw = 1, nb = 1.
+Read drive 5.0 At (window 4.25 to 7.5), write drive (bias) 2.5 At, information 0.15 At,
+swamp 3.5 ohm, pulses 12 us. Word current 0.58 A on read, 0.28 A on write.
+
+## Results
+
+Nominal: read ONE emf 0.221 V, ZERO 0.010 V; disturb of unselected cores 0.71 of F0.
+(`sim/lsm_nominal_results.txt`)
+
+| spreads | builds passing | worst margin | smallest ONE emf | largest ZERO emf |
+|---|---|---|---|---|
+| book x1 | 12/12 | 0.19 | 0.166 V | 0.012 V |
+| book x1.5 | 10/12 | -0.08 | 0.142 V | 0.013 V |
+| book x2 | 6/12 | -0.21 | 0.119 V | 0.015 V |
+
+(`lsm_spreads_results.txt`; 12 builds each, random seeds.) The failures at x1.5 are a write
+that does not complete (ONE 0.93) or a select core not returned to ZERO (0.13 left): the write
+window above.
+
+**Window of each parameter** (one at a time, worst margin over 12 builds at book spreads;
+negative = failure; factors of the nominal; `lsm_scan_results.txt`):
+
+| | 0.5 | 0.7 | 0.85 | 1 | 1.15 | 1.3 | 1.5 | 2 |
+|---|---|---|---|---|---|---|---|---|
+| read drive | fail | fail | pass | pass | pass | pass | pass | fail |
+| write drive (bias) | fail | fail | fail | pass | fail | fail | fail | fail |
+| information current | fail | fail | pass | pass | pass | fail | fail | fail |
+| swamp resistance | fail | fail | fail | pass | pass | fail | fail | fail |
+| select flux | fail | fail | fail | pass | fail | fail | fail | fail |
+| pulse length | fail | fail | fail | pass | pass | pass | pass | pass (see note) |
+| sense loop R | fail | pass | pass | pass | pass | pass | pass | pass |
+| sense turns | pass | pass | pass | pass | pass | fail | fail | fail |
+| words in the plane | pass | pass | pass | pass | pass | pass | fail | fail |
+
+The write drive and select flux windows are narrow: only the nominal value was found to pass,
+so the true window is somewhere under +-15 % (I did not scan finer). The likely reason a larger
+select flux fails is that the select core then needs more than the pulse to return to ZERO after a
+word of all ZEROs (the return time is about 8 x flux / (R x current), 8 us at the design point in a
+12 us pulse, from a trace, not a measurement of each failure); this is the trade of swamp
+resistance, S flux and pulse length.
+The scan's 2 x pulse entry came from an earlier version of the test whose write window was fixed at 16 us, so the read pulse overlapped it; with the window now following the pulse length, 24 us passes 12/12 (lsm_gs_results.txt).
+At fewer than 255 other words the sense loop is easier. A driver better than the book's +-11 % may widen the window (td=0.03 still left one failing
+build at an older setting, so some of the narrowness is the core spread, not the driver).
+
+**Squareness** (design point unchanged, 12 builds, `lsm_squareness_results.txt`):
+S = 0.95: 12/12; 0.9: 12/12; 0.85: 11/12; 0.8: 7/12; 0.7: 1/12. Needs S >= 0.9
+(the logic adder works to 0.8). The ZERO emf grows with poorer squareness (0.006 V at 0.95, 0.025 V at 0.8).
+
+**Slower tape** (`lsm_gs_results.txt`): at the first design point Gs x2 with 24 us pulses passes 0/12, and
+three hand tries also fail. A search (Retuned designs) then found designs that pass 12/12 at Gs x1, x2 and x3.
+
+**Sense chain** (`lsm_chain_results.txt`; chain design of SENSE.md, 5.1 uH sense line):
+germanium output ONE 1.000, ZERO 0.000 at sense-line resistance 0.7, 2 and 5 ohm, nominal
+and 10 random builds. Copper oxide: 0.000 for all three designs, at every input from 0.073 to 0.4 V.
+
+## Retuned designs (search, added 2026-12-21)
+
+The first design point was my hand pick (information current 0.15 At, ONE write mmf 0.43 At,
+k = 2.05 in the book's notation). A random local search over swamp, select flux, drives,
+information current and pulse length (`sdloop chain lsm gm=.. search`, 7 builds, book spreads,
+scored by the worst margin) found better ones with a **lower information current**. Files:
+`lsm_search_gm*.txt`, `lsm_retune_gm*_results.txt`.
+
+| tape | swamp | S flux | read | write bias | info | pulse | ONE emf | disturb (x F0) | x1 | x1.5 | x2 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Gs x1 (B) | 3.07 ohm | 3.75 x | 7.41 At | 2.26 At | 0.086 At | 16.4 us | 0.31 to 0.40 V | 0.41 | 12/12 | 6/12 | 2/12 |
+| Gs x2 (A) | 2.43 ohm | 4.93 x | 7.99 At | 2.41 At | 0.097 At | 25.1 us | 0.18 to 0.23 V | 0.46 | 12/12 | 8/12 | 6/12 |
+| Gs x3 (C) | 2.10 ohm | 5.77 x | 5.92 At | 2.34 At | 0.069 At | 37.3 us | 0.08 to 0.11 V | 0.33 | 12/12 | 6/12 | 2/12 |
+
+Passing counts are for 12 builds (seeds 1 to 12; the search used seeds 0 to 6, so these are partly
+new builds). The search scored only the book's spreads, so these designs have **less** room at 1.5x
+than the first design point (10/12) but much less disturbance of the unselected cores (0.33 to 0.46
+of F0 instead of 0.71), which is what the creep risk depends on. They need longer pulses
+(16 to 37 us, so the read and write each span more than one 14 us logic phase) and a select core
+3.7 to 5.8 times the flux of a logic core. So **slower tape does work**; my earlier "fails" was an
+untuned design. Gs x3 gives only 0.08 to 0.11 V at the sense winding, which the germanium chain's
+threshold accepts: the germanium chain gives ONE 1.000 and ZERO 0.000 at sense-line resistance 0.7 and 2 ohm for nominal and 10 builds, but at 5 ohm one of the 10 builds loses the ONE (`lsm_chain_gm3_results.txt`). Together with the 2 ohm minimum below, the sense loop should be about 2 ohm for this tape.
+
+**Book tolerance formulas (section 24.2) agree.** With Ir = F0 (the largest current that does not
+switch) and Iu the smallest full-switching current, k = Iu/Ir, the conditions are
+Iw(1-x) + Ii(1-y) >= Iu (write ONE), Iw(1+x) - Ii(1-y) <= Ir (write ZERO) and Ii(1+y) <= Ir
+(information current alone must not switch). For equal tolerances x = y this gives about 24 %
+at k = 1.6 (the book's figure) and about 14.5 % at k = 2.05. My first design point had
+k = 2.05 (0.28 + 0.15 = 0.43 At against 0.21), and the scan found a window of less than 15 %,
+which matches; design B has 0.251 + 0.086 = 0.337 At, k = 1.6. So the narrow window was a choice of
+k, and the book's own advice (low k, slower write) widens it. The price is a longer write.
+
+**Sense-loop load** (`lsm_senseload_results.txt`, design B, 12 builds): the sense loop must not be
+a near-short during the write. At 0.5 ohm 0/12 pass, 1 ohm 6/12, 2 ohm and above (even 200 ohm,
+nearly open) 12/12: the current the write induces in the sense winding is a disturb on the 255 other
+words. So the loop needs at least 2 ohm in total (the wire of 255 passes gives several; a series
+resistor can add), and SENSE.md's chain passed with 0.7, 2 and 5 ohm, so 5 ohm is a safe choice.
+
+## Peripheral circuits (estimates only, not simulated)
+
+* **Bias supply** (write drive of 2.3 to 2.6 At on all 256 select cores in series): with 5 turns,
+  0.5 A through about 1,280 wire passes (about 80 m of #30, 27 ohm, 13 V). A 24 V battery with a
+  22 ohm series resistor holds that to about +-5 % for a 5 % battery sag, plus about +-4 % from
+  copper's temperature coefficient over 20 K: inside the +-11 % assumed, not by a large factor.
+* **Selection diodes:** read drive 7.4 At with 10 turns is 0.74 A per selected diode.
+  Germanium or silicon: trivial. Copper oxide at 0.155 A/cm2 (RECTIFIERS.md) needs about 4.8 cm2
+  (a 2.5 cm disc) each, 256 of them.
+* **Row and column drivers (about 32):** the drive winding sees Np x select flux of about 10 x 1.2 uWb
+  = 12 V-us, so about 4 V at 0.74 A for 3 us: some 40 times the power of a logic transmitter loop
+  (1.6 V at 0.1 A). They need power cores, not logic cores. Not designed.
+* **Bipolar information driver:** two diode loops per bit (aiding and opposing, two information windings
+  per memory core, so four wires through each). 0.09 A through 256 passes (about 2.5 ohm, 4 uH) needs
+  about 0.6 V, which a standard 31-turn transmitter core (1.6 V, 0.1 A) can supply.
+
+## Count and wiring (256 words x 8 bits)
+
+| item | number |
+|---|---|
+| memory cores | 2,048 |
+| select cores (3.2 x flux) | 256 |
+| diodes for core-diode selection | 256 to 512 (not simulated; carry 0.5 A pulses) |
+| row and column switches/drivers | about 32 (not designed) |
+| sense chains (SENSE.md, 5 cores) | 8 x 5 = 40 |
+| information driver loops | 8 to 16 (bipolar, see below) |
+
+Wires through each memory core: word (1 turn), sense (1 turn) and an information winding
+(1 turn, but either sign: either a bipolar driver or two windings), so three or four.
+Each select core: drive, bias, 8-turn output. Compare the plane: 2,048 cores, 3 or 4 wires, but 97 mV
+signals with half-select noise limiting the size (MEMORY_PLANE.md).
+
+## Where this leaves RAM
+
+For 256 bytes the word-organised memory is the better first choice: all cores are of the
+logic type, the signal is 2 to 3 times the plane's, there is no half-select noise, and the sense chain
+of SENSE.md works. Its weak points are the narrow write window and the information
+current seen by the 255 other words of each bit plane, so the **creep** the model leaves out matters most:
+cores in 255 other words see 0.71 of F0 (nominal) to about 0.8 (worst corner) on every write and
+a real tape core may drift under that many repeats. A check by experiment on a wound
+core would settle it. If it drifts, the information current has to fall and the window shrinks further.
+
+## Open
+
+* Creep under repeated sub-threshold information current: needs hardware, see EXPERIMENT_CORE_CREEP.md.
+* Power drivers for the select matrix and the bias supply: estimated above, not designed or simulated.
+* Copper-oxide chain: still fails at these signal sizes (earlier result).
+* Search at 1.5x spreads for designs that keep the low disturb and the wider window.
+* The select cores' reversible-flux noise from the 255 other words, and word-to-word coupling.

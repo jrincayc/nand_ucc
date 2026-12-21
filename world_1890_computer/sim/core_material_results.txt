@@ -1,0 +1,13 @@
+Gs x1 phase 14 us (35.7 kHz) ge: best margin 0.77 at N0=26 L=60; 4 of 10 designs pass
+Gs x1 phase 14 us (35.7 kHz) cu0.2: best margin 0.67 at N0=26 L=60; 4 of 10 designs pass
+Gs x2 phase 28 us (17.9 kHz) ge: best margin 0.82 at N0=40 L=60; 1 of 10 designs pass
+Gs x2 phase 28 us (17.9 kHz) cu0.2: best margin -0.01 at N0=22 L=120; 0 of 10 designs pass
+Gs x4 phase 56 us (8.9 kHz) ge: best margin 0.00 at N0=22 L=240; 0 of 10 designs pass
+Gs x4 phase 56 us (8.9 kHz) cu0.2: best margin 0.00 at N0=22 L=240; 0 of 10 designs pass
+Gs x8 phase 112 us (4.5 kHz) ge: best margin 0.00 at N0=22 L=60; 0 of 10 designs pass
+Gs x8 phase 112 us (4.5 kHz) cu0.2: best margin 0.00 at N0=22 L=60; 0 of 10 designs pass
+Terminated
+
+real	10m14.282s
+user	19m36.921s
+sys	0m0.150s
