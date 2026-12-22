@@ -9,7 +9,7 @@ transform matrices.  The motion of each part with the saddle (zc, c), the arm li
 finite differences of the real part builders (all of these are pure translations; a part that changes shape is listed and
 drawn in its first position).  The wrist roll and the gripper opening are fixed per picture, so the tool is built for
 each of them once.  The turned stock is revolved from the cutting path every frame.
-Not shown: the tailstock and steady, the conductor wires, the tool stands.
+Shown: the lathe with the thread gearbox, spindle drive, half-nut rod, conductor bars and shoes and the selector (as `view.py --gearbox --drive --power`). Not shown: the tailstock and steady, the conductor wires, the tool stands.
 The path is checked: `--exact 2` runs an OpenCascade clash test of the moving arm, tool, gripped bar or part and the chuck-held bar or part against the lathe and stations at every 2nd arm frame (255 frames, about 10 minutes); the last run (README step 119) found no clash, including the pick-up from the station vees, the load, the unload and the put-down. A clash lasting less than 2 frames could be missed. The arm frames with the saddle cutting are not tested (the arm is parked then). The gripper has the bar pad jaws and takes the d95 bar straight from the station vees at its centre, closes on the d70 turned part at the same place, and puts the part into the output station (turntable the long way round, to -270).
 """
 import argparse, math, os, pickle, subprocess, sys
@@ -45,7 +45,7 @@ FEED = (-430.0, -167.0)                 # saddle zc at the start and end of a cu
 PARK_Z = -620.0
 R_OPEN, R_SHUT = 50.0, 45.5            # jaw pin radius: open limit; closed on d95 (outer step face at R_p + 2 = bar radius, CHUCK.md)
 PHI_O = -270.0                           # the output station (turntable +90) reached the long way round, so the wrist roll (tracking -180 - phi) goes from -12 to +90 and stays inside +-180
-PHI_S, EXT_S = -90.0, 0.0               # arm over the station direction, boom in
+PHI_S, EXT_S = -84.35, 0.0              # arm over the input station (60 off the dock line, 610 away; README 123), boom in
 J_OPEN, J_BAR, J_PART = 33.0, 0.0, -14.4   # gripper jaw opening s (README step 119): open; closed on the d95 bar (pad apex 54.85 from the axis); closed on the d70 turned part (apex 40.4, s = -14.435 exactly; 0.03 mm short)
 PAD_PC, PAD_EDGE = 70.0, 39              # bar pad jaws: bar axis under the body bottom, `edge` argument of gripper() (leg face at 40 + s)
 
@@ -193,10 +193,18 @@ def fd(build, base, steps):
                 o["d"][name] = (centre(q)-o["c"])/delta
     return out
 
+def lathe_all(zc, c, r):
+    """the lathe as `view.py --gearbox --drive --power` shows it: thread gearbox, spindle drive, half-nut rod, conductor bars and shoes, selector"""
+    import lathe, gearbox, spindle_drive, halfnut, carriage_power
+    out = dict(lathe.items(zc, c, False, r))
+    out.update(gearbox.items()); out.update(spindle_drive.items())
+    out.update(halfnut.items(zc, False)); out.update(carriage_power.fixed()); out.update(carriage_power.moving(zc))
+    return out
+
 def build_cache(F):
     import lathe, stations, arm
     print("building the lathe parts ..."); sys.stdout.flush()
-    L = fd(lambda zc, c, r: lathe.items(zc, c, False, r), dict(zc=PARK_Z, c=0.0, r=R_OPEN), dict(zc=100.0, c=40.0, r=-4.5))
+    L = fd(lathe_all, dict(zc=PARK_Z, c=0.0, r=R_OPEN), dict(zc=100.0, c=40.0, r=-4.5))
     print("building the stations, car and dock ..."); sys.stdout.flush()
     S = {k: {"mesh": tess(p)} for k, p in stations.items(arm=False).items()}
     print("building the arm (three builds of about 30 s each) ..."); sys.stdout.flush()
@@ -239,7 +247,10 @@ STAT = ("arm_base", "arm_slide", "arm_screw", "arm_deck", "arm_ring", "arm_pin",
 def stationary(k): return k.startswith(STAT) and k != "turn_brush_bar"
 
 zw = F["zw"]
-ROLL = lambda ph: -180.0-ph                      # the wrist roll that keeps the bar axis along the lathe z
+def ROLL(ph):
+    """the wrist roll that keeps the bar axis along the lathe z; the gripper is turned 180 degrees (the bar is symmetric) at the input station so its module points away from the spindle drive (README 123), ramping in between the chuck and the station"""
+    w = min(1.0, max(0.0, (ph+168.4)/(PHI_S+168.4)))
+    return -180.0-ph+180.0*w
 def TOOLM(ph, ex, li):
     """tool placed on the cached tool meshes (built at ext 0, lift 0, roll F.roll): turntable, boom, lift and a roll about the wrist axis at x 610+ext"""
     return TO_LATHE @ Rz(ph) @ Tm(610+ex, 0, li) @ Rz(ROLL(ph)-F["roll"]) @ Tm(-610, 0, 0)
@@ -383,9 +394,9 @@ def carry_to(sh_base, ph, ex, li):
 def exact(step):
     import lathe, stations, arm, importlib
     print("building the world (about 1 minute) ..."); sys.stdout.flush()
-    world = {"lathe."+k: v for k, v in lathe.items(PARK_Z, 0.0, False, R_OPEN).items()}
+    world = {"lathe."+k: v for k, v in lathe_all(PARK_Z, 0.0, R_OPEN).items()}
     world.update({"station."+k: v for k, v in stations.items(arm=False).items()})
-    shut = {k: v for k, v in lathe.items(PARK_Z, 0.0, False, R_SHUT).items() if k in ("jaw0", "jaw1", "jaw2", "pin0", "pin1", "pin2", "ring")}
+    shut = {k: v for k, v in lathe_all(PARK_Z, 0.0, R_SHUT).items() if k in ("jaw0", "jaw1", "jaw2", "pin0", "pin1", "pin2", "ring")}
     worlds = {True: world, False: {**world, **{"lathe."+k: v for k, v in shut.items()}}}
     A0 = stations.arm_dock(0, F["lift"], 0.0)
     bar_w = cq.Workplane().add(cq.Solid.makeCylinder(BAR_D/2, 370, cq.Vector(0, 0, BAR_ZC-185), cq.Vector(0, 0, 1)))
@@ -439,5 +450,5 @@ for i in todo:
     draw(i, frames[i], path)
     if i % 20 == 0 or a.frames: print("frame", i, "of", len(frames)); sys.stdout.flush()
 if a.video:
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(a.fps), "-i", os.path.join(a.out, "f%04d.png"), "-pix_fmt", "yuv420p", a.video], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(a.fps), "-i", os.path.join(a.out, "f%04d.png"), *(["-c:v", "libvpx-vp9", "-crf", "15", "-b:v", "0", "-row-mt", "1", "-pix_fmt", "yuv420p"] if a.video.endswith(".webm") else ["-c:v", "libx264", "-preset", "slow", "-crf", "12", "-pix_fmt", "yuv420p"]), a.video], check=True)
     print("wrote", a.video)
