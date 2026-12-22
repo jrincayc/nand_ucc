@@ -14,6 +14,7 @@ Technology rule: nothing newer than 1975, built from 1890s stock and processes.
 - COUNT.md : core count for a whole CPU (10,761 cores for Hack-vN from NAND).
 - NATIVE_CARRY.md : prefix-carry ALU and incrementer; Hack-vN 3,932 cores T 32; with registered flags 2,950 cores T 26.
 - WINDING.md : turns, wire and winding machines: about 216,000 turns, 1.8 km of wire for Hack-vN plus RAM.
+- SYSTEM_SIZE.md : CPU + 256 B RAM + 8 KiB ROM + tape: about 31,000 cores, ROM 80 percent; ROM options.
 - OPEN_ITEMS.md : what is still open for the computer.
 - NATIVE_MAP.md : native inhibit/OR remap of the CPU: 4,555 cores, T = 38 (Hack-vN); 6,701 (ACC8).
 - MEMORY_PLANE.md, SENSE.md : coincident-current plane numbers; the sense chain.

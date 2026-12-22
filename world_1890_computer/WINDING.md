@@ -35,8 +35,8 @@ wound as one continuous wire per string.
   about 0.2 kg of copper.** ACC8: about 3.5 km. RAM: about 0.2 km (long sense and word wires).
 - Winding resistance: the 31-turn output winding is 0.25 m, 0.3 ohm: small against the loop's 1 to 2.5 ohm
   but it was not a parameter varied in the simulations.
-- Fine silk-covered wire is within 1890s practice (galvanometer and relay wire); drawing d0.13 copper and
-  covering it needs a draw plate and a covering machine: check, not in the design.
+- Wire and its silk or cotton covering are a stock item (project rule), so no wire drawing or covering machine
+  is counted.
 
 ## 4. What has to be done by hand or machine
 - About 10,500 winding operations (CPU 9,500, RAM 1,000) and about 8,200 single wire passes in the RAM plane
@@ -75,6 +75,11 @@ not turns, dominates, so a strings-of-cores carrier (the clock strings) and wind
 batch before opening the ring are what would actually save time. The machine's value is exact turn counts
 (read from the motor pulse counter) and fewer faults, not speed.
 
+## 5b. The ROM changes the picture
+SYSTEM_SIZE.md: with an 8 KiB diode ROM the computer is about 31,000 cores and about 1.9 million turns (15 km of wire); the ROM
+is about 80 percent of it (about 25,500 cores, mostly the buffer trees of the address decode). The 216,000 turns above are the CPU and RAM only.
+At 40 s per winding that is about 84,000 windings and roughly 900 hours: a ROM redesign matters more than any CPU saving.
+
 ## 6. What this says about the replicator estimate
 - The computer is not cheap in labour: a person-month of winding for one CPU and its RAM. Two or more copies
   (the project allows several computers) multiply it.
@@ -86,6 +91,5 @@ batch before opening the ring are what would actually save time. The machine's v
 - Core case and hole size are assumed; the real tape core size may change turn length and fill.
 - Whether 6-turn input windings and 31-turn output windings can all be wound with one wire gauge.
 - Joint count, joint method (twist and solder, or crimp) and the joint failure rate (G6, wiring).
-- Wire drawing and silk covering of d0.13 wire: not in the shop design.
 - Time per winding operation: measure on a first prototype.
 - RAM plane threading time (8,200 passes) and the jig for it.
