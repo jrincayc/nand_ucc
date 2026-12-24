@@ -1,0 +1,356 @@
+//! Native technology mapping of a NAND/DFF netlist onto inhibit/OR cores.
+//!
+//! Library: every function of up to 4 leaf variables, with the cheapest tree of 2-input cores
+//! inh(a,b) = a and not b, or(a,b), over leaf literals x (free) and not x (a NOT core, cost 1 here,
+//! shared per signal when the netlist is built). Cut enumeration + area-flow / depth selection, then
+//! the chosen cones are expanded into a flat core netlist, checked against the NAND netlist on random
+//! vectors, and balanced exactly as in netcount.rs (delay chains shared per source, fan-out 2).
+//! Costs are in half cores: gate 2, negative literal 1, positive literal 0.
+use std::collections::HashMap;
+
+const VAR: [u16; 4] = [0xAAAA, 0xCCCC, 0xF0F0, 0xFF00];
+const INF: u32 = 1_000_000;
+
+pub struct Lib {
+    pub cost: Vec<u32>,
+    pub depth: Vec<u32>,
+    pub how: Vec<(u8, u16, u16)>, // (0, var, neg) literal; (1, a, b) a & !b; (2, a, b) a | b
+}
+
+pub fn build_lib(maxc: u32) -> Lib {
+    let mut cost = vec![INF; 65536];
+    let mut depth = vec![0u32; 65536];
+    let mut how = vec![(9u8, 0u16, 0u16); 65536];
+    let mut levels: Vec<Vec<u16>> = vec![vec![]; maxc as usize + 1];
+    for i in 0..4 {
+        cost[VAR[i] as usize] = 0;
+        how[VAR[i] as usize] = (0, i as u16, 0);
+        levels[0].push(VAR[i]);
+        let n = !VAR[i];
+        cost[n as usize] = 1;
+        depth[n as usize] = 1;
+        how[n as usize] = (0, i as u16, 1);
+        levels[1].push(n);
+    }
+    for c in 2..=maxc {
+        let target = c - 2;
+        let mut fresh: Vec<u16> = vec![];
+        for ca in 0..=target {
+            let cb = target - ca;
+            if cb < ca {
+                continue;
+            }
+            // snapshot sizes: operands come from strictly cheaper levels
+            for ia in 0..levels[ca as usize].len() {
+                let a = levels[ca as usize][ia];
+                for ib in 0..levels[cb as usize].len() {
+                    let b = levels[cb as usize][ib];
+                    let d = 1 + depth[a as usize].max(depth[b as usize]);
+                    for (op, v) in [(1u8, a & !b), (1u8, b & !a), (2u8, a | b)] {
+                        if v == 0 || v == 0xFFFF {
+                            continue;
+                        }
+                        let (x, y) = if op == 1 && v == (b & !a) && v != (a & !b) { (b, a) } else { (a, b) };
+                        if cost[v as usize] == INF {
+                            cost[v as usize] = c;
+                            depth[v as usize] = d;
+                            how[v as usize] = (op, x, y);
+                            fresh.push(v);
+                        } else if cost[v as usize] == c && d < depth[v as usize] {
+                            depth[v as usize] = d;
+                            how[v as usize] = (op, x, y);
+                        }
+                    }
+                }
+            }
+        }
+        levels[c as usize] = fresh;
+    }
+    Lib { cost, depth, how }
+}
+
+impl Lib {
+    /// cost of implementing a node whose function is tt (a bare negative literal needs a NOT core)
+    fn root(&self, tt: u16) -> u32 {
+        let c = self.cost[tt as usize];
+        if c == INF {
+            return INF;
+        }
+        if self.how[tt as usize].0 == 0 && self.how[tt as usize].2 == 1 {
+            2
+        } else {
+            c
+        }
+    }
+}
+
+#[derive(Clone)]
+struct Cut {
+    leaves: Vec<usize>,
+    tt: u16,
+}
+
+fn merge(ca: &Cut, cb: Option<&Cut>, kmax: usize) -> Option<Cut> {
+    let mut leaves = ca.leaves.clone();
+    if let Some(b) = cb {
+        for &l in &b.leaves {
+            if !leaves.contains(&l) {
+                leaves.push(l);
+            }
+        }
+    }
+    leaves.sort();
+    if leaves.len() > kmax {
+        return None;
+    }
+    let idx = |c: &Cut, m: usize| -> u16 {
+        let mut i = 0usize;
+        for (p, l) in c.leaves.iter().enumerate() {
+            let pos = leaves.iter().position(|x| x == l).unwrap();
+            i |= ((m >> pos) & 1) << p;
+        }
+        (c.tt >> i) & 1
+    };
+    let mut tt = 0u16;
+    for m in 0..16usize {
+        let va = idx(ca, m);
+        let r = match cb {
+            Some(b) => 1 ^ (va & idx(b, m)),
+            None => 1 ^ va,
+        };
+        tt |= r << m;
+    }
+    Some(Cut { leaves, tt })
+}
+
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub enum K {
+    Src,
+    Not,
+    Inh,
+    Or,
+}
+
+#[derive(Clone, Copy)]
+pub struct Core {
+    pub k: K,
+    pub a: usize,
+    pub b: usize,
+}
+
+pub struct Mapped {
+    pub cores: Vec<Core>,
+    pub cid: Vec<usize>,
+}
+
+pub struct Net {
+    pub nsrc: usize,
+    pub first: usize,
+    pub total: usize,
+    pub gates: Vec<(usize, usize)>,
+    pub dff_d: Vec<usize>,
+    pub nin: usize,
+    pub sinks: Vec<usize>,
+    pub fo: Vec<usize>,
+}
+
+pub fn load(path: &str, extra_roots: &[usize]) -> Net {
+    let text = std::fs::read_to_string(path).expect("netlist");
+    let (mut nin, mut ndff) = (0usize, 0usize);
+    let mut dff_d: Vec<usize> = vec![];
+    let mut raw: Vec<(usize, usize, usize)> = vec![];
+    for line in text.lines() {
+        let t: Vec<&str> = line.split_whitespace().collect();
+        if t.len() == 2 && t[0] == "in" {
+            nin = t[1].parse().unwrap();
+        } else if t.len() == 2 && t[0] == "dff" {
+            ndff = t[1].parse().unwrap();
+        } else if t.len() == 3 && t[1] == "<=" {
+            dff_d.push(t[2][1..].parse().unwrap());
+        } else if t.len() == 5 && t[2] == "NAND" {
+            raw.push((t[0][1..].parse().unwrap(), t[3][1..].parse().unwrap(), t[4][1..].parse().unwrap()));
+        }
+    }
+    let nsrc = nin + ndff;
+    let first = raw.iter().map(|g| g.0).min().unwrap();
+    assert_eq!(first, nsrc);
+    let total = raw.iter().map(|g| g.0).max().unwrap() + 1;
+    let mut gates = vec![(0usize, 0usize); total];
+    for &(w, a, b) in &raw {
+        gates[w] = (a, b);
+    }
+    let mut fo = vec![0usize; total];
+    for w in first..total {
+        let (a, b) = gates[w];
+        fo[a] += 1;
+        if b != a {
+            fo[b] += 1;
+        }
+    }
+    for &d in &dff_d {
+        fo[d] += 1;
+    }
+    let mut sinks = dff_d.clone();
+    sinks.extend_from_slice(extra_roots);
+    for w in first..total {
+        if fo[w] == 0 {
+            sinks.push(w);
+        }
+    }
+    sinks.sort();
+    sinks.dedup();
+    Net { nsrc, first, total, gates, dff_d, nin, sinks, fo }
+}
+
+pub fn map_logic(net: &Net, lib: &Lib, kmax: usize, w: f64, verify: bool, src_arr: &[f64], pen: &[f64]) -> Mapped {
+    let total = net.total;
+    let mut cuts: Vec<Vec<Cut>> = vec![vec![]; total];
+    let mut af = vec![0.0f64; total];
+    let mut arr = vec![0.0f64; total];
+    let mut best: Vec<Option<Cut>> = vec![None; total];
+    for n in 0..net.nsrc {
+        cuts[n].push(Cut { leaves: vec![n], tt: VAR[0] });
+        arr[n] = src_arr[n];
+    }
+    let fof = |n: usize| (net.fo[n].max(1)) as f64;
+    for n in net.first..total {
+        let (a, b) = net.gates[n];
+        let mut cand: Vec<Cut> = vec![];
+        if a == b {
+            for ca in &cuts[a] {
+                if let Some(c) = merge(ca, None, kmax) {
+                    cand.push(c);
+                }
+            }
+        } else {
+            for ca in &cuts[a] {
+                for cb in &cuts[b] {
+                    if let Some(c) = merge(ca, Some(cb), kmax) {
+                        cand.push(c);
+                    }
+                }
+            }
+        }
+        // dedupe by leaves
+        let mut seen: HashMap<Vec<usize>, usize> = HashMap::new();
+        let mut uniq: Vec<Cut> = vec![];
+        for c in cand {
+            if lib.root(c.tt) >= INF {
+                continue;
+            }
+            if let Some(&i) = seen.get(&c.leaves) {
+                if lib.root(c.tt) < lib.root(uniq[i].tt) {
+                    uniq[i] = c;
+                }
+            } else {
+                seen.insert(c.leaves.clone(), uniq.len());
+                uniq.push(c);
+            }
+        }
+        let score = |c: &Cut| -> (f64, f64, f64) {
+            let area = lib.root(c.tt) as f64 / 2.0 + c.leaves.iter().map(|&l| af[l] / fof(l)).sum::<f64>();
+            let ar = lib.depth[c.tt as usize] as f64 + c.leaves.iter().map(|&l| arr[l] + pen[l]).fold(0.0, f64::max);
+            (area + w * ar, area, ar)
+        };
+        uniq.sort_by(|x, y| score(x).0.partial_cmp(&score(y).0).unwrap());
+        assert!(!uniq.is_empty(), "no feasible cut at {n}");
+        let bc = uniq[0].clone();
+        let (_, ar_area, ar_arr) = score(&bc);
+        af[n] = ar_area;
+        arr[n] = ar_arr;
+        best[n] = Some(bc);
+        uniq.truncate(std::env::var("NATIVE_CUTS").ok().and_then(|v| v.parse().ok()).unwrap_or(10));
+        let mut keep = uniq;
+        keep.push(Cut { leaves: vec![n], tt: VAR[0] });
+        cuts[n] = keep;
+    }
+    // required nodes
+    let mut req = vec![false; total];
+    let mut stack: Vec<usize> = net.sinks.clone();
+    while let Some(n) = stack.pop() {
+        if n < net.first || req[n] {
+            continue;
+        }
+        req[n] = true;
+        for &l in &best[n].as_ref().unwrap().leaves {
+            stack.push(l);
+        }
+    }
+    // flatten
+    let mut cores: Vec<Core> = (0..net.nsrc).map(|_| Core { k: K::Src, a: 0, b: 0 }).collect();
+    let mut hash: HashMap<(u8, usize, usize), usize> = HashMap::new();
+    let mut cid: Vec<usize> = (0..total).collect();
+    fn mk(cores: &mut Vec<Core>, hash: &mut HashMap<(u8, usize, usize), usize>, k: K, a: usize, b: usize) -> usize {
+        let key = (k as u8, a, b);
+        if let Some(&i) = hash.get(&key) {
+            return i;
+        }
+        cores.push(Core { k, a, b });
+        hash.insert(key, cores.len() - 1);
+        cores.len() - 1
+    }
+    fn emit(lib: &Lib, tt: u16, leaf: &[usize], cores: &mut Vec<Core>, hash: &mut HashMap<(u8, usize, usize), usize>) -> usize {
+        let (op, x, y) = lib.how[tt as usize];
+        match op {
+            0 => {
+                let l = leaf[x as usize];
+                if y == 1 {
+                    mk(cores, hash, K::Not, l, l)
+                } else {
+                    l
+                }
+            }
+            1 => {
+                let a = emit(lib, x, leaf, cores, hash);
+                let b = emit(lib, y, leaf, cores, hash);
+                mk(cores, hash, K::Inh, a, b)
+            }
+            _ => {
+                let a = emit(lib, x, leaf, cores, hash);
+                let b = emit(lib, y, leaf, cores, hash);
+                mk(cores, hash, K::Or, a.min(b), a.max(b))
+            }
+        }
+    }
+    for n in net.first..total {
+        if !req[n] {
+            continue;
+        }
+        let c = best[n].as_ref().unwrap();
+        let leaf: Vec<usize> = c.leaves.iter().map(|&l| cid[l]).collect();
+        cid[n] = emit(lib, c.tt, &leaf, &mut cores, &mut hash);
+    }
+    // verify against the NAND netlist
+    if verify {
+        let mut seed = 0x1234_5678_9abc_def1u64;
+        let mut rnd = || {
+            seed ^= seed << 13;
+            seed ^= seed >> 7;
+            seed ^= seed << 17;
+            seed
+        };
+        for _ in 0..200 {
+            let mut v = vec![0u64; total];
+            for s in 0..net.nsrc {
+                v[s] = rnd();
+            }
+            for n in net.first..total {
+                let (a, b) = net.gates[n];
+                v[n] = !(v[a] & v[b]);
+            }
+            let mut cv = vec![0u64; cores.len()];
+            for (i, c) in cores.iter().enumerate() {
+                cv[i] = match c.k {
+                    K::Src => v[i],
+                    K::Not => !cv[c.a],
+                    K::Inh => cv[c.a] & !cv[c.b],
+                    K::Or => cv[c.a] | cv[c.b],
+                };
+            }
+            for &s in &net.sinks {
+                assert_eq!(v[s], cv[cid[s]], "mismatch at sink w{s}");
+            }
+        }
+    }
+    Mapped { cores, cid }
+}

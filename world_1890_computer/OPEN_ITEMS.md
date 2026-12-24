@@ -46,3 +46,5 @@ Hack-vN 4,555 cores, T = 38).
 19. Count and information cost of the whole computer in bits for ESTIMATE.md.
 
 - ROM R2 simulated (ROM.md): output OK with Ge, fails with Cu2O; inhibit-gate select fails, so power drivers are needed. Still open: leakage of 4,095 reverse diodes per bit line, byte-select stage, a Cu2O-compatible ROM (R3 or R4).
+
+- netlist_sim layer 1 done (NETLIST_SIM in netlist_sim/README.md): explicit physical netlist, kernels K1-K4 pass. The CPU is 3,414 cores at T = 36 with real fan-out (cloning, replicated registers), ring-register strobes and a 6-level memory in the loop, not 2,950 at T = 26; each memory level costs about 100 cores and one level of T. Open: memory latency in levels from the real ROM/RAM, fan-out-aware mapping, layer 2 (parameters and failures), layer 3 (placement, memory planes).

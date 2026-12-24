@@ -1,0 +1,8 @@
+physical netlist: 3414 cores = gates 731 + NOT 66 + ONE 33 + delay chain 2214 + fan-out copies 370
+  T = 36 levels (even), address ready at level 4, read data enters at level 10 (memory 6 levels)
+  register write strobes at 3 distinct levels: [16, 32, 36]
+  fan-out legalisation: 69 consumer moves in 6 passes; structure checked, 12,800 random vectors equal to the NAND netlist
+/home/claude/ns_export/K1.prog.txt: 26475 ticks, ram equal arm equal (1200 writes) (0.4s) -> PASS
+/home/claude/ns_export/K2.prog.txt: 29730 ticks, ram equal arm equal (0 writes) (0.4s) -> PASS
+/home/claude/ns_export/K3.prog.txt: 7979 ticks, ram equal arm equal (0 writes) (0.1s) -> PASS
+/home/claude/ns_export/K4.prog.txt: 90286 ticks, ram equal arm equal (5202 writes) (1.3s) -> PASS
