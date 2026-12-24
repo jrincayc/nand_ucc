@@ -44,3 +44,5 @@ Hack-vN 4,555 cores, T = 38).
 18. One computer per machine or one for the shop (SHOP_COMPUTER_NEEDS.md in the project).
 18b. Counters and latches of SHOP_COMPUTER_NEEDS.md recounted natively; tape reader and writer design.
 19. Count and information cost of the whole computer in bits for ESTIMATE.md.
+
+- ROM R2 simulated (ROM.md): output OK with Ge, fails with Cu2O; inhibit-gate select fails, so power drivers are needed. Still open: leakage of 4,095 reverse diodes per bit line, byte-select stage, a Cu2O-compatible ROM (R3 or R4).

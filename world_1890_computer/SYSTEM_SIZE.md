@@ -57,3 +57,6 @@ about 1 percent more cores). Not yet changed in the netlist.
 - Recount counters and output latches natively (SHOP_COMPUTER_NEEDS.md section 2).
 - A tape reader and writer design (mechanical: contact fingers through the holes, a feed motor module; the writer
   is an 8-punch solenoid head): counted here only as 100 cores, not as machines.
+
+## R2 simulation result
+See ROM.md. R2 output works with germanium only. The select side needs power drivers, so R2's real cost lies between R2 (about 13,000 cores) and R3 (about 9,400 cores plus 192 drivers). Cu2O diodes fail both.

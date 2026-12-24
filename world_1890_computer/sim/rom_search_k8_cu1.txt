@@ -1,0 +1,39 @@
+== k=8 cu1
+it 2: score -1.48  fw 7.31 n1 8 n2 6 dw 12.00 rb 1.50 lb 10.0
+it 3: score -1.48  fw 7.31 n1 8 n2 6 dw 12.00 rb 1.78 lb 10.0
+it 4: score -1.13  fw 7.31 n1 8 n2 6 dw 10.67 rb 1.78 lb 10.0
+it 5: score -1.13  fw 7.31 n1 8 n2 6 dw 10.67 rb 1.97 lb 10.0
+it 7: score -0.71  fw 7.31 n1 8 n2 6 dw 8.34 rb 1.97 lb 10.0
+it 16: score -0.68  fw 7.31 n1 8 n2 7 dw 8.34 rb 1.97 lb 10.0
+it 18: score -0.68  fw 7.31 n1 8 n2 7 dw 8.34 rb 1.97 lb 8.9
+it 19: score -0.67  fw 7.31 n1 8 n2 7 dw 8.34 rb 2.05 lb 8.9
+it 21: score -0.66  fw 7.31 n1 8 n2 7 dw 8.34 rb 2.09 lb 8.9
+it 43: score -0.66  fw 7.31 n1 8 n2 7 dw 8.84 rb 2.09 lb 8.9
+it 52: score -0.65  fw 7.31 n1 8 n2 7 dw 8.84 rb 2.21 lb 8.9
+it 56: score -0.65  fw 7.31 n1 8 n2 7 dw 8.84 rb 2.57 lb 8.9
+it 60: score -0.65  fw 7.31 n1 8 n2 7 dw 8.84 rb 2.78 lb 8.9
+it 63: score -0.65  fw 6.44 n1 8 n2 7 dw 8.84 rb 2.78 lb 8.9
+it 67: score -0.65  fw 6.44 n1 8 n2 7 dw 8.84 rb 3.14 lb 8.9
+it 68: score -0.65  fw 6.44 n1 8 n2 7 dw 8.84 rb 3.14 lb 7.5
+it 72: score -0.63  fw 6.44 n1 8 n2 7 dw 8.77 rb 3.14 lb 7.5
+it 74: score -0.63  fw 6.44 n1 8 n2 7 dw 8.77 rb 3.27 lb 7.5
+it 77: score -0.63  fw 6.44 n1 8 n2 7 dw 8.77 rb 3.27 lb 6.2
+it 79: score -0.44  fw 6.44 n1 8 n2 7 dw 7.15 rb 3.27 lb 6.2
+it 80: score -0.40  fw 6.44 n1 8 n2 7 dw 7.90 rb 3.27 lb 6.2
+it 82: score -0.40  fw 6.44 n1 8 n2 9 dw 7.90 rb 3.27 lb 6.2
+it 84: score -0.40  fw 6.44 n1 8 n2 9 dw 6.81 rb 3.27 lb 6.2
+it 87: score 1.77  fw 5.75 n1 8 n2 9 dw 6.81 rb 3.27 lb 6.2
+it 89: score 1.78  fw 5.75 n1 8 n2 9 dw 6.81 rb 3.27 lb 7.2
+it 92: score 1.79  fw 5.75 n1 8 n2 9 dw 6.81 rb 3.27 lb 7.9
+it 93: score 2.79  fw 5.75 n1 8 n2 9 dw 6.81 rb 3.27 lb 9.4
+it 96: score 4.87  fw 5.75 n1 8 n2 11 dw 6.81 rb 3.27 lb 9.4
+it 97: score 4.87  fw 5.75 n1 8 n2 11 dw 6.81 rb 3.27 lb 9.3
+it 104: score 5.88  fw 5.75 n1 8 n2 12 dw 6.81 rb 3.27 lb 9.3
+it 107: score 5.88  fw 5.75 n1 8 n2 12 dw 6.81 rb 3.27 lb 8.2
+it 123: score 5.90  fw 5.75 n1 8 n2 12 dw 6.71 rb 3.27 lb 8.2
+it 124: score 5.90  fw 5.75 n1 8 n2 12 dw 6.71 rb 3.27 lb 9.2
+it 128: score 5.90  fw 5.75 n1 8 n2 12 dw 6.71 rb 3.27 lb 8.0
+it 146: score 5.90  fw 5.75 n1 8 n2 12 dw 6.71 rb 3.32 lb 8.0
+it 177: score 5.91  fw 5.75 n1 8 n2 12 dw 6.65 rb 3.32 lb 8.0
+best: P { k: 8, fw: 5.75402939600729, n1: 8.0, n2: 12.0, dw: 6.654159570951715, rb: 3.3227970083581413, lb: 8.029360579740128, tr: 12.0, sq: 0.9, td: 0.111, fr: 1.0 }
+builds passing: x1 7/24 (worst margin -0.093), x1.5 7/24, x2 5/24

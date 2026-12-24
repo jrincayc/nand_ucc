@@ -142,6 +142,10 @@ pub fn dio(name: &str) -> Diode {
         "ge" => Diode::Germanium,
         "cu1" => Diode::Cuox(Disc { area: 1.0, ..NOMINAL }),
         "cu3" => Diode::Cuox(Disc { area: 3.0, ..NOMINAL }),
+        // galena-like point contact: low knee, high series resistance, poor back resistance (ohm cm2 scaled to area 1)
+        "gal" => Diode::Cuox(Disc { area: 1.0, vk: 0.15, rs: 40.0, cap: 0.0001, rrev: 4000.0 }),
+        "galgood" => Diode::Cuox(Disc { area: 1.0, vk: 0.15, rs: 40.0, cap: 0.0001, rrev: 40000.0 }),
+        "galbad" => Diode::Cuox(Disc { area: 1.0, vk: 0.25, rs: 100.0, cap: 0.0001, rrev: 1500.0 }),
         _ => Diode::Cuox(Disc { area: 0.2, ..NOMINAL }),
     }
 }
