@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World_1890-A lathe cell and transfer arm: report</title>
+<meta name="claude:search" content="A technical report on a designed automated lathe cell and its transfer arm for a 1890s self-replicating workshop, with labelled views, cutaways of the chuck, headstock, carriage and arm, an animation sequence, and charts of the design's information content in bits.">
+<style>
+:root{--ink:#222;--muted:#666;--bg:#fff;--line:#ddd;--accent:#2a6f97}
+@media (prefers-color-scheme:dark){:root{--ink:#e8e8e8;--muted:#a0a0a0;--bg:#16181b;--line:#333;--accent:#6fb3d9}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,'Times New Roman',serif}
+main{max-width:860px;margin:0 auto;padding:32px 20px 80px}
+h1{font:700 30px/1.2 system-ui,sans-serif;margin:0 0 8px}h2{font:700 22px/1.3 system-ui,sans-serif;margin:2.2em 0 .4em;border-top:1px solid var(--line);padding-top:1em}
+p,li{max-width:70ch}code{font:14px ui-monospace,monospace;background:rgba(127,127,127,.15);padding:1px 4px;border-radius:3px}
+figure{margin:1.6em 0}figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#fff}
+figcaption{font:14px/1.4 system-ui,sans-serif;color:var(--muted);margin-top:6px}
+table{border-collapse:collapse;margin:1em 0;font:15px system-ui,sans-serif}th,td{border-bottom:1px solid var(--line);padding:5px 12px;text-align:left}td:nth-child(n+2),th:nth-child(n+2){text-align:right}
+a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>World_1890-A lathe cell and transfer arm: what was done and what was found</h1>
+<p>2026-12-22. Written for Joshua from the design in <code>world_1890_a/</code> (README steps 1 to 123). Numbers marked <em>(est.)</em> are estimates or hand calculations, not tests; nothing here has been built or run on real hardware.</p>
+<h2>1. The purpose</h2>
+<p>The Project asks how much information a replicator needs in the 1890s. The earlier estimate (<code>least_s_fable.md</code>) put the whole job at about 2 x 10^6 bits, with a range of 5 x 10^5 to 10^7. That estimate rests on a few unit costs: about 1,000 bits for the geometry of a part, about 1,170 bits for its process plan, about 3,400 bits per part type with everything included, about 60 part types for a lathe and about 600 part types for the whole replicator.</p>
+<p><code>LATHE_PILOT_SPEC.md</code> sets out to test those unit costs by designing one machine in enough detail that the information can be counted instead of guessed. The machine is a fully automated lathe cell:</p>
+<ul>
+<li>It accepts a workpiece placed within +-5 mm, centres and grips it, re-chucks and supports it, and machines it by turning, facing, boring, drilling, screw cutting and parting.</li>
+<li>It checks its work by touch, releases the part and clears its own chips.</li>
+<li>Capacity: at least 18 cm swing and 45 cm between centres. Accuracy: about 0.02 mm on diameters and 0.05 mm over 300 mm on the lead screw (metric, 20 mm diameter, 4 mm pitch).</li>
+<li>World rules: semi-finished stock, no foundry, accuracy from procedure rather than from precise machines, electric power, touch and limit sensing, and nothing later than 1975 (diodes and magnetic logic allowed).</li>
+<li>A transfer arm on a rail car loads the chuck, moves the tailstock and steady rest, and carries parts between stations. The arm was added to the pilot because the lathe cannot be automated without it.</li>
+</ul>
+<p>Information is counted as raw LZMA2 bits of the design files (<code>tools/measure.py</code>, <code>tools/corpus_bits.py</code>). That is an upper-side proxy for the true information content, and I treat it as such throughout.</p>
+<figure><img alt="The cell" src="img/overview.jpg" loading="lazy"><figcaption>Figure 1. The cell as designed: lathe on the left, the arm on its rail car at the dock, the input and output stations either side of the track. (CadQuery model; the tool rack, tailstock and steady rest are parked elsewhere and not drawn.)</figcaption></figure>
+<h2>2. How the lathe works</h2>
+<figure><img alt="Labelled lathe" src="img/lathe_labelled.jpg" loading="lazy"><figcaption>Figure 2. The lathe with its main parts named. The headstock is on the right, the work end on the left.</figcaption></figure>
+<p><strong>Bed and carriage.</strong> Two steel bars on edge (30 x 80, 1,040 long) form the ways. The saddle travels 620 mm along them and carries the cross slide, a four-station turret on a vertical axis, and the modules that drive them. Nothing flexes: power reaches the saddle through conductor bars along the bed with sliding shoes, and the cross slide has its own conductor strips for the turret modules. The half nut is turned by a rod running along the bed.</p>
+<figure><img alt="Carriage section" src="img/carriage_cut.jpg" loading="lazy"><figcaption>Figure 3. Section across the saddle and turret at z -330. The turret tower sits on the cross slide, which rides on the saddle, which rides on the bed bars; the lead screw and half nut run underneath.</figcaption></figure>
+<p><strong>Headstock and spindle.</strong> The spindle has a 26 mm bore and runs in two split bush bearings, with a pulley between them and preload nuts at the rear. A 750 W shared DC motor drives it through two belts and sliding-gear clusters (33 to 300 rpm). A separate thread gearbox, also sliding-gear clusters moved by small fork-and-screw modules, ties the lead screw to the spindle.</p>
+<figure><img alt="Headstock section" src="img/head_cut.jpg" loading="lazy"><figcaption>Figure 4. Headstock cut along the spindle axis.</figcaption></figure>
+<p><strong>The chuck.</strong> This is the part the whole cell's automation hangs on. Three stepped soft jaws slide on pins in three spiral slots of a cam ring. A worm turns the ring, and the arm turns the worm from outside with a key (a torque-limited module on the arm), while a solenoid-driven detent plunger holds the spindle still. There is no drawtube, so the spindle bore stays clear. The worm self-locks, so the chuck keeps its grip with the power off.</p>
+<figure><img alt="Chuck section along the axis" src="img/chuck_cut.jpg" loading="lazy"><figcaption>Figure 5. Chuck and spindle nose cut along the axis.</figcaption></figure>
+<figure><img alt="Chuck section across the jaws" src="img/chuck_front.jpg" loading="lazy"><figcaption>Figure 6. Section across the jaws, seen from the work side: three jaws, the spiral-slotted cam ring and the worm that turns it.</figcaption></figure>
+<p>Hand calculation of the grip <em>(est.)</em>: a key torque of 3 N.m (accepted as the design value on 2026-12-18) gives about 0.6 to 0.9 kN per jaw at large openings and up to 1.3 kN on small bar. That limits the cutting torque to roughly 12 to 15 N.m, so disc work is finishing cuts only. The animation exposed an error in the original grip analysis: the free outer step of the jaw is 12 mm high, not 26, which raises the contact pressure on a bar from about 170 to about 250 MPa <em>(est.)</em>, near yield for mild steel. The jaws are soft mild steel; for the disc spigot they are bored in place to size.</p>
+<p><strong>Tools, threads and chips.</strong> The turret holds a turning tool, a touch probe, a parting tool and a boring bar. It indexes by lifting off a four-groove Vee coupling, turning and dropping back, which locates it by geometry rather than by a precise pin. Because a lead screw is always longer than the lathe's distance between centres, screws are cut in several settings through the spindle: the carriage is advanced by a slow worm drive and the thread phase is picked up by touch before each setting, then the screw is lapped. For chips, wipers sit on the ways, a brush tool carried by the arm sweeps the bed into a chip bin, and the rest is hand work at power lockout. Safety guards were dropped by decision (lockout is the maintenance safety) and coolant leaks and wear are ignored by the world rules.</p>
+<p><strong>Control.</strong> There is no controller in the design, only what it must do. Each axis is one shared module (motor, slip clutch, pulse ring, 216:1 planetary train). The lathe needs about 33 outputs, 11 contact inputs and 7 pulse counters <em>(est.)</em>, set out in <code>INTERFACE.md</code> and <code>LATHE_ELECTRICAL.md</code>.</p>
+<h2>3. How the arm works</h2>
+<p>The arm is cylindrical: a <strong>turntable</strong> (worm-driven helical bronze rim with a spring-set band brake), a <strong>lift column</strong> on two rods and a lift screw, a <strong>telescoping boom</strong> and a <strong>wrist roll</strong>. Every axis is driven by the same 125 x 80 x 80 mm axis module. Power and signals cross the rotating joints through collector rings and conductor bars, not through cables.</p>
+<figure><img alt="Labelled arm" src="img/arm_labelled.jpg" loading="lazy"><figcaption>Figure 7. The arm with the turntable at -90 degrees, boom extended 100 mm and lift 300 mm.</figcaption></figure>
+<figure><img alt="Arm section" src="img/arm_cut.jpg" loading="lazy"><figcaption>Figure 8. The arm cut along the boom: the dock base and latch, the turntable and collector drum, the two column rods and the ram inside the boom tube.</figcaption></figure>
+<p><strong>Rail car and dock.</strong> The arm sits on a rail car. At each machine it docks on two cones and a flat, pulled down by a central stud (a few kN <em>(est.)</em>). The overturning moment with 50 kg at 0.9 m is about 0.55 kN.m <em>(est.)</em>, and the rule is that the boom is stowed and low while the car moves. Power and data run along the track by frequency split.</p>
+<p><strong>Tools.</strong> The wrist carries one tool at a time and changes it at stands through a coupling with contact pins. The set is the bar gripper, a spreader beam that picks up the tailstock and steady rest, a nut driver for the M10 clamp bolts (10 N.m), the chuck key turner and the chip brush.</p>
+<p><strong>The gripper.</strong> The first design carried the work in a long cradle, which could not be released once the chuck held the bar: the cradle was trapped under it. Joshua chose to grip the bar itself, like the pipe grip of a pair of pliers. The two jaws have 120-degree V pads that close on the d95 bar at its centre, with 34 serration grooves (0.6 mm deep) to raise the friction; the cradle stays on the station. With friction 0.4 <em>(assumed)</em> the grip needs about 0.5 kN per jaw for a safety factor of 2, or about 1 N.m at the screw <em>(est.)</em>.</p>
+<figure><img alt="Gripper" src="img/gripper.jpg" loading="lazy"><figcaption>Figure 9. The gripper body, axis module and jaws on a d95 bar.</figcaption></figure>
+<figure><img alt="Gripper section" src="img/gripper_cut.jpg" loading="lazy"><figcaption>Figure 10. Section across the bar at its centre: the two V pads closed on the bar, the screw above them and the gripper body.</figcaption></figure>
+<p><strong>Loading sequence.</strong> The animation (<code>cadquery/animate.py</code>, 733 frames, about 37 s) runs one complete part: the arm picks a d95 bar from the input station, swings to the chuck, inserts it along the axis, the chuck closes and the gripper opens; the lathe makes three turning passes; the arm returns, grips the finished d70 part, the chuck opens and the part is carried to the output station and set down.</p>
+<figure><img alt="Sequence" src="img/sequence.jpg" loading="lazy"><figcaption>Figure 11. Eight frames from the animation.</figcaption></figure>
+<h2>4. What it costs in information</h2>
+<figure><img alt="By kind" src="img/bits_by_kind.jpg" loading="lazy"><figcaption>Figure 12. Information by kind of file (raw LZMA2 bits).</figcaption></figure>
+<p>The design is <strong>242 part types</strong> (about 60 were assumed). The counts:</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Files</th>
+<th>Bits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Part geometry (CadQuery scripts)</td>
+<td>242</td>
+<td>296,320</td>
+</tr>
+<tr>
+<td>Specifications</td>
+<td>256</td>
+<td>96,768</td>
+</tr>
+<tr>
+<td>Process plans, terse</td>
+<td>259</td>
+<td>98,928</td>
+</tr>
+<tr>
+<td>Process plans, checkable</td>
+<td>292</td>
+<td>249,032</td>
+</tr>
+<tr>
+<td>Assembly scripts (placing parts)</td>
+<td>26</td>
+<td>265,352</td>
+</tr>
+<tr>
+<td>Libraries</td>
+<td>3</td>
+<td>15,200</td>
+</tr>
+<tr>
+<td>Wire schedule</td>
+<td>1</td>
+<td>6,744</td>
+</tr>
+<tr>
+<td>Checking and viewing tools</td>
+<td>6</td>
+<td>69,520</td>
+</tr>
+<tr>
+<td>Everything except the terse plans, as one stream</td>
+<td>826</td>
+<td>945,728</td>
+</tr>
+</tbody>
+</table>
+<figure><img alt="Per type" src="img/per_type.jpg" loading="lazy"><figcaption>Figure 13. Per part type: the earlier estimate against the measurement.</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Per part type (bits)</th>
+<th>Total, 242 types</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minimal: geometry, terse plans, assembly</td>
+<td>2,820</td>
+<td>0.68 Mbit</td>
+</tr>
+<tr>
+<td>With checkable plans</td>
+<td>3,440</td>
+<td>0.83 Mbit</td>
+</tr>
+<tr>
+<td>With the specifications as well</td>
+<td>3,840</td>
+<td>0.93 Mbit</td>
+</tr>
+</tbody>
+</table>
+<p>The earlier estimate assumed about 3,400 bits per type. The measured figure is close, but the pieces differ: geometry is 1,224 bits per type against 1,000, plans are 380 (terse) or 1,030 (checkable) against 1,170, and <strong>assembly, which the earlier estimate had no row for, is about 1,100 per type</strong>. Compressing everything as one stream saves only about 5 % over compressing the files separately, so there is little shared structure to exploit.</p>
+<p><strong>Control and tape <em>(est.)</em>.</strong> The compiled plans are the tape: 292 plans, 5,679 operations and 19,830 numbers, about 266 kbit at 5 bits per operation and 12 per number (about 85 m of tape). Handling for the arm is about 1,000 bits per type <em>(guess)</em>. A diode ROM for the interpreter is about 100 kbit and the netlist about 10 kbit. For heritable information it hardly matters whether one computer or nine small ones run the shop: the ROM and netlist are the same (<code>SHOP_COMPUTER_NEEDS.md</code>). It matters for building: about 57,000 cores and 51,000 diodes for one computer against about 200,000 cores and 173,000 diodes for nine.</p>
+<p><strong>Wires.</strong> 83 wires were scheduled (43.6 m in the schedule, probably 25 to 30 m). A random sample of 8 was routed as 3D tubes. A routed wire needs about 4 times (range 1.6 to 9) the information of its schedule row. The other 75 wires are not routed (a decision), and no looms or trays are designed.</p>
+<figure><img alt="Scaling" src="img/scaling.jpg" loading="lazy"><figcaption>Figure 14. Scaling to a whole replicator. The measured lathe cell gives 1.0 to 1.3 Mbit with control; 600 part types give 2.4 to 3.1 Mbit; 2,400 would give 9 to 12 Mbit.</figcaption></figure>
+<h2>5. What was found</h2>
+<ol>
+<li><strong>The per-type cost estimate holds.</strong> About 3,400 bits per type was assumed and 2,800 to 3,800 were measured. At the earlier estimate's 600 part types that gives 2.4 to 3.1 Mbit, inside its range and about 1.5 times its central 2 Mbit.</li>
+<li><strong>The part-type count is the weak assumption.</strong> The lathe cell needed 242 types, four times the 60 assumed, because nuts, forks, springs, contacts, brackets and wire terminals are all part types. If the rest of the replicator is similarly detailed, 600 types is too few and the total moves toward the top of the earlier range (about 9 to 12 Mbit at 2,400 types). I cannot say which is right from one machine.</li>
+<li><strong>Small samples misled.</strong> The first three parts measured 2,400 to 3,000 bits of geometry each, roughly twice the 242-type figure. The README said not to extrapolate; the later count confirms it.</li>
+<li><strong>Assembly is a real cost.</strong> It is the largest single kind after geometry, and it was missing from the estimate.</li>
+<li><strong>Detail turns up errors that a sketch would hide.</strong> Several corrections came from running a check that had been left out of an earlier run, not from new ideas: coil windings that did not fit their windows (steps 51, 60, 67); turret springs too weak to hold the turret (step 73); a module support that clashed because the check omitted two assemblies (step 84); a spindle motor that the gripper hit, found only when the drive parts were added to the animation (step 122); and the jaw step that was 12 mm instead of 26. These are part of the finding: a design at the level of part geometry is checkable, and the checks do find things.</li>
+<li><strong>Accuracy from procedure works on paper.</strong> Nothing in the arm needs better than about 1 mm absolute: cones and jaws tolerate several mm and the rest is found by touch search. The chuck bores its own jaws in place, and thread phase is found by touch. None of this is tested. The design notes already say the 0.02 mm target is unlikely on re-gripped work.</li>
+<li><strong>Decisions that changed the design:</strong> a shared DC axis module (replacing the first-pass stepper drive), sliding-gear shifting in place of seven clutches (clutch coils could not be held on in the available space), no flexing cables anywhere, the pipe-grip gripper in place of the cradle, and serrated pads in place of more clamp force.</li>
+</ol>
+<h2>6. What is not known or not done</h2>
+<ul>
+<li><strong>Not built or tested.</strong> Forces, friction (0.4 on the pads is assumed), the 3 N.m key torque, the 1 N.m screw torque and the 0.02 mm accuracy are all untested.</li>
+<li><strong>Open lathe items:</strong> the stale <code>chuck_load.py</code>; no drawn jaw stop at the d70 part's gripping position; the contactor arc test; running in the worm-wheel teeth; four tool-coupling wires (hand work); stock hardware (bolts, bearings) not drawn; the bench not designed; runs from the conductor strips to the controller.</li>
+<li><strong>Checks have gaps.</strong> The clash tests run on every third arm frame, and not on the frames with the saddle cutting. The wires, the car park position, the tailstock, steady and tool stands are not in the animation.</li>
+<li><strong>Information not counted:</strong> the other machines, the power plant, the manufacture of the computer, stock hardware (about +5 to 10 % <em>(est.)</em>), and real-world variance.</li>
+<li><strong>Control is only sized,</strong> not designed; handling bits per type are a guess.</li>
+</ul>
+<h2>7. Reproducing it</h2>
+<p>From <code>world_1890_a/</code>: <code>python3 tools/corpus_bits.py</code> (information by kind); <code>cd cadquery &amp;&amp; python view.py --gearbox --drive --power --stations</code> (view the cell); <code>python animate.py --video out.webm</code> (the animation); <code>python report_figs.py CACHE_DIR OUT_DIR</code> and <code>python report_charts.py OUT_DIR</code> (the figures in this report; the cache comes from <code>animate.py</code>).</p>
+</main></body></html>
