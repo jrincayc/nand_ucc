@@ -60,3 +60,10 @@ about 1 percent more cores). Not yet changed in the netlist.
 
 ## R2 simulation result
 See ROM.md. R2 output works with germanium only. The select side needs power drivers, so R2's real cost lies between R2 (about 13,000 cores) and R3 (about 9,400 cores plus 192 drivers). Cu2O diodes fail both.
+
+## Update: with R5 (core-rope ROM)
+ROM.md now recommends R5 (8 KiB, about 4,500 cores, Cu2O select discs, no data diodes). One computer is then roughly
+CPU 3,100-4,300 + RAM 256 B + ROM 4,500 + tape interface = about 12,000-14,000 cores, ROM no longer the 80 % item. Nine computers
+(SHOP option B): about 110,000-130,000 cores, of which the ROM is a third.
+Reliability: netlist_sim fault injection (README) shows nearly every stuck core is fatal; at 12,000+ cores a per-core defect
+rate of 1e-5 gives about 11 percent chance that a machine is fully good, so a core tester and plug-in replacement are required.

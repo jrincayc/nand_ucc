@@ -301,9 +301,20 @@ fn main() {
             let w: f64 = arg(&args, "w", 8.0);
             let mem: usize = arg(&args, "mem", 6);
             let lib = mapper::build_lib(12);
-            let b = make(nl, &ifc, &lib, k, w, mem);
+            let mut b = make(nl, &ifc, &lib, k, w, mem);
             verify(&b);
             report(&b);
+            // fault injection: NS_FAULT=p makes each logic core stick (half at 0, half at 1) with probability p
+            if let Some(p) = std::env::var("NS_FAULT").ok().and_then(|v| v.parse::<f64>().ok()) {
+                let mut s: u64 = std::env::var("NS_SEED").ok().and_then(|v| v.parse::<u64>().ok()).unwrap_or(1).wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1;
+                let mut nf = 0;
+                b.ph.stuck = (0..b.ph.cores.len()).map(|_| {
+                    s ^= s >> 12; s ^= s << 25; s ^= s >> 27;
+                    let x = (s.wrapping_mul(0x2545_F491_4F6C_DD1D) >> 11) as f64 / (1u64 << 53) as f64;
+                    if x < p { nf += 1; if x < p / 2.0 { 1 } else { 2 } } else { 0 }
+                }).collect();
+                println!("fault injection: {nf} of {} cores stuck", b.ph.cores.len());
+            }
             if cmd == "run" {
                 for pth in &args[4..] {
                     if pth.contains('=') {

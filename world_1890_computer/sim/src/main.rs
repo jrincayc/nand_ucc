@@ -17,6 +17,7 @@ mod gate;
 mod lsm;
 mod nativemap;
 mod rom;
+mod rope;
 mod net;
 mod netcount;
 mod plane;
@@ -247,6 +248,7 @@ fn main() {
             Some("plane") => plane::run(),
             Some("lsm") => lsm::run(),
             Some("rom") => rom::run(),
+            Some("rope") => rope::run(),
             Some("sense") => sense::report(),
             Some("sensetry") => sense::try_ge_design(),
             Some("sensesearch") => sense::run_search(),

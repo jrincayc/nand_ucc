@@ -51,6 +51,7 @@ pub struct Phys {
     pub cap_levels: Vec<usize>,     // level at which each register is written (strobe level)
     pub fanout: Vec<usize>,         // per logic core: number of loops it must feed (consumers and sinks)
     pub stats: Stats,
+    pub stuck: Vec<u8>,             // fault injection: 0 none, 1 output stuck at 0, 2 stuck at 1
 }
 
 fn cap_level(l: usize, t: usize, q: usize) -> usize {
@@ -188,7 +189,7 @@ pub fn build(net: &Net, m: &Mapped, src_lvl: &[usize], taps_req: &[(usize, bool)
         }
         st.ones = (st.nots + 1) / 2;
         st.total = st.gates + st.nots + st.ones + st.chain + st.extra;
-        return Phys { cores: vec![], t, nsrc, capture: vec![], copies: vec![], taps: vec![], node: vec![], cid: m.cid.clone(), ext_users: vec![], cap_levels: vec![], fanout: dem.iter().map(|d| d.len()).collect(), stats: st };
+        return Phys { cores: vec![], t, nsrc, capture: vec![], copies: vec![], taps: vec![], node: vec![], cid: m.cid.clone(), ext_users: vec![], cap_levels: vec![], fanout: dem.iter().map(|d| d.len()).collect(), stats: st, stuck: vec![] };
     }
     if std::env::var("NS_DETAIL").is_ok() {
         let (mut ds, mut di) = (0usize, 0usize);
@@ -325,7 +326,7 @@ pub fn build(net: &Net, m: &Mapped, src_lvl: &[usize], taps_req: &[(usize, bool)
     }
     stats.ones = ones.len();
     stats.total = stats.gates + stats.nots + stats.ones + stats.chain + stats.extra;
-    Phys { cores, t, nsrc, capture, copies, taps, node, cid: m.cid.clone(), ext_users, cap_levels, fanout: dem.iter().map(|d| d.len()).collect(), stats }
+    Phys { cores, t, nsrc, capture, copies, taps, node, cid: m.cid.clone(), ext_users, cap_levels, fanout: dem.iter().map(|d| d.len()).collect(), stats, stuck: vec![] }
 }
 
 impl Phys {
@@ -369,6 +370,9 @@ impl Phys {
                 PK::Dly => v[i] = v[c.a],
                 PK::Inh => v[i] = v[c.a] & !v[c.b],
                 PK::Or => v[i] = v[c.a] | v[c.b],
+            }
+            if !self.stuck.is_empty() && self.stuck[i] != 0 && !matches!(c.k, PK::Src) {
+                v[i] = if self.stuck[i] == 1 { 0 } else { !0 };
             }
         }
     }

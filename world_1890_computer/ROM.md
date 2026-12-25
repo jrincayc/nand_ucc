@@ -124,3 +124,77 @@ Rough sizing for an 8 KiB ROM with at most 16 words per bit line (estimate, not 
 - OR tree to combine them: about 4,088 cores. Word select: one core per word (8,192) or 2-D decode with drivers.
 - Total about 16,000-20,000 cores plus 65,536 / 2 data diodes, against 25,500 cores for R1.
 - R4 (2 KiB ROM and a thin interpreter, rest streamed from tape) stays at about 6,650 cores and fits weak diodes best.
+
+## R5: core-rope ROM (threaded cores, no data diodes) and the ROM decision
+
+Meyerhoff-style rope: each word is one rope core R; a stored 1 is a sense wire threaded THROUGH R, a 0 is a wire passing by. The
+bit is the whole loop wire, so there is no data diode, no per-bit receiver and no diode material question. Cost of a bit is one
+needle pass; the "mechanically changeable ROM" is a re-threading job. Simulator: `sdloop chain rope ...` (`sim/src/rope.rs`;
+scan output `sim/rope_scan.txt`). Model: R is reset by a clock pulse, every threaded wire is a loop (1 turn on R, 4 turns on a
+small first sense core S0 of flux 0.029 of a logic core, wire resistance 0.7 ohm per 255 unselected cores, 1 uH per 255), and
+every wire also passes through nu unselected rope cores (lumped, multiplicity nu, ZERO or ONE start). Pass: all S0 reach 0.95,
+R ends below 0.05, no unselected core moves more than 0.05. Book spreads x1 and x1.5, 24 builds each.
+
+Results (first cut; drive search is a 1.1x grid up to 40 At, which was hit in the failing rows):
+
+| ones per word (k) | R flux (x logic core) | builds x1 / x1.5 | note |
+|---|---|---|---|
+| 1, 8 | 1 | 24/24, 24/24 | worst margin 0.05 (limit), drive about 1 At |
+| 32 | 1 | 24/24, 24/24 | worst margin 0.018 |
+| 64 | 1 | 1/24 | one R cannot supply 64 loops |
+| 8 and up | 3.2 and up | fails | big R cores are worse, not better |
+| 16, nu = 255 | 1 | passes at all drives 1..8 At | peak loop current 47-61 mA |
+| 16, nu = 1023 | 1 | fails (S0 only reaches 0.24-0.29) | wire resistance and inductance scale with length |
+| 16, nu = 4095 | 1 | fails (S0 0.00) | loop current 4 mA |
+
+What this says: the rope read is easy while a sense wire passes through at most about 255 other cores. Loop current falls as the
+wire gets longer, and at 1,000 cores it is too weak to switch S0. Disturb of unselected cores was zero in every row (the loop
+current stays under their threshold), whether they start at ZERO or ONE. Large R cores do not help.
+
+Consequence for 8 KiB (4,096 words of 16 bits): split into 16 groups of 256 words (a rope core with 16 sense wires, ones <= 16).
+Per group: 256 R, 16 S0, group select. Totals: 4,096 R + 256 S0 + 16-way OR per bit (about 16 x 5 = 80 cores) + byte select = about
+4,500 cores, and no data diodes. Compare R1 about 25,500, R2 about 13,000, R3 about 9,400 plus drivers.
+
+Still unsimulated and not free: (1) the 4,096 R cores need word select. The cheapest route is the R3 style 64 x 64 select matrix
+(about 4,100 big diodes and 128 power drivers), so the diode question is not gone, it moves to a few thousand low-count, high-current
+junctions where area is cheap and germanium is not needed (Cu2O at 0.3-0.7 A with large plates is easier than 20 mA data diodes);
+(2) the S0 to logic interface for 16 groups; (3) threading wire effort (65,536 bit positions, but only about half are ones, and
+the wire is plain insulated copper from the stock list); (4) nu ceiling 255 is from my wire R and L guess (0.7 ohm and 1 uH per 255
+cores), not a measurement.
+
+### Decision (recommendation, until tested otherwise)
+1. ROM organisation: **R5 core rope, 8 KiB, 16 groups of 256 words**, about 4,500 cores, no diode in the data path. Fall back to R4
+   (2 KiB ROM plus tape streaming, about 6,650 cores) if the select matrix proves unbuildable. R1 and R2 are dropped: they need
+   germanium (not 1890-buildable) or a 16-branch word core that Cu2O cannot drive.
+2. Diode technology: not a data-path question any more. Only the word-select matrix and the clock/inhibit loops need diodes, with
+   a large area and 0.3-0.7 A, where Cu2O or selenium plates are the baseline and the ratio needed is modest.
+3. Size: 8 KiB resident ROM stays (user figure). The common core (1,900 words) plus one unit (about 900 words) fits.
+4. Whole computer: CPU about 3,100-4,300 cores + 256 B RAM + 4,500 rope = roughly 12,000-14,000 cores, down from about 31,000.
+
+### R5 word-select matrix (simulated)
+Select path: row and column drivers give a voltage pulse through ONE Cu2O disc in series with an n-turn reset winding on the rope
+core (`SEL_AREA=<cm2> SEL_N=<turns> SEL_V=<volts> sdloop chain rope k=16 fr=1 seed=S w=W`; the rope read of the section above
+runs with this select loop in place of the ideal drive). 24 builds each, the book spreads x1 and x1.5, Cu2O at the fitted
+NOMINAL curve (vk 0.43 V, 1.1 ohm cm2, 11 kohm cm2 reverse), selected diode 0.3 ohm and 0.5 uH of wiring:
+
+| disc | turns | driver V | x1 | x1.5 | worst margin | peak current |
+|---|---|---|---|---|---|---|
+| 1 cm2 | 2 | 1.2 | 24/24 | 23/24 | -0.004 | 0.55 A |
+| 1 cm2 | 2 | 1.6 | 24/24 | 24/24 | 0.018 | 0.84 A |
+| 1 cm2 | 2 | 2.0 | 24/24 | 24/24 | 0.023 | 1.12 A |
+| 1 cm2 | 4 | 2.0 | 24/24 | 24/24 | 0.014 | 1.12 A |
+| 2 cm2 | 2 | 1.6 | 24/24 | 24/24 | 0.008 | 1.38 A |
+| 0.5 cm2 | 2 | 1.6 | 24/24 | 24/24 | 0.002 | 0.47 A |
+
+At 0.8 V the core is left with 0.1-0.36 of its flux, so 1.2-2 V is the working window. Result: **a single Cu2O disc of 0.5-1 cm2
+and a 1.6 V pulse selects and reads a rope core with the 16 sense wires on it, at every build tried.** The limit is the peak
+current, 0.5-0.85 A, because a voltage drive has no current limit. A current-limited driver would cut it; not simulated.
+
+Not simulated, estimated: sneak and reverse leakage in the 64 x 64 matrix. A disc at 1 cm2 has about 11 kohm reverse; up to 63
+such discs at about 0.6 V reverse bias leak 0.05 mA each, times 2 turns, about 0.1 mAt against a core threshold of 0.21 At
+(0.05 % per core); the line driver sees about 3 mA of leakage in total. This is a few percent of the margin at worst, not a
+failure, but the sneak-path structure (which lines float) is not modelled.
+
+Updated decision: R5 stands. Needed diodes: 4,096 select discs of 0.5-1 cm2 (about 2,000-4,000 cm2 of oxidised copper, i.e. the
+select side costs more copper plate than the data side would have), 128 line drivers delivering up to about 0.8 A for about
+10 us. Germanium is not needed anywhere in the ROM.

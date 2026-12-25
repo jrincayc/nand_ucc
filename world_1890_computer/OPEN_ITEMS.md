@@ -51,3 +51,7 @@ Hack-vN 4,555 cores, T = 38).
 
 - MEMORY_LATENCY.md: RAM 10 levels, ROM R2 14, R3 style 23; CPU 4,308 cores at T = 44 with R2. Open: simulate the decode and sense path end to end; consider a memory data register with wait ticks (ISA change) to take memory out of T.
 - Memory data register with wait ticks: estimated CPU 2,840 cores + MDR at T = 26 versus 4,308 at T = 44 (R2), K4 about 9 percent slower; read data is used in 84 to 89 percent of ticks. Needs an ISA / netlist change (nl_hackvn_flags.py) and a run in netlist_sim.
+
+- ROM decision (R5 core rope, 8 KiB, 16 groups of 256 words): simulate the 64x64 word-select matrix with Cu2O plates at 0.3-0.7 A; interface S0 to logic; measure real wire R/L for the nu<=255 limit; wiring (threading) procedure and error rate.
+- R5 select matrix: sneak-path model (floating lines), current-limited line driver, copper plate area (about 2,000-4,000 cm2 of Cu2O discs).
+- Reliability: core tester and replacement scheme; Layer 2 injection from sdloop pass tables (tolerance failures, not just stuck-at); ROM/RAM array faults.

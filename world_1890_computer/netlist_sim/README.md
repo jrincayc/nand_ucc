@@ -62,3 +62,19 @@ netlist run).
 - Layer 2 (per-core parameters, diode models, failures drawn from the `sdloop` pass tables) and layer 3 (placement and
   the ROM and RAM planes) are not started.
 - Only the Hack-vN flags netlist is wired up; ACC8 has no interface file yet.
+
+## Layer 2 start: stuck-at fault injection
+`NS_FAULT=p NS_SEED=s` makes each physical core stick at 0 or 1 (half each) with probability p. K3 (7,979 ticks), 20 seeds per rate,
+CPU of 3,364 cores (k=4, w=8, mem=6):
+
+| p per core | expected stuck cores | K3 passes |
+|---|---|---|
+| 1e-4 | 0.34 | 15/20 |
+| 3e-4 | 1.0 | 6/20 |
+| 1e-3 | 3.4 | 0/20 |
+| 3e-3 | 10 | 0/20 |
+
+Pass rate is close to exp(-expected faults) (0.71, 0.37), so almost every stuck core is fatal for this program: the netlist has
+little redundancy. Reading: an individual core must have a lasting defect rate of order 1e-5 or better, or defective cores must be
+found and replaced (plug-in core modules, a tester that steps a known program) before the machine is trusted. Stuck-at only; real
+failures from tolerance spreads (sdloop pass tables) are not injected yet. Memory arrays are not covered.
