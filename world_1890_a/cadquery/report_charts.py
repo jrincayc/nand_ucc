@@ -51,4 +51,16 @@ ax.axhspan(0.5, 10, color=B, alpha=0.08); ax.text(0.5, 6.0, "fable range 0.5 to 
 ax.set_ylabel("total information, Mbit"); ax.set_ylim(0, 13.5)
 ax.set_title("Scaling the measured cost per type to a whole replicator", loc="left", fontsize=13, color=INK)
 fig.tight_layout(); fig.savefig(os.path.join(OUT, "scaling.png")); plt.close(fig)
+# 4. Huffman only against LZMA2 (tools/corpus_huffman.py, today's files)
+tiers = ["Minimal\n(terse plans)", "With checkable\nplans", "With specifications\nas well"]
+byteh = [7178, 9972, 10811]; best = [5343, 6092, 6677]; lz = [3135, 3776, 4178]
+x = np.arange(3); w = 0.27
+fig, ax = plt.subplots(figsize=(9, 4.6), dpi=150)
+for off, vals, lab, col in ((-w, byteh, "byte Huffman", C), (0, best, "best Huffman per kind", A), (w, lz, "LZMA2 (same files)", B)):
+    bars = ax.bar(x+off, vals, w, label=lab, color=col)
+    for r in bars: ax.text(r.get_x()+r.get_width()/2, r.get_height()+120, f"{int(r.get_height()):,}", ha="center", fontsize=10, color=INK)
+ax.set_xticks(x); ax.set_xticklabels(tiers); ax.set_ylabel("bits per part type"); ax.set_ylim(0, 12500)
+ax.set_title("What a small computer can decode: Huffman only, against LZMA2", loc="left", fontsize=13, color=INK)
+ax.legend(frameon=False, loc="upper left", fontsize=10)
+fig.tight_layout(); fig.savefig(os.path.join(OUT, "huffman.png")); plt.close(fig)
 print("ok")

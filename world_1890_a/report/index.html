@@ -139,8 +139,42 @@ a{color:var(--accent)}
 </tbody>
 </table>
 <p>The earlier estimate assumed about 3,400 bits per type. The measured figure is close, but the pieces differ: geometry is 1,224 bits per type against 1,000, plans are 380 (terse) or 1,030 (checkable) against 1,170, and <strong>assembly, which the earlier estimate had no row for, is about 1,100 per type</strong>. Compressing everything as one stream saves only about 5 % over compressing the files separately, so there is little shared structure to exploit.</p>
-<p><strong>Control and tape <em>(est.)</em>.</strong> The compiled plans are the tape: 292 plans, 5,679 operations and 19,830 numbers, about 266 kbit at 5 bits per operation and 12 per number (about 85 m of tape). Handling for the arm is about 1,000 bits per type <em>(guess)</em>. A diode ROM for the interpreter is about 100 kbit and the netlist about 10 kbit. For heritable information it hardly matters whether one computer or nine small ones run the shop: the ROM and netlist are the same (<code>SHOP_COMPUTER_NEEDS.md</code>). It matters for building: about 57,000 cores and 51,000 diodes for one computer against about 200,000 cores and 173,000 diodes for nine.</p>
+<p><strong>Control and tape <em>(est.)</em>.</strong> The compiled plans are the tape: 292 plans, 5,679 operations and 19,830 numbers. Coded with Huffman only, as a small computer could decode it, the tape is about 332 kbit including its word dictionary (see below). An earlier figure of 266 kbit left out the word arguments, counts and type flags. Handling for the arm is about 1,000 bits per type <em>(guess)</em>. A diode ROM for the interpreter is about 100 kbit and the netlist about 10 kbit. For heritable information it hardly matters whether one computer or nine small ones run the shop: the ROM and netlist are the same (<code>SHOP_COMPUTER_NEEDS.md</code>). It matters for building: about 57,000 cores and 51,000 diodes for one computer against about 200,000 cores and 173,000 diodes for nine.</p>
 <p><strong>Wires.</strong> 83 wires were scheduled (43.6 m in the schedule, probably 25 to 30 m). A random sample of 8 was routed as 3D tubes. A routed wire needs about 4 times (range 1.6 to 9) the information of its schedule row. The other 75 wires are not routed (a decision), and no looms or trays are designed.</p>
+<p><strong>With Huffman only <em>(est.)</em>.</strong> LZMA2 needs about 8 KiB of RAM to decode, which is more than a small shop computer would have. The R6 design decodes canonical Huffman with about 6 working bytes and two small tables in ROM. So <code>tools/corpus_huffman.py</code> recomputes the cost using only Huffman, one table per kind of file, with the table cost counted and code lengths limited to 15. It tries three codings: byte (each byte its own code), token (whole identifiers, white-space runs and single characters, with the dictionary spelling counted) and, for the checkable plans, a structured tape (operation, word and delta-coded number fields). These figures use today's files, which have grown since the table above, so the LZMA2 column is recomputed rather than copied.</p>
+<figure><img alt="Huffman only" src="img/huffman.jpg" loading="lazy"><figcaption>Figure 15. Per part type, Huffman only against LZMA2 on the same files.</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Byte Huffman</th>
+<th>Best Huffman per kind</th>
+<th>LZMA2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minimal</td>
+<td>1.74 Mbit (7,178 per type)</td>
+<td>1.29 Mbit (5,343)</td>
+<td>0.76 Mbit (3,135)</td>
+</tr>
+<tr>
+<td>With checkable plans</td>
+<td>2.41 Mbit (9,972)</td>
+<td>1.47 Mbit (6,092)</td>
+<td>0.91 Mbit (3,776)</td>
+</tr>
+<tr>
+<td>With the specifications as well</td>
+<td>2.62 Mbit (10,811)</td>
+<td>1.62 Mbit (6,677)</td>
+<td>1.01 Mbit (4,178)</td>
+</tr>
+</tbody>
+</table>
+<p>Byte Huffman costs about 2.3 to 2.6 times LZMA2 and token Huffman about 1.7 to 1.9 times. The structured plan tape is about 1.3 times LZMA2. The structured tape is 331,897 bits: operations 20,711, counts for variable-length operations 10,408, argument-type flags 4,542, word arguments with their dictionary spelling 98,940, and numbers 197,296.</p>
+<p>Scaled by part-type count with the checkable-plans figure (6,092 bits per type), 600 types would be about 3.7 Mbit and 2,400 types about 14.6 Mbit, which is about 1.6 times what LZMA2 gives. Huffman is an achievable figure and LZMA2 stays the better measure of the information itself. No decoder was written or run on the small machine, so decode speed and ROM size are not measured.</p>
 <figure><img alt="Scaling" src="img/scaling.jpg" loading="lazy"><figcaption>Figure 14. Scaling to a whole replicator. The measured lathe cell gives 1.0 to 1.3 Mbit with control; 600 part types give 2.4 to 3.1 Mbit; 2,400 would give 9 to 12 Mbit.</figcaption></figure>
 <h2>5. What was found</h2>
 <ol>
@@ -159,7 +193,8 @@ a{color:var(--accent)}
 <li><strong>Checks have gaps.</strong> The clash tests run on every third arm frame, and not on the frames with the saddle cutting. The wires, the car park position, the tailstock, steady and tool stands are not in the animation.</li>
 <li><strong>Information not counted:</strong> the other machines, the power plant, the manufacture of the computer, stock hardware (about +5 to 10 % <em>(est.)</em>), and real-world variance.</li>
 <li><strong>Control is only sized,</strong> not designed; handling bits per type are a guess.</li>
+<li><strong>Huffman figures are not tested on a small computer.</strong> They come from a script that counts bits. No decoder was written, and the structured tape format is one choice among several.</li>
 </ul>
 <h2>7. Reproducing it</h2>
-<p>From <code>world_1890_a/</code>: <code>python3 tools/corpus_bits.py</code> (information by kind); <code>cd cadquery &amp;&amp; python view.py --gearbox --drive --power --stations</code> (view the cell); <code>python animate.py --video out.webm</code> (the animation); <code>python report_figs.py CACHE_DIR OUT_DIR</code> and <code>python report_charts.py OUT_DIR</code> (the figures in this report; the cache comes from <code>animate.py</code>).</p>
+<p>From <code>world_1890_a/</code>: <code>python3 tools/corpus_bits.py</code> (information by kind); <code>python3 tools/corpus_huffman.py --lzma</code> (Huffman-only cost); <code>cd cadquery &amp;&amp; python view.py --gearbox --drive --power --stations</code> (view the cell); <code>python animate.py --video out.webm</code> (the animation); <code>python report_figs.py CACHE_DIR OUT_DIR</code> and <code>python report_charts.py OUT_DIR</code> (the figures in this report; the cache comes from <code>animate.py</code>).</p>
 </main></body></html>

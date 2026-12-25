@@ -18,35 +18,35 @@ Information is counted as raw LZMA2 bits of the design files (`tools/measure.py`
 
 ![The cell](img/overview.jpg)
 
-*Figure 1. The cell as designed: lathe on the left, the arm on its rail car at the dock, the input and output stations either side of the track. (CadQuery model; the tool rack, tailstock and steady rest are parked elsewhere and not drawn.)*
+Figure 1. The cell as designed: lathe on the left, the arm on its rail car at the dock, the input and output stations either side of the track. (CadQuery model; the tool rack, tailstock and steady rest are parked elsewhere and not drawn.)
 
 ## 2. How the lathe works
 
 ![Labelled lathe](img/lathe_labelled.jpg)
 
-*Figure 2. The lathe with its main parts named. The headstock is on the right, the work end on the left.*
+Figure 2. The lathe with its main parts named. The headstock is on the right, the work end on the left.
 
 **Bed and carriage.** Two steel bars on edge (30 x 80, 1,040 long) form the ways. The saddle travels 620 mm along them and carries the cross slide, a four-station turret on a vertical axis, and the modules that drive them. Nothing flexes: power reaches the saddle through conductor bars along the bed with sliding shoes, and the cross slide has its own conductor strips for the turret modules. The half nut is turned by a rod running along the bed.
 
 ![Carriage section](img/carriage_cut.jpg)
 
-*Figure 3. Section across the saddle and turret at z -330. The turret tower sits on the cross slide, which rides on the saddle, which rides on the bed bars; the lead screw and half nut run underneath.*
+Figure 3. Section across the saddle and turret at z -330. The turret tower sits on the cross slide, which rides on the saddle, which rides on the bed bars; the lead screw and half nut run underneath.
 
 **Headstock and spindle.** The spindle has a 26 mm bore and runs in two split bush bearings, with a pulley between them and preload nuts at the rear. A 750 W shared DC motor drives it through two belts and sliding-gear clusters (33 to 300 rpm). A separate thread gearbox, also sliding-gear clusters moved by small fork-and-screw modules, ties the lead screw to the spindle.
 
 ![Headstock section](img/head_cut.jpg)
 
-*Figure 4. Headstock cut along the spindle axis.*
+Figure 4. Headstock cut along the spindle axis.
 
 **The chuck.** This is the part the whole cell's automation hangs on. Three stepped soft jaws slide on pins in three spiral slots of a cam ring. A worm turns the ring, and the arm turns the worm from outside with a key (a torque-limited module on the arm), while a solenoid-driven detent plunger holds the spindle still. There is no drawtube, so the spindle bore stays clear. The worm self-locks, so the chuck keeps its grip with the power off.
 
 ![Chuck section along the axis](img/chuck_cut.jpg)
 
-*Figure 5. Chuck and spindle nose cut along the axis.*
+Figure 5. Chuck and spindle nose cut along the axis.
 
 ![Chuck section across the jaws](img/chuck_front.jpg)
 
-*Figure 6. Section across the jaws, seen from the work side: three jaws, the spiral-slotted cam ring and the worm that turns it.*
+Figure 6. Section across the jaws, seen from the work side: three jaws, the spiral-slotted cam ring and the worm that turns it.
 
 Hand calculation of the grip *(est.)*: a key torque of 3 N.m (accepted as the design value on 2026-12-18) gives about 0.6 to 0.9 kN per jaw at large openings and up to 1.3 kN on small bar. That limits the cutting torque to roughly 12 to 15 N.m, so disc work is finishing cuts only. The animation exposed an error in the original grip analysis: the free outer step of the jaw is 12 mm high, not 26, which raises the contact pressure on a bar from about 170 to about 250 MPa *(est.)*, near yield for mild steel. The jaws are soft mild steel; for the disc spigot they are bored in place to size.
 
@@ -60,11 +60,11 @@ The arm is cylindrical: a **turntable** (worm-driven helical bronze rim with a s
 
 ![Labelled arm](img/arm_labelled.jpg)
 
-*Figure 7. The arm with the turntable at -90 degrees, boom extended 100 mm and lift 300 mm.*
+Figure 7. The arm with the turntable at -90 degrees, boom extended 100 mm and lift 300 mm.
 
 ![Arm section](img/arm_cut.jpg)
 
-*Figure 8. The arm cut along the boom: the dock base and latch, the turntable and collector drum, the two column rods and the ram inside the boom tube.*
+Figure 8. The arm cut along the boom: the dock base and latch, the turntable and collector drum, the two column rods and the ram inside the boom tube.
 
 **Rail car and dock.** The arm sits on a rail car. At each machine it docks on two cones and a flat, pulled down by a central stud (a few kN *(est.)*). The overturning moment with 50 kg at 0.9 m is about 0.55 kN.m *(est.)*, and the rule is that the boom is stowed and low while the car moves. Power and data run along the track by frequency split.
 
@@ -74,28 +74,28 @@ The arm is cylindrical: a **turntable** (worm-driven helical bronze rim with a s
 
 ![Gripper](img/gripper.jpg)
 
-*Figure 9. The gripper body, axis module and jaws on a d95 bar.*
+Figure 9. The gripper body, axis module and jaws on a d95 bar.
 
 ![Gripper section](img/gripper_cut.jpg)
 
-*Figure 10. Section across the bar at its centre: the two V pads closed on the bar, the screw above them and the gripper body.*
+Figure 10. Section across the bar at its centre: the two V pads closed on the bar, the screw above them and the gripper body.
 
 **Loading sequence.** The animation (`cadquery/animate.py`, 733 frames, about 37 s) runs one complete part: the arm picks a d95 bar from the input station, swings to the chuck, inserts it along the axis, the chuck closes and the gripper opens; the lathe makes three turning passes; the arm returns, grips the finished d70 part, the chuck opens and the part is carried to the output station and set down.
 
 ![Sequence](img/sequence.jpg)
 
-*Figure 11. Eight frames from the animation.*
+Figure 11. Eight frames from the animation.
 
 ## 4. What it costs in information
 
 ![By kind](img/bits_by_kind.jpg)
 
-*Figure 12. Information by kind of file (raw LZMA2 bits).*
+Figure 12. Information by kind of file (raw LZMA2 bits).
 
 The design is **242 part types** (about 60 were assumed). The counts:
 
 | Kind | Files | Bits |
-|---|---|---|
+| --- | --- | --- |
 | Part geometry (CadQuery scripts) | 242 | 296,320 |
 | Specifications | 256 | 96,768 |
 | Process plans, terse | 259 | 98,928 |
@@ -108,23 +108,39 @@ The design is **242 part types** (about 60 were assumed). The counts:
 
 ![Per type](img/per_type.jpg)
 
-*Figure 13. Per part type: the earlier estimate against the measurement.*
+Figure 13. Per part type: the earlier estimate against the measurement.
 
-| | Per part type (bits) | Total, 242 types |
-|---|---|---|
+|  | Per part type (bits) | Total, 242 types |
+| --- | --- | --- |
 | Minimal: geometry, terse plans, assembly | 2,820 | 0.68 Mbit |
 | With checkable plans | 3,440 | 0.83 Mbit |
 | With the specifications as well | 3,840 | 0.93 Mbit |
 
 The earlier estimate assumed about 3,400 bits per type. The measured figure is close, but the pieces differ: geometry is 1,224 bits per type against 1,000, plans are 380 (terse) or 1,030 (checkable) against 1,170, and **assembly, which the earlier estimate had no row for, is about 1,100 per type**. Compressing everything as one stream saves only about 5 % over compressing the files separately, so there is little shared structure to exploit.
 
-**Control and tape *(est.)*.** The compiled plans are the tape: 292 plans, 5,679 operations and 19,830 numbers, about 266 kbit at 5 bits per operation and 12 per number (about 85 m of tape). Handling for the arm is about 1,000 bits per type *(guess)*. A diode ROM for the interpreter is about 100 kbit and the netlist about 10 kbit. For heritable information it hardly matters whether one computer or nine small ones run the shop: the ROM and netlist are the same (`SHOP_COMPUTER_NEEDS.md`). It matters for building: about 57,000 cores and 51,000 diodes for one computer against about 200,000 cores and 173,000 diodes for nine.
+**Control and tape *(est.)*.** The compiled plans are the tape: 292 plans, 5,679 operations and 19,830 numbers. Coded with Huffman only, as a small computer could decode it, the tape is about 332 kbit including its word dictionary (see below). An earlier figure of 266 kbit left out the word arguments, counts and type flags. Handling for the arm is about 1,000 bits per type *(guess)*. A diode ROM for the interpreter is about 100 kbit and the netlist about 10 kbit. For heritable information it hardly matters whether one computer or nine small ones run the shop: the ROM and netlist are the same (`SHOP_COMPUTER_NEEDS.md`). It matters for building: about 57,000 cores and 51,000 diodes for one computer against about 200,000 cores and 173,000 diodes for nine.
 
 **Wires.** 83 wires were scheduled (43.6 m in the schedule, probably 25 to 30 m). A random sample of 8 was routed as 3D tubes. A routed wire needs about 4 times (range 1.6 to 9) the information of its schedule row. The other 75 wires are not routed (a decision), and no looms or trays are designed.
 
+**With Huffman only *(est.)*.** LZMA2 needs about 8 KiB of RAM to decode, which is more than a small shop computer would have. The R6 design decodes canonical Huffman with about 6 working bytes and two small tables in ROM. So `tools/corpus_huffman.py` recomputes the cost using only Huffman, one table per kind of file, with the table cost counted and code lengths limited to 15. It tries three codings: byte (each byte its own code), token (whole identifiers, white-space runs and single characters, with the dictionary spelling counted) and, for the checkable plans, a structured tape (operation, word and delta-coded number fields). These figures use today's files, which have grown since the table above, so the LZMA2 column is recomputed rather than copied.
+
+![Huffman only](img/huffman.jpg)
+
+Figure 15. Per part type, Huffman only against LZMA2 on the same files.
+
+| Tier | Byte Huffman | Best Huffman per kind | LZMA2 |
+| --- | --- | --- | --- |
+| Minimal | 1.74 Mbit (7,178 per type) | 1.29 Mbit (5,343) | 0.76 Mbit (3,135) |
+| With checkable plans | 2.41 Mbit (9,972) | 1.47 Mbit (6,092) | 0.91 Mbit (3,776) |
+| With the specifications as well | 2.62 Mbit (10,811) | 1.62 Mbit (6,677) | 1.01 Mbit (4,178) |
+
+Byte Huffman costs about 2.3 to 2.6 times LZMA2 and token Huffman about 1.7 to 1.9 times. The structured plan tape is about 1.3 times LZMA2. The structured tape is 331,897 bits: operations 20,711, counts for variable-length operations 10,408, argument-type flags 4,542, word arguments with their dictionary spelling 98,940, and numbers 197,296.
+
+Scaled by part-type count with the checkable-plans figure (6,092 bits per type), 600 types would be about 3.7 Mbit and 2,400 types about 14.6 Mbit, which is about 1.6 times what LZMA2 gives. Huffman is an achievable figure and LZMA2 stays the better measure of the information itself. No decoder was written or run on the small machine, so decode speed and ROM size are not measured.
+
 ![Scaling](img/scaling.jpg)
 
-*Figure 14. Scaling to a whole replicator. The measured lathe cell gives 1.0 to 1.3 Mbit with control; 600 part types give 2.4 to 3.1 Mbit; 2,400 would give 9 to 12 Mbit.*
+Figure 14. Scaling to a whole replicator. The measured lathe cell gives 1.0 to 1.3 Mbit with control; 600 part types give 2.4 to 3.1 Mbit; 2,400 would give 9 to 12 Mbit.
 
 ## 5. What was found
 
@@ -143,7 +159,8 @@ The earlier estimate assumed about 3,400 bits per type. The measured figure is c
 - **Checks have gaps.** The clash tests run on every third arm frame, and not on the frames with the saddle cutting. The wires, the car park position, the tailstock, steady and tool stands are not in the animation.
 - **Information not counted:** the other machines, the power plant, the manufacture of the computer, stock hardware (about +5 to 10 % *(est.)*), and real-world variance.
 - **Control is only sized,** not designed; handling bits per type are a guess.
+- **Huffman figures are not tested on a small computer.** They come from a script that counts bits. No decoder was written, and the structured tape format is one choice among several.
 
 ## 7. Reproducing it
 
-From `world_1890_a/`: `python3 tools/corpus_bits.py` (information by kind); `cd cadquery && python view.py --gearbox --drive --power --stations` (view the cell); `python animate.py --video out.webm` (the animation); `python report_figs.py CACHE_DIR OUT_DIR` and `python report_charts.py OUT_DIR` (the figures in this report; the cache comes from `animate.py`).
+From `world_1890_a/`: `python3 tools/corpus_bits.py` (information by kind); `python3 tools/corpus_huffman.py --lzma` (Huffman-only cost); `cd cadquery && python view.py --gearbox --drive --power --stations` (view the cell); `python animate.py --video out.webm` (the animation); `python report_figs.py CACHE_DIR OUT_DIR` and `python report_charts.py OUT_DIR` (the figures in this report; the cache comes from `animate.py`).
