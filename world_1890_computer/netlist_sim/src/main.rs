@@ -232,7 +232,9 @@ fn run_prog(b: &Built, ifc: &Iface, p: &Prog) -> (usize, bool, String) {
     let nreg = net.dff_d.len();
     let mut v = vec![0u64; ph.cores.len()];
     let mut state = vec![0u64; nreg];
-    let mut tick = |v: &mut Vec<u64>, state: &mut Vec<u64>, m: &mut Machine, rs: bool| {
+    let probe = std::env::var("NS_PROBE").is_ok();
+    let mut used = 0usize;
+    let mut tick = |v: &mut Vec<u64>, state: &mut Vec<u64>, m: &mut Machine, rs: bool, used: &mut usize| {
         for j in 0..nreg {
             for &c in &ph.copies[net.nin + j] {
                 v[c] = state[j];
@@ -255,6 +257,20 @@ fn run_prog(b: &Built, ifc: &Iface, p: &Prog) -> (usize, bool, String) {
             }
         }
         ph.eval(v);
+        if probe && !rs {
+            // does the read data change anything this tick? flip every bit and compare captures and write
+            let base: Vec<u64> = (0..nreg).map(|j| v[ph.capture[j][0]] & 1).collect();
+            let (bw, bd) = (v[we] & 1, bus(v, &wdata));
+            let mut w = v.clone();
+            for (k, &i) in rdata.iter().enumerate() {
+                for &c in &ph.copies[i] {
+                    w[c] = (((d ^ 0xFF) >> k) & 1) as u64;
+                }
+            }
+            ph.eval(&mut w);
+            let diff = (0..nreg).any(|j| (w[ph.capture[j][0]] & 1) != base[j]) || (w[we] & 1) != bw || (bw == 1 && bus(&w, &wdata) != bd);
+            if diff { *used += 1; }
+        }
         if v[we] & 1 == 1 && !rs {
             m.wr(a, bus(v, &wdata) as u8);
         }
@@ -262,9 +278,12 @@ fn run_prog(b: &Built, ifc: &Iface, p: &Prog) -> (usize, bool, String) {
             state[j] = v[ph.capture[j][0]] & 1;
         }
     };
-    tick(&mut v, &mut state, &mut m, true);
+    tick(&mut v, &mut state, &mut m, true, &mut used);
     for _ in 0..p.ticks {
-        tick(&mut v, &mut state, &mut m, false);
+        tick(&mut v, &mut state, &mut m, false, &mut used);
+    }
+    if probe {
+        println!("  read data used in {} of {} ticks ({:.1} %)", used, p.ticks, 100.0 * used as f64 / p.ticks as f64);
     }
     let ok_ram = m.ram == p.fram;
     let ok_arm = m.arm == p.arm;

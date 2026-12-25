@@ -53,8 +53,10 @@ netlist run).
   simulated here.
 - A 36-level tick at 28 us is 1.0 ms (0.73 ms for the old count); K4 would take about 91 s of machine time.
 
+- Real memory latencies (`MEMORY_LATENCY.md`): RAM 10 levels, ROM R2 14, ROM R3 style 23. CPU at those: 4,105 / 4,308 / 4,906 cores at T = 42 / 44 / 54 (the table above used a 6-level placeholder).
+
 ## Not done yet
-- The memory latency of 6 levels is a placeholder; it should come from the ROM and RAM designs (word select, word core, receiver, sense).
+- The memory latencies are budgets from the existing designs, not simulated; a memory data register with wait ticks would take them out of T (about 2,840 cores at T = 26 for about 9 percent more machine time than R2; see `MEMORY_LATENCY.md`) but needs an ISA change.
 - Cloning adds about 100 cores of logic; whether a cloned core is practical (its inputs then drive more loops) is checked
   structurally (fan-out <= 2) but not electrically.
 - Layer 2 (per-core parameters, diode models, failures drawn from the `sdloop` pass tables) and layer 3 (placement and
