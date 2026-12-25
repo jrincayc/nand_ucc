@@ -19,11 +19,14 @@ The gate designs tolerate roughly +-5% in area, knee and capacitance once sorted
 but the first question is only whether a disc is in the right region at all.
 
 ## Safety
-* Torch and 1000 C copper: gloves, eye protection, fire-safe surface, tongs.
-* Lead (for the contact) is toxic: wash hands, do not heat it, avoid fumes.
-  A flattened piece of soft solder-free lead, or tin foil, can be tried first.
-* Never drive a disc from an Arduino pin; use a supply with a series resistor.
-  Keep currents at or below 0.2 A.
+Read SAFETY.md first (lead, hot copper, dust, hygiene, waste). Short version:
+* Use a propane torch outdoors or at an open window on brick or steel, with glasses, leather gloves and tongs.
+  Hot copper does not glow visibly below about 500 C, so treat it as hot until it has been in water.
+* **No lead and no galena.** Use tin foil, brass or pencil graphite for the contact. If you ever do decide to use any
+  lead-containing material, stop and read the lead section of SAFETY.md.
+* Wet-sand the scale and wear a dust mask and nitrile gloves. Wash hands before touching food, drink or your face.
+* Never drive a disc from an Arduino pin; use a supply with a series resistor. Keep currents at or below 0.2 A.
+* Figures: figures/cuox_bench_setup.svg (layout), figures/cuox_measure_circuit.svg (measurement circuit).
 
 ## Making the discs
 1. Take 4 or more plain copper washers or discs (pure copper, not brass or plated).
@@ -37,7 +40,7 @@ but the first question is only whether a disc is in the right region at all.
 
 ## Contacts
 Press a clean flat metal contact of known area onto the red face (a 5 mm
-disc of lead, tin foil, or a brass screw tip). Clamp with consistent pressure,
+disc of tin foil, graphite, or a brass screw tip). Clamp with consistent pressure,
 for example a weight or a clothes peg. Record contact diameter and pressure.
 The base copper is the other terminal.
 

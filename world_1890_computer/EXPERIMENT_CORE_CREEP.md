@@ -6,6 +6,10 @@ stored flux. The simulator has a sharp threshold and no creep, so it cannot answ
 cores lose a little flux per pulse that grows with the pulse size, and the book's limit
 (Fig. 24.3, k = 1.6) leans on exactly this. This is the measurement that matters most for the RAM.
 
+## Safety and setup
+See SAFETY.md (surplus cores and potted parts, supplies, stored energy). Put a flyback diode across every winding that is pulsed,
+fuse the supply, and do not open old oil-filled or potted parts. Wiring figure: figures/core_creep_setup.svg.
+
 ## What you need
 
 * Cores: the best match is a **wound tape core** of a square-loop alloy (Permalloy, Supermalloy,

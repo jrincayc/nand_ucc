@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" font-family="sans-serif" font-size="14">
+<rect width="760" height="460" fill="#fff"/>
+<text x="20" y="28" font-size="17" font-weight="bold">Making and clamping a disc: layout and hazards</text>
+<!-- heating side -->
+<rect x="20" y="50" width="340" height="300" fill="#fff7ed" stroke="#c2410c" stroke-width="2" rx="6"/>
+<text x="34" y="74" font-weight="bold" fill="#9a3412">Hot side (outdoors, hard floor)</text>
+<rect x="60" y="250" width="160" height="30" fill="#bbb" stroke="#555"/>
+<text x="75" y="270" font-size="12">fire brick or steel plate</text>
+<circle cx="140" cy="236" r="16" fill="#e87d3a" stroke="#7c2d12"/>
+<text x="104" y="226" font-size="11">washer</text>
+<path d="M140 190 Q125 215 140 218 Q155 215 140 190" fill="#fbbf24"/>
+<rect x="132" y="150" width="16" height="45" fill="#555"/><text x="152" y="165" font-size="12">torch (propane)</text>
+<line x1="150" y1="236" x2="230" y2="215" stroke="#333" stroke-width="4"/><text x="236" y="215" font-size="12">tongs</text>
+<rect x="250" y="260" width="90" height="70" fill="#dbeafe" stroke="#1d4ed8"/><text x="256" y="300" font-size="12">water pail</text><text x="256" y="316" font-size="11">(quench: steam)</text>
+<text x="34" y="100" font-size="12">Gloves for hot work, safety glasses, no loose sleeves.</text>
+<text x="34" y="118" font-size="12">Hot copper does not glow visibly below about 500 C:</text>
+<text x="34" y="134" font-size="12">treat it as hot for 10 minutes or until it is wet-cooled.</text>
+<text x="34" y="340" font-size="12" fill="#9a3412">Fuel off and extinguisher or water within reach.</text>
+<!-- clean side -->
+<rect x="390" y="50" width="350" height="300" fill="#f0fdf4" stroke="#15803d" stroke-width="2" rx="6"/>
+<text x="404" y="74" font-weight="bold" fill="#166534">Clean side (table, separate from food)</text>
+<rect x="430" y="210" width="130" height="20" fill="#b45309"/><text x="440" y="226" font-size="11" fill="#fff">copper base</text>
+<rect x="430" y="196" width="130" height="14" fill="#b4533c"/><text x="440" y="207" font-size="10" fill="#fff">Cu2O</text>
+<circle cx="495" cy="150" r="14" fill="#cbd5e1" stroke="#475569"/><text x="470" y="125" font-size="12">tin foil or brass tip, 5 mm</text>
+<line x1="495" y1="164" x2="495" y2="196" stroke="#475569" stroke-width="3"/>
+<rect x="470" y="100" width="50" height="14" fill="#94a3b8"/>
+<text x="580" y="150" font-size="12">weight or clothes peg</text><text x="580" y="166" font-size="12">for same pressure each time</text>
+<text x="404" y="270" font-size="12">Wet-sand scale (do not dry-sand): wear a dust mask,</text>
+<text x="404" y="286" font-size="12">nitrile gloves; wipe the bench with a damp cloth.</text>
+<text x="404" y="306" font-size="12">Use tin foil, brass or pencil graphite for the contact.</text>
+<text x="404" y="322" font-size="12" fill="#b91c1c">Not lead. Not galena. See SAFETY.md.</text>
+<text x="404" y="340" font-size="12">Wash hands before touching anything else.</text>
+<text x="20" y="390" font-size="13">Order: clean copper, heat, cool, wet-sand scale, rinse, clamp contact, measure.</text>
+<text x="20" y="410" font-size="13">Everything that touched copper scale goes in the sink or a bag, not the kitchen.</text>
+</svg>

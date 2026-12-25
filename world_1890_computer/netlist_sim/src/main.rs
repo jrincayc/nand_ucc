@@ -304,16 +304,34 @@ fn main() {
             let mut b = make(nl, &ifc, &lib, k, w, mem);
             verify(&b);
             report(&b);
-            // fault injection: NS_FAULT=p makes each logic core stick (half at 0, half at 1) with probability p
-            if let Some(p) = std::env::var("NS_FAULT").ok().and_then(|v| v.parse::<f64>().ok()) {
+            // fault injection. NS_FAULT=p: every core sticks with probability p.
+            // NS_X=x: per-type probability from the fitted gate tails at spread scale x (TOLERANCES.md):
+            // probit z = a + b x for NOT (inhibit with a ONE core), inhibit, OR (OR and delay buffers).
+            let fp = std::env::var("NS_FAULT").ok().and_then(|v| v.parse::<f64>().ok());
+            let fx = std::env::var("NS_X").ok().and_then(|v| v.parse::<f64>().ok());
+            if fp.is_some() || fx.is_some() {
+                let phi = |z: f64| 0.5 * erfc_(-z / std::f64::consts::SQRT_2);
+                let pk = |c: &phys::PCore| -> f64 {
+                    if let Some(p) = fp { return if matches!(c.k, phys::PK::Src) { 0.0 } else { p }; }
+                    let x = fx.unwrap();
+                    match c.k {
+                        phys::PK::Src | phys::PK::One => 0.0,
+                        phys::PK::Inh if c.is_not => phi(-5.149 + 1.842 * x),
+                        phys::PK::Inh => phi(-5.3 + 1.908 * x),
+                        phys::PK::Or | phys::PK::Dly => phi(-5.86 + 2.009 * x),
+                    }
+                };
                 let mut s: u64 = std::env::var("NS_SEED").ok().and_then(|v| v.parse::<u64>().ok()).unwrap_or(1).wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1;
                 let mut nf = 0;
-                b.ph.stuck = (0..b.ph.cores.len()).map(|_| {
+                let mut expect = 0.0;
+                let ps: Vec<f64> = b.ph.cores.iter().map(|c| pk(c)).collect();
+                b.ph.stuck = ps.iter().map(|&p| {
+                    expect += p;
                     s ^= s >> 12; s ^= s << 25; s ^= s >> 27;
                     let x = (s.wrapping_mul(0x2545_F491_4F6C_DD1D) >> 11) as f64 / (1u64 << 53) as f64;
                     if x < p { nf += 1; if x < p / 2.0 { 1 } else { 2 } } else { 0 }
                 }).collect();
-                println!("fault injection: {nf} of {} cores stuck", b.ph.cores.len());
+                println!("fault injection: {nf} of {} cores stuck (expected {expect:.2}, no-fault chance {:.0}%)", b.ph.cores.len(), 100.0 * (-expect).exp());
             }
             if cmd == "run" {
                 for pth in &args[4..] {
@@ -329,4 +347,12 @@ fn main() {
         }
         _ => eprintln!("usage: netlist_sim build|run <netlist> <iface> [k=4 w=4 mem=6] [prog...]"),
     }
+}
+
+fn erfc_(x: f64) -> f64 {
+    // Numerical Recipes erfcc, relative error below 1.2e-7
+    let z = x.abs();
+    let t = 1.0 / (1.0 + 0.5 * z);
+    let r = t * (-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277))))))))).exp();
+    if x >= 0.0 { r } else { 2.0 - r }
 }

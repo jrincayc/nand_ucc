@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="sans-serif" font-size="14">
+<rect width="900" height="560" fill="#fff"/>
+<text x="20" y="28" font-size="17" font-weight="bold">Core creep experiment: pulse source and integrating sense</text>
+<g fill="none" stroke="#222" stroke-width="2">
+<rect x="20" y="250" width="140" height="100" fill="#f1f5f9"/>
+<!-- gate lead -->
+<polyline points="160,290 358,290"/>
+<line x1="358" y1="275" x2="358" y2="315"/>
+<line x1="368" y1="270" x2="368" y2="283"/><line x1="368" y1="290" x2="368" y2="300"/><line x1="368" y1="307" x2="368" y2="320"/>
+<polyline points="368,275 392,275 392,250 505,250"/>
+<polyline points="368,315 392,315 392,355"/>
+<polyline points="392,355 392,368"/>
+<polyline points="392,368 380,374 404,386 380,398 404,410 392,416 392,440"/>
+<line x1="372" y1="440" x2="412" y2="440"/><line x1="378" y1="448" x2="406" y2="448"/><line x1="385" y1="456" x2="399" y2="456"/>
+<!-- rail -->
+<polyline points="505,40 440,40 440,70"/>
+<polyline points="440,40 505,40"/>
+<polyline points="440,70 440,100"/>
+<polygon points="430,100 450,100 440,80" fill="#fff"/>
+<line x1="428" y1="80" x2="452" y2="80"/>
+<polyline points="440,100 440,250"/>
+<polyline points="505,250 505,230"/>
+<polyline points="505,40 505,90"/>
+<!-- toroid -->
+<ellipse cx="560" cy="160" rx="80" ry="62"/><ellipse cx="560" cy="160" rx="32" ry="22"/>
+<!-- set winding on left of ring -->
+<path d="M505 90 q-14 10 0 20 q-14 10 0 20 q-14 10 0 20 q-14 10 0 20 q-14 10 0 20" stroke="#222"/>
+<!-- sense winding on right of ring -->
+<path d="M615 110 q14 10 0 20 q14 10 0 20 q14 10 0 20 q14 10 0 20" stroke="#1b6ec2"/>
+<polyline points="615,110 615,100 700,100" stroke="#1b6ec2"/>
+<polyline points="615,190 615,200 830,200 830,160" stroke="#1b6ec2"/>
+<polyline points="700,100 715,100 719,90 727,110 735,90 743,110 751,90 759,110 767,90 771,100 830,100 830,140" stroke="#1b6ec2"/>
+<line x1="820" y1="140" x2="840" y2="140" stroke="#1b6ec2" stroke-width="3"/><line x1="820" y1="150" x2="840" y2="150" stroke="#1b6ec2" stroke-width="3"/>
+<polyline points="830,150 830,200" stroke="#1b6ec2"/>
+</g>
+<text x="40" y="280" font-size="15" font-weight="bold">Arduino</text>
+<text x="30" y="300" font-size="13">out pin: pulse</text><text x="30" y="318" font-size="13">A0: reads cap</text><text x="30" y="336" font-size="13">another pin: discharge</text>
+<text x="232" y="282" font-size="12">gate (logic-level MOSFET)</text>
+<text x="410" y="372" font-size="12">1 ohm current sense</text>
+<text x="410" y="388" font-size="12">(read volts across it)</text>
+<text x="300" y="60" font-size="13">+5 to +12 V (fused)</text>
+<text x="428" y="88" fill="#b91c1c" font-size="12" text-anchor="end">flyback diode</text>
+<text x="428" y="104" fill="#b91c1c" font-size="12" text-anchor="end">across the winding</text>
+<text x="338" y="150" font-size="12">set winding</text><text x="338" y="166" font-size="12">10 to 20 turns</text>
+<text x="640" y="170" font-size="12" fill="#1b6ec2">sense winding, 20 turns</text>
+<text x="560" y="165" font-size="12" text-anchor="middle">core</text>
+<text x="705" y="80" font-size="12" fill="#1b6ec2">10 kohm</text>
+<text x="845" y="150" font-size="12" fill="#1b6ec2">0.1 uF</text>
+<text x="790" y="92" font-size="12" fill="#1b6ec2">to A0</text>
+<line x1="830" y1="100" x2="830" y2="86" stroke="#1b6ec2" stroke-width="2"/>
+<text x="20" y="505" font-size="13">Capacitor voltage after a pulse is proportional to the flux switched. Read it on A0, then discharge it.</text>
+<text x="20" y="525" font-size="13">The flyback diode is required: without it the MOSFET and Arduino see the inductive spike when the pulse ends.</text>
+<text x="20" y="545" font-size="13">The set winding, flyback diode and rail meet at the drain: the diode returns the current through the supply rail.</text>
+</svg>

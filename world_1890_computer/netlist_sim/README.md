@@ -78,3 +78,18 @@ Pass rate is close to exp(-expected faults) (0.71, 0.37), so almost every stuck 
 little redundancy. Reading: an individual core must have a lasting defect rate of order 1e-5 or better, or defective cores must be
 found and replaced (plug-in core modules, a tester that steps a known program) before the machine is trusted. Stuck-at only; real
 failures from tolerance spreads (sdloop pass tables) are not injected yet. Memory arrays are not covered.
+
+### Per-type fault model (`NS_X=x`)
+`NS_X=x` sets each core's stuck-at probability from the fitted gate tails (TOLERANCES.md): probit z = a + b x with NOT
+(-5.149, 1.842), inhibit (-5.3, 1.908), OR and delay buffers (-5.86, 2.009). `NS_SEED` picks the draw. K3 on the 3,364-core CPU,
+40 seeds each:
+
+| x | expected stuck cores | chance of no stuck core | K3 passes |
+|---|---|---|---|
+| 0.75 | 0.05 | 95 % | 39/40 |
+| 1.0 | 0.34 | 71 % | 30/40 |
+| 1.25 | 2.0 | 13 % | 9/40 |
+
+The pass counts follow the no-fault chance closely (a few extra passes at x1.25 are faults the program never exercises). With
+per-type rates the CPU is better than with the uniform 4e-4 of TOLERANCES.md: most cores are OR and delay buffers, which fail
+less often than inhibit and NOT gates.

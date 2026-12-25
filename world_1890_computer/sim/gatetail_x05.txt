@@ -1,0 +1,2 @@
+ge     inhibit   x0.5: 0/5000
+cu0.2  inhibit   x0.5: 0/5000

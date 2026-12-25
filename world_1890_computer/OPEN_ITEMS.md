@@ -55,3 +55,6 @@ Hack-vN 4,555 cores, T = 38).
 - ROM decision (R5 core rope, 8 KiB, 16 groups of 256 words): simulate the 64x64 word-select matrix with Cu2O plates at 0.3-0.7 A; interface S0 to logic; measure real wire R/L for the nu<=255 limit; wiring (threading) procedure and error rate.
 - R5 select matrix: sneak-path model (floating lines), current-limited line driver, copper plate area (about 2,000-4,000 cm2 of Cu2O discs).
 - Reliability: core tester and replacement scheme; Layer 2 injection from sdloop pass tables (tolerance failures, not just stuck-at); ROM/RAM array faults.
+- Per-gate tail fit uses only 200 builds per point; run gatetail with GATETAIL_N=5000 on the sorted-cores spread (x0.5) to check the 1e-5 claim.
+- x0.5 tail checked to 5,000 builds (0 failures); 1e-5 itself cannot be confirmed by simulation, only by testing real cores.
+- Experiments: SAFETY.md written (lead, hot work, dust, surplus parts); figures/ has setup SVGs. Still to do: review SAFETY.md against the SDS of each material bought; add a waste-disposal note once the materials list is fixed.

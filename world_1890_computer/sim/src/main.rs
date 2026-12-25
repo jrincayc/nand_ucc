@@ -253,6 +253,7 @@ fn main() {
             Some("sensetry") => sense::try_ge_design(),
             Some("sensesearch") => sense::run_search(),
             Some("sorting") => gate::sorting(),
+            Some("gatetail") => gate::gatetail(),
             Some("fanout") => gate::fanout(),
             Some("narrow") => chain::wide(&[10.0, 25.0]),
             Some("gate") => gate::report(&std::env::args().skip(3).collect::<Vec<_>>()),

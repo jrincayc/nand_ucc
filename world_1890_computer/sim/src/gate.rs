@@ -1646,3 +1646,31 @@ pub fn core_squareness() {
         }
     }
 }
+
+/// Failure probability of one gate vs spread scale: many random builds (GATETAIL_N, default 4000).
+pub fn gatetail() {
+    let n: usize = std::env::var("GATETAIL_N").ok().and_then(|v| v.parse().ok()).unwrap_or(4000);
+    let base = Design { n0: 22.0, n1: 31.0, n2: 6.0, l: 40.0 };
+    for (name, sq) in [("ge", 0.9), ("cu0.2", 0.9)] {
+        let dd = diode(name);
+        for g in gates(base) {
+            if let Ok(only) = std::env::var("GATETAIL_GATE") { if only != g.0 { continue; } }
+            print!("{name:<6} {:<8}", g.0);
+            let xs: Vec<f64> = match std::env::var("GATETAIL_X") { Ok(v) => v.split(',').filter_map(|t| t.parse().ok()).collect(), Err(_) => vec![1.0, 1.5, 2.0, 2.5] };
+            for x in xs {
+                let sp = spread(x, name != "ge");
+                let (_, c, words, logic) = &g;
+                let bad: usize = parallel(n, |s| {
+                    let (o, z) = run(c, base, Parts::Random(s as u64 + 1, sp), dd, sq, words, *logic, 0.5);
+                    (o - z < 0.5) as usize
+                })
+                .into_iter()
+                .sum();
+                print!("  x{x}: {bad}/{n}");
+                use std::io::Write;
+                let _ = std::io::stdout().flush();
+            }
+            println!();
+        }
+    }
+}

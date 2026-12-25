@@ -198,3 +198,5 @@ failure, but the sneak-path structure (which lines float) is not modelled.
 Updated decision: R5 stands. Needed diodes: 4,096 select discs of 0.5-1 cm2 (about 2,000-4,000 cm2 of oxidised copper, i.e. the
 select side costs more copper plate than the data side would have), 128 line drivers delivering up to about 0.8 A for about
 10 us. Germanium is not needed anywhere in the ROM.
+
+Figure: figures/rope_rom_select.svg (select matrix and one sense wire).
