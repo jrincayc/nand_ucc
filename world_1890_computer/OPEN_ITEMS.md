@@ -61,3 +61,8 @@ Hack-vN 4,555 cores, T = 38).
 - MEMORY_MAP.md proposed (14-bit address, 256 B RAM, ROM at 0x1000-0x2FFF as two 4 KiB banks). To do: widen netlist_sim machine to 14 bits and the Hack-vN flags netlist address output.
 - Decide whether K2 (590 B RAM) and K3 (835 B RAM) must run on the 256 B machine or are the wrong yardsticks; if so rewrite them to stream buffers from tape.
 - Decoder speed: huff.asm costs 420 instructions per symbol; the tuned decoder (K5fast) 135 (0.39-0.47 s per symbol, a 300 kbit plan tape about 10-12 h). A table-driven decoder may give another 1.5-2x (estimate only); check against the tape reader rate.
+- Layer 3: rope word cores, sense cores and RAM plane cores are behavioural in `netlist_sim`; give them faults (stuck word core,
+  open/short sense wire) and wire R/L and sneak paths from the 64x64 select matrix.
+- Layer 3: select-and-read time of a rope core (taken as 2 levels) should come from `sdloop rope` with the line drivers.
+- RAM word-line decode (256 ANDs, about 1,500 cores of the 2,234) could be coincident-select; changes the RAM plane design.
+- `stats.total` overstates physical cores by 2.5 % (CPU) to 20 % (memsel); fix the estimate or report list sizes everywhere.

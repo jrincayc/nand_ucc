@@ -43,3 +43,48 @@ puts one CNC machine at about 64 bytes of state, which fits; K2 and K3 are test 
 ## Result: K5 (Huffman decoder) fits the 256 B RAM
 The tape decoder workload (workloads/huff) uses 33 bytes of RAM and 891 bytes of ROM and passes on the 14-bit netlist with `NS_RAM=256`.
 The two kernels that do not fit (K2, K3) are test workloads rather than shop code; K1, K4 and K5 are the yardsticks that fit.
+
+## Layer 3: memory select and read-out as mapped cores (added)
+
+`isa_additions/gen_memsel.py` builds two combinational NAND blocks, `netlist_sim comb` maps them to inhibit/OR cores
+with the same fan-out legaliser as the CPU (data in `netlist_sim/data/mem/`). `memsel` was checked against the
+address map for every address 0x0000-0x33FF and 2,000 random 14-bit addresses, with we=0/1 (0 mismatches); the 4,096 ROM
+words get 4,096 distinct (row, column) pairs.
+
+| block | cores | depth |
+|---|---|---|
+| memsel, first version (16 groups x 16 rows + 16 columns) | 4,091 | 4-9 levels |
+| memsel, coincident 64 rows x 64 columns (Cu2O disc is the second AND) | 2,779 | rows 6-7, columns 3-5, RAM words 5-8, arm strobes 8-9 |
+| memout (OR 16 group sense lines, byte pick by a0, OR RAM data) | 335 | 7 levels |
+
+- Cost is dominated by fan-out copies (1,279 of 2,779): each predecode line feeds 8 products, and each product
+  line needs a ONE-gated driver. The 256 RAM word-line ANDs are the largest part; making the RAM coincident-select too
+  (X-Y planes) would remove most of it but changes the RAM plane and is not done.
+- This replaces the 12-15 core decode estimate above, which covered only the RAM-limit compare. The full decode
+  and read-out is about 3,100 cores, comparable to the 3,600-4,500 core CPU.
+- Memory latency from the mapped parts: row select 7 + select/read about 2 + memout 7 = about 16 levels (was set by hand at
+  14). At mem=16: CPU 4,637 cores, T=48; K5fast passes (220,127 ticks, 3.4 s run time). Time per instruction rises
+  with T (6 ticks per instruction x 48 levels x 28 us = 8.1 ms vs 7.7 ms at T=46).
+- Whole computer now: CPU 4,637 + memsel/memout 3,114 + ROM 4,500 + RAM 256 B + tape = about 15,000-16,000 cores.
+- Not yet modelled: wire R/L and sneak paths in the 64x64 matrix, the select/read time of a rope core in levels
+  (taken as 2), the line drivers' current limit, faults in the select logic (they are now ordinary cores, so
+  `NS_X` fault injection applies to them once they are wired into the machine run).
+
+### Layer 3 run with the memory built from cores (`NS_MEMCORES=1`)
+
+`netlist_sim run ... mem=16` with `NS_MEMCORES=1 NS_RAM=256` now takes every memory access through the mapped `memsel` and
+`memout` core networks (data in `data/mem/`, `NS_MEMDIR` to change). The ROM is a rope: word core (row, column) is selected by
+the decode lines, sense group = column/4 (256 word cores per sense wire), each stored 1 is a wire through the word core. RAM
+is a word plane selected by one of 256 word lines. The arm window is written through the 16 `armstrobe` lines.
+The word cores themselves are behavioural (they do not yet have faults).
+
+- Read test: every RAM address below 0x100 and every ROM byte, 0 bad reads (`NS_MEMTEST=1`).
+- K1, K4, K5fast and K5 all PASS (26,475 / 90,286 / 220,127 / 671,636 ticks; ram and arm logs equal).
+- **Core counts corrected.** `stats.total` counts one delay chain per source and over-counts what is actually built when
+  chains are shared. The physical list (checked for fan-out and levels) holds, excluding source inputs: CPU 4,523 (stats 4,637),
+  `memsel` 2,234 (stats 2,779), `memout` 335. So the decode and read-out are about 2,570 cores, not 3,100, and the
+  whole machine is about 15,000 cores. `report` now prints the list size.
+- Faults: `NS_X` is applied to the CPU, `memsel` and `memout` with separate seeds. K1 over 30 seeds: x0.5 29/30, x0.75 26/30,
+  x1.0 14/30 passes, matching the no-fault chance from the summed expected faults (99 %, 95 %, 44 % at x1.0 when both
+  are added).
+- Found while testing: first version of the ROM word index forgot that bank 1 (0x2000) has a12 = 0; the read test caught it.
