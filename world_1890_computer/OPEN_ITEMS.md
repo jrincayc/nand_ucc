@@ -58,3 +58,4 @@ Hack-vN 4,555 cores, T = 38).
 - Per-gate tail fit uses only 200 builds per point; run gatetail with GATETAIL_N=5000 on the sorted-cores spread (x0.5) to check the 1e-5 claim.
 - x0.5 tail checked to 5,000 builds (0 failures); 1e-5 itself cannot be confirmed by simulation, only by testing real cores.
 - Experiments: SAFETY.md written (lead, hot work, dust, surplus parts); figures/ has setup SVGs. Still to do: review SAFETY.md against the SDS of each material bought; add a waste-disposal note once the materials list is fixed.
+- MEMORY_MAP.md proposed (14-bit address, 256 B RAM, ROM at 0x1000-0x2FFF as two 4 KiB banks). To do: widen netlist_sim machine to 14 bits and the Hack-vN flags netlist address output.

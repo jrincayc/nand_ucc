@@ -24,7 +24,10 @@ Read SAFETY.md first (lead, hot copper, dust, hygiene, waste). Short version:
   Hot copper does not glow visibly below about 500 C, so treat it as hot until it has been in water.
 * **No lead and no galena.** Use tin foil, brass or pencil graphite for the contact. If you ever do decide to use any
   lead-containing material, stop and read the lead section of SAFETY.md.
-* Wet-sand the scale and wear a dust mask and nitrile gloves. Wash hands before touching food, drink or your face.
+* Copper(I) oxide dust is harmful if inhaled or swallowed and causes serious eye damage (supplier SDS, rat oral LD50 928-2000 mg/kg,
+  inhalation LC50 about 3 mg/L over 4 h). Wet-sand only, goggles, dust mask, nitrile gloves. Wash hands before touching food, drink or your face.
+* Waste (sanding and quench water, flakes, cloths, cleaning solution) goes in a closed labelled container to hazardous-waste
+  collection, never down a drain: the oxide is very toxic to aquatic life.
 * Never drive a disc from an Arduino pin; use a supply with a series resistor. Keep currents at or below 0.2 A.
 * Figures: figures/cuox_bench_setup.svg (layout), figures/cuox_measure_circuit.svg (measurement circuit).
 
@@ -34,7 +37,7 @@ Read SAFETY.md first (lead, hot copper, dust, hygiene, waste). Short version:
 2. Heat each as hot as you can without melting (copper melts at 1085 C; the old
    process used about 1000 C). Hold about 10 minutes in air.
 3. Cool two slowly (let the flame down, leave in place) and quench two in water.
-4. A black outer layer (CuO) forms. Remove it by gentle sanding or let it flake,
+4. A black outer layer (CuO) forms. Remove it by gentle WET sanding (see Safety) or let it flake into a tray,
    exposing the red-brown layer (Cu2O). Do not sand through to bare copper.
 5. Record for each disc: cooling method, oxide colour, rough thickness.
 
