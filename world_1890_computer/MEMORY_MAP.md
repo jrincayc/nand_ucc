@@ -29,3 +29,17 @@ rope groups is read.
 ## Changes needed in netlist_sim
 `Machine` uses a 0x1FFF mask and `rom[a - 0x1000]`: change to a 14-bit mask, ROM visible at 0x1000-0x2FFF, unmapped above.
 The Hack-vN netlist needs a 14-bit address output (the iface lists `addr` wires; check `isa/nl_hackvn_flags.py` for the width).
+
+## Result: 14-bit Hack-vN in netlist_sim
+The registered-flags Hack-vN was rebuilt with 14-bit PC and A (`NL_AW=14`, isa/nl_hackvn_flags.py). Kernels K1-K4 give the same tick
+counts and final RAM and arm log as before (26,475 / 29,730 / 7,979 / 90,286). Cost: 3,610 cores at T=38 instead of 3,414 at
+T=36 (k=4, w=8, 6-level memory placeholder), about 6 percent more cores; with the 14-level ROM path 4,489 cores.
+RAM limited to 256 B (`NS_RAM=256`): **K1 and K4 pass, K2 and K3 fail.** RAM bytes touched: K1 19, K4 50, K2 590, K3 835.
+The 256 B figure therefore holds for two of the four kernels; K2 and K3 either need 1 KiB of RAM (about 9,000 cores with metal-core RAM,
+SYSTEM_SIZE.md) or must be restructured to stream their buffers from tape (a 4x smaller footprint is needed for K3).
+This needs a decision: is a 256 B RAM the right target for the shop computer, or do the plan operations need more? SHOP_COMPUTER_NEEDS.md
+puts one CNC machine at about 64 bytes of state, which fits; K2 and K3 are test workloads, not shop code, so they may simply be wrong yardsticks.
+
+## Result: K5 (Huffman decoder) fits the 256 B RAM
+The tape decoder workload (workloads/huff) uses 33 bytes of RAM and 891 bytes of ROM and passes on the 14-bit netlist with `NS_RAM=256`.
+The two kernels that do not fit (K2, K3) are test workloads rather than shop code; K1, K4 and K5 are the yardsticks that fit.

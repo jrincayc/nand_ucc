@@ -159,21 +159,26 @@ struct Machine {
 }
 const ARM_BASE: usize = 0x0FF0;
 impl Machine {
+    // 14-bit address (MEMORY_MAP.md): RAM below NS_RAM bytes (default 4080, the old map; 256 for the planned machine),
+    // arm window 0x0FF0-0x0FFF, ROM 0x1000-0x2FFF (8 KiB, two banks), everything else unmapped (reads 0, writes ignored).
+    fn ram_limit() -> usize {
+        std::env::var("NS_RAM").ok().and_then(|v| v.parse().ok()).unwrap_or(ARM_BASE).min(ARM_BASE)
+    }
     fn peek(&self, a: usize) -> u8 {
-        let a = a & 0x1FFF;
-        if a < ARM_BASE {
+        let a = a & 0x3FFF;
+        if a < Self::ram_limit() {
             self.ram[a]
-        } else if a < 0x1000 {
-            0
+        } else if (0x1000..0x3000).contains(&a) {
+            *self.rom.get(a - 0x1000).unwrap_or(&0)
         } else {
-            self.rom[a - 0x1000]
+            0
         }
     }
     fn wr(&mut self, a: usize, v: u8) {
-        let a = a & 0x1FFF;
-        if a < ARM_BASE {
+        let a = a & 0x3FFF;
+        if a < Self::ram_limit() {
             self.ram[a] = v;
-        } else if a < 0x1000 {
+        } else if (ARM_BASE..0x1000).contains(&a) {
             self.arm.push(((a - ARM_BASE) as u8, v));
         }
     }

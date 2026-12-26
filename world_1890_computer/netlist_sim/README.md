@@ -93,3 +93,22 @@ failures from tolerance spreads (sdloop pass tables) are not injected yet. Memor
 The pass counts follow the no-fault chance closely (a few extra passes at x1.25 are faults the program never exercises). With
 per-type rates the CPU is better than with the uniform 4e-4 of TOLERANCES.md: most cores are OR and delay buffers, which fail
 less often than inhibit and NOT gates.
+
+## 14-bit address, 256 B RAM (MEMORY_MAP.md)
+`isa/nl_hackvn_flags.py` now has `AW` (env `NL_AW`, default 13): PC and A are AW bits and the A-instruction immediate is the low
+byte plus `AW-8` bits of the high byte (an A-instruction has 15 free immediate bits). `data/` is regenerated with `NL_AW=14`.
+Machine model: RAM below `NS_RAM` bytes (default 4080, the old map), arm window at 0x0FF0-0x0FFF, ROM at 0x1000-0x2FFF, rest unmapped.
+
+| | 13-bit (mem=6) | 14-bit |
+|---|---|---|
+| ticks K1 / K2 / K3 / K4 | 26,475 / 29,730 / 7,979 / 90,286 | identical |
+| cores, T (mem=6) | 3,414, T=36 | 3,610, T=38 (address ready at level 5 instead of 4) |
+
+With `NS_RAM=256`: K1 and K4 pass; **K2 and K3 fail** because they use RAM above 256 B. Highest RAM byte touched (read from the Python
+reference run): K1 19, K4 50, K2 590, K3 835 (K3 has initial data up to byte 775). So the 256 B target holds for K1 and K4 only; K2 and
+K3 need about 600 B and 840 B, or must be rewritten (buffers streamed from tape).
+
+## K5: Huffman decode (workloads/huff)
+`data/K5.prog.txt`: the R6 `huff.asm` decoder run on 600 symbols. 252,130 instructions, 671,636 ticks, 33 bytes of RAM, 891 bytes of ROM.
+Passes with `NS_RAM=256` at mem=6 (3,610 cores, T=38) and mem=14 (4,489 cores, T=46). About 12 to 14 minutes of computer time at 28 us per level.
+K5fast: the tuned decoder, 220,127 ticks (80,712 instructions) for the same 600 symbols, 10 B of RAM, 3.05x fewer ticks than K5. PASS with `NS_RAM=256` at mem=6 and mem=14.

@@ -4,14 +4,16 @@ States (one-hot DFFs): F0 fetch low byte, F1 fetch high byte (+A-instruction), X
 AP0 / AP1 the two reads of the indirect pointer load.  A-instr = 2 ticks, C = 3, AP = 4."""
 from nandgen import *
 
+import os
 PC_RESET = 0x1000
+AW = int(os.environ.get('NL_AW', '13'))   # address width: 13 (default) to 15; the A-instruction has 15 free immediate bits
 
 
 def hackvn_core(n, reset, get_rdata):
     """Adds the CPU to Net n.  `get_rdata(addr)` must return the 8 read-data wires for the address bus
     (the address is a function of registers only, so this is not a combinational loop).
     Returns a dict of signals."""
-    PC, A, D = n.dff_bus(13), n.dff_bus(13), n.dff_bus(8)
+    PC, A, D = n.dff_bus(AW), n.dff_bus(AW), n.dff_bus(8)
     IRlo, IRhi = n.dff_bus(8), n.dff_bus(5)          # IRhi = instruction bits 12..8
     sF0, sF1, sX, sAP0, sAP1, sJ = n.dff_bus(6)
     fng, fzr = n.dff_bus(2)
@@ -48,7 +50,7 @@ def hackvn_core(n, reset, get_rdata):
     with n.scope('areg'):
         ldImm = n.or_(n.and_(sF1, isA), sAP1)
         ldInc, ldAlu = sAP0, n.and_(sX, d1)
-        imm = IRlo + rdata[:5]
+        imm = IRlo + rdata[:AW - 8]
         for i, q in enumerate(A):
             v = n.mux(A[i], out[i] if i < 8 else A[i], ldAlu)
             v = n.mux(v, inc[i], ldInc)
