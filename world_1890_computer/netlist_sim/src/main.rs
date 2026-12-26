@@ -277,7 +277,7 @@ impl MemCores {
     fn read(&self, a: usize, we: u64, m: &Machine) -> u8 {
         let a = a & 0x3FFF;
         let o = self.decode(a, we);
-        let (rr, rc, rw) = (&o["romrow"], &o["romcol"], &o["ramword"]);
+        let (rr, rc) = (&o["romrow"], &o["romcol"]);
         // ROM: sense group g = column/4 (256 word cores per sense wire); s0[g*16+k] = OR over selected words of bit k
         let mut s0 = vec![0u64; 256];
         for r in 0..64 {
@@ -293,8 +293,10 @@ impl MemCores {
             }
         }
         let mut ramd = 0u8;
-        for i in 0..256 {
-            if rw[i] != 0 { ramd |= m.ram[i]; }
+        for x in 0..16 {
+            for y in 0..16 {
+                if o["ramrow"][x] != 0 && o["ramcol"][y] != 0 { ramd |= m.ram[x * 16 + y]; }
+            }
         }
         let r = self.out.run(&[("s0", s0), ("a0", vec![(a & 1) as u64]), ("ramd", (0..8).map(|k| ((ramd >> k) & 1) as u64).collect())]);
         (0..8).map(|k| (r["rdata"][k] as u8) << k).sum()
@@ -302,8 +304,10 @@ impl MemCores {
     fn write(&self, a: usize, v: u8, m: &mut Machine) {
         let o = self.decode(a & 0x3FFF, 1);
         if o["ramwe"][0] != 0 {
-            for i in 0..256 {
-                if o["ramword"][i] != 0 { m.ram[i] = v; }
+            for x in 0..16 {
+                for y in 0..16 {
+                    if o["ramrow"][x] != 0 && o["ramcol"][y] != 0 { m.ram[x * 16 + y] = v; }
+                }
             }
         }
         for l in 0..16 {

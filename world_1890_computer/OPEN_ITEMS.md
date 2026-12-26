@@ -64,5 +64,5 @@ Hack-vN 4,555 cores, T = 38).
 - Layer 3: rope word cores, sense cores and RAM plane cores are behavioural in `netlist_sim`; give them faults (stuck word core,
   open/short sense wire) and wire R/L and sneak paths from the 64x64 select matrix.
 - Layer 3: select-and-read time of a rope core (taken as 2 levels) should come from `sdloop rope` with the line drivers.
-- RAM word-line decode (256 ANDs, about 1,500 cores of the 2,234) could be coincident-select; changes the RAM plane design.
+- RAM select now a 16x16 matrix (done); check the RAM select drive (0.58 A read) against the Cu2O disc area and sneak paths.
 - `stats.total` overstates physical cores by 2.5 % (CPU) to 20 % (memsel); fix the estimate or report list sizes everywhere.

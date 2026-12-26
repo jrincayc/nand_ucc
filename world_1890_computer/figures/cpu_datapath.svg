@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-70 0 1370 900" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#333"/></marker></defs>
+<rect x="-70" width="1370" height="900" fill="#fff"/>
+<text x="615" y="26" text-anchor="middle" font-size="19" font-weight="bold">CPU datapath: Hack-vN with registered flags (nl_hackvn_flags.py)</text>
+<text x="615" y="46" text-anchor="middle" fill="#555">Parallel 8-bit data, 14-bit PC and A, ripple-carry ALU, 57 register bits, one memory access per tick. Wires are shown as named nets: a label on an arrow stub joins every stub with the same name.</text>
+
+<rect x="40" y="70" width="170" height="57" rx="6" fill="#e8f0fb" stroke="#2c5aa0" stroke-width="2"/>
+<text x="125.0" y="89" text-anchor="middle" font-weight="bold" font-size="13">PC [14]</text>
+<text x="125.0" y="107" text-anchor="middle" font-size="11">reset value 0x1000</text>
+<line x1="0" y1="104" x2="40" y2="104" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="18.0" y="101" text-anchor="middle" font-size="10" fill="#222">pcn</text>
+<line x1="210" y1="104" x2="250" y2="104" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="232.0" y="101" text-anchor="middle" font-size="10" fill="#222">pc</text>
+<rect x="40" y="145" width="170" height="57" rx="6" fill="#e8f0fb" stroke="#2c5aa0" stroke-width="2"/>
+<text x="125.0" y="164" text-anchor="middle" font-weight="bold" font-size="13">A [14]</text>
+<text x="125.0" y="182" text-anchor="middle" font-size="11">address or ALU operand</text>
+<line x1="0" y1="179" x2="40" y2="179" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="18.0" y="176" text-anchor="middle" font-size="10" fill="#222">an</text>
+<line x1="210" y1="179" x2="250" y2="179" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="232.0" y="176" text-anchor="middle" font-size="10" fill="#222">a</text>
+<rect x="40" y="220" width="170" height="72" rx="6" fill="#e8f0fb" stroke="#2c5aa0" stroke-width="2"/>
+<text x="125.0" y="239" text-anchor="middle" font-weight="bold" font-size="13">IR</text>
+<text x="125.0" y="257" text-anchor="middle" font-size="11">IRlo [8]: loads in F0, AP0</text>
+<text x="125.0" y="272" text-anchor="middle" font-size="11">IRhi [5]: loads in F1</text>
+<line x1="0" y1="254" x2="40" y2="254" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="18.0" y="251" text-anchor="middle" font-size="10" fill="#222">rdata</text>
+<line x1="0" y1="272" x2="40" y2="272" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="18.0" y="269" text-anchor="middle" font-size="10" fill="#222">rdata[4:0]</text>
+<line x1="210" y1="254" x2="250" y2="254" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="232.0" y="251" text-anchor="middle" font-size="10" fill="#222">irlo</text>
+<line x1="210" y1="272" x2="250" y2="272" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="232.0" y="269" text-anchor="middle" font-size="10" fill="#222">irhi</text>
+<rect x="40" y="310" width="170" height="57" rx="6" fill="#e8f0fb" stroke="#2c5aa0" stroke-width="2"/>
+<text x="125.0" y="329" text-anchor="middle" font-weight="bold" font-size="13">D [8]</text>
+<text x="125.0" y="347" text-anchor="middle" font-size="11">loads in X if IRlo4</text>
+<line x1="0" y1="344" x2="40" y2="344" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="18.0" y="341" text-anchor="middle" font-size="10" fill="#222">out</text>
+<line x1="210" y1="344" x2="250" y2="344" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="232.0" y="341" text-anchor="middle" font-size="10" fill="#222">d</text>
+<rect x="40" y="385" width="170" height="90" rx="6" fill="#e8f0fb" stroke="#2c5aa0" stroke-width="2"/>
+<text x="125.0" y="404" text-anchor="middle" font-weight="bold" font-size="13">flags, state</text>
+<text x="125.0" y="422" text-anchor="middle" font-size="11">fng, fzr: loaded each tick</text>
+<text x="125.0" y="437" text-anchor="middle" font-size="11">6 one-hot states F0 F1 X</text>
+<text x="125.0" y="452" text-anchor="middle" font-size="11">AP0 AP1 J (reset sets F0)</text>
+<line x1="0" y1="419" x2="40" y2="419" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="18.0" y="416" text-anchor="middle" font-size="10" fill="#222">ng</text>
+<line x1="0" y1="437" x2="40" y2="437" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="18.0" y="434" text-anchor="middle" font-size="10" fill="#222">zr</text>
+<line x1="0" y1="455" x2="40" y2="455" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="18.0" y="452" text-anchor="middle" font-size="10" fill="#222">stn[6]</text>
+<line x1="210" y1="419" x2="250" y2="419" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="232.0" y="416" text-anchor="middle" font-size="10" fill="#222">fng</text>
+<line x1="210" y1="437" x2="250" y2="437" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="232.0" y="434" text-anchor="middle" font-size="10" fill="#222">fzr</text>
+<line x1="210" y1="455" x2="250" y2="455" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="232.0" y="452" text-anchor="middle" font-size="10" fill="#222">st[6]</text>
+<rect x="330" y="70" width="230" height="90" rx="6" fill="#e8f0fb" stroke="#2c5aa0" stroke-width="2"/>
+<text x="445.0" y="89" text-anchor="middle" font-weight="bold" font-size="13">addr mux</text>
+<text x="445.0" y="107" text-anchor="middle" font-size="11">selpc ? PC : A  (14 bit)</text>
+<line x1="290" y1="104" x2="330" y2="104" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="308.0" y="101" text-anchor="middle" font-size="10" fill="#222">pc</text>
+<line x1="290" y1="122" x2="330" y2="122" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="308.0" y="119" text-anchor="middle" font-size="10" fill="#222">a</text>
+<line x1="290" y1="140" x2="330" y2="140" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="308.0" y="137" text-anchor="middle" font-size="10" fill="#222">selpc</text>
+<line x1="560" y1="104" x2="600" y2="104" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="582.0" y="101" text-anchor="middle" font-size="10" fill="#222">addr</text>
+<rect x="330" y="178" width="230" height="57" rx="6" fill="#e8f0fb" stroke="#2c5aa0" stroke-width="2"/>
+<text x="445.0" y="197" text-anchor="middle" font-weight="bold" font-size="13">incrementer</text>
+<text x="445.0" y="215" text-anchor="middle" font-size="11">addr + 1, 14 half adders</text>
+<line x1="290" y1="212" x2="330" y2="212" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="308.0" y="209" text-anchor="middle" font-size="10" fill="#222">addr</text>
+<line x1="560" y1="212" x2="600" y2="212" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="582.0" y="209" text-anchor="middle" font-size="10" fill="#222">inc</text>
+<rect x="330" y="253" width="230" height="144" rx="6" fill="#e8f0fb" stroke="#2c5aa0" stroke-width="2"/>
+<text x="445.0" y="272" text-anchor="middle" font-weight="bold" font-size="13">PC next</text>
+<text x="445.0" y="290" text-anchor="middle" font-size="11">selpc ? inc : jump ? A : PC</text>
+<text x="445.0" y="305" text-anchor="middle" font-size="11">reset forces 0x1000</text>
+<line x1="290" y1="287" x2="330" y2="287" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="308.0" y="284" text-anchor="middle" font-size="10" fill="#222">inc</text>
+<line x1="290" y1="305" x2="330" y2="305" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="308.0" y="302" text-anchor="middle" font-size="10" fill="#222">a</text>
+<line x1="290" y1="323" x2="330" y2="323" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="308.0" y="320" text-anchor="middle" font-size="10" fill="#222">pc</text>
+<line x1="290" y1="341" x2="330" y2="341" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="308.0" y="338" text-anchor="middle" font-size="10" fill="#222">jump</text>
+<line x1="290" y1="359" x2="330" y2="359" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="308.0" y="356" text-anchor="middle" font-size="10" fill="#222">selpc</text>
+<line x1="290" y1="377" x2="330" y2="377" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="308.0" y="374" text-anchor="middle" font-size="10" fill="#222">reset</text>
+<line x1="560" y1="287" x2="600" y2="287" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="582.0" y="284" text-anchor="middle" font-size="10" fill="#222">pcn</text>
+<rect x="330" y="415" width="230" height="126" rx="6" fill="#e8f0fb" stroke="#2c5aa0" stroke-width="2"/>
+<text x="445.0" y="434" text-anchor="middle" font-weight="bold" font-size="13">A next</text>
+<text x="445.0" y="452" text-anchor="middle" font-size="11">X and IRlo5: out into A[7:0]</text>
+<text x="445.0" y="467" text-anchor="middle" font-size="11">AP0: inc</text>
+<text x="445.0" y="482" text-anchor="middle" font-size="11">F1 (A-instr) or AP1: imm</text>
+<text x="445.0" y="497" text-anchor="middle" font-size="11">else hold</text>
+<line x1="290" y1="449" x2="330" y2="449" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="308.0" y="446" text-anchor="middle" font-size="10" fill="#222">out</text>
+<line x1="290" y1="467" x2="330" y2="467" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="308.0" y="464" text-anchor="middle" font-size="10" fill="#222">inc</text>
+<line x1="290" y1="485" x2="330" y2="485" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="308.0" y="482" text-anchor="middle" font-size="10" fill="#222">imm</text>
+<line x1="290" y1="503" x2="330" y2="503" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="308.0" y="500" text-anchor="middle" font-size="10" fill="#222">irlo</text>
+<line x1="290" y1="521" x2="330" y2="521" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="308.0" y="518" text-anchor="middle" font-size="10" fill="#222">st[6]</text>
+<line x1="560" y1="449" x2="600" y2="449" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="582.0" y="446" text-anchor="middle" font-size="10" fill="#222">an</text>
+<rect x="330" y="559" width="230" height="72" rx="6" fill="#e8f0fb" stroke="#2c5aa0" stroke-width="2"/>
+<text x="445.0" y="578" text-anchor="middle" font-weight="bold" font-size="13">immediate</text>
+<text x="445.0" y="596" text-anchor="middle" font-size="11">{rdata[5:0], IRlo} (14 bit)</text>
+<line x1="290" y1="593" x2="330" y2="593" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="308.0" y="590" text-anchor="middle" font-size="10" fill="#222">rdata[5:0]</text>
+<line x1="290" y1="611" x2="330" y2="611" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="308.0" y="608" text-anchor="middle" font-size="10" fill="#222">irlo</text>
+<line x1="560" y1="593" x2="600" y2="593" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="582.0" y="590" text-anchor="middle" font-size="10" fill="#222">imm</text>
+<rect x="330" y="649" width="230" height="144" rx="6" fill="#fdf1e0" stroke="#b36b00" stroke-width="2"/>
+<text x="445.0" y="668" text-anchor="middle" font-weight="bold" font-size="13">control decode</text>
+<text x="445.0" y="686" text-anchor="middle" font-size="11">isC = rdata[7:5] = 111</text>
+<text x="445.0" y="701" text-anchor="middle" font-size="11">isAP = 110, isA = rdata7 = 0</text>
+<text x="445.0" y="716" text-anchor="middle" font-size="11">jump = J and (IRlo2 ng or</text>
+<text x="445.0" y="731" text-anchor="middle" font-size="11">IRlo1 zr or IRlo0 positive)</text>
+<text x="445.0" y="746" text-anchor="middle" font-size="11">we = X and IRlo3</text>
+<text x="445.0" y="761" text-anchor="middle" font-size="11">D load = X and IRlo4</text>
+<line x1="290" y1="683" x2="330" y2="683" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="308.0" y="680" text-anchor="middle" font-size="10" fill="#222">rdata[7:5]</text>
+<line x1="290" y1="701" x2="330" y2="701" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="308.0" y="698" text-anchor="middle" font-size="10" fill="#222">irlo</text>
+<line x1="290" y1="719" x2="330" y2="719" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="308.0" y="716" text-anchor="middle" font-size="10" fill="#222">fng</text>
+<line x1="290" y1="737" x2="330" y2="737" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="308.0" y="734" text-anchor="middle" font-size="10" fill="#222">fzr</text>
+<line x1="290" y1="755" x2="330" y2="755" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="308.0" y="752" text-anchor="middle" font-size="10" fill="#222">st[6]</text>
+<line x1="290" y1="773" x2="330" y2="773" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="308.0" y="770" text-anchor="middle" font-size="10" fill="#222">reset</text>
+<line x1="560" y1="683" x2="600" y2="683" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="582.0" y="680" text-anchor="middle" font-size="10" fill="#222">selpc</text>
+<line x1="560" y1="701" x2="600" y2="701" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="582.0" y="698" text-anchor="middle" font-size="10" fill="#222">jump</text>
+<line x1="560" y1="719" x2="600" y2="719" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="582.0" y="716" text-anchor="middle" font-size="10" fill="#222">we</text>
+<line x1="560" y1="737" x2="600" y2="737" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="582.0" y="734" text-anchor="middle" font-size="10" fill="#222">stn[6]</text>
+<rect x="650" y="70" width="230" height="90" rx="6" fill="#e8f0fb" stroke="#2c5aa0" stroke-width="2"/>
+<text x="765.0" y="89" text-anchor="middle" font-weight="bold" font-size="13">y mux</text>
+<text x="765.0" y="107" text-anchor="middle" font-size="11">IRhi4 ? rdata : A[7:0]</text>
+<line x1="610" y1="104" x2="650" y2="104" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="628.0" y="101" text-anchor="middle" font-size="10" fill="#222">a[7:0]</text>
+<line x1="610" y1="122" x2="650" y2="122" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="628.0" y="119" text-anchor="middle" font-size="10" fill="#222">rdata</text>
+<line x1="610" y1="140" x2="650" y2="140" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="628.0" y="137" text-anchor="middle" font-size="10" fill="#222">irhi</text>
+<line x1="880" y1="104" x2="920" y2="104" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="902.0" y="101" text-anchor="middle" font-size="10" fill="#222">y</text>
+<rect x="650" y="178" width="230" height="190" rx="6" fill="#e8f0fb" stroke="#2c5aa0" stroke-width="2"/>
+<text x="765.0" y="197" text-anchor="middle" font-weight="bold" font-size="13">ALU, 8 bit</text>
+<text x="765.0" y="215" text-anchor="middle" font-size="11">x = D, y from y mux</text>
+<text x="765.0" y="230" text-anchor="middle" font-size="11">zx nx: zero / invert x</text>
+<text x="765.0" y="245" text-anchor="middle" font-size="11">zy ny: zero / invert y</text>
+<text x="765.0" y="260" text-anchor="middle" font-size="11">f: x + y (8 ripple full adders)</text>
+<text x="765.0" y="275" text-anchor="middle" font-size="11">   or x AND y</text>
+<text x="765.0" y="290" text-anchor="middle" font-size="11">no: invert result</text>
+<text x="765.0" y="305" text-anchor="middle" font-size="11">zx nx zy ny = IRhi3..0, f = IRlo7, no = IRlo6</text>
+<line x1="610" y1="212" x2="650" y2="212" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="628.0" y="209" text-anchor="middle" font-size="10" fill="#222">d</text>
+<line x1="610" y1="230" x2="650" y2="230" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="628.0" y="227" text-anchor="middle" font-size="10" fill="#222">y</text>
+<line x1="610" y1="248" x2="650" y2="248" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="628.0" y="245" text-anchor="middle" font-size="10" fill="#222">irhi</text>
+<line x1="610" y1="266" x2="650" y2="266" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="628.0" y="263" text-anchor="middle" font-size="10" fill="#222">irlo</text>
+<line x1="880" y1="212" x2="920" y2="212" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="902.0" y="209" text-anchor="middle" font-size="10" fill="#222">out</text>
+<line x1="880" y1="230" x2="920" y2="230" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="902.0" y="227" text-anchor="middle" font-size="10" fill="#222">zr</text>
+<line x1="880" y1="248" x2="920" y2="248" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="902.0" y="245" text-anchor="middle" font-size="10" fill="#222">ng</text>
+<rect x="1000" y="70" width="190" height="90" rx="6" fill="#fdf1e0" stroke="#b36b00" stroke-width="2"/>
+<text x="1095.0" y="89" text-anchor="middle" font-weight="bold" font-size="13">Memory</text>
+<text x="1095.0" y="107" text-anchor="middle" font-size="11">memsel, ROM, RAM,</text>
+<text x="1095.0" y="122" text-anchor="middle" font-size="11">memout (overview)</text>
+<line x1="960" y1="104" x2="1000" y2="104" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="978.0" y="101" text-anchor="middle" font-size="10" fill="#222">addr</text>
+<line x1="960" y1="122" x2="1000" y2="122" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="978.0" y="119" text-anchor="middle" font-size="10" fill="#222">wdata</text>
+<line x1="960" y1="140" x2="1000" y2="140" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="978.0" y="137" text-anchor="middle" font-size="10" fill="#222">we</text>
+<line x1="1190" y1="104" x2="1230" y2="104" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="1212.0" y="101" text-anchor="middle" font-size="10" fill="#222">rdata</text>
+<rect x="650" y="420" width="540" height="330" rx="6" fill="#fafafa" stroke="#aaa" stroke-dasharray="6 4"/>
+<text x="670" y="446" font-size="13" font-weight="bold">Instruction timing (one memory access per tick)</text>
+<text x="670" y="467" font-size="12" >A-instruction:   F0 (fetch IRlo), F1 (fetch high bits, load A)         2 ticks</text>
+<text x="670" y="488" font-size="12" >C-instruction:   F0, F1, X (ALU: D, A, M, write, flags)                   3 ticks</text>
+<text x="670" y="509" font-size="12" >  with a jump field (IRlo2..0 not 0): add state J                          4 ticks</text>
+<text x="670" y="530" font-size="12" >Indirect pointer load (AP): F0, F1, AP0 (A = A + 1), AP1 (A = imm)  4 ticks</text>
+<text x="670" y="551" font-size="12" ></text>
+<text x="670" y="572" font-size="12" >Measured mix: K5fast 80,712 instructions in 220,127 ticks = 2.7 ticks</text>
+<text x="670" y="593" font-size="12" >per instruction; one tick = 48 levels x 28 us = 1.34 ms, so about 3.7 ms</text>
+<text x="670" y="614" font-size="12" >per instruction.</text>
+<text x="670" y="635" font-size="12" ></text>
+<text x="670" y="656" font-size="12" >What the 4,523 cores are: 753 gates, 69 NOT, 35 ONE, 377 fan-out copies,</text>
+<text x="670" y="677" font-size="12" >about 3,400 delay cores that hold values until their level (the tick is</text>
+<text x="670" y="698" font-size="12" >T = 48 levels because memory read adds 16 levels after the address at 5).</text>
+<text x="670" y="719" font-size="12" >Registers are ring cells (REGISTER_BIT.svg); full adder see ADDER_LOGIC.svg.</text>
+</svg>

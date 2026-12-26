@@ -23,8 +23,10 @@ def build_memsel():
     lo = onehot4(n, a[0:4])
     hi_all = onehot4(n, a[4:8])
     hz = n.not_(or_tree(n, a[8:14]))                    # a13..a8 all zero: RAM region
-    hi = [n.and_(hz, h) for h in hi_all]
-    ramword = [n.and_(hi[x], lo[y]) for x in range(16) for y in range(16)]
+    # RAM select cores (RAM_LSM.md) sit in a 16 x 16 diode matrix like the ROM: 16 row lines (gated by the RAM region) and
+    # 16 column lines; the Cu2O disc in series with each select core's drive winding is the AND. No 256 word-line products.
+    ramrow = [n.and_(hz, h) for h in hi_all]
+    ramcol = lo
     ramwe = n.and_(hz, we)
     # a13..a12 = 00 and a11..a4 = 1: AND tree, balanced
     t = [n.not_(a[13]), n.not_(a[12])] + list(a[4:12])
@@ -32,7 +34,7 @@ def build_memsel():
         t = [n.and_(t[i], t[i + 1]) if i + 1 < len(t) else t[i] for i in range(0, len(t), 2)]
     armsel = n.and_(we, t[0])
     armstrobe = [n.and_(armsel, l) for l in lo]
-    return n.finalize({'romrow': romrow, 'romcol': romcol, 'ramword': ramword, 'ramwe': [ramwe], 'armstrobe': armstrobe})
+    return n.finalize({'romrow': romrow, 'romcol': romcol, 'ramrow': ramrow, 'ramcol': ramcol, 'ramwe': [ramwe], 'armstrobe': armstrobe})
 
 def build_memout():
     n = Net(2)

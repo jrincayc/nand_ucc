@@ -44,6 +44,8 @@ puts one CNC machine at about 64 bytes of state, which fits; K2 and K3 are test 
 The tape decoder workload (workloads/huff) uses 33 bytes of RAM and 891 bytes of ROM and passes on the 14-bit netlist with `NS_RAM=256`.
 The two kernels that do not fit (K2, K3) are test workloads rather than shop code; K1, K4 and K5 are the yardsticks that fit.
 
+![computer overview](figures/computer_overview.svg)
+
 ## Layer 3: memory select and read-out as mapped cores (added)
 
 `isa_additions/gen_memsel.py` builds two combinational NAND blocks, `netlist_sim comb` maps them to inhibit/OR cores
@@ -64,7 +66,7 @@ words get 4,096 distinct (row, column) pairs.
   and read-out is about 3,100 cores, comparable to the 3,600-4,500 core CPU.
 - Memory latency from the mapped parts: row select 7 + select/read about 2 + memout 7 = about 16 levels (was set by hand at
   14). At mem=16: CPU 4,637 cores, T=48; K5fast passes (220,127 ticks, 3.4 s run time). Time per instruction rises
-  with T (6 ticks per instruction x 48 levels x 28 us = 8.1 ms vs 7.7 ms at T=46).
+  with T (measured 2.7 ticks per instruction: 3.7 ms at T=48 vs 3.5 ms at T=46; the earlier "6 ticks" figure was wrong).
 - Whole computer now: CPU 4,637 + memsel/memout 3,114 + ROM 4,500 + RAM 256 B + tape = about 15,000-16,000 cores.
 - Not yet modelled: wire R/L and sneak paths in the 64x64 matrix, the select/read time of a rope core in levels
   (taken as 2), the line drivers' current limit, faults in the select logic (they are now ordinary cores, so
@@ -88,3 +90,29 @@ The word cores themselves are behavioural (they do not yet have faults).
   x1.0 14/30 passes, matching the no-fault chance from the summed expected faults (99 %, 95 %, 44 % at x1.0 when both
   are added).
 - Found while testing: first version of the ROM word index forgot that bank 1 (0x2000) has a12 = 0; the read test caught it.
+
+### RAM select redesigned: 16 x 16 coincident diode matrix
+
+RAM_LSM.md already feeds each select core's drive winding through a diode in a row/column matrix, so the 256 decoded
+word lines in the first `memsel` were redundant. Now `memsel` outputs 16 row lines (gated by the RAM region, a13..a8 = 0)
+and 16 column lines (a3..a0), and the Cu2O disc in series with each select core is the AND, exactly as for the ROM.
+RAM_LSM.md itself is unchanged (read, write, bias, information current).
+
+| | before | after |
+|---|---|---|
+| `memsel` physical cores (list, without inputs) | 2,234 | 1,092 |
+| RAM line drivers | 256 | 32 |
+| select discs | 0 for RAM | 256 (Cu2O, same as ROM) |
+| decode + read-out cores | about 2,570 | about 1,430 |
+
+- Verified: all 14-bit addresses 0x0000-0x33FF plus 2,000 random, we 0/1 (0 mismatches); read test 0 bad reads;
+  K1, K4, K5fast pass (same tick counts). Critical path is still the ROM row select (7 levels), so memory latency stays 16.
+- K1 with `NS_X=1.0`: 17/30 pass (expected 47 %; was 14/30), faults now fewer because fewer cores.
+- Whole machine about 14,000 cores (CPU 4,523 + select/read-out 1,430 + ROM 4,500 + RAM about 2,400 + tape interface).
+- Cost: 256 more discs (about 250-500 cm2 of oxidised copper at 1-2 cm2 each, depending on the current the select core needs;
+  RAM select drive is 0.58 A read, so the discs are larger than the ROM's) and the sneak-path question for a 16 x 16 matrix.
+
+Detail figures: `figures/computer_overview.svg` (blocks), `figures/ram_word_detail.svg` (one RAM word at winding level),
+`figures/rom_rope_detail.svg` (ROM select matrix and rope sense wires).
+
+CPU figure: `figures/cpu_datapath.svg` (registers, muxes, ALU, control as named nets; instruction timing). Cell level: `ADDER_LOGIC.svg`, `REGISTER_BIT.svg`.

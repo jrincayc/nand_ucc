@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="1200" height="760" fill="#fff"/>
+<text x="600" y="26" text-anchor="middle" font-size="19" font-weight="bold">ROM: core rope, word select and sense wires (detail)</text>
+<text x="600" y="46" text-anchor="middle" fill="#555">ROM.md R5. One word = one rope core R. A stored 1 is a sense wire threaded through R, a stored 0 passes outside it. No data diodes.</text>
+
+<text x="60" y="84" font-weight="bold">1. Select: row line AND column line (a 2 x 3 corner of the 64 x 64 matrix)</text>
+<line x1="60" y1="120" x2="470" y2="120" stroke="#b36b00" stroke-width="2"/>
+<line x1="60" y1="170" x2="470" y2="170" stroke="#b36b00" stroke-width="2"/>
+<text x="52" y="124" text-anchor="end" font-size="11">row r</text><text x="52" y="174" text-anchor="end" font-size="11">row r+1</text>
+<line x1="170" y1="100" x2="170" y2="215" stroke="#555" stroke-width="2"/>
+<line x1="300" y1="100" x2="300" y2="215" stroke="#555" stroke-width="2"/>
+<line x1="430" y1="100" x2="430" y2="215" stroke="#555" stroke-width="2"/>
+<text x="170" y="96" text-anchor="middle" font-size="11">col c</text><text x="300" y="96" text-anchor="middle" font-size="11">col c+1</text><text x="430" y="96" text-anchor="middle" font-size="11">col c+2</text>
+<polygon points="130,111 130,129 146,120" fill="#fff" stroke="#a02c5a" stroke-width="2"/><line x1="148" y1="111" x2="148" y2="129" stroke="#a02c5a" stroke-width="2"/>
+<path d="M148,120 L152,120" stroke="#a02c5a" stroke-width="2"/><path d="M152,120 a4.5,4.5 0 1 1 9.0,0 a4.5,4.5 0 1 1 9.0,0" stroke="#a02c5a" stroke-width="2" fill="none"/>
+<polygon points="260,111 260,129 276,120" fill="#fff" stroke="#aaa" stroke-width="2"/><line x1="278" y1="111" x2="278" y2="129" stroke="#aaa" stroke-width="2"/>
+<path d="M278,120 L282,120" stroke="#aaa" stroke-width="2"/><path d="M282,120 a4.5,4.5 0 1 1 9.0,0 a4.5,4.5 0 1 1 9.0,0" stroke="#aaa" stroke-width="2" fill="none"/>
+<polygon points="390,111 390,129 406,120" fill="#fff" stroke="#aaa" stroke-width="2"/><line x1="408" y1="111" x2="408" y2="129" stroke="#aaa" stroke-width="2"/>
+<path d="M408,120 L412,120" stroke="#aaa" stroke-width="2"/><path d="M412,120 a4.5,4.5 0 1 1 9.0,0 a4.5,4.5 0 1 1 9.0,0" stroke="#aaa" stroke-width="2" fill="none"/>
+<polygon points="130,161 130,179 146,170" fill="#fff" stroke="#aaa" stroke-width="2"/><line x1="148" y1="161" x2="148" y2="179" stroke="#aaa" stroke-width="2"/>
+<path d="M148,170 L152,170" stroke="#aaa" stroke-width="2"/><path d="M152,170 a4.5,4.5 0 1 1 9.0,0 a4.5,4.5 0 1 1 9.0,0" stroke="#aaa" stroke-width="2" fill="none"/>
+<polygon points="260,161 260,179 276,170" fill="#fff" stroke="#aaa" stroke-width="2"/><line x1="278" y1="161" x2="278" y2="179" stroke="#aaa" stroke-width="2"/>
+<path d="M278,170 L282,170" stroke="#aaa" stroke-width="2"/><path d="M282,170 a4.5,4.5 0 1 1 9.0,0 a4.5,4.5 0 1 1 9.0,0" stroke="#aaa" stroke-width="2" fill="none"/>
+<polygon points="390,161 390,179 406,170" fill="#fff" stroke="#aaa" stroke-width="2"/><line x1="408" y1="161" x2="408" y2="179" stroke="#aaa" stroke-width="2"/>
+<path d="M408,170 L412,170" stroke="#aaa" stroke-width="2"/><path d="M412,170 a4.5,4.5 0 1 1 9.0,0 a4.5,4.5 0 1 1 9.0,0" stroke="#aaa" stroke-width="2" fill="none"/>
+<rect x="116" y="104" width="64" height="32" fill="none" stroke="#a02c5a" stroke-width="2" stroke-dasharray="4 3" rx="4"/>
+<text x="560" y="112" font-size="12" font-weight="bold" fill="#a02c5a">Selected word core R(r,c)</text>
+<text x="560" y="130" font-size="12">row driver pulse 1.6 V (window 1.2-2 V), peak 0.5-0.85 A,</text>
+<text x="560" y="146" font-size="12">through the Cu2O disc (0.5-1 cm2) and the 2-turn reset winding</text>
+<text x="560" y="162" font-size="12">on R. Only the selected crossing conducts: R resets to ZERO.</text>
+<text x="560" y="182" font-size="11" fill="#555">Reverse leakage about 3 mA per line (estimated, not simulated). The</text>
+<text x="560" y="196" font-size="11" fill="#555">other crossings stay below the core threshold. Disturb was zero in every run.</text>
+<text x="60" y="240" font-size="11" fill="#555">Column lines are the return path: romrow[64] (gated by the ROM region) sources, romcol[64] sinks.</text>
+<text x="60" y="290" font-weight="bold">2. Read: resetting R flips it ONE to ZERO; every sense wire threaded through R gets an emf and drives its S0</text>
+<line x1="110" y1="330" x2="860" y2="330" stroke="#2c5aa0" stroke-width="2.5"/><text x="102" y="334" text-anchor="end" font-size="11" fill="#2c5aa0">bit 0</text>
+<line x1="110" y1="365" x2="860" y2="365" stroke="#2c5aa0" stroke-width="2.5"/><text x="102" y="369" text-anchor="end" font-size="11" fill="#2c5aa0">bit 1</text>
+<line x1="110" y1="400" x2="860" y2="400" stroke="#2c5aa0" stroke-width="2.5"/><text x="102" y="404" text-anchor="end" font-size="11" fill="#2c5aa0">bit 2</text>
+<line x1="110" y1="435" x2="860" y2="435" stroke="#2c5aa0" stroke-width="2.5"/><text x="102" y="439" text-anchor="end" font-size="11" fill="#2c5aa0">bit 3</text>
+<rect x="218" y="305" width="64" height="155" rx="14" fill="#f6dfe8" stroke="#a02c5a" stroke-width="5"/>
+<text x="250" y="478" text-anchor="middle" font-size="12" font-weight="bold" fill="#a02c5a">R(r,c)</text>
+<text x="250" y="494" text-anchor="middle" font-size="11">bits 3..0 = 1101</text>
+<line x1="218" y1="330" x2="282" y2="330" stroke="#2c5aa0" stroke-width="2.5"/><circle cx="250" cy="330" r="4.5" fill="#2c5aa0"/>
+<line x1="218" y1="400" x2="282" y2="400" stroke="#2c5aa0" stroke-width="2.5"/><circle cx="250" cy="400" r="4.5" fill="#2c5aa0"/>
+<line x1="218" y1="435" x2="282" y2="435" stroke="#2c5aa0" stroke-width="2.5"/><circle cx="250" cy="435" r="4.5" fill="#2c5aa0"/>
+<rect x="398" y="305" width="64" height="155" rx="14" fill="#f6dfe8" stroke="#a02c5a" stroke-width="5"/>
+<text x="430" y="478" text-anchor="middle" font-size="12" font-weight="bold" fill="#a02c5a">R(r,c+1)</text>
+<text x="430" y="494" text-anchor="middle" font-size="11">bits 3..0 = 0010</text>
+<line x1="398" y1="365" x2="462" y2="365" stroke="#2c5aa0" stroke-width="2.5"/><circle cx="430" cy="365" r="4.5" fill="#2c5aa0"/>
+<rect x="578" y="305" width="64" height="155" rx="14" fill="#f6dfe8" stroke="#a02c5a" stroke-width="5"/>
+<text x="610" y="478" text-anchor="middle" font-size="12" font-weight="bold" fill="#a02c5a">R(r,c+2)</text>
+<text x="610" y="494" text-anchor="middle" font-size="11">bits 3..0 = 1011</text>
+<line x1="578" y1="330" x2="642" y2="330" stroke="#2c5aa0" stroke-width="2.5"/><circle cx="610" cy="330" r="4.5" fill="#2c5aa0"/>
+<line x1="578" y1="365" x2="642" y2="365" stroke="#2c5aa0" stroke-width="2.5"/><circle cx="610" cy="365" r="4.5" fill="#2c5aa0"/>
+<line x1="578" y1="435" x2="642" y2="435" stroke="#2c5aa0" stroke-width="2.5"/><circle cx="610" cy="435" r="4.5" fill="#2c5aa0"/>
+<text x="430" y="522" text-anchor="middle" font-size="11" fill="#555">Wire visible across a core with a dot = threaded through the hole (1). Wire hidden behind the core = passes outside (0).</text>
+<text x="760" y="313" text-anchor="middle" font-size="11" fill="#555">... up to 255 other cores on each wire</text>
+<text x="758" y="416" font-size="16" fill="#555">...</text>
+<path d="M860,330 L870,330" stroke="#2c5aa0" stroke-width="2.5"/>
+<path d="M870,330 a5.5,5.5 0 1 1 11.0,0 a5.5,5.5 0 1 1 11.0,0 a5.5,5.5 0 1 1 11.0,0 a5.5,5.5 0 1 1 11.0,0" stroke="#2c5aa0" stroke-width="2.5" fill="none"/>
+<line x1="914" y1="330" x2="940" y2="330" stroke="#2c5aa0" stroke-width="2.5"/>
+<path d="M860,365 L870,365" stroke="#2c5aa0" stroke-width="2.5"/>
+<path d="M870,365 a5.5,5.5 0 1 1 11.0,0 a5.5,5.5 0 1 1 11.0,0 a5.5,5.5 0 1 1 11.0,0 a5.5,5.5 0 1 1 11.0,0" stroke="#2c5aa0" stroke-width="2.5" fill="none"/>
+<line x1="914" y1="365" x2="940" y2="365" stroke="#2c5aa0" stroke-width="2.5"/>
+<path d="M860,400 L870,400" stroke="#2c5aa0" stroke-width="2.5"/>
+<path d="M870,400 a5.5,5.5 0 1 1 11.0,0 a5.5,5.5 0 1 1 11.0,0 a5.5,5.5 0 1 1 11.0,0 a5.5,5.5 0 1 1 11.0,0" stroke="#2c5aa0" stroke-width="2.5" fill="none"/>
+<line x1="914" y1="400" x2="940" y2="400" stroke="#2c5aa0" stroke-width="2.5"/>
+<path d="M860,435 L870,435" stroke="#2c5aa0" stroke-width="2.5"/>
+<path d="M870,435 a5.5,5.5 0 1 1 11.0,0 a5.5,5.5 0 1 1 11.0,0 a5.5,5.5 0 1 1 11.0,0 a5.5,5.5 0 1 1 11.0,0" stroke="#2c5aa0" stroke-width="2.5" fill="none"/>
+<line x1="914" y1="435" x2="940" y2="435" stroke="#2c5aa0" stroke-width="2.5"/>
+<rect x="880" y="312" width="22" height="140" rx="8" fill="none" stroke="#2c5aa0" stroke-width="3" stroke-dasharray="1 0" opacity="0"/>
+<text x="892" y="470" text-anchor="middle" font-size="11" fill="#2c5aa0">4 turns on S0</text>
+<text x="892" y="484" text-anchor="middle" font-size="10" fill="#555">(flux 0.029 of a logic core)</text>
+<path d="M940,330 L960,330 L960,560 L110,560 L110,330" fill="none" stroke="#2c5aa0" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="540" y="578" text-anchor="middle" font-size="11" fill="#2c5aa0">each wire returns to its start: a closed loop (return shown once for all four wires)</text>
+<rect x="1010" y="318" width="150" height="130" rx="6" fill="#f3ecfa" stroke="#6a3da0" stroke-width="2"/>
+<text x="1085" y="344" text-anchor="middle" font-size="12" font-weight="bold">memout</text>
+<text x="1085" y="362" text-anchor="middle" font-size="11">S0 outputs of the 16</text>
+<text x="1085" y="376" text-anchor="middle" font-size="11">groups OR together per</text>
+<text x="1085" y="390" text-anchor="middle" font-size="11">bit, then a0 picks the</text>
+<text x="1085" y="404" text-anchor="middle" font-size="11">low or high byte</text>
+<line x1="940" y1="330" x2="1010" y2="330" stroke="#6a3da0" stroke-width="2"/><line x1="940" y1="365" x2="1010" y2="365" stroke="#6a3da0" stroke-width="2"/><line x1="940" y1="400" x2="1010" y2="400" stroke="#6a3da0" stroke-width="2"/><line x1="940" y1="435" x2="1010" y2="435" stroke="#6a3da0" stroke-width="2"/>
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#6a3da0"/></marker></defs>
+<rect x="40" y="610" width="1120" height="125" rx="6" fill="#fafafa" stroke="#aaa" stroke-dasharray="6 4"/>
+<text x="58" y="634" font-size="12">Sizes: 4,096 word cores R in 16 groups of 256 (one sense wire set per group, 16 wires of 16 bits = 256 first sense cores S0). Word = 16 bits.</text>
+<text x="58" y="654" font-size="12">Why 256 per group: the loop current falls with wire resistance and inductance (about 0.7 ohm and 1 uH per 255 cores, a guess); at 1,000 cores S0 reaches only 0.24-0.29.</text>
+<text x="58" y="674" font-size="12">Select and sense are independent: the 64 x 64 select matrix covers all 4,096 cores; the grouping into sense wires is only how the wires are threaded.</text>
+<text x="58" y="694" font-size="12">Results (sdloop, book spreads x1 and x1.5): select disc 24/24 builds; rope read passes to 255 other cores per wire; unselected cores never disturbed.</text>
+<text x="58" y="714" font-size="12">Open: sneak paths in the 64 x 64 matrix, line driver current limit, real wire R and L, select-and-read time (assumed 2 levels).</text>
+</svg>
