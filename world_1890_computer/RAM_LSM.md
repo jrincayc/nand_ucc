@@ -233,3 +233,31 @@ Results (`sdloop chain lsm` with `LSM_ANTI=case,mismatch,skew`; `sim/lsm_anti_re
 Not modelled: the inductance and resistance of the row and column lines (160 turns each; the switching core sees the row line as a transformer and the column line,
 open, as an open winding), the real rise times of the 32 current drivers and their edge matching (the 0.25 us requirement is the hard one), the bias supply, and
 the heat in the 15 driven columns (15 x 0.73 A x about 1 V for 12 us). Costs: 4 windings through each of 256 select cores (the discs, 1,230 cm2, are gone); 32 current drivers.
+
+### Row and column lines (full 16x16 array, `sim/src/lines.rs`)
+
+The lumped model above treated one select core. `sdloop chain lines` builds all 256 select cores (3.2x logic flux, book spreads), 16 row loops (+10 turns) and 16 column loops (-10 turns), the DC bias on every select core, the selected word's output loop (8 turns on S plus its 8 memory cores, 3.5 ohm), and a probe word: the same-row neighbour with its own output loop and 8 memory cores. Each line is a current source: a battery VB behind a series resistor (VB/0.75 A minus the line resistance, nominal 40 V, line R 1.1 ohm) with inductance L (nominal 5 uH) and a 0.2 us switch ramp. The selected column is undriven but closed through its own resistance. The information current also runs through the probe word's memory cores (a bit line passes every word). Pass: S switches fully and returns, selected word reads and writes correctly, no unselected S core above 0.05 of its flux at the end, probe-word memory change under 0.05. Results: `sim/lines_results.txt` (12 builds, spreads x1; 0.4 s per build).
+
+Nominal: 12/12 builds pass; row current reaches 90 % at 0.43 us, peak 0.90 A; worst unselected S flux excursion 0.005; probe word unchanged (0.000).
+
+| Variation | Result (builds passing of 12; worst unselected S flux; worst probe-word change) |
+|---|---|
+| Line L 1, 5, 20, 50, 100 uH | 12/12 all; flux at most 0.008; probe 0.000 |
+| Driver start-time spread 0.1 / 0.25 / 0.5 / 1 / 2 us (L 5 uH) | 12 / 12 / 11 / 9 / 5 of 12; flux 0.09 / 0.23 / 0.42 / 0.73 / 1.00; probe 0 / 0.013 / 0.055 / 0.146 / 0.307 |
+| Same spreads with L 20 uH | 0.25 us 12/12 (flux 0.15), 0.5 us 12/12 (0.32, probe 0.019), 1 us 11/12 (0.63, probe 0.065) |
+| Column current error -30 / -20 / +20 / +30 / +50 % | 12 / 12 / 12 / 9 / 0 of 12 (probe 0.012, 0.008, 0, 0.055, 0.079) |
+| Battery VB 8 / 12 / 20 / 80 V | 2 / 12 / 12 / 12 of 12 (compliance: the current source must hold 0.75 A) |
+| Selected column open (1e4 ohm) / shorted to 0.1 ohm | 12/12 (flux 0.13) / 0/12 (a short acts as a transformer secondary and kills the select) |
+| DC bias 1.5 / 2.0 / 3.0 At | 11 / 12 / 12 of 12 |
+
+Findings. Line inductance helps: it slows the edges and cuts the flux that skew leaves on unselected cores. The real limits are (1) the 32 drivers' start-time spread, which should stay under about 0.5 us (about 1 us with L 20 uH), (2) column current above the row current by more than about 20 % (the unselected cores in the selected row then see net mmf toward ONE), (3) battery compliance of at least about 12 V, and (4) the selected column must be open or high resistance, never shorted. How much skew real PMA drivers give has not been derived. If driver start follows the power core finishing its switch, the spread is the core's switching-time spread; a few percent of a 28 us level would be about 0.5 us, in the marginal zone, so use L about 20 uH and a common release clock, and check this with the netlist timing. An earlier run of this model showed neighbour-word changes of 0.11-0.18; that was a bug (the probe memory cores were initialised with the select word's flux rather than their own spread flux) and is fixed.
+
+### How much edge skew the real drivers give (`sdloop chain drvskew`, `sim/drvskew_results.txt`)
+
+Driver model: a control core (29-turn half-sine clock drive, 0.5 A peak, 28 us phase) hands its output to the control winding of a series switch core (10 turns, 3.2 uWb) that blocks the 40 V battery for N x flux / VB = 0.8 us, then the line current rises. Book spreads, 2,000 builds:
+
+* Hand-off (switch core 5 % moved): mean 0.98 us, sd 0.015 us, **range 0.09 us** (0.13 us at spreads x1.5).
+* Blocking time: flux spread +-7.8 % gives +-0.06 us (range 0.12 us).
+* Clock amplitude is the big term: the start moves with the clock peak (0.35 A: 1.29 us, 0.5 A: 0.98 us, 0.7 A: 0.76 us). If the 32 drivers sit on strings whose amplitude differs by +-25 %, the start spread is about 0.35 us; if they share one string and one source it is common-mode and drops out.
+
+Worst-case sum is about 0.5 us, root-sum-square about 0.4 us, so the 32 drivers are inside the 0.5 us limit (5 uH lines) and inside the 1 us limit (20 uH lines). Rule: put all 32 select drivers on one clock string. Not modelled: the load of the real switch core's main winding on the control loop, release (turn-off) edges (the same model applies), temperature drift of the cores.

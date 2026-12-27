@@ -295,7 +295,7 @@ impl MemCores {
         let mut ramd = 0u8;
         for x in 0..16 {
             for y in 0..16 {
-                if o["ramrow"][x] != 0 && o["ramcol"][y] != 0 { ramd |= m.ram[x * 16 + y]; }
+                if o["ramrow"][x] != 0 && o["ramcol"][y] == 0 { ramd |= m.ram[x * 16 + y]; }
             }
         }
         let r = self.out.run(&[("s0", s0), ("a0", vec![(a & 1) as u64]), ("ramd", (0..8).map(|k| ((ramd >> k) & 1) as u64).collect())]);
@@ -306,7 +306,7 @@ impl MemCores {
         if o["ramwe"][0] != 0 {
             for x in 0..16 {
                 for y in 0..16 {
-                    if o["ramrow"][x] != 0 && o["ramcol"][y] != 0 { m.ram[x * 16 + y] = v; }
+                    if o["ramrow"][x] != 0 && o["ramcol"][y] == 0 { m.ram[x * 16 + y] = v; }
                 }
             }
         }

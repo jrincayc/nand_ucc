@@ -1,0 +1,55 @@
+# lines.rs: 16x16 anticoincidence array, row/column line model (12 builds, spreads x1, seed 1); neighbour probe word fixed
+## LN_L=5
+12/12 builds pass; worst unselected peak flux 0.005, worst neighbour-word change 0.000
+## LN_L=1
+12/12 builds pass; worst unselected peak flux 0.008, worst neighbour-word change 0.000
+## LN_L=20
+12/12 builds pass; worst unselected peak flux 0.000, worst neighbour-word change 0.000
+## LN_L=50
+12/12 builds pass; worst unselected peak flux 0.000, worst neighbour-word change 0.000
+## LN_L=100
+12/12 builds pass; worst unselected peak flux 0.000, worst neighbour-word change 0.000
+## LN_SKEW=0.1
+12/12 builds pass; worst unselected peak flux 0.092, worst neighbour-word change 0.000
+## LN_SKEW=0.25
+12/12 builds pass; worst unselected peak flux 0.228, worst neighbour-word change 0.013
+## LN_SKEW=0.5
+11/12 builds pass; worst unselected peak flux 0.418, worst neighbour-word change 0.055
+## LN_SKEW=1
+9/12 builds pass; worst unselected peak flux 0.733, worst neighbour-word change 0.146
+## LN_SKEW=2
+5/12 builds pass; worst unselected peak flux 1.000, worst neighbour-word change 0.307
+## LN_SKEW=0.25 LN_L=20
+12/12 builds pass; worst unselected peak flux 0.151, worst neighbour-word change 0.000
+## LN_SKEW=0.5 LN_L=20
+12/12 builds pass; worst unselected peak flux 0.320, worst neighbour-word change 0.019
+## LN_SKEW=1 LN_L=20
+11/12 builds pass; worst unselected peak flux 0.625, worst neighbour-word change 0.065
+## LN_MIS=-0.3
+12/12 builds pass; worst unselected peak flux 0.006, worst neighbour-word change 0.012
+## LN_MIS=-0.2
+12/12 builds pass; worst unselected peak flux 0.005, worst neighbour-word change 0.008
+## LN_MIS=0.2
+12/12 builds pass; worst unselected peak flux 0.016, worst neighbour-word change 0.000
+## LN_MIS=0.3
+9/12 builds pass; worst unselected peak flux 0.025, worst neighbour-word change 0.055
+## LN_MIS=0.5
+0/12 builds pass; worst unselected peak flux 0.455, worst neighbour-word change 0.079
+## LN_VB=8
+2/12 builds pass; worst unselected peak flux 0.006, worst neighbour-word change 0.000
+## LN_VB=12
+12/12 builds pass; worst unselected peak flux 0.007, worst neighbour-word change 0.000
+## LN_VB=20
+12/12 builds pass; worst unselected peak flux 0.007, worst neighbour-word change 0.000
+## LN_VB=80
+12/12 builds pass; worst unselected peak flux 0.000, worst neighbour-word change 0.000
+## LN_COLR=1e4
+12/12 builds pass; worst unselected peak flux 0.133, worst neighbour-word change 0.000
+## LN_COLR=0.1
+0/12 builds pass; worst unselected peak flux 0.004, worst neighbour-word change 0.000
+## LN_DW=1.5
+11/12 builds pass; worst unselected peak flux 0.013, worst neighbour-word change 0.000
+## LN_DW=2.0
+12/12 builds pass; worst unselected peak flux 0.008, worst neighbour-word change 0.000
+## LN_DW=3.0
+12/12 builds pass; worst unselected peak flux 0.001, worst neighbour-word change 0.000

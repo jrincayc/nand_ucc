@@ -26,7 +26,9 @@ def build_memsel():
     # RAM select cores (RAM_LSM.md) sit in a 16 x 16 diode matrix like the ROM: 16 row lines (gated by the RAM region) and
     # 16 column lines; the Cu2O disc in series with each select core's drive winding is the AND. No 256 word-line products.
     ramrow = [n.and_(hz, h) for h in hi_all]
-    ramcol = lo
+    # anticoincidence select (RAM_LSM.md): every column except the selected one is driven during the read,
+    # so the column line is (RAM region) AND NOT (column selected): one inhibit core each
+    ramcol = [n.and_(hz, n.not_(l)) for l in lo]
     ramwe = n.and_(hz, we)
     # a13..a12 = 00 and a11..a4 = 1: AND tree, balanced
     t = [n.not_(a[13]), n.not_(a[12])] + list(a[4:12])

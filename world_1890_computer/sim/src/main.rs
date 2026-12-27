@@ -17,6 +17,7 @@ mod gate;
 mod lsm;
 mod matrix;
 mod seltrans;
+mod lines;
 mod nativemap;
 mod rom;
 mod rope;
@@ -253,6 +254,8 @@ fn main() {
             Some("rope") => rope::run(),
             Some("matrix") => matrix::run(),
             Some("seltrans") => seltrans::run(),
+            Some("lines") => lines::run(),
+        Some("drvskew") => lines::run_skew(),
             Some("sense") => sense::report(),
             Some("sensetry") => sense::try_ge_design(),
             Some("sensesearch") => sense::run_search(),
