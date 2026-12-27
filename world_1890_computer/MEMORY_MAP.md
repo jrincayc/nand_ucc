@@ -109,10 +109,21 @@ RAM_LSM.md itself is unchanged (read, write, bias, information current).
   K1, K4, K5fast pass (same tick counts). Critical path is still the ROM row select (7 levels), so memory latency stays 16.
 - K1 with `NS_X=1.0`: 17/30 pass (expected 47 %; was 14/30), faults now fewer because fewer cores.
 - Whole machine about 14,000 cores (CPU 4,523 + select/read-out 1,430 + ROM 4,500 + RAM about 2,400 + tape interface).
-- Cost: 256 more discs (about 250-500 cm2 of oxidised copper at 1-2 cm2 each, depending on the current the select core needs;
-  RAM select drive is 0.58 A read, so the discs are larger than the ROM's) and the sneak-path question for a 16 x 16 matrix.
+- Cost: 256 more discs, each 4.8 cm2 (1,230 cm2 of oxidised copper): the select drive is 0.73 A in a 10-turn winding (the 0.58 A
+  I quoted earlier is the word-loop current). Sneak paths: see MATRIX.md; both matrices need push-pull drivers on every line.
 
 Detail figures: `figures/computer_overview.svg` (blocks), `figures/ram_word_detail.svg` (one RAM word at winding level),
 `figures/rom_rope_detail.svg` (ROM select matrix and rope sense wires).
 
 CPU figure: `figures/cpu_datapath.svg` (registers, muxes, ALU, control as named nets; instruction timing). Cell level: `ADDER_LOGIC.svg`, `REGISTER_BIT.svg`.
+
+Select matrices (sneak paths, disc area, driver current, RAM select transient): `MATRIX.md`.
+
+### RAM select transient (summary; details and table in MATRIX.md)
+
+Run with the disc capacitance (`sdloop chain seltrans`): each unselected crossing's disc capacitance sends a displacement current through its
+10-turn winding on every select edge, 6.4 At with stiff drivers and 1 us edges against a set threshold of 2.7 At (0.21 At plus the 2.5 At bias). The 32 RAM
+line drivers therefore have to be slow, resistive push-pull stages: about 5 ohm, rails 12.3 V (selected row) and 8.5 V (columns), edges set by the line RC
+(1.5 uF), about 10 us rise to the read mmf. Spurious peak then 51 % of the threshold at book spreads, 91 % at x1.5: thin, and it scales with the disc capacitance,
+which is still a fitted number.
+**Update: RAM_LSM rerun with this waveform fails (0/12 builds), so the disc matrix is out for the RAM; the anticoincidence drive (RAM_LSM.md, no discs, 32 current drivers) works in the model.** The memory-latency figure (16 levels) is unchanged. My earlier "25 uF per RAM line, 175 us to charge" was wrong: a line has 16 discs, 1.5 uF.

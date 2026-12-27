@@ -45,6 +45,10 @@ pub struct R {
     pub left: f64,  // flux left in R
     pub dist: f64,  // largest flux move of an unselected core
     pub ipk: f64,
+    pub s0_pre: f64,   // restore run: smallest S0 flux fraction just before S0 is read
+    pub s0_post: f64,  // largest S0 flux fraction after the S0 read pulse
+    pub r_end: f64,    // R flux fraction at the very end (restored: >= 0.95)
+    pub s0_end: f64,   // largest S0 flux fraction at the end (must stay ZERO)
 }
 
 impl R {
@@ -89,9 +93,21 @@ pub fn cycle(p: &P, seed: u64, w: f64) -> R {
     let mut ipk: f64 = 0.0;
     let mut sipk: f64 = 0.0;
     if false { let _ = sipk; }
-    for st in 0..((p.tr + 10.0) / DT) as usize {
+    // RESTORE=1: after the select pulse, S0 is read (reset) at REST_TB, then a set pulse on R at REST_TC (all times us)
+    let ev = |k: &str, d: f64| std::env::var(k).ok().and_then(|v| v.parse::<f64>().ok()).unwrap_or(d);
+    let restore = std::env::var("RESTORE").is_ok();
+    let (tb, tbw, ds, tc, tcw, dset) = (ev("REST_TB", 28.0), ev("REST_TBW", 3.0), ev("REST_DS", 0.25), ev("REST_TC", 56.0), ev("REST_TCW", 3.0), ev("REST_DSET", 0.6));
+    let ttot = if restore { tc + tcw + 30.0 } else { p.tr + 10.0 };
+    let (mut s0_pre, mut s0_post, mut s0_end) = (1.0f64, 0.0f64, 0.0f64);
+    for st in 0..(ttot / DT) as usize {
         let t = (st as f64 + 0.5) * DT;
-        drive[0] = if sel.is_some() { 0.0 } else { dw * pulse(t, p.tr) };
+        if restore {
+            for b in 0..k { drive[1 + b] = if t >= tb && t <= tb + tbw { ds } else { 0.0 }; }
+            if t >= tc && t <= tc + tcw { drive[0] = -dset; }
+            if st as f64 * DT <= tb && (st as f64 + 1.0) * DT > tb { for b in 0..k { s0_pre = s0_pre.min(net.phi[1 + b] / net.cores[1 + b].flux); } }
+            if st as f64 * DT <= tb + tbw + 2.0 && (st as f64 + 1.0) * DT > tb + tbw + 2.0 { for b in 0..k { s0_post = s0_post.max(net.phi[1 + b] / net.cores[1 + b].flux); } }
+        }
+        if !(restore && t >= tc && t <= tc + tcw) { drive[0] = if sel.is_some() { 0.0 } else { dw * pulse(t, p.tr) }; }
         if let Some((_, _, v)) = sel { net.emf[k] = v * pulse(t, p.tr); }
         net.step(&drive, DT);
         for b in 0..k {
@@ -99,7 +115,8 @@ pub fn cycle(p: &P, seed: u64, w: f64) -> R {
         }
         if sel.is_some() { sipk = sipk.max(net.i[k]); }
     }
-    let mut r = R { s0: 1.0, left: net.phi[0] / net.cores[0].flux, dist: 0.0, ipk: if sel.is_some() { sipk } else { ipk } };
+    for b in 0..k { s0_end = s0_end.max(net.phi[1 + b] / net.cores[1 + b].flux); }
+    let mut r = R { s0_pre, s0_post, r_end: net.phi[0] / net.cores[0].flux, s0_end, s0: 1.0, left: net.phi[0] / net.cores[0].flux, dist: 0.0, ipk: if sel.is_some() { sipk } else { ipk } };
     for b in 0..k {
         r.s0 = r.s0.min(net.phi[1 + b] / net.cores[1 + b].flux);
         r.dist = r.dist.max(((net.phi[1 + k + b] - u0[b]) / net.cores[1 + k + b].flux).abs());
@@ -138,6 +155,23 @@ pub fn run() {
                     println!("{:>4} {:>5.1} {:>6.2} {:>7} {:>6}/{} {:>6}/{} {:>9.3} {:>8.3}", k, fr, p.dw, uone, pass(1.0), n, pass(1.5), n, worst, ipk);
                 }
             }
+        }
+        return;
+    }
+    if args.iter().any(|a| a == "restore") {
+        std::env::set_var("RESTORE", "1");
+        let ns = arg("n", 24.0) as u64;
+        for &uone in &[false, true] {
+            p.u_one = uone;
+            let mut ok = 0;
+            let (mut w_pre, mut w_post, mut w_rend, mut w_s0end, mut w_dist) = (1.0f64, 0.0f64, 1.0f64, 0.0f64, 0.0f64);
+            for sd in 1..=ns {
+                let r = cycle(&p, sd, wspread);
+                let good = r.s0_pre >= 0.95 && r.s0_post <= 0.05 && r.r_end >= 0.95 && r.s0_end <= 0.05 && r.dist < 0.05;
+                if good { ok += 1; }
+                w_pre = w_pre.min(r.s0_pre); w_post = w_post.max(r.s0_post); w_rend = w_rend.min(r.r_end); w_s0end = w_s0end.max(r.s0_end); w_dist = w_dist.max(r.dist);
+            }
+            println!("restore k={} nu={} uone={} tb={:?} ds={:?} tc={:?} dset={:?} spread x{}: {ok}/{ns} pass; worst S0 before read {:.3}, S0 after read {:.3}, R at end {:.3}, S0 at end {:.3}, disturb {:.3}", p.k, p.nu, uone, std::env::var("REST_TB").ok(), std::env::var("REST_DS").ok(), std::env::var("REST_TC").ok(), std::env::var("REST_DSET").ok(), wspread, w_pre, w_post, w_rend, w_s0end, w_dist);
         }
         return;
     }

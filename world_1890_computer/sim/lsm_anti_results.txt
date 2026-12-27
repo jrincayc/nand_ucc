@@ -1,0 +1,30 @@
+# Anticoincidence select (book Fig. 24.4) in the LSM model: LSM_ANTI=case,mismatch,skew sdloop chain lsm
+# cases (DC bias winding 2.5 At always on, row mmf = 7.5 At, column mmf = row x (1-mismatch), column pulse delayed by skew us):
+#  B = same row, other column (row and column both on); C = other row, other column (column only); D = bias only (other row, selected column)
+# keep = largest change of a stored memory core's flux (fraction) after one access, nominal and worst of 12 builds at book spreads
+anti B,0,0: keep nominal 0.002, worst of 12 builds at x1 0.005; select core flux at end of read 0.000, at end 0.000
+anti B,0.1,0: keep nominal 0.002, worst of 12 builds at x1 0.003; select core flux at end of read 0.000, at end 0.000
+anti B,0.2,0: keep nominal 0.001, worst of 12 builds at x1 0.003; select core flux at end of read 0.000, at end 0.000
+anti B,0.3,0: keep nominal 0.001, worst of 12 builds at x1 0.002; select core flux at end of read 0.000, at end 0.000
+anti B,-0.2,0: keep nominal 0.006, worst of 12 builds at x1 0.012; select core flux at end of read 0.000, at end 0.000
+anti B,-0.3,0: keep nominal 0.008, worst of 12 builds at x1 0.015; select core flux at end of read 0.000, at end 0.000
+anti B,0,0.25: keep nominal 0.000, worst of 12 builds at x1 0.001; select core flux at end of read 0.000, at end 0.000
+anti B,0,0.5: keep nominal 0.007, worst of 12 builds at x1 0.021; select core flux at end of read 0.000, at end 0.000
+anti B,0,1: keep nominal 0.131, worst of 12 builds at x1 0.219; select core flux at end of read 0.000, at end 0.000
+anti B,0,2: keep nominal 0.452, worst of 12 builds at x1 0.644; select core flux at end of read 0.000, at end 0.000
+anti B,0.1,1: keep nominal 0.294, worst of 12 builds at x1 0.414; select core flux at end of read 0.000, at end 0.000
+anti C,0,0: keep nominal 0.014, worst of 12 builds at x1 0.022; select core flux at end of read 0.000, at end 0.000
+anti C,0.1,1: keep nominal 0.002, worst of 12 builds at x1 0.005; select core flux at end of read 0.000, at end 0.000
+anti D,0,0: keep nominal 0.002, worst of 12 builds at x1 0.005; select core flux at end of read 0.000, at end 0.000
+# without the bias winding (cases b, c; row Is, column Is(1-mismatch)):
+anti b,0,0: keep nominal 0.000, worst of 12 builds at x1 0.000; select core flux at end of read 0.000, at end 0.000
+anti b,0.05,0: keep nominal 0.000, worst of 12 builds at x1 0.000; select core flux at end of read 0.006, at end 0.040
+anti b,0.1,0: keep nominal 0.000, worst of 12 builds at x1 0.000; select core flux at end of read 0.134, at end 0.225
+anti b,-0.1,0: keep nominal 0.000, worst of 12 builds at x1 0.000; select core flux at end of read 0.000, at end 0.000
+anti b,0,0.5: keep nominal 0.073, worst of 12 builds at x1 0.127; select core flux at end of read 0.000, at end 0.000
+# accumulation over repeated accesses (LSM_REP accesses in a row):
+B skew 0.5 us, rep 1: anti B,0,0.5: keep nominal 0.007, worst of 12 builds at x1 0.021; select core flux at end 
+B skew 0.5 us, rep 5: anti B,0,0.5: keep nominal 0.007, worst of 12 builds at x1 0.032; select core flux at end 
+B skew 0.5 us, rep 20: anti B,0,0.5: keep nominal 0.007, worst of 12 builds at x1 0.141; select core flux at end 
+C, rep 1: anti C,0,0: keep nominal 0.014, worst of 12 builds at x1 0.022; select core flux at end of
+C, rep 20: anti C,0,0: keep nominal 0.014, worst of 12 builds at x1 0.022; select core flux at end of

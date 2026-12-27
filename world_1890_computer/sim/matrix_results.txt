@@ -1,0 +1,99 @@
+# Forward (toward switching) and reverse currents in unselected crossings. thr 0.21 At.
+# ROM 64x64, 2 turns, 1.6 V
+matrix 64x64, 2 turns, disc 0.5 cm2 (spread x1), Vs 1.6 V, winding 0.25 ohm, driver 0.025 ohm, emf 0 V, unselected lines driven, rrev x1, trials 20
+nominal: selected 0.468 A = 0.94 At (4.5 x threshold); unselected FORWARD (toward switching): selected row 0.00e0 A, selected column 0.00e0 A, elsewhere 0.00e0 A = 0.0000 At (0.00 % of threshold); largest reverse leakage 7.27e-5 A (0.00 At)
+         selected row driver 0.468 A, selected column driver 0.468 A, other drivers together 0.577 A; Newton 2 iterations
+spread x1: 20 of 20 solved; mean selected 0.458 A; worst selected mmf 0.71 At; worst unselected forward 0.0000 At (0.00 % thr; row 0.00e0 A, col 0.00e0 A, other 0.00e0 A) at that trial; mean other-driver current 0.631 A (peak 0.638)
+matrix 64x64, 2 turns, disc 0.5 cm2 (spread x1), Vs 1.6 V, winding 0.25 ohm, driver 0.025 ohm, emf 0 V, unselected lines driven, rrev x0.3, trials 20
+nominal: selected 0.468 A = 0.94 At (4.5 x threshold); unselected FORWARD (toward switching): selected row 0.00e0 A, selected column 0.00e0 A, elsewhere 0.00e0 A = 0.0000 At (0.00 % of threshold); largest reverse leakage 2.42e-4 A (0.00 At)
+         selected row driver 0.468 A, selected column driver 0.468 A, other drivers together 1.924 A; Newton 2 iterations
+spread x1: 20 of 20 solved; mean selected 0.458 A; worst selected mmf 0.71 At; worst unselected forward 0.0000 At (0.00 % thr; row 0.00e0 A, col 0.00e0 A, other 0.00e0 A) at that trial; mean other-driver current 2.102 A (peak 2.127)
+matrix 64x64, 2 turns, disc 0.65 cm2 (spread x1), Vs 1.6 V, winding 0.25 ohm, driver 0.025 ohm, emf 0 V, unselected lines driven, rrev x1, trials 20
+nominal: selected 0.587 A = 1.17 At (5.6 x threshold); unselected FORWARD (toward switching): selected row 0.00e0 A, selected column 0.00e0 A, elsewhere 0.00e0 A = 0.0000 At (0.00 % of threshold); largest reverse leakage 9.45e-5 A (0.00 At)
+         selected row driver 0.587 A, selected column driver 0.587 A, other drivers together 0.750 A; Newton 2 iterations
+spread x1: 20 of 20 solved; mean selected 0.575 A; worst selected mmf 0.89 At; worst unselected forward 0.0000 At (0.00 % thr; row 0.00e0 A, col 0.00e0 A, other 0.00e0 A) at that trial; mean other-driver current 0.820 A (peak 0.830)
+matrix 64x64, 2 turns, disc 0.65 cm2 (spread x1), Vs 1.6 V, winding 0.25 ohm, driver 0.025 ohm, emf 0 V, unselected lines driven, rrev x0.3, trials 20
+nominal: selected 0.587 A = 1.17 At (5.6 x threshold); unselected FORWARD (toward switching): selected row 0.00e0 A, selected column 0.00e0 A, elsewhere 0.00e0 A = 0.0000 At (0.00 % of threshold); largest reverse leakage 3.15e-4 A (0.00 At)
+         selected row driver 0.587 A, selected column driver 0.587 A, other drivers together 2.500 A; Newton 2 iterations
+spread x1: 20 of 20 solved; mean selected 0.575 A; worst selected mmf 0.89 At; worst unselected forward 0.0000 At (0.00 % thr; row 0.00e0 A, col 0.00e0 A, other 0.00e0 A) at that trial; mean other-driver current 2.733 A (peak 2.764)
+matrix 64x64, 2 turns, disc 1 cm2 (spread x1), Vs 1.6 V, winding 0.25 ohm, driver 0.025 ohm, emf 0 V, unselected lines driven, rrev x1, trials 20
+nominal: selected 0.836 A = 1.67 At (8.0 x threshold); unselected FORWARD (toward switching): selected row 0.00e0 A, selected column 0.00e0 A, elsewhere 0.00e0 A = 0.0000 At (0.00 % of threshold); largest reverse leakage 1.45e-4 A (0.00 At)
+         selected row driver 0.836 A, selected column driver 0.836 A, other drivers together 1.154 A; Newton 2 iterations
+spread x1: 20 of 20 solved; mean selected 0.820 A; worst selected mmf 1.30 At; worst unselected forward 0.0000 At (0.00 % thr; row 0.00e0 A, col 0.00e0 A, other 0.00e0 A) at that trial; mean other-driver current 1.262 A (peak 1.276)
+matrix 64x64, 2 turns, disc 1 cm2 (spread x1), Vs 1.6 V, winding 0.25 ohm, driver 0.025 ohm, emf 0 V, unselected lines driven, rrev x0.3, trials 20
+nominal: selected 0.836 A = 1.67 At (8.0 x threshold); unselected FORWARD (toward switching): selected row 0.00e0 A, selected column 0.00e0 A, elsewhere 0.00e0 A = 0.0000 At (0.00 % of threshold); largest reverse leakage 4.84e-4 A (0.00 At)
+         selected row driver 0.835 A, selected column driver 0.835 A, other drivers together 3.846 A; Newton 2 iterations
+spread x1: 20 of 20 solved; mean selected 0.820 A; worst selected mmf 1.30 At; worst unselected forward 0.0000 At (0.00 % thr; row 0.00e0 A, col 0.00e0 A, other 0.00e0 A) at that trial; mean other-driver current 4.203 A (peak 4.252)
+matrix 64x64, 2 turns, disc 0.5 cm2 (spread x1), Vs 1.6 V, winding 0.25 ohm, driver 0.025 ohm, emf 0 V, unselected lines floating, rrev x1, trials 20
+nominal: selected 0.464 A = 0.93 At (4.4 x threshold); unselected FORWARD (toward switching): selected row 2.79e-3 A, selected column 2.79e-3 A, elsewhere 0.00e0 A = 0.0056 At (2.66 % of threshold); largest reverse leakage 4.43e-5 A (0.00 At)
+         selected row driver 0.640 A, selected column driver 0.640 A, other drivers together 0.000 A; Newton 11 iterations
+spread x1: 20 of 20 solved; mean selected 0.454 A; worst selected mmf 0.70 At; worst unselected forward 0.0065 At (3.09 % thr; row 3.24e-3 A, col 3.25e-3 A, other 0.00e0 A) at that trial; mean other-driver current 0.000 A (peak 0.000)
+matrix 64x64, 2 turns, disc 0.5 cm2 (spread x1), Vs 1.6 V, winding 0.25 ohm, driver 0.025 ohm, emf 0 V, unselected lines floating, rrev x0.3, trials 20
+nominal: selected 0.459 A = 0.92 At (4.4 x threshold); unselected FORWARD (toward switching): selected row 6.85e-3 A, selected column 6.85e-3 A, elsewhere 0.00e0 A = 0.0137 At (6.52 % of threshold); largest reverse leakage 1.09e-4 A (0.00 At)
+         selected row driver 0.891 A, selected column driver 0.891 A, other drivers together 0.000 A; Newton 10 iterations
+spread x1: 20 of 20 solved; mean selected 0.449 A; worst selected mmf 0.69 At; worst unselected forward 0.0164 At (7.82 % thr; row 8.09e-3 A, col 8.22e-3 A, other 0.00e0 A) at that trial; mean other-driver current 0.000 A (peak 0.000)
+matrix 64x64, 2 turns, disc 0.65 cm2 (spread x1), Vs 1.6 V, winding 0.25 ohm, driver 0.025 ohm, emf 0 V, unselected lines floating, rrev x1, trials 20
+nominal: selected 0.582 A = 1.16 At (5.5 x threshold); unselected FORWARD (toward switching): selected row 3.61e-3 A, selected column 3.61e-3 A, elsewhere 0.00e0 A = 0.0072 At (3.44 % of threshold); largest reverse leakage 5.73e-5 A (0.00 At)
+         selected row driver 0.809 A, selected column driver 0.809 A, other drivers together 0.000 A; Newton 11 iterations
+spread x1: 20 of 20 solved; mean selected 0.569 A; worst selected mmf 0.88 At; worst unselected forward 0.0084 At (4.00 % thr; row 4.19e-3 A, col 4.20e-3 A, other 0.00e0 A) at that trial; mean other-driver current 0.000 A (peak 0.000)
+matrix 64x64, 2 turns, disc 0.65 cm2 (spread x1), Vs 1.6 V, winding 0.25 ohm, driver 0.025 ohm, emf 0 V, unselected lines floating, rrev x0.3, trials 20
+nominal: selected 0.573 A = 1.15 At (5.5 x threshold); unselected FORWARD (toward switching): selected row 8.78e-3 A, selected column 8.78e-3 A, elsewhere 0.00e0 A = 0.0176 At (8.36 % of threshold); largest reverse leakage 1.39e-4 A (0.00 At)
+         selected row driver 1.126 A, selected column driver 1.126 A, other drivers together 0.000 A; Newton 10 iterations
+spread x1: 20 of 20 solved; mean selected 0.561 A; worst selected mmf 0.87 At; worst unselected forward 0.0211 At (10.03 % thr; row 1.04e-2 A, col 1.05e-2 A, other 0.00e0 A) at that trial; mean other-driver current 0.000 A (peak 0.000)
+matrix 64x64, 2 turns, disc 1 cm2 (spread x1), Vs 1.6 V, winding 0.25 ohm, driver 0.025 ohm, emf 0 V, unselected lines floating, rrev x1, trials 20
+nominal: selected 0.823 A = 1.65 At (7.8 x threshold); unselected FORWARD (toward switching): selected row 5.47e-3 A, selected column 5.47e-3 A, elsewhere 0.00e0 A = 0.0109 At (5.21 % of threshold); largest reverse leakage 8.68e-5 A (0.00 At)
+         selected row driver 1.168 A, selected column driver 1.168 A, other drivers together 0.000 A; Newton 11 iterations
+spread x1: 20 of 20 solved; mean selected 0.807 A; worst selected mmf 1.28 At; worst unselected forward 0.0127 At (6.06 % thr; row 6.36e-3 A, col 6.37e-3 A, other 0.00e0 A) at that trial; mean other-driver current 0.000 A (peak 0.000)
+matrix 64x64, 2 turns, disc 1 cm2 (spread x1), Vs 1.6 V, winding 0.25 ohm, driver 0.025 ohm, emf 0 V, unselected lines floating, rrev x0.3, trials 20
+nominal: selected 0.806 A = 1.61 At (7.7 x threshold); unselected FORWARD (toward switching): selected row 1.31e-2 A, selected column 1.31e-2 A, elsewhere 0.00e0 A = 0.0262 At (12.47 % of threshold); largest reverse leakage 2.08e-4 A (0.00 At)
+         selected row driver 1.631 A, selected column driver 1.631 A, other drivers together 0.000 A; Newton 10 iterations
+spread x1: 20 of 20 solved; mean selected 0.789 A; worst selected mmf 1.25 At; worst unselected forward 0.0314 At (14.96 % thr; row 1.55e-2 A, col 1.57e-2 A, other 0.00e0 A) at that trial; mean other-driver current 0.000 A (peak 0.000)
+# RAM 16x16
+matrix 16x16, 10 turns, disc 4.8 cm2 (spread x1), Vs 5 V, winding 0.5 ohm, driver 0.025 ohm, emf 4 V, unselected lines driven, rrev x1, trials 20
+nominal: selected 0.732 A = 7.32 At (34.8 x threshold); unselected FORWARD (toward switching): selected row 0.00e0 A, selected column 0.00e0 A, elsewhere 0.00e0 A = 0.0000 At (0.00 % of threshold); largest reverse leakage 2.18e-3 A (0.02 At)
+         selected row driver 0.731 A, selected column driver 0.731 A, other drivers together 0.982 A; Newton 2 iterations
+spread x1: 20 of 20 solved; mean selected 0.729 A; worst selected mmf 6.00 At; worst unselected forward 0.0000 At (0.00 % thr; row 0.00e0 A, col 0.00e0 A, other 0.00e0 A) at that trial; mean other-driver current 1.070 A (peak 1.135)
+matrix 16x16, 10 turns, disc 4.8 cm2 (spread x1), Vs 5 V, winding 0.5 ohm, driver 0.025 ohm, emf 4 V, unselected lines driven, rrev x0.3, trials 20
+nominal: selected 0.732 A = 7.32 At (34.8 x threshold); unselected FORWARD (toward switching): selected row 0.00e0 A, selected column 0.00e0 A, elsewhere 0.00e0 A = 0.0000 At (0.00 % of threshold); largest reverse leakage 7.26e-3 A (0.07 At)
+         selected row driver 0.731 A, selected column driver 0.731 A, other drivers together 3.267 A; Newton 2 iterations
+spread x1: 20 of 20 solved; mean selected 0.729 A; worst selected mmf 6.00 At; worst unselected forward 0.0000 At (0.00 % thr; row 0.00e0 A, col 0.00e0 A, other 0.00e0 A) at that trial; mean other-driver current 3.561 A (peak 3.779)
+matrix 16x16, 10 turns, disc 4.8 cm2 (spread x1), Vs 5 V, winding 0.5 ohm, driver 0.025 ohm, emf 4 V, unselected lines floating, rrev x1, trials 20
+nominal: selected 0.704 A = 7.04 At (33.5 x threshold); unselected FORWARD (toward switching): selected row 2.82e-2 A, selected column 2.82e-2 A, elsewhere 0.00e0 A = 0.2819 At (134.25 % of threshold); largest reverse leakage 1.88e-3 A (0.02 At)
+         selected row driver 1.127 A, selected column driver 1.127 A, other drivers together 0.000 A; Newton 22 iterations
+spread x1: 20 of 20 solved; mean selected 0.700 A; worst selected mmf 5.75 At; worst unselected forward 0.3494 At (166.37 % thr; row 3.49e-2 A, col 3.43e-2 A, other 0.00e0 A) at that trial; mean other-driver current 0.000 A (peak 0.000)
+matrix 16x16, 10 turns, disc 4.8 cm2 (spread x1), Vs 5 V, winding 0.5 ohm, driver 0.025 ohm, emf 4 V, unselected lines floating, rrev x0.3, trials 20
+nominal: selected 0.649 A = 6.49 At (30.9 x threshold); unselected FORWARD (toward switching): selected row 8.59e-2 A, selected column 8.59e-2 A, elsewhere 0.00e0 A = 0.8594 At (409.23 % of threshold); largest reverse leakage 5.73e-3 A (0.06 At)
+         selected row driver 1.938 A, selected column driver 1.938 A, other drivers together 0.000 A; Newton 20 iterations
+spread x1: 20 of 20 solved; mean selected 0.639 A; worst selected mmf 5.22 At; worst unselected forward 1.0618 At (505.61 % thr; row 1.06e-1 A, col 1.04e-1 A, other 0.00e0 A) at that trial; mean other-driver current 0.000 A (peak 0.000)
+matrix 16x16, 5 turns, disc 9.6 cm2 (spread x1), Vs 3 V, winding 0.25 ohm, driver 0.025 ohm, emf 2 V, unselected lines driven, rrev x1, trials 20
+nominal: selected 1.375 A = 6.87 At (32.7 x threshold); unselected FORWARD (toward switching): selected row 0.00e0 A, selected column 0.00e0 A, elsewhere 0.00e0 A = 0.0000 At (0.00 % of threshold); largest reverse leakage 2.62e-3 A (0.01 At)
+         selected row driver 1.374 A, selected column driver 1.374 A, other drivers together 1.178 A; Newton 2 iterations
+spread x1: 20 of 20 solved; mean selected 1.369 A; worst selected mmf 5.68 At; worst unselected forward 0.0000 At (0.00 % thr; row 0.00e0 A, col 0.00e0 A, other 0.00e0 A) at that trial; mean other-driver current 1.284 A (peak 1.363)
+matrix 16x16, 5 turns, disc 9.6 cm2 (spread x1), Vs 3 V, winding 0.25 ohm, driver 0.025 ohm, emf 2 V, unselected lines driven, rrev x0.3, trials 20
+nominal: selected 1.375 A = 6.88 At (32.7 x threshold); unselected FORWARD (toward switching): selected row 0.00e0 A, selected column 0.00e0 A, elsewhere 0.00e0 A = 0.0000 At (0.00 % of threshold); largest reverse leakage 8.70e-3 A (0.04 At)
+         selected row driver 1.374 A, selected column driver 1.374 A, other drivers together 3.919 A; Newton 2 iterations
+spread x1: 20 of 20 solved; mean selected 1.369 A; worst selected mmf 5.68 At; worst unselected forward 0.0000 At (0.00 % thr; row 0.00e0 A, col 0.00e0 A, other 0.00e0 A) at that trial; mean other-driver current 4.270 A (peak 4.530)
+matrix 16x16, 5 turns, disc 9.6 cm2 (spread x1), Vs 3 V, winding 0.25 ohm, driver 0.025 ohm, emf 2 V, unselected lines floating, rrev x1, trials 20
+nominal: selected 1.316 A = 6.58 At (31.3 x threshold); unselected FORWARD (toward switching): selected row 3.23e-2 A, selected column 3.23e-2 A, elsewhere 0.00e0 A = 0.1613 At (76.83 % of threshold); largest reverse leakage 2.15e-3 A (0.01 At)
+         selected row driver 1.801 A, selected column driver 1.801 A, other drivers together 0.000 A; Newton 15 iterations
+spread x1: 20 of 20 solved; mean selected 1.306 A; worst selected mmf 5.40 At; worst unselected forward 0.1997 At (95.10 % thr; row 3.99e-2 A, col 3.92e-2 A, other 0.00e0 A) at that trial; mean other-driver current 0.000 A (peak 0.000)
+matrix 16x16, 5 turns, disc 9.6 cm2 (spread x1), Vs 3 V, winding 0.25 ohm, driver 0.025 ohm, emf 2 V, unselected lines floating, rrev x0.3, trials 20
+nominal: selected 1.211 A = 6.06 At (28.8 x threshold); unselected FORWARD (toward switching): selected row 9.05e-2 A, selected column 9.05e-2 A, elsewhere 0.00e0 A = 0.4526 At (215.53 % of threshold); largest reverse leakage 6.03e-3 A (0.03 At)
+         selected row driver 2.569 A, selected column driver 2.569 A, other drivers together 0.000 A; Newton 15 iterations
+spread x1: 20 of 20 solved; mean selected 1.192 A; worst selected mmf 4.91 At; worst unselected forward 0.5552 At (264.37 % thr; row 1.11e-1 A, col 1.10e-1 A, other 0.00e0 A) at that trial; mean other-driver current 0.000 A (peak 0.000)
+matrix 16x16, 3 turns, disc 16 cm2 (spread x1), Vs 2.4 V, winding 0.15 ohm, driver 0.025 ohm, emf 1.2 V, unselected lines driven, rrev x1, trials 20
+nominal: selected 2.865 A = 8.60 At (40.9 x threshold); unselected FORWARD (toward switching): selected row 0.00e0 A, selected column 0.00e0 A, elsewhere 0.00e0 A = 0.0000 At (0.00 % of threshold); largest reverse leakage 3.49e-3 A (0.01 At)
+         selected row driver 2.864 A, selected column driver 2.864 A, other drivers together 1.572 A; Newton 2 iterations
+spread x1: 20 of 20 solved; mean selected 2.859 A; worst selected mmf 7.30 At; worst unselected forward 0.0000 At (0.00 % thr; row 0.00e0 A, col 0.00e0 A, other 0.00e0 A) at that trial; mean other-driver current 1.713 A (peak 1.818)
+matrix 16x16, 3 turns, disc 16 cm2 (spread x1), Vs 2.4 V, winding 0.15 ohm, driver 0.025 ohm, emf 1.2 V, unselected lines driven, rrev x0.3, trials 20
+nominal: selected 2.866 A = 8.60 At (40.9 x threshold); unselected FORWARD (toward switching): selected row 0.00e0 A, selected column 0.00e0 A, elsewhere 0.00e0 A = 0.0000 At (0.00 % of threshold); largest reverse leakage 1.16e-2 A (0.03 At)
+         selected row driver 2.861 A, selected column driver 2.861 A, other drivers together 5.223 A; Newton 2 iterations
+spread x1: 20 of 20 solved; mean selected 2.860 A; worst selected mmf 7.30 At; worst unselected forward 0.0000 At (0.00 % thr; row 0.00e0 A, col 0.00e0 A, other 0.00e0 A) at that trial; mean other-driver current 5.691 A (peak 6.036)
+matrix 16x16, 3 turns, disc 16 cm2 (spread x1), Vs 2.4 V, winding 0.15 ohm, driver 0.025 ohm, emf 1.2 V, unselected lines floating, rrev x1, trials 20
+nominal: selected 2.751 A = 8.25 At (39.3 x threshold); unselected FORWARD (toward switching): selected row 4.08e-2 A, selected column 4.08e-2 A, elsewhere 0.00e0 A = 0.1224 At (58.29 % of threshold); largest reverse leakage 2.72e-3 A (0.01 At)
+         selected row driver 3.363 A, selected column driver 3.363 A, other drivers together 0.000 A; Newton 13 iterations
+spread x1: 20 of 20 solved; mean selected 2.736 A; worst selected mmf 6.97 At; worst unselected forward 0.1521 At (72.42 % thr; row 5.07e-2 A, col 4.98e-2 A, other 0.00e0 A) at that trial; mean other-driver current 0.000 A (peak 0.000)
+matrix 16x16, 3 turns, disc 16 cm2 (spread x1), Vs 2.4 V, winding 0.15 ohm, driver 0.025 ohm, emf 1.2 V, unselected lines floating, rrev x0.3, trials 20
+nominal: selected 2.560 A = 7.68 At (36.6 x threshold); unselected FORWARD (toward switching): selected row 1.09e-1 A, selected column 1.09e-1 A, elsewhere 0.00e0 A = 0.3275 At (155.95 % of threshold); largest reverse leakage 7.28e-3 A (0.02 At)
+         selected row driver 4.198 A, selected column driver 4.198 A, other drivers together 0.000 A; Newton 13 iterations
+spread x1: 20 of 20 solved; mean selected 2.532 A; worst selected mmf 6.42 At; worst unselected forward 0.4015 At (191.21 % thr; row 1.34e-1 A, col 1.33e-1 A, other 0.00e0 A) at that trial; mean other-driver current 0.000 A (peak 0.000)

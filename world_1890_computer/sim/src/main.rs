@@ -15,6 +15,8 @@ mod chain;
 mod cuox;
 mod gate;
 mod lsm;
+mod matrix;
+mod seltrans;
 mod nativemap;
 mod rom;
 mod rope;
@@ -249,6 +251,8 @@ fn main() {
             Some("lsm") => lsm::run(),
             Some("rom") => rom::run(),
             Some("rope") => rope::run(),
+            Some("matrix") => matrix::run(),
+            Some("seltrans") => seltrans::run(),
             Some("sense") => sense::report(),
             Some("sensetry") => sense::try_ge_design(),
             Some("sensesearch") => sense::run_search(),

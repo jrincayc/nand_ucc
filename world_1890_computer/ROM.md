@@ -200,3 +200,26 @@ select side costs more copper plate than the data side would have), 128 line dri
 10 us. Germanium is not needed anywhere in the ROM.
 
 Figure: figures/rope_rom_select.svg (select matrix and one sense wire).
+
+
+## R5 restore: putting the read word core back to ONE
+
+A rope core that has been reset to ZERO by a select must be returned to ONE before its next read; the first R5 runs did not do this.
+`sdloop chain rope restore k=8 n=24 [w=1.5]` (env `REST_TB`, `REST_DS`, `REST_TC`, `REST_TCW`, `REST_DSET`) runs three phases on the
+single-word model: select pulse (R to ZERO, S0 to ONE), S0 read by a reset pulse at 28 us (one level), set pulse on R at 56 us (two levels).
+Results (`sim/rope_restore_results.txt`, 24 builds, 255 unselected cores per wire at ZERO or ONE, S0 4 turns):
+
+| set pulse | spread x1 | spread x1.5 |
+|---|---|---|
+| 6 us, 0.6 At | 14/24 | 13/24 |
+| 6 us, 1.0 At or more | 24/24 | 24/24 |
+| 12 us, 0.6 At or more | 24/24 | 24/24 |
+
+S0 is read to ZERO (0.000) before the set and stays there; R returns to at least 0.97; unselected cores do not move. The set pulse must come after the S0
+read: the set induces a current in the sense loops that would reset S0, so it is harmless only once S0 is already ZERO.
+A DC bias that restores R continuously (like the RAM bias) would not work: the restore would run while S0 still holds the word,
+and with F0 spread of 11 % the bias window above F0 is narrower than the spread.
+
+Hardware: one set winding of 1 turn per row (64 windings of 64 cores, about 0.6 to 1 A, 12 us), one more wire through each of the 4,096
+cores, 64 set drivers, and the 64 row decode outputs delayed by 2 levels (about 130 more cores). Rows are enough because the other cores in the
+row are already ONE and do not change.

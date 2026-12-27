@@ -35,8 +35,7 @@ Selection: the book's core-diode technique (Fig. 24.5). Each S has a drive windi
 through a diode in a row/column diode matrix (so only the selected core gets current), a
 common DC bias winding, and the output winding. The drive overcomes the bias and sets S to
 ONE; when the drive stops the bias returns S to ZERO and that return is the write.
-The anticoincidence scheme (Fig. 24.4) needs row and column drive to cancel to within F0, which
-is about 4 % of the read drive here, so I did not use it.
+The anticoincidence scheme (Fig. 24.4) is analysed below (it was first dismissed because it needs row and column drive to cancel to within F0, about 4 % of the read drive, but the DC bias removes that requirement).
 
 ## What the model is (`sim/src/lsm.rs`, `sdloop chain lsm`)
 
@@ -205,3 +204,32 @@ core would settle it. If it drifts, the information current has to fall and the 
 * Copper-oxide chain: still fails at these signal sizes (earlier result).
 * Search at 1.5x spreads for designs that keep the low disturb and the wider window.
 * The select cores' reversible-flux noise from the 255 other words, and word-to-word coupling.
+
+
+## Anticoincidence select (Fig. 24.4) instead of the diode matrix
+
+Why: the Cu2O disc matrix does not work (MATRIX.md: the disc capacitance sends displacement current through the unselected windings; the rerun of this model with
+the real select waveform passes 0 of 12 builds). The anticoincidence drive has no discs at all.
+
+Structure: each select core has a row winding, a column winding (10 turns each, in series along the 16 cores of its row or column), the DC bias winding (2.5 At, toward ZERO)
+and the output loop. Read: the selected row carries current Is toward ONE (7.5 At total, net 5.0 At after the bias); every column except the selected one carries
+an opposing current of about the same size. Then the selected core sees the row alone and switches; the 15 other cores of its row see row minus column (about 0); the
+other 240 cores see the column current alone, toward ZERO, which they already hold. The selected column is open (no current), so its winding does not short the
+switching flux. Write: the row stops and the bias returns the selected core, as before; the model of the selected word is unchanged (margin 0.29, 12 of 12).
+Drivers: 16 row and 16 column current sources of about 0.73 A (a battery behind a series resistor, 10 V and about 13 ohm, with a PMA power core as the switch);
+the column driver is on in the read except for the selected column, so the column decode is `read AND NOT colsel` (16 inhibit cores). No discs, no leakage,
+no matrix voltages, and no sneak paths since the select cores are driven by current.
+
+Results (`sdloop chain lsm` with `LSM_ANTI=case,mismatch,skew`; `sim/lsm_anti_results.txt`; stored-core flux change per access, worst of 12 builds at book spreads):
+* **Amplitude:** with the bias on, a column current from 30 % too large to 30 % too small leaves the 15 cancelling cores unmoved (keep 0.002 to 0.015, select core
+  stays ZERO). Without the bias winding the cancellation must hold to 5 %, and 5 % too much row current already leaves a core 4 % switched (the book's
+  tolerance statement); with the bias the tolerance is about 30 %.
+* **Timing:** the row and column currents must start together. A column current late by 0.25 us: keep 0.001; 0.5 us: 0.021 (accumulates to 0.14 after 20 accesses in the worst
+  build); 1 us: 0.22; 2 us: 0.64. So the edges must match to about 0.25 us, with the currents rising in 1 us.
+* **Noise from the column current alone:** the 240 cores that see only the column current disturb stored ZERO cores in their words by 0.014 to 0.022 of the core flux
+  per access (stored ONE are not moved); it did not accumulate over 20 repeated accesses in this model (the same value each time). The bias-only case gives 0.005.
+* The information current and select-core behaviour are as in the baseline.
+
+Not modelled: the inductance and resistance of the row and column lines (160 turns each; the switching core sees the row line as a transformer and the column line,
+open, as an open winding), the real rise times of the 32 current drivers and their edge matching (the 0.25 us requirement is the hard one), the bias supply, and
+the heat in the 15 driven columns (15 x 0.73 A x about 1 V for 12 us). Costs: 4 windings through each of 256 select cores (the discs, 1,230 cm2, are gone); 32 current drivers.

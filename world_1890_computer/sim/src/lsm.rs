@@ -63,6 +63,7 @@ pub struct R {
     pub iw_read: f64,      // peak word current in read (A)
     pub iw_write: (f64, f64), // word current at 1/2 of the write pulse: (min, max) over bits patterns
     pub wave: Vec<(f64, f64)>, // (t, emf) of bit 0 in the read
+    pub keep: f64,         // anticoincidence cases: largest change of a stored memory core (flux fraction)
 }
 
 impl R {
@@ -88,10 +89,31 @@ fn pulse(t: f64, t0: f64, len: f64) -> f64 {
 }
 
 /// Run one read-then-write cycle on a word storing `stored`, writing `newd`.
+/// Select-current waveform from `sdloop chain seltrans` (MX_DUMP): total mmf of the drive winding, t from the select edge.
+/// LSM_WAVE=file switches drive[0] to dw (the DC bias, resets S) minus that mmf; LSM_TW = start of the write window.
+fn wave() -> Option<&'static Vec<(f64, f64)>> {
+    static W: std::sync::OnceLock<Option<Vec<(f64, f64)>>> = std::sync::OnceLock::new();
+    W.get_or_init(|| {
+        let f = std::env::var("LSM_WAVE").ok()?;
+        let t = std::fs::read_to_string(f).ok()?;
+        Some(t.lines().filter_map(|l| { let mut i = l.split_whitespace(); Some((i.next()?.parse().ok()?, i.next()?.parse().ok()?)) }).collect())
+    }).as_ref()
+}
+fn wave_at(w: &Vec<(f64, f64)>, t: f64) -> f64 {
+    match w.iter().position(|&(a, _)| a >= t) {
+        None => 0.0,
+        Some(0) => w[0].1,
+        Some(i) => { let (a0, b0) = w[i - 1]; let (a1, b1) = w[i]; b0 + (b1 - b0) * (t - a0) / (a1 - a0) }
+    }
+}
+
 pub fn cycle(p: &P, seed: u64, w: f64, stored: u8, newd: u8, verbose: bool) -> R {
     // write window starts 4 us after the read pulse ends; the run ends 6 us after the write pulse
-    let tw = p.tr + 4.0;
-    let tend = 2.0 * p.tr + 10.0;
+    let wv = wave();
+    let anti: Option<(char, f64, f64)> = std::env::var("LSM_ANTI").ok().map(|s| { let v: Vec<&str> = s.split(',').collect(); (v[0].chars().next().unwrap(), v.get(1).map_or(0.0, |x| x.parse().unwrap()), v.get(2).map_or(0.0, |x| x.parse().unwrap())) });
+    let envf = |k: &str, d: f64| std::env::var(k).ok().and_then(|v| v.parse().ok()).unwrap_or(d);
+    let tw = if wv.is_some() { envf("LSM_TW", 28.0) } else { p.tr + 4.0 };
+    let tend = if wv.is_some() { tw + p.tr + 8.0 } else { 2.0 * p.tr + 10.0 };
     let mut rng = Rng(seed.wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1);
     let mut u = |x: f64| if seed == 0 { 0.0 } else { w * x * rng.unit() };
     let sm = p.sm;
@@ -134,10 +156,27 @@ pub fn cycle(p: &P, seed: u64, w: f64, stored: u8, newd: u8, verbose: bool) -> R
     let mut prev: Vec<f64> = (0..nc).map(|c| net.phi[c] + net.psi[c]).collect();
     let mut peak = [0.0f64; NB];
     let mut iw_mid = Vec::new();
-    let steps = (tend / DT) as usize;
+    let nrep = std::env::var("LSM_REP").ok().and_then(|v| v.parse::<f64>().ok()).unwrap_or(1.0);
+    let steps = (nrep * tend / DT) as usize;
     for k in 0..steps {
-        let t = (k as f64 + 0.5) * DT;
-        drive[0] = -dr * pulse(t, 0.0, p.tr) + dw * pulse(t, tw, p.tr);
+        let t0_ = (k as f64 + 0.5) * DT;
+        let t = if anti.is_some() { t0_ % tend } else { t0_ };
+        if let Some((cs, e, sk)) = anti {
+            // anticoincidence: row current Is (toward ONE), column current Is (toward ZERO) on every select core
+            // b: same row, other column: row Is, column Is(1-e) delayed by sk; c: other row, other column: column only; d: other row, selected column: write column pulse only
+            let rd_ = pulse(t, 0.0, p.tr);
+            drive[0] = match cs {
+                'b' => -dr * (rd_ - (1.0 - e) * pulse(t, sk, p.tr)),
+                'c' => dr * (1.0 - e) * pulse(t, sk, p.tr),
+                'd' => dw * pulse(t, tw, p.tr),
+                // with the DC bias winding (dw, toward ZERO) always on; row mmf = dr + dw
+                'B' => dw - (dr + dw) * rd_ + (dr + dw) * (1.0 - e) * pulse(t, sk, p.tr),
+                'C' => dw + (dr + dw) * (1.0 - e) * pulse(t, sk, p.tr),
+                'D' => dw,
+                _ => -dr * rd_ + dw * pulse(t, tw, p.tr),
+            };
+        } else
+        { drive[0] = match wv { Some(wf) => dw - wave_at(wf, t) * (1.0 + u(p.td)), None => -dr * pulse(t, 0.0, p.tr) + dw * pulse(t, tw, p.tr) }; }
         let pi = pulse(t, tw - 0.5, p.tr + 1.0);
         for b in 0..NB {
             let d = if (newd >> b) & 1 == 1 { -fb[b] } else { fb[b] } * pi;
@@ -187,6 +226,10 @@ pub fn cycle(p: &P, seed: u64, w: f64, stored: u8, newd: u8, verbose: bool) -> R
     }
     r.s_end = net.phi[0] / net.cores[0].flux;
     for b in 0..NB {
+        let sb = if (stored >> b) & 1 == 1 { 1.0 } else { 0.0 };
+        r.keep = r.keep.max((net.phi[m(b)] / net.cores[m(b)].flux - sb).abs());
+    }
+    for b in 0..NB {
         let f = net.phi[m(b)] / net.cores[m(b)].flux;
         if (stored >> b) & 1 == 1 {
             r.one_v = r.one_v.min(peak[b]);
@@ -224,6 +267,7 @@ pub fn worst(p: &P, seed: u64, w: f64) -> R {
         o.dist = o.dist.max(r.dist);
         o.s_end = o.s_end.max(r.s_end);
         o.s_mid = o.s_mid.min(r.s_mid);
+        o.keep = o.keep.max(r.keep);
         o.iw_read = o.iw_read.max(r.iw_read);
         o.iw_write = (o.iw_write.0.min(r.iw_write.0), o.iw_write.1.max(r.iw_write.1));
     }
@@ -400,10 +444,17 @@ pub fn run() {
             }
         }
     }
+    if let (Ok(a), false) = (std::env::var("LSM_ANTI"), args.iter().any(|x| x == "words")) {
+        let n = worst(&p, 0, 1.0);
+        let mut k = n.keep; let mut sm = n.s_mid; let mut se = n.s_end;
+        for s in 1..=12 { let r = worst(&p, s, wsp); k = k.max(r.keep); sm = sm.min(r.s_mid); se = se.max(r.s_end); }
+        println!("anti {a}: keep nominal {:.3}, worst of 12 builds at x{wsp} {k:.3}; select core flux at end of read {sm:.3}, at end {se:.3}", n.keep);
+        return;
+    }
     if args.iter().any(|a| a == "words") {
         for &(a, b) in WORDS.iter() {
             let r = cycle(&p, seed, wsp, a, b, false);
-            println!("{a:02x}->{b:02x}: margin {:.2} s_mid {:.3} s_end {:.3} left {:.3} w_one {:.3} w_zero {:.3} dist {:.2} iw {:.3}..{:.3}", r.margin(), r.s_mid, r.s_end, r.left, r.w_one, r.w_zero, r.dist, r.iw_write.0, r.iw_write.1);
+            println!("{a:02x}->{b:02x}: keep {:.3} margin {:.2} s_mid {:.3} s_end {:.3} left {:.3} w_one {:.3} w_zero {:.3} dist {:.2} iw {:.3}..{:.3}", r.keep, r.margin(), r.s_mid, r.s_end, r.left, r.w_one, r.w_zero, r.dist, r.iw_write.0, r.iw_write.1);
         }
         return;
     }

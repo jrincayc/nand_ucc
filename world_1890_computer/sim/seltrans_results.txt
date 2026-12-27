@@ -1,0 +1,40 @@
+# RAM select transient (sdloop chain seltrans), 16x16, 10 turns, 4.8 cm2 discs (0.096 uF), winding 0.5 ohm + 0.5 uH
+# scheme A: rows rest 0 V, columns rest at Vc; selected row source Vsel behind rd, selected column to 0 V; all lines rd; pulse 28 us; back emf 4 V at 7.3 At (linear above F0=2.7 At = 0.21 + 2.5 bias)
+# threshold for an unselected select core, set direction: 2.7 At (F0 0.21 At + 2.5 At DC bias)
+## rd=0.05 ohm Vsel=5.037999999999999 Vc=4.9015
+nominal: selected mmf reaches 6.75 At at 0.34 us, peak 55.58 At, final 55.58 At, core flux done at 2.74 us; unselected forward peak 11.3839 At = 422 % of F0 (2.7 At) at 0.56 us in (5,0), first above half F0 at 0.12 us; reverse peak 11.084 At; peak driver current selected 17.89 A, unselected 0.81 A
+worst of 20: unselected forward peak 15.9780 At = 592 % of F0, selected reaches 6.75 At at 0.34 us, driver peak sel 18.46 A / other 1.20 A
+## rd=0.5 ohm Vsel=5.694999999999999 Vc=5.23
+nominal: selected mmf reaches 6.75 At at 2.34 us, peak 37.36 At, final 30.50 At, core flux done at 3.74 us; unselected forward peak 4.8213 At = 179 % of F0 (2.7 At) at 0.56 us in (5,0), first above half F0 at 0.18 us; reverse peak 4.356 At; peak driver current selected 7.68 A, unselected 0.16 A
+worst of 20: unselected forward peak 7.0282 At = 260 % of F0, selected reaches 6.75 At at 2.20 us, driver peak sel 7.53 A / other 0.29 A
+## rd=1 ohm Vsel=6.425 Vc=5.595000000000001
+nominal: selected mmf reaches 6.75 At at 4.04 us, peak 33.96 At, final 22.05 At, core flux done at 4.78 us; unselected forward peak 3.1957 At = 118 % of F0 (2.7 At) at 0.54 us in (5,0), first above half F0 at 0.24 us; reverse peak 2.882 At; peak driver current selected 5.15 A, unselected 0.10 A
+worst of 20: unselected forward peak 4.9855 At = 185 % of F0, selected reaches 6.75 At at 3.78 us, driver peak sel 5.09 A / other 0.16 A
+## rd=2 ohm Vsel=7.885 Vc=6.325
+nominal: selected mmf reaches 6.75 At at 6.56 us, peak 30.92 At, final 15.89 At, core flux done at 6.54 us; unselected forward peak 2.1153 At = 78 % of F0 (2.7 At) at 0.54 us in (5,0), first above half F0 at 0.34 us; reverse peak 1.946 At; peak driver current selected 3.48 A, unselected 0.08 A
+worst of 20: unselected forward peak 3.5361 At = 131 % of F0, selected reaches 6.75 At at 6.30 us, driver peak sel 3.46 A / other 0.12 A
+## rd=3.3 ohm Vsel=9.783 Vc=7.274
+nominal: selected mmf reaches 6.75 At at 8.22 us, peak 29.02 At, final 12.92 At, core flux done at 8.20 us; unselected forward peak 1.6222 At = 60 % of F0 (2.7 At) at 0.54 us in (5,0), first above half F0 at 0.44 us; reverse peak 1.526 At; peak driver current selected 2.71 A, unselected 0.07 A
+worst of 20: unselected forward peak 2.8509 At = 106 % of F0, selected reaches 6.75 At at 7.64 us, driver peak sel 2.68 A / other 0.12 A
+## rd=5 ohm Vsel=12.265 Vc=8.515
+nominal: selected mmf reaches 6.75 At at 9.82 us, peak 27.51 At, final 11.21 At, core flux done at 9.80 us; unselected forward peak 1.3652 At = 51 % of F0 (2.7 At) at 0.52 us in (5,0), first above half F0 at 0.50 us; reverse peak 1.289 At; peak driver current selected 2.29 A, unselected 0.07 A
+worst of 20: unselected forward peak 2.4446 At = 91 % of F0, selected reaches 6.75 At at 9.04 us, driver peak sel 2.27 A / other 0.12 A
+## rd=8 ohm Vsel=16.645 Vc=10.705
+nominal: selected mmf reaches 6.75 At at 12.18 us, peak 26.17 At, final 9.89 At, core flux done at 12.16 us; unselected forward peak 1.1761 At = 44 % of F0 (2.7 At) at 0.52 us in (5,0), first above half F0 at NaN us; reverse peak 1.237 At; peak driver current selected 1.96 A, unselected 0.08 A
+worst of 20: unselected forward peak 2.1359 At = 79 % of F0, selected reaches 6.75 At at 11.58 us, driver peak sel 1.96 A / other 0.12 A
+## first design for comparison: unselected lines stiff (0.05 ohm, columns at 5 V), selected row 20 V behind 20 ohm, threshold 0.21 At (no bias credit), edges 1 and 5 us
+nominal: selected mmf reaches 4.25 At at 6.68 us, peak 24.21 At, final 8.93 At, core flux done at 6.90 us; unselected forward peak 6.3957 At = 3046 % of F0 (0.21 At) at 0.72 us in (0,9), first above half F0 at 0.06 us; reverse peak 6.299 At; peak driver current selected 10.04 A, unselected 0.59 A
+nominal: selected mmf reaches 4.25 At at 8.52 us, peak 25.14 At, final 13.86 At, core flux done at 9.20 us; unselected forward peak 1.2616 At = 601 % of F0 (0.21 At) at 0.74 us in (0,9), first above half F0 at 0.12 us; reverse peak 1.243 At; peak driver current selected 2.54 A, unselected 0.14 A
+## scheme B (rest all 0 V, unselected columns rise with the selected row), stiff drivers, tp 4 us: peak moves to the release edge
+nominal: selected mmf reaches 6.75 At at 0.96 us, peak 43.05 At, final 43.05 At, core flux done at 3.16 us; unselected forward peak 5.6820 At = 210 % of F0 (2.7 At) at 4.78 us in (0,0), first above half F0 at 4.20 us; reverse peak 5.708 At; peak driver current selected 4.27 A, unselected 8.48 A
+nominal: selected mmf reaches 6.75 At at NaN us, peak 6.15 At, final 6.15 At, core flux done at 5.74 us; unselected forward peak 1.1024 At = 41 % of F0 (2.7 At) at 5.82 us in (0,0), first above half F0 at NaN us; reverse peak 1.141 At; peak driver current selected 2.28 A, unselected 1.70 A
+## 5-turn variant: 9.6 cm2 discs (0.19 uF, 3 uF per line), winding 0.25 ohm + 0.125 uH, emf 2 V at 1.46 A (7.3 At); scheme A, pulse 28 us, 20 builds at spread x1.5
+## N=5 rd=1 ohm Vsel=5.885 Vc=4.325
+nominal: selected mmf reaches 6.75 At at 5.82 us, peak 21.46 At, final 11.61 At, core flux done at 6.34 us; unselected forward peak 1.5556 At = 58 % of F0 (2.7 At) at 0.52 us in (5,0), first above half F0 at 0.44 us; reverse peak 1.391 At; peak driver current selected 5.22 A, unselected 0.12 A
+worst of 20: unselected forward peak 2.6134 At = 97 % of F0, selected reaches 6.75 At at 4.96 us, driver peak sel 5.14 A / other 0.20 A
+## N=5 rd=2 ohm Vsel=8.805 Vc=5.785
+nominal: selected mmf reaches 6.75 At at 8.22 us, peak 20.35 At, final 9.71 At, core flux done at 8.20 us; unselected forward peak 1.2196 At = 45 % of F0 (2.7 At) at 0.52 us in (5,0), first above half F0 at NaN us; reverse peak 1.098 At; peak driver current selected 4.07 A, unselected 0.12 A
+worst of 20: unselected forward peak 2.0991 At = 78 % of F0, selected reaches 6.75 At at 7.22 us, driver peak sel 4.04 A / other 0.19 A
+## N=5 rd=3 ohm Vsel=11.725 Vc=7.245
+nominal: selected mmf reaches 6.75 At at 9.72 us, peak 19.86 At, final 9.01 At, core flux done at 9.70 us; unselected forward peak 1.1000 At = 41 % of F0 (2.7 At) at 0.52 us in (5,0), first above half F0 at NaN us; reverse peak 0.986 At; peak driver current selected 3.67 A, unselected 0.12 A
+worst of 20: unselected forward peak 1.9129 At = 71 % of F0, selected reaches 6.75 At at 9.26 us, driver peak sel 3.66 A / other 0.19 A

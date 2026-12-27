@@ -59,7 +59,7 @@
 <text x="987" y="282" text-anchor="middle" font-size="11">cores: s0[256]</text>
 <line x1="880" y1="220" x2="920" y2="220" stroke="#333" stroke-width="2" marker-end="url(#ar)"/>
 <text x="800" y="335" text-anchor="middle" font-size="12">4,096 word + 256 sense cores, 128 line drivers,</text>
-<text x="800" y="352" text-anchor="middle" font-size="12">4,096 Cu2O select discs</text>
+<text x="800" y="352" text-anchor="middle" font-size="12">4,096 Cu2O select discs; all 128 lines push-pull</text>
 
 <line x1="590" y1="130" x2="660" y2="130" stroke="#333" stroke-width="3" marker-end="url(#ar)"/>
 <text x="625" y="122" text-anchor="middle" font-size="11">romrow[64]</text>
@@ -73,8 +73,8 @@
 <text x="765" y="492" text-anchor="middle" font-size="12" font-weight="bold">16 x 16 select cores</text>
 <text x="765" y="510" text-anchor="middle" font-size="11">one per word; drive winding</text>
 <text x="765" y="524" text-anchor="middle" font-size="11">through a Cu2O disc (row</text>
-<text x="765" y="538" text-anchor="middle" font-size="11">AND column), read 5 At</text>
-<text x="765" y="552" text-anchor="middle" font-size="11">(0.58 A); write: bias returns</text>
+<text x="765" y="538" text-anchor="middle" font-size="11">AND column), 10-turn drive</text>
+<text x="765" y="552" text-anchor="middle" font-size="11">0.73 A; write: bias returns</text>
 <text x="765" y="566" text-anchor="middle" font-size="11">the core, info current +-1/3</text>
 <line x1="850" y1="535" x2="880" y2="535" stroke="#333" stroke-width="2" marker-end="url(#ar)"/>
 <rect x="880" y="472" width="175" height="125" fill="#fff" stroke="#a02c5a"/>
@@ -85,7 +85,7 @@
 <text x="967" y="552" text-anchor="middle" font-size="11">Read is destructive, the</text>
 <text x="967" y="566" text-anchor="middle" font-size="11">write-back follows in the</text>
 <text x="967" y="580" text-anchor="middle" font-size="11">same cycle</text>
-<text x="865" y="620" text-anchor="middle" font-size="12">about 2,400 cores, 256 select discs, 32 line drivers</text>
+<text x="865" y="620" text-anchor="middle" font-size="12">about 2,400 cores, 256 discs (4.8 cm2 each), 32 push-pull drivers, 5 ohm (10 us edges)</text>
 <text x="865" y="638" text-anchor="middle" font-size="11" fill="#555">germanium sense chain needed (SENSE.md)</text>
 
 <!-- memsel -> RAM: out the right side of memsel, down, into RAM -->

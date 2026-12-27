@@ -1,0 +1,13 @@
+# RAM_LSM with the real select waveform (sdloop chain seltrans MX_DUMP -> LSM_WAVE): rd 5 ohm drivers, 12.3 V / 8.5 V, pulse 16 us
+# baseline (ideal current pulses): nominal margin 0.29, 12/12 builds pass x1
+nominal: ONE emf 0.221 V, ZERO emf 0.010 V, left 0.000, write ONE 1.000 ZERO 0.000, unsel ONE 1.000 ZERO 0.000, disturb 0.71, iw read 0.583 A, iw write 0.279..0.279 A, margin 0.29
+spreads x1: 12/12 builds pass, worst margin 0.19, smallest ONE emf 0.166 V, largest ZERO emf 0.012 V
+## wave, bias dw=2.5 At, info fb=0.15, write window start 22 us
+nominal: ONE emf 0.523 V, ZERO emf 0.093 V, left 1.000, write ONE 1.000 ZERO 1.000, unsel ONE 1.000 ZERO 0.000, disturb 0.71, iw read 1.000 A, iw write -0.000..0.000 A, margin -0.95
+spreads x1: 0/12 builds pass, worst margin -0.95, smallest ONE emf 0.192 V, largest ZERO emf 0.241 V
+## wave, bias dw=1.0 At, info fb=0.2, write window start 13.5 us
+nominal: ONE emf 0.167 V, ZERO emf 0.010 V, left 0.000, write ONE 1.000 ZERO 0.055, unsel ONE 1.000 ZERO 0.000, disturb 0.94, iw read 0.586 A, iw write 0.120..0.122 A, margin -0.00
+spreads x1: 0/12 builds pass, worst margin -0.25, smallest ONE emf 0.203 V, largest ZERO emf 0.102 V
+## wave, bias dw=1.0 At, info fb=0.25, write window start 14.5 us
+nominal: ONE emf 0.167 V, ZERO emf 0.010 V, left 0.000, write ONE 1.000 ZERO 0.040, unsel ONE 0.986 ZERO 0.010, disturb 1.00, iw read 0.586 A, iw write 0.193..0.193 A, margin -0.00
+spreads x1: 0/12 builds pass, worst margin -0.24, smallest ONE emf 0.203 V, largest ZERO emf 0.102 V
