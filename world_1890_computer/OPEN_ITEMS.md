@@ -20,7 +20,7 @@ Hack-vN 4,555 cores, T = 38).
 6. The Hack-vN instruction set vs. the replication program: how many ticks per replication step.
 
 ## Open: memory
-7. Creep of cores under repeated sub-threshold current: needs hardware (EXPERIMENT_CORE_CREEP.md, Joshua).
+7. Creep of cores under repeated sub-threshold current: needs hardware (experiments/EXPERIMENT_CORE_CREEP.md, Joshua).
 8. Power drivers for the RAM select matrix and the bias supply: estimated only (RAM_LSM.md).
 9. Select cores' reversible-flux noise from the 255 other words; word-to-word coupling.
 10. Search at 1.5x spreads for RAM designs with low disturb and a wider write window (the write window
@@ -29,7 +29,7 @@ Hack-vN 4,555 cores, T = 38).
 12. Power-off storage and its refresh/backup.
 
 ## Open: materials and parts
-13. Copper-oxide rectifiers: measurements (EXPERIMENT_COPPER_OXIDE.md, Joshua, not yet done). The Cu2O sense
+13. Copper-oxide rectifiers: measurements (experiments/EXPERIMENT_COPPER_OXIDE.md, Joshua, not yet done). The Cu2O sense
     chain fails at these signal sizes even with 0.4 V input; germanium works. Selection diodes in copper
     oxide need about 4.8 cm2 each (256 of them).
 14. Core material: ultrathin 4-79 Mo-permalloy tape-wound cores assumed from the book; the 1890 route to
@@ -57,7 +57,7 @@ Hack-vN 4,555 cores, T = 38).
 - Reliability: core tester and replacement scheme; Layer 2 injection from sdloop pass tables (tolerance failures, not just stuck-at); ROM/RAM array faults.
 - Per-gate tail fit uses only 200 builds per point; run gatetail with GATETAIL_N=5000 on the sorted-cores spread (x0.5) to check the 1e-5 claim.
 - x0.5 tail checked to 5,000 builds (0 failures); 1e-5 itself cannot be confirmed by simulation, only by testing real cores.
-- Experiments: SAFETY.md written (lead, hot work, dust, surplus parts); figures/ has setup SVGs. Still to do: review SAFETY.md against the SDS of each material bought; add a waste-disposal note once the materials list is fixed.
+- Experiments: experiments/SAFETY.md written (lead, hot work, dust, surplus parts); experiments/figures/ has setup SVGs. Still to do: review experiments/SAFETY.md against the SDS of each material bought; add a waste-disposal note once the materials list is fixed.
 - MEMORY_MAP.md proposed (14-bit address, 256 B RAM, ROM at 0x1000-0x2FFF as two 4 KiB banks). To do: widen netlist_sim machine to 14 bits and the Hack-vN flags netlist address output.
 - Decide whether K2 (590 B RAM) and K3 (835 B RAM) must run on the 256 B machine or are the wrong yardsticks; if so rewrite them to stream buffers from tape.
 - Decoder speed: huff.asm costs 420 instructions per symbol; the tuned decoder (K5fast) 135 (0.39-0.47 s per symbol, a 300 kbit plan tape about 10-12 h). A table-driven decoder may give another 1.5-2x (estimate only); check against the tape reader rate.

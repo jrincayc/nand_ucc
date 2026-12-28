@@ -28,7 +28,7 @@ Question (Joshua): what can the cores be made of, and how, if ferrite is hard?
 4. **A memory that uses the logic-core material works in simulation** (RAM_LSM.md): the
    word-organised (linear-select) memory with the same tape cores gives 0.17 to 0.22 V
    per ONE and 0.012 V per ZERO, and the germanium sense chain accepts it. It needs
-   S >= 0.9; a narrow write window at the first design point, wider after a search, and slower tape up to Gs x3 works after a retune (RAM_LSM.md). The remaining risk is creep: EXPERIMENT_CORE_CREEP.md.
+   S >= 0.9; a narrow write window at the first design point, wider after a search, and slower tape up to Gs x3 works after a retune (RAM_LSM.md). The remaining risk is creep: experiments/EXPERIMENT_CORE_CREEP.md.
 
 ## What the design asks of a core
 

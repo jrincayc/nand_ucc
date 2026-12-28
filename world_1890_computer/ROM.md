@@ -55,7 +55,7 @@ needs 16 times the voltage. Not worked out.
    threshold alone (a threshold gate), instead of three inhibit cores per AND.
    The margin between one and two inputs at F0 spread 4.8 % has not been tested.
 3. Each Cu2O disc is hand made. About 1000 of them is a lot of oxidising and
-   selecting; the experiment in EXPERIMENT_COPPER_OXIDE.md is for one disc.
+   selecting; the experiment in experiments/EXPERIMENT_COPPER_OXIDE.md is for one disc.
 4. The ROM alone does not solve the data RAM; see SENSE.md and MEMORY_PLANE.md.
    For 256 bytes a core plane is only 16 x 16 per bit (8 planes), where the book
    numbers give ONE about 97 mV and ZERO about 0, so half-select noise is no longer the problem.

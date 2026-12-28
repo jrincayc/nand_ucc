@@ -199,7 +199,7 @@ core would settle it. If it drifts, the information current has to fall and the 
 
 ## Open
 
-* Creep under repeated sub-threshold information current: needs hardware, see EXPERIMENT_CORE_CREEP.md.
+* Creep under repeated sub-threshold information current: needs hardware, see experiments/EXPERIMENT_CORE_CREEP.md.
 * Power drivers for the select matrix and the bias supply: estimated above, not designed or simulated.
 * Copper-oxide chain: still fails at these signal sizes (earlier result).
 * Search at 1.5x spreads for designs that keep the low disturb and the wider window.

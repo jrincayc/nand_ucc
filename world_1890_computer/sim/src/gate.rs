@@ -3,11 +3,12 @@
 use super::chain::{Corner, Design};
 use super::cuox::{Diode, Disc, NOMINAL};
 use super::net::{Core, Net};
-use super::{BOOK, MID};
+use super::{BOOK, mid};
 
 const DT: f64 = 0.05;
 static PHASE_BITS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0x402C000000000000); // 14.0
 static GS_SCALE: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0x3FF0000000000000); // 1.0
+fn demo_kd() -> f64 { static K: std::sync::OnceLock<f64> = std::sync::OnceLock::new(); *K.get_or_init(|| std::env::var("DEMO_KD").ok().and_then(|v| v.parse().ok()).unwrap_or(1.0)) }
 fn gs_scale() -> f64 { f64::from_bits(GS_SCALE.load(std::sync::atomic::Ordering::Relaxed)) }
 fn phase_us() -> f64 { f64::from_bits(PHASE_BITS.load(std::sync::atomic::Ordering::Relaxed)) }
 static DRIVE_LS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
@@ -140,15 +141,15 @@ pub fn run(
     let cores: Vec<Core> = (0..n)
         .map(|_| {
             let flux = match parts {
-                Parts::Random(..) | Parts::Set(..) => MID[0] * (1.0 + BOOK[0] * w.flux * pick(0.0)).max(0.2),
-                _ => MID[0],
+                Parts::Random(..) | Parts::Set(..) => mid(0) * (1.0 + BOOK[0] * w.flux * pick(0.0)).max(0.2),
+                _ => mid(0),
             };
             let threshold = match parts {
-                Parts::Corner(Corner::Slow) => MID[1] * (1.0 + BOOK[1]),
-                Parts::Corner(Corner::Fast) => 0.15,
-                Parts::Random(..) | Parts::Set(..) => (0.185 + 0.035 * w.threshold * pick(0.0)).max(0.02),
+                Parts::Corner(Corner::Slow) => mid(1) * (1.0 + BOOK[1]),
+                Parts::Corner(Corner::Fast) => 0.15 * mid(1) / 0.21,
+                Parts::Random(..) | Parts::Set(..) => ((0.185 + 0.035 * w.threshold * pick(0.0)).max(0.02)) * mid(1) / 0.21,
             };
-            let gs = gs_scale() * MID[2] * (1.0 + BOOK[2] * w.gs * pick(1.0)).max(0.2);
+            let gs = gs_scale() * mid(2) * (1.0 + BOOK[2] * w.gs * pick(1.0)).max(0.2);
             let squareness = match parts {
                 Parts::Random(..) | Parts::Set(..) => sq + 0.025 * (1.0 + pick(0.0)),
                 _ => sq,
@@ -156,10 +157,10 @@ pub fn run(
             Core { flux, threshold, gs, squareness }
         })
         .collect();
-    let mut net = Net::new(cores, c.loops.clone(), diode, 1.0, MID[5], 0.0);
+    let mut net = Net::new(cores, c.loops.clone(), diode, 1.0, mid(5), 0.0);
     for j in 0..m {
-        net.k[j] = (1.0 + BOOK[4] * w.diode * pick(1.0)).max(0.1);
-        net.r[j] = MID[5] * (1.0 + BOOK[5] * w.r * pick(1.0)).max(0.1);
+        net.k[j] = (1.0 + BOOK[4] * w.diode * pick(1.0)).max(0.1) * demo_kd();
+        net.r[j] = mid(5) * (1.0 + BOOK[5] * w.r * pick(1.0)).max(0.1);
         if let (Parts::Random(..) | Parts::Set(..), Diode::Cuox(d)) = (parts, diode) {
             if w.disc_area + w.disc_knee + w.disc_cap > 0.0 {
                 let mut vary = |a: f64| (1.0 + a * pick(0.0)).max(0.1);
@@ -176,7 +177,7 @@ pub fn run(
             _ => c.l[j],
         };
     }
-    let amps: Vec<f64> = (0..n).map(|_| d.n0 * MID[3] * (1.0 + BOOK[3] * w.drive * pick(-1.0)).max(0.1)).collect();
+    let amps: Vec<f64> = (0..n).map(|_| d.n0 * mid(3) * (1.0 + BOOK[3] * w.drive * pick(-1.0)).max(0.1)).collect();
     let rise = if matches!(parts, Parts::Corner(Corner::Fast)) { 1.0 } else { 2.0 };
 
     for &k in &c.set {
@@ -205,7 +206,7 @@ pub fn run(
         let phase_len = phase_us();
         let ls = f64::from_bits(DRIVE_LS.load(std::sync::atomic::Ordering::Relaxed));
         let mult = f64::from_bits(DRIVE_M.load(std::sync::atomic::Ordering::Relaxed));
-        let i0 = MID[3] * d.n0 / 29.0;
+        let i0 = mid(3) * d.n0 / 29.0;
         let (mut cur, mut eback) = (0.0f64, 0.0f64);
         for step in 0..(phase_len / DT) as usize {
             let t = (step as f64 + 0.5) * DT;
@@ -1255,6 +1256,50 @@ pub fn adder_buf() {
     }
 }
 
+/// Scan of small-turn designs for the buffered adder with scaled cores (env DEMO_KPHI, DEMO_KF, DEMO_KGS; DEMO_DIODES=ge,cu0.2).
+/// n0 is the clock mmf in units of 0.1125 At (so n0 = 29 means 3.26 At); the sim does not need the real clock turns.
+pub fn demo_scan() {
+    let diodes = std::env::var("DEMO_DIODES").unwrap_or("ge".into());
+    for name in diodes.split(',') {
+        let dd = diode(name);
+        let mut cases = vec![];
+        let list = |k: &str, d: &[f64]| -> Vec<f64> { std::env::var(k).ok().map(|v| v.split(',').filter_map(|t| t.parse().ok()).collect()).unwrap_or(d.to_vec()) };
+        let (g0, g1, g2, gl) = (list("DEMO_N0", &[15.0, 29.0, 50.0]), list("DEMO_N1", &[1.0, 2.0, 3.0, 4.0, 6.0, 10.0]), list("DEMO_N2", &[1.0, 2.0, 3.0]), list("DEMO_L", &[1.0, 5.0, 20.0]));
+        let dni = list("DEMO_NIX", &[0.0, 1.0]);
+        for &n0 in &g0 {
+            for &n1 in &g1 {
+                for &n2 in &g2 {
+                    for &x in &dni {
+                        for &l in &gl {
+                            cases.push((Design { n0, n1, n2, l }, n2 + x));
+                        }
+                    }
+                }
+            }
+        }
+        let m = parallel(cases.len(), |i| {
+            let (d, ni) = cases[i];
+            let (n, s, c) = full_adder_buf();
+            adder_obj(&adder_from(n, s, c, d, ni, 0.0), d, dd, 0.9)
+        });
+        let mut idx: Vec<usize> = (0..cases.len()).collect();
+        idx.sort_by(|&a, &b| m[b].total_cmp(&m[a]));
+        println!("== {name}: {} of {} pass at 0.5 ==", m.iter().filter(|&&x| x >= 0.5).count(), cases.len());
+        for &i in idx.iter().take(8) {
+            let (d, ni) = cases[i];
+            println!("clock mmf {:.2} At N1={} N2={} Ni={ni} L={}: corner margin {:.3}", d.n0 * 0.1125, d.n1, d.n2, d.l, m[i]);
+        }
+        let (d, ni) = cases[idx[0]];
+        if m[idx[0]] >= 0.5 {
+            let (n, s, cc) = full_adder_buf();
+            let c = adder_from(n, s, cc, d, ni, 0.0);
+            println!("best: {} of 30 random builds at book spreads", adder_yield(&c, d, dd, 0.9, BOOKWIDE, 30));
+            let w = Spread { flux: 1.5, threshold: 1.5, gs: 1.5, diode: 1.5, r: 1.5, l: 1.5, drive: 1.5, ..BOOKWIDE };
+            println!("      {} of 30 at 1.5x the book spreads", adder_yield(&c, d, dd, 0.9, w, 30));
+        }
+    }
+}
+
 pub fn adder_buf_debug() {
     BUFMODE.store(true, std::sync::atomic::Ordering::Relaxed);
     let d = Design { n0: 29.0, n1: 31.0, n2: 6.0, l: 60.0 };
@@ -1543,7 +1588,7 @@ pub fn clock_drive() {
         DRIVE_LS.store(0, std::sync::atomic::Ordering::Relaxed);
         let ideal = { let d = Design { n0, n1: 31.0, n2: 6.0, l: 60.0 }; mem_margin(&register_bit(d, 8.0, 31.0), d, dd, 0.9, &words) };
         let s: Vec<String> = lss.iter().zip(&out).map(|(l, x)| format!("{l}uH:{x:.2}")).collect();
-        println!("{name} N0={n0} (I0={:.2} A) phase 28 us: ideal source {ideal:.2}; source inductance -> margin: {}", MID[3] * n0 / 29.0, s.join("  "));
+        println!("{name} N0={n0} (I0={:.2} A) phase 28 us: ideal source {ideal:.2}; source inductance -> margin: {}", mid(3) * n0 / 29.0, s.join("  "));
     }
 }
 

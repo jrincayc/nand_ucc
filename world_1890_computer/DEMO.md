@@ -12,5 +12,34 @@ Registers here are the CPU's kind: a loop of cores that circulates the bit every
 | 3 | half adder + full adder (2-bit add, switch inputs) | 29 | 102 | 2,028 | 16 m | 4 | 44 |
 | 4 | A, B, S (2 bits each), carry flag, 3-state sequencer, 2-word diode ROM (1+1, 1+2) | 103 | 345 | 7,068 | 57 m | 6 | 139 + 4 ROM |
 
-Diodes: one rectifier per input winding that is fed by another core (2 per inhibit or OR core, 1 per delay core); inputs fed from a switch or a bench driver may not need one, so these are upper bounds. ROM: 2 word-line cores (ld AND sel, ld AND NOT sel), 4 diodes (a0 has 2, b0 1, b1 1), no sense cores because the bit lines feed the register input windings.
+Counts above are the mapper's and EXCLUDE the switch-input cores (one per fan-out of 2) and the wiring of taps; the hand-drawn rungs below include them. The diode column above counted one diode per input winding; the schematics below use one diode stack per loop (loops can have two receivers), which is the right count. ROM: 2 word-line cores (ld AND sel, ld AND NOT sel), 4 diodes (a0 has 2, b0 1, b1 1), no sense cores because the bit lines feed the register input windings.
 Rung 4 composition: 27 inhibit/NOT, 13 OR, 59 delay/buffer (padding for equal depth and the T = 6 loops), 4 ONE cores.
+
+## Cores that are not 1890s tape: simulation with the Metglas MP1303P4AS numbers (2026-12-28)
+Code: `sim/src/gate.rs` `demo_scan` (`sdloop chain demoscan`), env `DEMO_KPHI` (flux scale), `DEMO_KF` (threshold), `DEMO_KGS` (switching constant), `DEMO_KR` (loop resistance), `DEMO_KD` (diode drop), grids `DEMO_N0 N1 N2 NIX L DIODES`. Raw output: `demo/demo_scan_*.txt`. Test: the shared, buffered adder (ADDER.md result 3), both corners, then 30 random builds at book spreads and at 1.5x.
+
+* Core scaled to the 4.6 uWb flux of the MP1303P4AS (14.4 x the 0.32 uWb of the model); threshold and switching constant left at the model's 0.21 At and 0.5075 At us (my reading of the Metglas coercive-force-versus-frequency table, not measured).
+* **Same turns, same loop resistance, same diode: fails everywhere (0 of 324 designs).** A core with 14.4 x the flux gives 14.4 x the emf, so the old diode drop no longer blocks the reversible-flux noise on a ZERO.
+* Check of the scaling: multiplying loop R, loop L and diode drop by 14.4 with the old turns (31/6/8) gives back the old margin, 0.774.
+* **Passing design with one third of the turns:** N0 = 10 (clock mmf 2.93 At = 0.29 A), N1 = 12, N2 = 2, Ni = 3, loop resistance 2.8 ohm (model x1.6), series inductance 100 uH, diode drop 4.8 x the germanium model (3 silicon diodes in series; 5.5 x also works). Corner margin 0.834, 30 of 30 random builds at book spreads, 27 of 30 at 1.5 x. That is the same quality as the book design (adder7).
+* Same family at half the turns (N1 = 15, N2 = 3, Ni = 4, R x3.6, diode x7.2, L 200 uH): margin 0.804; it needs more diodes. Below diode x3.4 nothing passes.
+* **The window is narrow and moves with the core.** With the same design: switching constant x2 fails (-0.07), x0.5 passes only with L = 140 uH, threshold x0.5 passes only with switching constant x2, threshold x2 fails. So the series inductance (and the clock mmf) has to be tuned on the real cores: measure F0 and the switching constant first (the creep rig can do this), then retune L.
+* Clock: per flipping core the winding emf is N0 x flux / switching time = 10 x 4.6 uWb / (about 2 us) = about 23 V. One series string per phase, so the drive needs a current pulse of 0.3 A with compliance of about 25 V times the number of cores that flip together (7 on string A of rung 2: use 40 V and a slower rise) — estimate, not simulated.
+* Write winding on input cores (Nw = 10, Rw 27 ohm from a +9 V pulse, 0.33 A = 3.3 At) is **not simulated**: the simulation sets input cores directly.
+
+## Schematics, rungs 0-2
+`demo/schematics.py` (draws the SVGs, runs a behavioural check of the logic of all three rungs, prints the parts list and writes the wiring lists). Files: `demo/figures/rung0.svg`, `rung1.svg`, `rung2.svg`, `rungN_wiring.txt`.
+Convention: circle = core; horizontal wires through it = signal windings, a dot marks the start of a winding (inhibit windings are wound opposite, dot at the far end); one diode stack of 3 in series per loop; clock windings are in one series string per phase (inset at the bottom).
+Logic: rung 0: Y = (A and not B) or C. Rung 1: Q = (Q or LD) and not (LD and not D) (3 cores in a 2-phase loop). Rung 2: S = OR(A>B, B>A), C = A and not (not B) with a constant-ONE core for the NOT; IA, IA2 and IB, IB2 are copies written by a double-pole switch because of the fan-out limit of 2.
+
+| | cores (incl. switch inputs) | windings | turns | wire | diodes | Rt 2.7R | Ls 100uH | Rw 22R | Rp 4.7R | switch poles |
+|---|---|---|---|---|---|---|---|---|---|---|
+| rung 0 | 7 (3 in + 4) | 23 | 197 | 1.6 m | 7 x 3 = 21 | 6 | 6 | 3 | 1 | 3 |
+| rung 1 | 5 (2 in + 3) | 19 | 156 | 1.2 m | 6 x 3 = 18 | 5 | 5 | 2 | 1 | 2 |
+| rung 2 | 11 (4 in + ONE + 6) | 38 | 318 | 2.5 m | 11 x 3 = 33 | 9 | 9 | 5 | 2 | 4 |
+
+(Turns use the scaled design above: 10 / 12 / 2 / 3.) Rung 3 and 4 core counts from the mapper (29 and 103) need the same design; add 4 and 2 input cores. With the scaled turns the whole rung 4 would be about 105 cores x about 40 turns = about 4,000 turns; not re-counted.
+
+## Rung 2 simulated as built (2026-12-28)
+`sdloop rung2` (`sim/src/rung2.rs`, results `sim/rung2_results.txt`): all 11 cores, switch-written input cores, gated write path, clock, probe taps. With the 4.6 uWb core: clock 3.4 At (10 turns, 0.34 A) and 70 uH per loop give slow-corner ONE 1.00, ZERO 0.00 and 40 of 40 builds at book spreads, 100 of 100 at 1.5x, 97 of 100 at 2x. Finding: the write path has to be an open circuit while the core is read (a diode cannot block the read-induced current), hence the MOSFET in the schematics. Core threshold above about 1.5x the model (0.31 At) fails, so measure it first. Details and the bench procedure: `experiments/EXPERIMENT_DEMO_RUNGS.md`; parts: `experiments/BOM.md`.
+Values changed from the first scan: series inductance 100 -> 70 uH, write resistor 27 -> 22 ohm (+ MOSFET), clock 2.9 -> 3.4 At, write loop diode replaced by a MOSFET.

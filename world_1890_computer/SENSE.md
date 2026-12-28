@@ -82,7 +82,7 @@ which is large next to the 80-turn windings' emf. That is only a guess at the
 cause. Open ideas: much lower capacitance discs, S0 -> S1 with a lower
 turns ratio and more stages, or keep germanium (point contact) for the sense
 chain only. The copper-oxide capacitance and knee are model assumptions
-(see EXPERIMENT_COPPER_OXIDE.md), so this result is not a measurement.
+(see experiments/EXPERIMENT_COPPER_OXIDE.md), so this result is not a measurement.
 
 ## What is not covered
 

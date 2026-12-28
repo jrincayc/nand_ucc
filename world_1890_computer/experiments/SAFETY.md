@@ -21,7 +21,7 @@ methods, enclosure); administrative rules (separate areas, washing, no food); pr
 ## Hazards in this project
 | Hazard | Where it appears | Experiment level | Production level |
 |---|---|---|---|
-| Lead and lead compounds (galena PbS, lead foil, lead solder, lead sheet, lead shot) | contacts in EXPERIMENT_COPPER_OXIDE.md (as first written), galena detector option in ROM.md, RECTIFIERS.md, solder | Do not use. Substitute tin foil, brass, graphite or silver paint contacts. Do not buy or crush galena. Use lead-free solder. | Lead standard applies: air monitoring, medical monitoring, no food, wash and change before leaving. Prefer to design lead out. |
+| Lead and lead compounds (galena PbS, lead foil, lead solder, lead sheet, lead shot) | contacts in EXPERIMENT_COPPER_OXIDE.md (as first written), galena detector option in ../ROM.md, ../RECTIFIERS.md, solder | Do not use. Substitute tin foil, brass, graphite or silver paint contacts. Do not buy or crush galena. Use lead-free solder. | Lead standard applies: air monitoring, medical monitoring, no food, wash and change before leaving. Prefer to design lead out. |
 | Hot copper at 800-1000 C | making Cu2O discs | Burns and fire, see below | Furnace or oven with controlled air, not a flame |
 | Copper(I) oxide dust and scale | sanding or flaking discs | Harmful if inhaled or swallowed, and serious eye damage (see the SDS section below). Wet-sand only, goggles, dust mask, nitrile gloves, no dry sanding | Local exhaust; limit about 1 mg per cubic metre for the oxide dust (SDS), 0.1 mg per cubic metre for copper fume (OSHA) |
 | Cleaning acid and salt, copper acetate and chloride solutions | vinegar-and-salt cleaning | Spent solution contains dissolved copper, which is very toxic to aquatic life: collect it in a labelled jar, do not pour it down a drain or onto soil, do not mix with bleach or hydrogen peroxide, keep food utensils separate | Waste handled per local rules |
@@ -32,7 +32,7 @@ methods, enclosure); administrative rules (separate areas, washing, no food); pr
 | Burning off enamel or insulation | stripping wire ends | Scrape or sand the enamel, or use a hot soldering iron with ventilation; do not burn wire in an open flame indoors (fumes) | Mechanical stripping |
 | Magnetic alloy dust and fume (nickel, cobalt and others in core alloys) | making or grinding cores | Not needed: buy cores | Nickel is a recognised carcinogen as dust and fume, and cobalt has a low limit (OSHA table Z-1 lists 0.1 mg per cubic metre for cobalt metal, dust and fume): wet methods, extraction |
 | Hydrogen annealing | making Permalloy and other square-loop alloys | Do not attempt | Fire and explosion hazard at furnace temperatures: a trained operator, gas detection, purge procedure |
-| Selenium, cadmium, mercury (selenium rectifiers, some solders, old switches) | RECTIFIERS.md options, relays | Do not use | Each has its own OSHA standard or limit; check the SDS and the standard before ever considering it |
+| Selenium, cadmium, mercury (selenium rectifiers, some solders, old switches) | ../RECTIFIERS.md options, relays | Do not use | Each has its own OSHA standard or limit; check the SDS and the standard before ever considering it |
 | Machines (winding machine, lathe, press) | winding machines, shop | Guards on all rotating parts, no gloves near rotating shafts, tie hair, stop before adjusting | Machine guarding rules |
 
 ## Step-by-step hygiene for the copper oxide experiment
@@ -58,7 +58,7 @@ before: it must not go to drains or sewers.
 ## About my earlier text
 EXPERIMENT_COPPER_OXIDE.md originally suggested a lead disc as one option and gave a single sentence of safety advice. That was
 inadequate: lead does not belong in the experiment because other contact materials answer the same question. The safety section there
-now points here. The galena and lead results in ROM.md are simulation only; nobody should handle galena for this project without
+now points here. The galena and lead results in ../ROM.md are simulation only; nobody should handle galena for this project without
 the controls above.
 
 ## Hazards of the 1890s process itself (information, not instructions)
@@ -66,6 +66,15 @@ The old industry that made rectifiers, wire, cores and varnishes had occupationa
 poisoning in solder, glaze, battery and sheet work; silicosis; solvent and varnish fumes; mercury; arsenic from some pigments and
 alloys; and mechanical injury. Replicating the process as written means replicating the exposures. The computer design should be
 judged on that axis too: a part that needs no lead, no cadmium, no selenium and no hydrogen furnace is cheaper to build safely.
+
+## Bench electronics (core creep rig and demo rungs 0-2)
+Low voltage, but not harmless:
+- **Inductive kick.** Every winding that is pulsed (creep rig set/reset winding, the clock strings) needs a flyback diode across it, or the MOSFET that switches it will be destroyed and the spike can reach 100 V or more.
+- **The clock rail of the demo is about 60 V DC** (compliance for the 0.34 A pulse into a string of cores). Treat it as live: enclosed, fused, discharge the capacitors before touching, no bare terminals. The 9 V write supply and the 5 V logic are not a shock hazard but a 9 V battery or a bench supply can melt thin enamelled wire and burn skin when shorted: fuse them.
+- **Fuse the supplies** (500 mA fast fuse on the 9 V and 5 V lines, 1 A on the clock rail) and set a bench-supply current limit before the first power-up.
+- **Enamelled wire.** Do not burn the enamel off over a bare skin or in a closed room; scrape it or use a solder pot with extraction. Solder with ventilation, lead-free solder.
+- **Surplus cores.** Do not open oil-filled or potted parts. The Metglas cores listed in BOM.md are modern and lead-free; their cases are not a hazard unless cut or ground (amorphous cobalt ribbon dust: treat like cobalt, OSHA 0.1 mg/m3).
+- **Hot components.** A string of 7 cores carrying 0.34 A pulses stays cool at the intended duty (14 us pulses, a few kHz at most); the 2.7 ohm and 22 ohm resistors do not exceed 0.1 W at that duty. Check by touch after the first minute, before leaving it running.
 
 ## Sources
 - OSHA, Lead, 29 CFR 1910.1025 (general industry): PEL 50 micrograms per cubic metre, action level 30, hours adjustment, routes of entry (Appendix A).

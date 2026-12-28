@@ -1,7 +1,7 @@
 //! Copper oxide disc in the loop: forward curve, leakage and capacitance.
 //! See MODEL.md. The unknown in each step is the junction current x; the diode
 //! voltage v(x) and the loop current i = x + C dv/dt both rise with x.
-use super::{diode_volts, Turns, BOOK, MID};
+use super::{diode_volts, Turns, BOOK, mid};
 
 #[derive(Clone, Copy)]
 pub struct Disc {
@@ -88,12 +88,12 @@ impl Loop {
 
 /// Fraction of each B written when a full ONE is read; slow corner of the cores.
 fn one(t: Turns, d: Diode, k: f64, l: f64) -> (f64, f64) {
-    let phi_a = MID[0] * (1.0 - BOOK[0]);
-    let phi_b = MID[0] * (1.0 + BOOK[0]);
-    let f0 = MID[1] * (1.0 + BOOK[1]);
-    let gs = MID[2] * (1.0 + BOOK[2]);
-    let ip = MID[3] * (1.0 - BOOK[3]);
-    let mut lp = Loop { d, k, r: MID[5] * (1.0 + BOOK[5]), l, v: 0.0, i: 0.0 };
+    let phi_a = mid(0) * (1.0 - BOOK[0]);
+    let phi_b = mid(0) * (1.0 + BOOK[0]);
+    let f0 = mid(1) * (1.0 + BOOK[1]);
+    let gs = mid(2) * (1.0 + BOOK[2]);
+    let ip = mid(3) * (1.0 - BOOK[3]);
+    let mut lp = Loop { d, k, r: mid(5) * (1.0 + BOOK[5]), l, v: 0.0, i: 0.0 };
     let (mut left, mut got, mut time) = (phi_a, 0.0, 0.0);
     while time < 20.0 && left > 0.0 {
         let drive = t.n0 * ip * ((time + DT / 2.0) / 2.0).min(1.0);
@@ -115,12 +115,12 @@ fn one(t: Turns, d: Diode, k: f64, l: f64) -> (f64, f64) {
 
 /// Fraction of each B switched by one ZERO read.
 fn zero(t: Turns, d: Diode, k: f64, l: f64, squareness: f64) -> f64 {
-    let phi = MID[0] * (1.0 + BOOK[0]);
+    let phi = mid(0) * (1.0 + BOOK[0]);
     let dphi = phi * (1.0 - squareness) / (1.0 + squareness);
-    let fs = 5.0 * MID[1];
-    let (f0p, gs) = (0.15, MID[2] * (1.0 - BOOK[2]));
-    let ip = MID[3] * (1.0 + BOOK[3]);
-    let mut lp = Loop { d, k, r: MID[5] * (1.0 - BOOK[5]), l, v: 0.0, i: 0.0 };
+    let fs = 5.0 * mid(1);
+    let (f0p, gs) = (0.15, mid(2) * (1.0 - BOOK[2]));
+    let ip = mid(3) * (1.0 + BOOK[3]);
+    let mut lp = Loop { d, k, r: mid(5) * (1.0 - BOOK[5]), l, v: 0.0, i: 0.0 };
     let flux_a = |f: f64| dphi * (f / fs).clamp(0.0, 1.0);
     let (mut got, mut prev, mut time, mut worst) = (0.0f64, 0.0, 0.0, 0.0f64);
     while time < 4.0 {
@@ -143,9 +143,9 @@ fn zero(t: Turns, d: Diode, k: f64, l: f64, squareness: f64) -> f64 {
 /// Inverse noise: one B is read in `tb` us and its N2 winding drives the loop
 /// backwards. Returns the fraction of an empty A that gets written.
 fn inverse(t: Turns, d: Diode, l: f64, tb: f64) -> f64 {
-    let phi = MID[0] * (1.0 + BOOK[0]);
-    let (f0p, gs) = (0.15, MID[2] * (1.0 - BOOK[2]));
-    let mut lp = Loop { d, k: 1.0, r: MID[5] * (1.0 - BOOK[5]), l, v: 0.0, i: 0.0 };
+    let phi = mid(0) * (1.0 + BOOK[0]);
+    let (f0p, gs) = (0.15, mid(2) * (1.0 - BOOK[2]));
+    let mut lp = Loop { d, k: 1.0, r: mid(5) * (1.0 - BOOK[5]), l, v: 0.0, i: 0.0 };
     let (mut got, mut time) = (0.0, 0.0);
     while time < tb + 3.0 {
         time += DT;

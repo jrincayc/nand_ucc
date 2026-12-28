@@ -1,6 +1,6 @@
 # Experiment: does a square-loop core creep under repeated sub-threshold pulses?
 
-Why: RAM_LSM.md says the word-organised memory only works if the 255 other words of a bit plane
+Why: ../RAM_LSM.md says the word-organised memory only works if the 255 other words of a bit plane
 can take an information pulse of 0.33 to 0.7 of the core's threshold (0.41 to 0.46 in the better designs, 0.71 in the first) on every write without losing
 stored flux. The simulator has a sharp threshold and no creep, so it cannot answer this. Real
 cores lose a little flux per pulse that grows with the pulse size, and the book's limit
@@ -60,12 +60,12 @@ one disturb pulse on 255 other words of every bit plane.
 | loss after 10^6 pulses at r = 0.45 (the retuned designs; 0.7 for the first) | meaning |
 |---|---|
 | under 1 % | the LSM design point stands |
-| 1 to 10 % | lower the information current (RAM_LSM.md window gets narrower), or refresh periodically |
+| 1 to 10 % | lower the information current (../RAM_LSM.md window gets narrower), or refresh periodically |
 | over 10 % | the word-organised memory with square-loop cores of this kind is not usable at k = 2; try the book's k = 1.6 or a lower r |
 
 Whatever comes out, the number to record is the r at which the loss after 10^5 pulses first
 exceeds 1 %: call it r_max. Divide the design information current by F0: that must stay below r_max
-with margin for the +-11 % drive and +-5 % F0 spreads (RAM_LSM.md, book formulas in section 24.2).
+with margin for the +-11 % drive and +-5 % F0 spreads (../RAM_LSM.md, book formulas in section 24.2).
 
 ## Pitfalls
 

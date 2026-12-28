@@ -1,0 +1,48 @@
+#### KPHI=14.4 KR=1.6 KD=3.4 N1=8,10,12 N2=2 Ni=2,3 L=50,100,200
+== ge: 0 of 18 pass at 0.5 ==
+clock mmf 2.93 At N1=8 N2=2 Ni=3 L=50: corner margin 0.000
+clock mmf 2.93 At N1=8 N2=2 Ni=3 L=200: corner margin 0.000
+clock mmf 2.93 At N1=10 N2=2 Ni=3 L=50: corner margin 0.000
+clock mmf 2.93 At N1=10 N2=2 Ni=3 L=100: corner margin 0.000
+clock mmf 2.93 At N1=12 N2=2 Ni=3 L=100: corner margin 0.000
+clock mmf 3.26 At N1=8 N2=2 Ni=3 L=50: corner margin 0.000
+#### KPHI=14.4 KR=1.6 KD=4.8 N1=8,10,12 N2=2 Ni=2,3 L=50,100,200
+== ge: 3 of 18 pass at 0.5 ==
+clock mmf 2.93 At N1=12 N2=2 Ni=3 L=100: corner margin 0.834
+clock mmf 3.26 At N1=12 N2=2 Ni=3 L=100: corner margin 0.829
+clock mmf 2.93 At N1=12 N2=2 Ni=3 L=50: corner margin 0.616
+clock mmf 2.93 At N1=8 N2=2 Ni=3 L=200: corner margin 0.000
+clock mmf 2.93 At N1=10 N2=2 Ni=3 L=50: corner margin 0.000
+clock mmf 2.93 At N1=10 N2=2 Ni=3 L=200: corner margin 0.000
+#### KPHI=14.4 KR=1.6 KD=6.7 N1=8,10,12 N2=2 Ni=2,3 L=50,100,200
+== ge: 3 of 18 pass at 0.5 ==
+clock mmf 2.93 At N1=12 N2=2 Ni=3 L=50: corner margin 0.728
+clock mmf 3.26 At N1=12 N2=2 Ni=3 L=50: corner margin 0.716
+clock mmf 3.26 At N1=10 N2=2 Ni=3 L=50: corner margin 0.659
+clock mmf 2.93 At N1=8 N2=2 Ni=3 L=200: corner margin 0.000
+clock mmf 2.93 At N1=12 N2=2 Ni=3 L=200: corner margin 0.000
+clock mmf 3.26 At N1=8 N2=2 Ni=3 L=200: corner margin 0.000
+#### KPHI=14.4 KR=3.6 KD=5 N1=12,15,18 N2=3 Ni=3,4 L=100,200,400
+== ge: 0 of 18 pass at 0.5 ==
+clock mmf 2.93 At N1=12 N2=3 Ni=4 L=100: corner margin 0.000
+clock mmf 2.93 At N1=12 N2=3 Ni=4 L=400: corner margin 0.000
+clock mmf 2.93 At N1=15 N2=3 Ni=4 L=100: corner margin 0.000
+clock mmf 2.93 At N1=15 N2=3 Ni=4 L=200: corner margin 0.000
+clock mmf 3.26 At N1=12 N2=3 Ni=4 L=100: corner margin 0.000
+clock mmf 3.26 At N1=12 N2=3 Ni=4 L=400: corner margin 0.000
+#### KPHI=14.4 KR=3.6 KD=7.2 N1=12,15,18 N2=3 Ni=3,4 L=100,200,400
+== ge: 4 of 18 pass at 0.5 ==
+clock mmf 2.93 At N1=15 N2=3 Ni=4 L=200: corner margin 0.804
+clock mmf 2.93 At N1=18 N2=3 Ni=4 L=200: corner margin 0.745
+clock mmf 3.26 At N1=18 N2=3 Ni=4 L=200: corner margin 0.742
+clock mmf 3.26 At N1=15 N2=3 Ni=4 L=200: corner margin 0.624
+clock mmf 2.93 At N1=12 N2=3 Ni=4 L=100: corner margin 0.000
+clock mmf 2.93 At N1=12 N2=3 Ni=4 L=400: corner margin 0.000
+#### KPHI=14.4 KR=3.6 KD=10 N1=12,15,18 N2=3 Ni=3,4 L=100,200,400
+== ge: 5 of 18 pass at 0.5 ==
+clock mmf 2.93 At N1=18 N2=3 Ni=4 L=200: corner margin 0.852
+clock mmf 3.26 At N1=18 N2=3 Ni=4 L=200: corner margin 0.844
+clock mmf 2.93 At N1=15 N2=3 Ni=4 L=100: corner margin 0.695
+clock mmf 2.93 At N1=18 N2=3 Ni=4 L=100: corner margin 0.657
+clock mmf 3.26 At N1=18 N2=3 Ni=4 L=100: corner margin 0.643
+clock mmf 2.93 At N1=12 N2=3 Ni=4 L=400: corner margin 0.000

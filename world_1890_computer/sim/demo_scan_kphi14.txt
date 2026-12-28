@@ -1,0 +1,9 @@
+== ge: 0 of 324 pass at 0.5 ==
+clock mmf 1.69 At N1=1 N2=1 Ni=1 L=1: corner margin 0.000
+clock mmf 1.69 At N1=1 N2=1 Ni=1 L=5: corner margin 0.000
+clock mmf 1.69 At N1=1 N2=1 Ni=1 L=20: corner margin 0.000
+clock mmf 1.69 At N1=1 N2=1 Ni=2 L=1: corner margin 0.000
+clock mmf 1.69 At N1=1 N2=1 Ni=2 L=5: corner margin 0.000
+clock mmf 1.69 At N1=1 N2=1 Ni=2 L=20: corner margin 0.000
+clock mmf 1.69 At N1=1 N2=2 Ni=2 L=1: corner margin 0.000
+clock mmf 1.69 At N1=1 N2=2 Ni=2 L=5: corner margin 0.000

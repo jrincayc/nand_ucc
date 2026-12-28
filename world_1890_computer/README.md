@@ -7,7 +7,7 @@ Technology rule: nothing newer than 1975, built from 1890s stock and processes.
 - MATERIALS_1890.md : what is available, processes needed, external storage.
 - MEYERHOFF_NOTES.md : unverified notes from the 1960 book.
 - MODEL.md : the equations and circuits the simulator solves.
-- TOLERANCES.md, RECTIFIERS.md, EXPERIMENT_COPPER_OXIDE.md : spreads, diode data, a copper oxide test.
+- TOLERANCES.md, RECTIFIERS.md, experiments/EXPERIMENT_COPPER_OXIDE.md : spreads, diode data, a copper oxide test.
 - GATES.md, ADDER.md : inhibit/OR/NOT gates, fan-out, the full adder (SVGs included).
 - MEMORY.md, REGISTER.md : the two-core ring and the 13-core register bit.
 - CLOCK.md : drive waveform, frequency, finite source impedance.
@@ -20,7 +20,8 @@ Technology rule: nothing newer than 1975, built from 1890s stock and processes.
 - MEMORY_PLANE.md, SENSE.md : coincident-current plane numbers; the sense chain.
 - ROM.md : diode-matrix ROM (MCROM), first estimate.
 - CORES.md : what the cores can be made of (tape, plated wire, ferrite) and how poor they may be.
-- EXPERIMENT_CORE_CREEP.md : home experiment: does a square-loop core creep under repeated sub-threshold pulses?
+- experiments/ (all hardware experiments, SAFETY.md, BOM.md): see experiments/README.md
+- experiments/EXPERIMENT_CORE_CREEP.md : home experiment: does a square-loop core creep under repeated sub-threshold pulses?
 - RAM_LSM.md : word-organised metal-core RAM (256 x 8), simulated: signals, windows, count.
 
 Status (2026-12-19): gates, adder, memory, register, clock, CPU count and a working

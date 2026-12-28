@@ -2,7 +2,7 @@
 //! are read on one phase, odd cores on the other.
 use super::cuox::{Diode, Disc, NOMINAL};
 use super::net::{Core, Net};
-use super::{BOOK, MID};
+use super::{BOOK, mid};
 
 #[derive(Clone, Copy)]
 pub struct Design {
@@ -30,14 +30,14 @@ const PHASE: f64 = 14.0; // us
 pub fn run(d: Design, corner: Corner, diode: Diode, squareness: f64, need: f64) -> (f64, f64) {
     let s = if corner == Corner::Slow { 1.0 } else { -1.0 };
     let core = Core {
-        flux: MID[0],
-        threshold: if corner == Corner::Slow { MID[1] * (1.0 + BOOK[1]) } else { 0.15 },
-        gs: MID[2] * (1.0 + s * BOOK[2]),
+        flux: mid(0),
+        threshold: if corner == Corner::Slow { mid(1) * (1.0 + BOOK[1]) } else { 0.15 * mid(1) / 0.21 },
+        gs: mid(2) * (1.0 + s * BOOK[2]),
         squareness,
     };
     let loops = (0..STAGES - 1).map(|c| vec![(c, d.n1), (c + 1, d.n2)]).collect();
-    let mut net = Net::new(vec![core; STAGES], loops, diode, 1.0 + s * BOOK[4], MID[5] * (1.0 + s * BOOK[5]), d.l);
-    let ip = MID[3] * (1.0 - s * BOOK[3]);
+    let mut net = Net::new(vec![core; STAGES], loops, diode, 1.0 + s * BOOK[4], mid(5) * (1.0 + s * BOOK[5]), d.l);
+    let ip = mid(3) * (1.0 - s * BOOK[3]);
     let rise = if corner == Corner::Slow { 2.0 } else { 1.0 };
     let (mut one, mut zero) = (1.0f64, 0.0f64);
     let mut drive = [0.0; STAGES];
@@ -152,13 +152,13 @@ pub fn report() {
 
 /// Book's one-into-two transfer (slow corner) run on the network solver.
 pub fn check_solver() {
-    let a = Core { flux: MID[0] * (1.0 - BOOK[0]), threshold: MID[1] * (1.0 + BOOK[1]), gs: MID[2] * (1.0 + BOOK[2]), squareness: 1.0 };
-    let b = Core { flux: MID[0] * (1.0 + BOOK[0]), ..a };
-    let mut net = Net::new(vec![a, b, b], vec![vec![(0, 31.0), (1, 4.0), (2, 4.0)]], Diode::Germanium, 1.0 + BOOK[4], MID[5] * (1.0 + BOOK[5]), 0.0);
+    let a = Core { flux: mid(0) * (1.0 - BOOK[0]), threshold: mid(1) * (1.0 + BOOK[1]), gs: mid(2) * (1.0 + BOOK[2]), squareness: 1.0 };
+    let b = Core { flux: mid(0) * (1.0 + BOOK[0]), ..a };
+    let mut net = Net::new(vec![a, b, b], vec![vec![(0, 31.0), (1, 4.0), (2, 4.0)]], Diode::Germanium, 1.0 + BOOK[4], mid(5) * (1.0 + BOOK[5]), 0.0);
     net.phi[0] = a.flux;
     let (mut t, mut start) = (0.0, None);
     while t < 20.0 && net.phi[0] > 0.0 {
-        let mmf = 29.0 * MID[3] * (1.0 - BOOK[3]) * ((t + 0.01) / 2.0_f64).min(1.0);
+        let mmf = 29.0 * mid(3) * (1.0 - BOOK[3]) * ((t + 0.01) / 2.0_f64).min(1.0);
         if mmf > a.threshold {
             start.get_or_insert(t);
         }

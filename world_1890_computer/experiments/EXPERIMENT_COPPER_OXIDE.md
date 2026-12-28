@@ -1,8 +1,8 @@
 # Experiment: homemade copper oxide diode discs
 
 Purpose: find out whether a copper washer oxidised with simple heat gives a usable
-rectifier, and measure the few numbers that the simulation (`sim/`, MODEL.md,
-GATES.md) depends on. Precision is not needed for a first pass: factor-of-two
+rectifier, and measure the few numbers that the simulation (`../sim/`, ../MODEL.md,
+../GATES.md) depends on. Precision is not needed for a first pass: factor-of-two
 accuracy answers the main questions.
 
 ## What the model assumes (nominal disc, per cm2 of contact area)

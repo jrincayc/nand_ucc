@@ -1,0 +1,42 @@
+#### KPHI=14.4 KD=4 KR=3
+== ge: 0 of 60 pass at 0.5 ==
+clock mmf 2.93 At N1=2 N2=1 Ni=2 L=5: corner margin 0.000
+clock mmf 2.93 At N1=2 N2=1 Ni=2 L=50: corner margin 0.000
+clock mmf 2.93 At N1=2 N2=2 Ni=3 L=5: corner margin 0.000
+clock mmf 2.93 At N1=2 N2=2 Ni=3 L=50: corner margin 0.000
+clock mmf 2.93 At N1=2 N2=3 Ni=4 L=5: corner margin 0.000
+#### KPHI=14.4 KD=4 KR=10
+== ge: 0 of 60 pass at 0.5 ==
+clock mmf 2.93 At N1=2 N2=1 Ni=2 L=5: corner margin 0.000
+clock mmf 2.93 At N1=2 N2=1 Ni=2 L=50: corner margin 0.000
+clock mmf 2.93 At N1=2 N2=2 Ni=3 L=5: corner margin 0.000
+clock mmf 2.93 At N1=2 N2=2 Ni=3 L=50: corner margin 0.000
+clock mmf 2.93 At N1=2 N2=3 Ni=4 L=5: corner margin 0.000
+#### KPHI=14.4 KD=2 KR=3
+== ge: 0 of 60 pass at 0.5 ==
+clock mmf 2.93 At N1=2 N2=1 Ni=2 L=5: corner margin 0.000
+clock mmf 2.93 At N1=2 N2=1 Ni=2 L=50: corner margin 0.000
+clock mmf 2.93 At N1=2 N2=2 Ni=3 L=5: corner margin 0.000
+clock mmf 2.93 At N1=2 N2=2 Ni=3 L=50: corner margin 0.000
+clock mmf 2.93 At N1=2 N2=3 Ni=4 L=5: corner margin 0.000
+#### KPHI=14.4 KD=2 KR=10
+== ge: 0 of 60 pass at 0.5 ==
+clock mmf 2.93 At N1=2 N2=1 Ni=2 L=5: corner margin 0.000
+clock mmf 2.93 At N1=2 N2=1 Ni=2 L=50: corner margin 0.000
+clock mmf 2.93 At N1=2 N2=2 Ni=3 L=5: corner margin 0.000
+clock mmf 2.93 At N1=2 N2=2 Ni=3 L=50: corner margin 0.000
+clock mmf 2.93 At N1=2 N2=3 Ni=4 L=5: corner margin 0.000
+#### KPHI=14.4 KD=8 KR=3
+== ge: 0 of 60 pass at 0.5 ==
+clock mmf 2.93 At N1=2 N2=1 Ni=2 L=5: corner margin 0.000
+clock mmf 2.93 At N1=2 N2=1 Ni=2 L=50: corner margin 0.000
+clock mmf 2.93 At N1=2 N2=2 Ni=3 L=5: corner margin 0.000
+clock mmf 2.93 At N1=2 N2=2 Ni=3 L=50: corner margin 0.000
+clock mmf 2.93 At N1=2 N2=3 Ni=4 L=5: corner margin 0.000
+#### KPHI=14.4 KD=8 KR=10
+== ge: 0 of 60 pass at 0.5 ==
+clock mmf 2.93 At N1=2 N2=1 Ni=2 L=5: corner margin 0.000
+clock mmf 2.93 At N1=2 N2=1 Ni=2 L=50: corner margin 0.000
+clock mmf 2.93 At N1=2 N2=2 Ni=3 L=5: corner margin 0.000
+clock mmf 2.93 At N1=2 N2=2 Ni=3 L=50: corner margin 0.000
+clock mmf 2.93 At N1=2 N2=3 Ni=4 L=5: corner margin 0.000

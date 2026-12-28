@@ -46,7 +46,7 @@ Leakage carried by the 126 unselected drivers (driven mode, each unselected cros
 That is more than the select current itself. It is a supply and driver-size item, not a disturb: leakage in each unselected crossing is
 about 0.1 mA, 0.2 mAt, 0.1 % of threshold, and in the safe direction. At reverse resistance 10 x worse than the fit the drivers
 carry 6 to 13 A, so the reverse resistance of the oxidised discs matters for the power supply: it should be measured
-(EXPERIMENT_COPPER_OXIDE.md).
+(experiments/EXPERIMENT_COPPER_OXIDE.md).
 
 RAM select (16 x 16, mmf target 6 to 7 At; the back emf of the select core while it switches is taken as 0.4 V per turn of 1.2 uWb in 3 us, an estimate):
 
@@ -94,7 +94,7 @@ Table (10 turns, 4.8 cm2, 28 us pulse, back emf 4 V; spurious peak is the larges
 
 * The margin is thin: at book spreads x1 the best usable point is rd 5 ohm, 51 % of the threshold (91 % at x1.5), and the rise to the read mmf takes about 10 us
   (a third of a level), the release about the same. Disc capacitance is the number that sets this (a disc at 3 times 0.02 uF/cm2 would triple the pulse); it is a
-  fit from NBS and Conti figures, not a measurement, and it is voltage dependent. It must be measured on the discs (EXPERIMENT_COPPER_OXIDE.md).
+  fit from NBS and Conti figures, not a measurement, and it is voltage dependent. It must be measured on the discs (experiments/EXPERIMENT_COPPER_OXIDE.md).
 * A voltage-driven disc matrix has no current limit once the select core has used its flux (4 us at 4 V): with stiff drivers the winding current runs away to
   5 to 9 A (55 At). With rd 5 ohm the saturated current is 11 At and the transient peak 27 At while the stored line charge discharges. This does not move memory cores (no flux
   change in S) but it is 2 to 3 A through each disc for a few us and 12 W in the driver. The 5 ohm drivers have two rails (12.3 V for the selected row, 8.5 V for
@@ -109,7 +109,7 @@ Table (10 turns, 4.8 cm2, 28 us pulse, back emf 4 V; spurious peak is the larges
   select cores, slow edges ruin the read and write.
 * Options: (1) go back to one driven word line per RAM word (256 lines, the first `memsel`: +1,100 cores, 224 more drivers): no line is shared, so there are no
   unselected crossings to disturb, but each driver sees one disc and its own winding only; not simulated with the LSM yet. (2) discs with several times lower
-  capacitance per ampere (a measurement, EXPERIMENT_COPPER_OXIDE.md). (3) the book's anticoincidence drive: analysed in RAM_LSM.md, it works in the model with the bias winding, with a 30 % amplitude tolerance and about 0.25 us edge matching.
+  capacitance per ampere (a measurement, experiments/EXPERIMENT_COPPER_OXIDE.md). (3) the book's anticoincidence drive: analysed in RAM_LSM.md, it works in the model with the bias winding, with a 30 % amplitude tolerance and about 0.25 us edge matching.
 * The ROM matrix (64 x 64, 2 turns, 1 cm2 discs, threshold 0.21 At, no bias) behaves the same way but with more room, because its line holds 64 small discs and the
   select needs only 1.2 At: spurious peak with 1 / 2 / 4 ohm drivers 52 / 39 / 32 % of threshold, select reaches 1.2 At after 1.8 / 2.7 / 4.0 us (rd 2 ohm: 5.6 V
   and 3.8 V rails). Run on one nominal build only (`MX_R=64 MX_C=64 MX_N=2 MX_AREA=1`); spread and the rope read are not rerun with this waveform.

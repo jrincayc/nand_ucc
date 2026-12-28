@@ -1,0 +1,91 @@
+### nominal design (book spreads, 40 random builds)
+rung 2: N0eq 26 N1 12 N2 2 Ni 3 L 100 KD 4.8 KR 1.6 Nw 10 Rw 27 Vw 9
+  slow corner A=0 B=0: S flux 0.00 (want 0), C flux 0.00 (want 0), probe peak S 0.10 V, C 0.10 V
+  slow corner A=0 B=1: S flux 1.00 (want 1), C flux 0.00 (want 0), probe peak S 0.91 V, C 0.10 V
+  slow corner A=1 B=0: S flux 0.77 (want 1), C flux 0.00 (want 0), probe peak S 0.91 V, C 0.10 V
+  slow corner A=1 B=1: S flux 0.00 (want 0), C flux 0.99 (want 1), probe peak S 0.10 V, C 0.91 V
+  slow corner: smallest ONE 0.77, largest ZERO 0.00
+  fast corner A=0 B=0: S flux 0.00 (want 0), C flux 0.00 (want 0), probe peak S 0.57 V, C 0.57 V
+  fast corner A=0 B=1: S flux 1.00 (want 1), C flux 0.00 (want 0), probe peak S 1.19 V, C 0.57 V
+  fast corner A=1 B=0: S flux 1.00 (want 1), C flux 0.00 (want 0), probe peak S 1.19 V, C 0.57 V
+  fast corner A=1 B=1: S flux 0.00 (want 0), C flux 1.00 (want 1), probe peak S 0.57 V, C 1.19 V
+  fast corner: smallest ONE 1.00, largest ZERO 0.00
+random builds at 1x book spreads: 40 of 40 correct on all four inputs (worst ONE 0.89, worst ZERO 0.00)
+
+### 1.5x book spreads, 40 builds
+  slow corner: smallest ONE 0.77, largest ZERO 0.00
+  fast corner: smallest ONE 1.00, largest ZERO 0.00
+random builds at 1.5x book spreads: 40 of 40 correct on all four inputs (worst ONE 0.52, worst ZERO 0.00)
+
+### write supply Vw (Rw 27, Nw 10)
+Vw=5:   slow corner: smallest ONE 0.66, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 20 of 20 correct on all four inputs (worst ONE 0.88, worst ZERO 0.00) 
+Vw=6:   slow corner: smallest ONE 0.77, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 20 of 20 correct on all four inputs (worst ONE 0.89, worst ZERO 0.00) 
+Vw=7:   slow corner: smallest ONE 0.77, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 20 of 20 correct on all four inputs (worst ONE 0.89, worst ZERO 0.00) 
+Vw=9:   slow corner: smallest ONE 0.77, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 20 of 20 correct on all four inputs (worst ONE 0.89, worst ZERO 0.00) 
+Vw=12:   slow corner: smallest ONE 0.77, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 20 of 20 correct on all four inputs (worst ONE 0.89, worst ZERO 0.00) 
+
+### write resistor Rw (Vw 9)
+Rw=10:   slow corner: smallest ONE 0.82, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 20 of 20 correct on all four inputs (worst ONE 0.96, worst ZERO 0.00) 
+Rw=15:   slow corner: smallest ONE 0.80, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 20 of 20 correct on all four inputs (worst ONE 0.93, worst ZERO 0.00) 
+Rw=27:   slow corner: smallest ONE 0.77, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 20 of 20 correct on all four inputs (worst ONE 0.89, worst ZERO 0.00) 
+Rw=47:   slow corner: smallest ONE 0.77, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 20 of 20 correct on all four inputs (worst ONE 0.87, worst ZERO 0.00) 
+Rw=100:   slow corner: smallest ONE 0.76, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 20 of 20 correct on all four inputs (worst ONE 0.87, worst ZERO 0.00) 
+
+### clock mmf N0eq (units of 0.1125 At; 26 = 2.93 At)
+N0eq=20:   slow corner: smallest ONE 0.22, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 19 of 20 correct on all four inputs (worst ONE 0.48, worst ZERO 0.00) 
+N0eq=22:   slow corner: smallest ONE 0.45, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 20 of 20 correct on all four inputs (worst ONE 0.64, worst ZERO 0.00) 
+N0eq=24:   slow corner: smallest ONE 0.63, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 20 of 20 correct on all four inputs (worst ONE 0.78, worst ZERO 0.00) 
+N0eq=26:   slow corner: smallest ONE 0.77, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 20 of 20 correct on all four inputs (worst ONE 0.89, worst ZERO 0.00) 
+N0eq=28:   slow corner: smallest ONE 0.91, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 20 of 20 correct on all four inputs (worst ONE 0.97, worst ZERO 0.00) 
+N0eq=30:   slow corner: smallest ONE 1.00, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 20 of 20 correct on all four inputs (worst ONE 1.00, worst ZERO 0.00) 
+N0eq=34:   slow corner: smallest ONE 1.00, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 20 of 20 correct on all four inputs (worst ONE 1.00, worst ZERO 0.00) 
+
+### series inductance
+L=50:   slow corner: smallest ONE 1.00, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 20 of 20 correct on all four inputs (worst ONE 1.00, worst ZERO 0.05) 
+L=70:   slow corner: smallest ONE 1.00, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 20 of 20 correct on all four inputs (worst ONE 1.00, worst ZERO 0.00) 
+L=100:   slow corner: smallest ONE 0.77, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 20 of 20 correct on all four inputs (worst ONE 0.89, worst ZERO 0.00) 
+L=140:   slow corner: smallest ONE 0.41, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 19 of 20 correct on all four inputs (worst ONE 0.39, worst ZERO 0.00) 
+L=200:   slow corner: smallest ONE 0.02, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 12 of 20 correct on all four inputs (worst ONE 0.00, worst ZERO 0.00) 
+
+### core parameters (threshold x, switching constant x)
+KF=1 KGS=0.5:   slow corner: smallest ONE 1.00, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 20 of 20 correct on all four inputs (worst ONE 1.00, worst ZERO 0.00) 
+KF=1 KGS=2:   slow corner: smallest ONE 0.24, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 19 of 20 correct on all four inputs (worst ONE 0.40, worst ZERO 0.01) 
+KF=0.5 KGS=1:   slow corner: smallest ONE 1.00, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 20 of 20 correct on all four inputs (worst ONE 1.00, worst ZERO 0.02) 
+KF=2 KGS=1:   slow corner: smallest ONE 0.00, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 0 of 20 correct on all four inputs (worst ONE 0.00, worst ZERO 0.00) 
+KF=0.5 KGS=2:   slow corner: smallest ONE 1.00, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 20 of 20 correct on all four inputs (worst ONE 1.00, worst ZERO 0.01) 
+KF=2 KGS=0.5:   slow corner: smallest ONE 0.00, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 0 of 20 correct on all four inputs (worst ONE 0.00, worst ZERO 0.50) 
+
+### recommended: N0eq 30 (3.4 At), L 70, everything else as above
+  slow corner A=0 B=0: S flux 0.00 (want 0), C flux 0.00 (want 0), probe peak S 0.13 V, C 0.13 V
+  slow corner A=0 B=1: S flux 1.00 (want 1), C flux 0.00 (want 0), probe peak S 1.06 V, C 0.13 V
+  slow corner A=1 B=0: S flux 1.00 (want 1), C flux 0.00 (want 0), probe peak S 1.06 V, C 0.13 V
+  slow corner A=1 B=1: S flux 0.00 (want 0), C flux 1.00 (want 1), probe peak S 0.13 V, C 1.06 V
+  slow corner: smallest ONE 1.00, largest ZERO 0.00
+  fast corner A=0 B=0: S flux 0.00 (want 0), C flux 0.00 (want 0), probe peak S 0.63 V, C 0.63 V
+  fast corner A=0 B=1: S flux 1.00 (want 1), C flux 0.00 (want 0), probe peak S 1.39 V, C 0.63 V
+  fast corner A=1 B=0: S flux 1.00 (want 1), C flux 0.00 (want 0), probe peak S 1.39 V, C 0.63 V
+  fast corner A=1 B=1: S flux 0.00 (want 0), C flux 1.00 (want 1), probe peak S 0.63 V, C 1.39 V
+  fast corner: smallest ONE 1.00, largest ZERO 0.00
+random builds at 1x book spreads: 40 of 40 correct on all four inputs (worst ONE 1.00, worst ZERO 0.00)
+1.5x spreads: random builds at 1.5x book spreads: 100 of 100 correct on all four inputs (worst ONE 0.62, worst ZERO 0.25)
+2x spreads: random builds at 2x book spreads: 97 of 100 correct on all four inputs (worst ONE 0.10, worst ZERO 0.46)
+
+### recommended design against core parameters
+KF=1 KGS=0.5:   slow corner: smallest ONE 1.00, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 20 of 20 correct on all four inputs (worst ONE 1.00, worst ZERO 0.00) 
+KF=1 KGS=2:   slow corner: smallest ONE 0.60, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 20 of 20 correct on all four inputs (worst ONE 0.77, worst ZERO 0.00) 
+KF=1 KGS=3:   slow corner: smallest ONE 0.27, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 19 of 20 correct on all four inputs (worst ONE 0.46, worst ZERO 0.09) 
+KF=0.5 KGS=1:   slow corner: smallest ONE 1.00, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.02 random builds at 1x book spreads: 20 of 20 correct on all four inputs (worst ONE 1.00, worst ZERO 0.08) 
+KF=2 KGS=1:   slow corner: smallest ONE 0.00, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 6 of 20 correct on all four inputs (worst ONE 0.00, worst ZERO 0.45) 
+KF=1.5 KGS=1:   slow corner: smallest ONE 0.30, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 19 of 20 correct on all four inputs (worst ONE 0.48, worst ZERO 0.00) 
+KF=2 KGS=2:   slow corner: smallest ONE 0.00, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 0 of 20 correct on all four inputs (worst ONE 0.00, worst ZERO 0.12) 
+KF=0.5 KGS=3:   slow corner: smallest ONE 0.84, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.01 random builds at 1x book spreads: 20 of 20 correct on all four inputs (worst ONE 1.00, worst ZERO 0.04) 
+
+### stronger clock for a high-threshold core (KF=2)
+KF=2 N0eq=40:   slow corner: smallest ONE 0.12, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 18 of 20 correct on all four inputs (worst ONE 0.17, worst ZERO 0.00) 
+KF=2 N0eq=50:   slow corner: smallest ONE 0.38, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 19 of 20 correct on all four inputs (worst ONE 0.38, worst ZERO 0.00) 
+KF=2 N0eq=60:   slow corner: smallest ONE 0.57, largest ZERO 0.00   fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 19 of 20 correct on all four inputs (worst ONE 0.48, worst ZERO 0.00) 
+
+### write path left connected (diode instead of an open switch)
+  slow corner: smallest ONE 0.00, largest ZERO 0.00
+  fast corner: smallest ONE 1.00, largest ZERO 0.00
+random builds at 1x book spreads: 4 of 10 correct on all four inputs (worst ONE 0.00, worst ZERO 0.34)

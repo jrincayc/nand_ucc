@@ -21,6 +21,7 @@ mod lines;
 mod nativemap;
 mod rom;
 mod rope;
+mod rung2;
 mod net;
 mod netcount;
 mod plane;
@@ -41,6 +42,15 @@ const NPAR: usize = 6;
 const NAMES: [&str; NPAR] = ["flux", "threshold", "switch const", "drive", "diode drop", "resistance"];
 /// Middle value and half-width (fraction): core table A.1, drive sec. 9.7, diode fig. A.9.
 const MID: [f64; NPAR] = [0.320, 0.210, 0.5075, 0.1125, 1.0, 1.75];
+/// MID with the demo core scale applied (env DEMO_KPHI flux, DEMO_KF threshold, DEMO_KGS switching constant; default 1).
+pub fn mid(i: usize) -> f64 {
+    static K: std::sync::OnceLock<[f64; 4]> = std::sync::OnceLock::new();
+    let k = K.get_or_init(|| {
+        let g = |n: &str| std::env::var(n).ok().and_then(|v| v.parse().ok()).unwrap_or(1.0);
+        [g("DEMO_KPHI"), g("DEMO_KF"), g("DEMO_KGS"), g("DEMO_KR")]
+    });
+    match i { 0 => MID[0] * k[0], 1 => MID[1] * k[1], 2 => MID[2] * k[2], 5 => MID[5] * k[3], _ => MID[i] }
+}
 const BOOK: [f64; NPAR] = [0.078, 0.048, 0.074, 0.111, 0.15, 0.43];
 
 impl Params {
@@ -212,6 +222,10 @@ fn restoring_limit(t: Turns, diode: f64) -> f64 {
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("rung2") {
+        rung2::run();
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("chain") {
         match std::env::args().nth(2).as_deref() {
             Some("check") => {
@@ -234,6 +248,7 @@ fn main() {
             Some("corematerial3") => gate::core_material_drive(),
             Some("coresquare") => gate::core_squareness(),
             Some("corematerial2") => gate::core_material_turns(),
+            Some("demoscan") => gate::demo_scan(),
             Some("adder8") => gate::adder_buf_debug(),
             Some("memory") => gate::memory_report(),
             Some("register") => gate::register_report(),

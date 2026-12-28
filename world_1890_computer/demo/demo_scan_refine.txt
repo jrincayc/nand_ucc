@@ -1,0 +1,50 @@
+#### nominal core, KD=4.8
+== ge: 4 of 6 pass at 0.5 ==
+clock mmf 2.93 At N1=12 N2=2 Ni=3 L=100: corner margin 0.834
+clock mmf 2.93 At N1=14 N2=2 Ni=3 L=140: corner margin 0.794
+clock mmf 2.93 At N1=12 N2=2 Ni=3 L=70: corner margin 0.716
+clock mmf 2.93 At N1=14 N2=2 Ni=3 L=100: corner margin 0.641
+clock mmf 2.93 At N1=14 N2=2 Ni=3 L=70: corner margin 0.000
+clock mmf 2.93 At N1=12 N2=2 Ni=3 L=140: corner margin -0.057
+best: 30 of 30 random builds at book spreads
+      27 of 30 at 1.5x the book spreads
+#### nominal core, KD=5.5
+== ge: 4 of 6 pass at 0.5 ==
+clock mmf 2.93 At N1=12 N2=2 Ni=3 L=100: corner margin 0.847
+clock mmf 2.93 At N1=14 N2=2 Ni=3 L=100: corner margin 0.822
+clock mmf 2.93 At N1=12 N2=2 Ni=3 L=70: corner margin 0.758
+clock mmf 2.93 At N1=14 N2=2 Ni=3 L=70: corner margin 0.707
+clock mmf 2.93 At N1=12 N2=2 Ni=3 L=140: corner margin -0.037
+clock mmf 2.93 At N1=14 N2=2 Ni=3 L=140: corner margin -0.072
+best: 30 of 30 random builds at book spreads
+      27 of 30 at 1.5x the book spreads
+#### sensitivity KF=1 KGS=2 (KD=4.8)
+== ge: 0 of 6 pass at 0.5 ==
+clock mmf 2.93 At N1=12 N2=2 Ni=3 L=140: corner margin -0.015
+clock mmf 2.93 At N1=12 N2=2 Ni=3 L=100: corner margin -0.074
+clock mmf 2.93 At N1=14 N2=2 Ni=3 L=140: corner margin -0.095
+clock mmf 2.93 At N1=12 N2=2 Ni=3 L=70: corner margin -0.154
+#### sensitivity KF=1 KGS=0.5 (KD=4.8)
+== ge: 1 of 6 pass at 0.5 ==
+clock mmf 2.93 At N1=12 N2=2 Ni=3 L=140: corner margin 0.871
+clock mmf 2.93 At N1=12 N2=2 Ni=3 L=70: corner margin 0.000
+clock mmf 2.93 At N1=12 N2=2 Ni=3 L=100: corner margin 0.000
+clock mmf 2.93 At N1=14 N2=2 Ni=3 L=70: corner margin 0.000
+#### sensitivity KF=0.5 KGS=1 (KD=4.8)
+== ge: 0 of 6 pass at 0.5 ==
+clock mmf 2.93 At N1=12 N2=2 Ni=3 L=70: corner margin 0.000
+clock mmf 2.93 At N1=12 N2=2 Ni=3 L=100: corner margin 0.000
+clock mmf 2.93 At N1=12 N2=2 Ni=3 L=140: corner margin 0.000
+clock mmf 2.93 At N1=14 N2=2 Ni=3 L=70: corner margin 0.000
+#### sensitivity KF=2 KGS=1 (KD=4.8)
+== ge: 0 of 6 pass at 0.5 ==
+clock mmf 2.93 At N1=12 N2=2 Ni=3 L=100: corner margin 0.000
+clock mmf 2.93 At N1=12 N2=2 Ni=3 L=140: corner margin 0.000
+clock mmf 2.93 At N1=14 N2=2 Ni=3 L=140: corner margin 0.000
+clock mmf 2.93 At N1=14 N2=2 Ni=3 L=100: corner margin -0.011
+#### sensitivity KF=0.5 KGS=2 (KD=4.8)
+== ge: 2 of 6 pass at 0.5 ==
+clock mmf 2.93 At N1=12 N2=2 Ni=3 L=140: corner margin 0.877
+clock mmf 2.93 At N1=12 N2=2 Ni=3 L=100: corner margin 0.737
+clock mmf 2.93 At N1=12 N2=2 Ni=3 L=70: corner margin 0.000
+clock mmf 2.93 At N1=14 N2=2 Ni=3 L=70: corner margin 0.000
