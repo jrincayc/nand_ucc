@@ -1,4 +1,4 @@
-rung2 wiring list. Every loop: out winding (N1=12) -> Ls 70uH -> Rt 2.7R -> 3 diodes in series -> receiver windings in the order shown -> back to the out winding.
+rung2 wiring list. Every loop: out winding (N1=12) -> Ls 70uH -> Rt 2.7R -> 5 diodes in series -> receiver windings in the order shown -> back to the out winding.
 Windings: clock N0=10 (one series string per phase, pulse 0.34 A), data in N2=2, inhibit in Ni=3 (wound opposite), write Nw=10, tap N1=12.
 
 loop L1: out of IA -> G1 (data N2=2) -> DA (data N2=2)
@@ -10,8 +10,8 @@ loop L6: out of G1 -> S (data N2=2)
 loop L7: out of G2 -> S (data N2=2)
 loop L8: out of DA -> C (data N2=2)
 loop L9: out of NB -> C (INHIBIT Ni=3)
-tap on S: out winding N1=12 -> 3 diodes -> Rp 4.7R to the probe
-tap on C: out winding N1=12 -> 3 diodes -> Rp 4.7R to the probe
+tap on S: out winding N1=12 -> 5 diodes -> Rp 47R to the probe
+tap on C: out winding N1=12 -> 5 diodes -> Rp 47R to the probe
 write IA: +9 V -> Rw 22R -> IA write winding Nw=10 -> MOSFET Q drain..source -> ground; Q gate from the WRG pulse through the switch (gate pulldown 100k)
 write IA2: +9 V -> Rw 22R -> IA2 write winding Nw=10 -> MOSFET Q drain..source -> ground; Q gate from the WRG pulse through the switch (gate pulldown 100k)
 write IB: +9 V -> Rw 22R -> IB write winding Nw=10 -> MOSFET Q drain..source -> ground; Q gate from the WRG pulse through the switch (gate pulldown 100k)

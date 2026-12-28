@@ -70,10 +70,11 @@ judged on that axis too: a part that needs no lead, no cadmium, no selenium and 
 ## Bench electronics (core creep rig and demo rungs 0-2)
 Low voltage, but not harmless:
 - **Inductive kick.** Every winding that is pulsed (creep rig set/reset winding, the clock strings) needs a flyback diode across it, or the MOSFET that switches it will be destroyed and the spike can reach 100 V or more.
-- **The clock rail of the demo is about 60 V DC** (compliance for the 0.34 A pulse into a string of cores). Treat it as live: enclosed, fused, discharge the capacitors before touching, no bare terminals. The 9 V write supply and the 5 V logic are not a shock hazard but a 9 V battery or a bench supply can melt thin enamelled wire and burn skin when shorted: fuse them.
-- **Fuse the supplies** (500 mA fast fuse on the 9 V and 5 V lines, 1 A on the clock rail) and set a bench-supply current limit before the first power-up.
+- **The clock rail of the demo is about 100 V DC (60 V minimum if the core threshold is near the model's, 100 V to cover up to 3x)** (compliance for the 0.34 A pulse into a string of cores). Treat it as live: enclosed, fused, discharge the capacitors before touching, no bare terminals. The 9 V write supply and the 5 V logic are not a shock hazard but a 9 V battery or a bench supply can melt thin enamelled wire and burn skin when shorted: fuse them.
+- **Fuse the supplies** (500 mA fast fuse on the 9 V and 5 V lines, 2 A on the clock rail) and set a bench-supply current limit before the first power-up.
 - **Enamelled wire.** Do not burn the enamel off over a bare skin or in a closed room; scrape it or use a solder pot with extraction. Solder with ventilation, lead-free solder.
 - **Surplus cores.** Do not open oil-filled or potted parts. The Metglas cores listed in BOM.md are modern and lead-free; their cases are not a hazard unless cut or ground (amorphous cobalt ribbon dust: treat like cobalt, OSHA 0.1 mg/m3).
+- **Clock driver resistors** dissipate up to 3 W each at 5 kHz (20 W at the full clock rate): mount them clear of the cores, leads and the board, on standoffs, and let the demo run at 1 to 5 kHz unless you have heat sinks. Use metal-oxide or metal-film, not wirewound (inductance). The 100 V rail cap holds about 5 mJ at 10 uF: discharge it through a bleeder before touching.
 - **Hot components.** A string of 7 cores carrying 0.34 A pulses stays cool at the intended duty (14 us pulses, a few kHz at most); the 2.7 ohm and 22 ohm resistors do not exceed 0.1 W at that duty. Check by touch after the first minute, before leaving it running.
 
 ## Sources

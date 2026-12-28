@@ -47,19 +47,21 @@ Design: turns 10 / 12 / 2 / 3 (clock / output / data input / inhibit), write win
 |---|---|---|---|
 | Metglas MP1303P4AS toroid | 30 | 23 cores plus spares; the simulation used its 4.6 uWb | 3.20 each (96.00 total), 123 in stock |
 | Enamelled copper wire, 0.25 mm (30 AWG) | 1 spool, 30 m | the three rungs use 1.6 + 1.2 + 2.5 = 5.3 m of turns plus leads | |
-| Silicon switching diodes 1N4148 | 90 | 72 used: 3 in series per loop (24 loops incl. taps); keep spares to try 2 and 4 in series | |
+| Silicon switching diodes 1N4148 | 150 | 120 used: **5 in series per loop** (24 loops incl. taps; the register bit needs 5, see `../sim/rung1_silicon_scan.txt`); spares let you try 4 and 6 | |
 | Series resistor 2.7 ohm, 0.5 W | 25 | one per logic loop (20 used) | |
-| Series inductor 68 uH, at least 0.5 A | 25 | one per logic loop (20 used); the simulation uses 70 uH, best between 50 and 100 | |
+| Series inductor 68 uH, at least 0.5 A | 20 | one per logic loop (20 used); right if the core threshold is near the model's 0.21 At | |
+| Series inductor 33 uH and 47 uH, at least 1 A | 20 each | spares: the retune scan (`../sim/rung2_retune_scan*.txt`) shows 30 to 40 uH is needed once the threshold is 2x or more | |
 | Write resistor 22 ohm, 0.5 W | 12 | one per input or ONE core (10 used) | |
-| Probe resistor 4.7 ohm | 5 | one per output tap (4 used) | |
+| Probe resistor 47 ohm | 5 | one per output tap (4 used); **not 4.7 ohm**: a low-resistance tap on the recirculating Q core steals its signal (rung 1 fails). Peak about 12 V on a ONE, use a x10 scope probe | |
 | Logic-level N-MOSFET (BS170 or 2N7000) | 12 | write gate Q, 10 used; body diode must oppose the write-current direction | |
 | Gate pulldown resistor 100k | 12 | | |
 | Switches | 5 SPST + 2 DPST | rung 0: 3 SPST, rung 1: 2 SPST, rung 2: 2 DPST (the rungs can share) | |
-| Clock driver, 2 channels | 1 | 0.34 A, 14 us pulses, compliance about 60 V, current-limited (**design open**: switched constant-current sink with MOSFET, sense resistor and a fast op-amp, or a resistor from a high rail; not simulated) | |
+| Clock driver, per channel (2 channels) | 2 | **switch plus series resistor, no regulator** (simulated, `../sim/clockdrv_scan.txt`, `rung2_rser_scan.txt`): 200 V N-MOSFET (IRF640 class), gate hard on for 9 to 12 us, series resistor from the +100 V rail: 150 ohm for a core threshold near 2x the model, 150 ohm at 60 V for 1x (0.4 A), 75 ohm for 3x (each 5 W metal-oxide or three 2 W in parallel; keep a set of 56, 75, 100, 150, 180 ohm to choose from), 10 uH choke at least 2 A in the string (the string must total about 10 uH), UF4007 flyback diode drain to rail | |
+| Gate driver (TC4420 or MCP1407) | 2 | 10 V gate drive from the Pico's 3.3 V; 0.1 uF and 10 uF 160 V capacitors at the rail | |
 | Write-gate pulse (WRG) | 1 | 5 V logic pulse, 14 us, timed as phase B, from the Pico | |
 | Flyback diodes (UF4007) | 6 | one across each clock string | |
 | Raspberry Pi Pico | 1 | timing: phase A, phase B, WRG | |
-| Supplies | 3 | +60 V (bench supply or boost converter), +9 V, +5 V; fuses as in SAFETY.md | |
+| Supplies | 3 | +100 V (bench supply or boost converter, current limited 0.5 A, pulse reservoir 10 uF or more), +9 V, +5 V; fuses as in SAFETY.md | |
 | Oscilloscope, 2 channels, 20 MHz or better | 1 | to read the probe voltages; a multimeter cannot | |
 | Multimeter, breadboard or perfboard, hookup wire | 1 set | | |
 

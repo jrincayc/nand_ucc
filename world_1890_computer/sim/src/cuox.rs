@@ -22,6 +22,8 @@ pub enum Diode {
     Cuox(Disc),
     /// No diode: a plain bipolar winding loop (sense wire).
     Short,
+    /// Silicon switching diode (1N4148 SPICE: IS 2.52 nA, N 1.752, RS 0.568 ohm), k = number in series; the argument is the capacitance of the stack in uF.
+    Silicon(f64),
 }
 
 impl Diode {
@@ -31,6 +33,9 @@ impl Diode {
                 if x > 0.0 { k * diode_volts(x) } else { x * 1e7 }
             }
             Diode::Short => 0.0,
+            Diode::Silicon(_) => {
+                if x > 0.0 { k * (1.752 * 0.02585 * (1.0 + x / 2.52e-9).ln() + x * 0.568) } else { x * 1e7 }
+            }
             Diode::Cuox(d) => {
                 if x > 0.0 {
                     k * (d.vk * (1.0 - (-x / (0.005 * d.area)).exp()) + x * d.rs / d.area)
@@ -43,6 +48,7 @@ impl Diode {
     pub fn farads(&self) -> f64 {
         match *self {
             Diode::Germanium | Diode::Short => 0.0,
+            Diode::Silicon(c) => c,
             Diode::Cuox(d) => d.cap * d.area, // uF
         }
     }

@@ -1,0 +1,37 @@
+# unregulated driver: MOSFET gate hard on, series resistor Rser, 100 V rail, KF 2, string L 10 uH, flyback diode
+-- Rser 50 TON 11
+  time to 90% of command 3.42 us, cores flipped by 3.28 us, peak current 1.962 A (overshoot 188 % of cmd), peak after flip 1.962 A
+  Vds peak during pulse 100 V, after turn-off 104 V, gate peak 10.0 V
+  MOSFET energy per pulse -7 uJ, Rs 16 uJ, series resistor 1632 uJ (= 8.16 W at 5 kHz, 57.1 W at 35 kHz); average MOSFET power: -0.01 W at 1 kHz, -0.04 W at 5 kHz, -0.14 W at 20 kHz, -0.2 W at 35 kHz (both strings alternate: per channel the pulse rate is half 
+-- Rser 50 TON 7
+  time to 90% of command 3.42 us, cores flipped by 3.28 us, peak current 1.962 A (overshoot 188 % of cmd), peak after flip 1.962 A
+  Vds peak during pulse 100 V, after turn-off 104 V, gate peak 10.0 V
+  MOSFET energy per pulse -3 uJ, Rs 9 uJ, series resistor 862 uJ (= 4.31 W at 5 kHz, 30.2 W at 35 kHz); average MOSFET power: -0.00 W at 1 kHz, -0.01 W at 5 kHz, -0.05 W at 20 kHz, -0.1 W at 35 kHz (both strings alternate: per channel the pulse rate is half th
+-- Rser 50 TON 5
+  time to 90% of command 3.42 us, cores flipped by 3.28 us, peak current 1.962 A (overshoot 188 % of cmd), peak after flip 1.961 A
+  Vds peak during pulse 100 V, after turn-off 104 V, gate peak 10.0 V
+  MOSFET energy per pulse -0 uJ, Rs 5 uJ, series resistor 477 uJ (= 2.39 W at 5 kHz, 16.7 W at 35 kHz); average MOSFET power: -0.00 W at 1 kHz, -0.00 W at 5 kHz, -0.01 W at 20 kHz, -0.0 W at 35 kHz (both strings alternate: per channel the pulse rate is half th
+-- Rser 100 TON 11
+  time to 90% of command 3.54 us, cores flipped by 3.38 us, peak current 0.991 A (overshoot 46 % of cmd), peak after flip 0.991 A
+  Vds peak during pulse 100 V, after turn-off 102 V, gate peak 10.0 V
+  MOSFET energy per pulse -2 uJ, Rs 4 uJ, series resistor 836 uJ (= 4.18 W at 5 kHz, 29.2 W at 35 kHz); average MOSFET power: -0.00 W at 1 kHz, -0.01 W at 5 kHz, -0.04 W at 20 kHz, -0.1 W at 35 kHz (both strings alternate: per channel the pulse rate is half th
+-- Rser 100 TON 7
+  time to 90% of command 3.54 us, cores flipped by 3.38 us, peak current 0.991 A (overshoot 46 % of cmd), peak after flip 0.991 A
+  Vds peak during pulse 100 V, after turn-off 102 V, gate peak 10.0 V
+  MOSFET energy per pulse 0 uJ, Rs 2 uJ, series resistor 442 uJ (= 2.21 W at 5 kHz, 15.5 W at 35 kHz); average MOSFET power: 0.00 W at 1 kHz, 0.00 W at 5 kHz, 0.00 W at 20 kHz, 0.0 W at 35 kHz (both strings alternate: per channel the pulse rate is half the clo
+-- Rser 100 TON 5
+  time to 90% of command 3.54 us, cores flipped by 3.38 us, peak current 0.991 A (overshoot 46 % of cmd), peak after flip 0.991 A
+  Vds peak during pulse 100 V, after turn-off 102 V, gate peak 10.0 V
+  MOSFET energy per pulse 1 uJ, Rs 1 uJ, series resistor 246 uJ (= 1.23 W at 5 kHz, 8.6 W at 35 kHz); average MOSFET power: 0.00 W at 1 kHz, 0.01 W at 5 kHz, 0.03 W at 20 kHz, 0.0 W at 35 kHz (both strings alternate: per channel the pulse rate is half the cloc
+-- Rser 150 TON 11
+  time to 90% of command 3.72 us, cores flipped by 3.48 us, peak current 0.663 A (overshoot -2 % of cmd), peak after flip 0.663 A
+  Vds peak during pulse 100 V, after turn-off 101 V, gate peak 10.0 V
+  MOSFET energy per pulse 0 uJ, Rs 2 uJ, series resistor 558 uJ (= 2.79 W at 5 kHz, 19.5 W at 35 kHz); average MOSFET power: 0.00 W at 1 kHz, 0.00 W at 5 kHz, 0.00 W at 20 kHz, 0.0 W at 35 kHz (both strings alternate: per channel the pulse rate is half the clo
+-- Rser 150 TON 7
+  time to 90% of command 3.72 us, cores flipped by 3.48 us, peak current 0.663 A (overshoot -2 % of cmd), peak after flip 0.663 A
+  Vds peak during pulse 100 V, after turn-off 101 V, gate peak 10.0 V
+  MOSFET energy per pulse 1 uJ, Rs 1 uJ, series resistor 294 uJ (= 1.47 W at 5 kHz, 10.3 W at 35 kHz); average MOSFET power: 0.00 W at 1 kHz, 0.01 W at 5 kHz, 0.03 W at 20 kHz, 0.0 W at 35 kHz (both strings alternate: per channel the pulse rate is half the clo
+-- Rser 150 TON 5
+  time to 90% of command 3.72 us, cores flipped by 3.48 us, peak current 0.663 A (overshoot -2 % of cmd), peak after flip 0.663 A
+  Vds peak during pulse 100 V, after turn-off 101 V, gate peak 10.0 V
+  MOSFET energy per pulse 2 uJ, Rs 1 uJ, series resistor 162 uJ (= 0.81 W at 5 kHz, 5.7 W at 35 kHz); average MOSFET power: 0.00 W at 1 kHz, 0.01 W at 5 kHz, 0.04 W at 20 kHz, 0.1 W at 35 kHz (both strings alternate: per channel the pulse rate is half the cloc

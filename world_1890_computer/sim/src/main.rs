@@ -22,6 +22,8 @@ mod nativemap;
 mod rom;
 mod rope;
 mod rung2;
+mod clockdrv;
+mod rung1;
 mod net;
 mod netcount;
 mod plane;
@@ -222,6 +224,14 @@ fn restoring_limit(t: Turns, diode: f64) -> f64 {
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("rung1") {
+        rung1::run();
+        return;
+    }
+    if std::env::args().nth(1).as_deref() == Some("clockdrv") {
+        clockdrv::run();
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("rung2") {
         rung2::run();
         return;

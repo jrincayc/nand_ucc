@@ -32,7 +32,7 @@ Code: `sim/src/gate.rs` `demo_scan` (`sdloop chain demoscan`), env `DEMO_KPHI` (
 Convention: circle = core; horizontal wires through it = signal windings, a dot marks the start of a winding (inhibit windings are wound opposite, dot at the far end); one diode stack of 3 in series per loop; clock windings are in one series string per phase (inset at the bottom).
 Logic: rung 0: Y = (A and not B) or C. Rung 1: Q = (Q or LD) and not (LD and not D) (3 cores in a 2-phase loop). Rung 2: S = OR(A>B, B>A), C = A and not (not B) with a constant-ONE core for the NOT; IA, IA2 and IB, IB2 are copies written by a double-pole switch because of the fan-out limit of 2.
 
-| | cores (incl. switch inputs) | windings | turns | wire | diodes | Rt 2.7R | Ls 100uH | Rw 22R | Rp 4.7R | switch poles |
+| | cores (incl. switch inputs) | windings | turns | wire | diodes | Rt 2.7R | Ls 100uH | Rw 22R | Rp 47R | switch poles |
 |---|---|---|---|---|---|---|---|---|---|---|
 | rung 0 | 7 (3 in + 4) | 23 | 197 | 1.6 m | 7 x 3 = 21 | 6 | 6 | 3 | 1 | 3 |
 | rung 1 | 5 (2 in + 3) | 19 | 156 | 1.2 m | 6 x 3 = 18 | 5 | 5 | 2 | 1 | 2 |
@@ -42,4 +42,8 @@ Logic: rung 0: Y = (A and not B) or C. Rung 1: Q = (Q or LD) and not (LD and not
 
 ## Rung 2 simulated as built (2026-12-28)
 `sdloop rung2` (`sim/src/rung2.rs`, results `sim/rung2_results.txt`): all 11 cores, switch-written input cores, gated write path, clock, probe taps. With the 4.6 uWb core: clock 3.4 At (10 turns, 0.34 A) and 70 uH per loop give slow-corner ONE 1.00, ZERO 0.00 and 40 of 40 builds at book spreads, 100 of 100 at 1.5x, 97 of 100 at 2x. Finding: the write path has to be an open circuit while the core is read (a diode cannot block the read-induced current), hence the MOSFET in the schematics. Core threshold above about 1.5x the model (0.31 At) fails, so measure it first. Details and the bench procedure: `experiments/EXPERIMENT_DEMO_RUNGS.md`; parts: `experiments/BOM.md`.
+Diodes: 5 x 1N4148 per loop, probe resistor 47 ohm, clock 34 units (0.38 A at 10 turns) after the silicon-diode and rung 1 multi-cycle simulations (sim/rung1_silicon_scan.txt); the rung 1 tap with 4.7 ohm failed.
+Clock driver: use a MOSFET switch with a series resistor (150 ohm at 100 V for a 2x threshold), not a regulated sink; see experiments/EXPERIMENT_DEMO_RUNGS.md and sim/clockdrv_scan.txt, rung2_rser_scan.txt.
+Clock driver with finite compliance (sim/rung2_driver_scan.txt): rail 100 V, current 0.3-1.5 A, 10 turns covers thresholds 1x-3x; 60 V only at 1x.
+Retune scan for a higher core threshold (2026-12-28, `sim/rung2_retune_scan*.txt`): clock current must scale with the threshold (0.34 A at 1x, 0.7 A at 2x, 1.2 A at 3x) and L drop to 30-40 uH; phase length does not matter in the model. See experiments/EXPERIMENT_DEMO_RUNGS.md.
 Values changed from the first scan: series inductance 100 -> 70 uH, write resistor 27 -> 22 ohm (+ MOSFET), clock 2.9 -> 3.4 At, write loop diode replaced by a MOSFET.

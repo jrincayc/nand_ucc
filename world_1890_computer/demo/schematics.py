@@ -4,8 +4,8 @@ Usage: python3 schematics.py OUTDIR [N0 N1 N2 Ni]"""
 import sys, itertools, html
 
 N0, N1, N2, NI = (int(x) for x in sys.argv[2:6]) if len(sys.argv) > 5 else (10, 12, 2, 3)
-ND = 3           # silicon diodes in series in every loop (forward drop about 4.8x the germanium model)
-RT, RW, RP, LS = '2.7R', '22R', '4.7R', '70uH'
+ND = 5           # 1N4148 diodes in series in every loop (rung 1 register bit needs 5, see sim/rung1_silicon_scan.txt)
+RT, RW, RP, LS = '2.7R', '22R', '47R', '70uH'
 NW = 10          # write winding on an input core (not simulated: the gate simulation sets input cores directly)
 
 # ----------------------------------------------------------------------------- netlists
