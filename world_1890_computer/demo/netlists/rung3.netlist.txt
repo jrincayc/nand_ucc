@@ -1,0 +1,21 @@
+in 4
+dff 0
+w4 = NAND w2 w2
+w5 = NAND w0 w4
+w6 = NAND w0 w0
+w7 = NAND w6 w2
+w8 = NAND w5 w7
+w9 = NAND w0 w2
+w10 = NAND w9 w9
+w11 = NAND w3 w3
+w12 = NAND w1 w11
+w13 = NAND w1 w1
+w14 = NAND w13 w3
+w15 = NAND w12 w14
+w16 = NAND w1 w3
+w17 = NAND w15 w9
+w18 = NAND w15 w15
+w19 = NAND w18 w10
+w20 = NAND w17 w19
+w21 = NAND w15 w10
+w22 = NAND w16 w21

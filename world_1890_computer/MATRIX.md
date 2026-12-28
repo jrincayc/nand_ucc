@@ -122,3 +122,11 @@ Table (10 turns, 4.8 cm2, 28 us pulse, back emf 4 V; spurious peak is the larges
   The select-and-read time of the ROM is still the assumed 2 levels.
 * **ROM core restore:** solved in the single-word model, see ROM.md (R5 restore) and `sim/rope_restore_results.txt`: a per-row set winding,
   12 us pulse of 0.6 At or more two levels after the select, 24/24 builds at book spreads x1 and x1.5. Not yet in the matrix model or the netlist.
+
+## ROM line-driver waveform: spreads and rope read (2026-12-27)
+
+Files: `sim/rom_seltrans_results.txt`, `sim/rope_wave_results.txt`, `sim/rope_wave_restore_results.txt`. New hook: `ROPE_WAVE=<file>` (a `t mmf` list written by `MX_DUMP`) replaces the ideal select pulse in `sdloop chain rope`; `ROPE_WSCALE` scales it.
+
+* **Select transient with spreads** (64 x 64, 2 turns, 1 cm2 discs, selected row 5.6 V and unselected columns 3.8 V behind 2 ohm, threshold 0.21 At, 20 builds): worst spurious forward mmf on an unselected core 41 % of threshold at book spreads, 48 % at x1.5; the selected line reaches 1.2 At in 4.8 us and settles at 1.85 At (peak 2.43 At), 1.9 A. At 4 ohm the line settles at only 1.08 At, below the 1.2 At needed, so 2 ohm is the working value (or a higher rail).
+* **The waveform has a release undershoot**: the mmf goes to -0.145 At about 2 us after the pulse ends (line discharge), then decays over about 10 us. In the rope read this leaves the word core with up to 0.065 of its flux set (0.078 at x1.5) when the strict criterion "word core fully reset after the read" is applied: only 13 of 24 builds pass that at x1 (10 at x1.5), against 24/24 for the ideal pulse. Raising the amplitude makes it worse (the undershoot grows), lowering it also does not help. The S0 flip and the disturb check pass in 24/24 builds at both spreads, so reading is correct; the partly set word core is not an error because the set pulse of the restore follows.
+* **Full cycle (select with this waveform, S0 read, set pulse 12 us), 24 builds each**: 16 sense wires per word, set pulse **1.0 At**: 24/24 at x1 and x1.5 (S0 left after the read at most 0.023); **set pulse 0.6 At: 0/24 and 1/24**, with the ideal pulse as well. The 0.6 At of ROM.md (R5 restore) was found for 8 sense wires (8 wires: 24/24 at 0.6 and 1.0 At, with the real waveform too). So the restore needs **1.0 At (1.0 A, one turn) for the 16-wire word**.

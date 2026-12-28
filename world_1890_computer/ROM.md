@@ -223,3 +223,5 @@ and with F0 spread of 11 % the bias window above F0 is narrower than the spread.
 Hardware: one set winding of 1 turn per row (64 windings of 64 cores, about 0.6 to 1 A, 12 us), one more wire through each of the 4,096
 cores, 64 set drivers, and the 64 row decode outputs delayed by 2 levels (about 130 more cores). Rows are enough because the other cores in the
 row are already ONE and do not change.
+
+**Correction (2026-12-27):** the 0.6 At set pulse above was found with 8 sense wires per word core. With the real 16 wires it fails (0/24); **1.0 At for 12 us (1.0 A in the one-turn set winding) passes 24/24 at book spreads x1 and x1.5**, also with the real line-driver select waveform (MATRIX.md, `sim/rope_wave_restore_results.txt`). Set drivers: 64, 1.0 A each.

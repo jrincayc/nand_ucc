@@ -1,0 +1,7 @@
+in 2
+dff 1
+q0 <= w6
+w3 = NAND w1 w1
+w4 = NAND w2 w3
+w5 = NAND w0 w1
+w6 = NAND w4 w5

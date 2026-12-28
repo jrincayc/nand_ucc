@@ -1,0 +1,21 @@
+# rope read, k=16 sense wires, fr=1, 24 builds per row; pass = margin >= 0 (S0 flips >0.95, word core left <0.05, no disturb)
+ideal spreads x1: 24/24 pass, worst margin 0.050
+wave1 spreads x1: 13/24 pass, worst margin -0.015
+wave0.8 spreads x1: 20/24 pass, worst margin -0.008
+wave0.6 spreads x1: 19/24 pass, worst margin -0.012
+ideal spreads x1.5: 24/24 pass, worst margin 0.050
+wave1 spreads x1.5: 10/24 pass, worst margin -0.028
+wave0.8 spreads x1.5: 13/24 pass, worst margin -0.021
+wave0.6 spreads x1.5: 11/24 pass, worst margin -0.026
+# rope read part 2: strict 'word core left <0.05' criterion is dropped; S0 flip and disturb only, then the full restore cycle
+wave, spreads x1: S0 flips and no disturb 24/24; worst word-core flux left after the read tail 0.06532612094989558
+wave, spreads x1.5: S0 flips and no disturb 24/24; worst word-core flux left after the read tail 0.07846078082973183
+## restore cycle with wave, spreads x1
+restore k=16 nu=255 uone=false tb=None ds=None tc=None dset=None spread x1: 0/24 pass; worst S0 before read 1.000, S0 after read 0.000, R at end 0.416, S0 at end 0.000, disturb 0.000
+restore k=16 nu=255 uone=true tb=None ds=None tc=None dset=None spread x1: 0/24 pass; worst S0 before read 1.000, S0 after read 0.000, R at end 0.416, S0 at end 0.000, disturb 0.000
+## restore cycle with wave, spreads x1.5
+restore k=16 nu=255 uone=false tb=None ds=None tc=None dset=None spread x1.5: 0/24 pass; worst S0 before read 1.000, S0 after read 0.023, R at end 0.411, S0 at end 0.000, disturb 0.000
+restore k=16 nu=255 uone=true tb=None ds=None tc=None dset=None spread x1.5: 0/24 pass; worst S0 before read 1.000, S0 after read 0.023, R at end 0.411, S0 at end 0.000, disturb 0.000
+## restore cycle, ideal pulse
+restore k=16 nu=255 uone=false tb=None ds=None tc=None dset=None spread x1.5: 0/24 pass; worst S0 before read 1.000, S0 after read 0.001, R at end 0.344, S0 at end 0.000, disturb 0.000
+restore k=16 nu=255 uone=true tb=None ds=None tc=None dset=None spread x1.5: 0/24 pass; worst S0 before read 1.000, S0 after read 0.001, R at end 0.344, S0 at end 0.000, disturb 0.000

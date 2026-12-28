@@ -98,6 +98,10 @@ pub fn cycle(p: &P, seed: u64, w: f64) -> R {
     let restore = std::env::var("RESTORE").is_ok();
     let (tb, tbw, ds, tc, tcw, dset) = (ev("REST_TB", 28.0), ev("REST_TBW", 3.0), ev("REST_DS", 0.25), ev("REST_TC", 56.0), ev("REST_TCW", 3.0), ev("REST_DSET", 0.6));
     let ttot = if restore { tc + tcw + 30.0 } else { p.tr + 10.0 };
+    // ROPE_WAVE=file of "t mmf" lines (seltrans MX_DUMP): the select mmf from the line-driver model replaces the ideal pulse
+    let wave: Option<Vec<(f64, f64)>> = std::env::var("ROPE_WAVE").ok().map(|f| std::fs::read_to_string(f).unwrap().lines().filter_map(|l| { let mut it = l.split_whitespace(); Some((it.next()?.parse().ok()?, it.next()?.parse().ok()?)) }).collect());
+    let wave_at = |t: f64| -> f64 { match &wave { None => 0.0, Some(w) => { if t <= w[0].0 { return w[0].1; } for i in 1..w.len() { if t <= w[i].0 { let f = (t - w[i - 1].0) / (w[i].0 - w[i - 1].0); return w[i - 1].1 + f * (w[i].1 - w[i - 1].1); } } 0.0 } } };
+    let wscale = ev("ROPE_WSCALE", 1.0);
     let (mut s0_pre, mut s0_post, mut s0_end) = (1.0f64, 0.0f64, 0.0f64);
     for st in 0..(ttot / DT) as usize {
         let t = (st as f64 + 0.5) * DT;
@@ -107,7 +111,7 @@ pub fn cycle(p: &P, seed: u64, w: f64) -> R {
             if st as f64 * DT <= tb && (st as f64 + 1.0) * DT > tb { for b in 0..k { s0_pre = s0_pre.min(net.phi[1 + b] / net.cores[1 + b].flux); } }
             if st as f64 * DT <= tb + tbw + 2.0 && (st as f64 + 1.0) * DT > tb + tbw + 2.0 { for b in 0..k { s0_post = s0_post.max(net.phi[1 + b] / net.cores[1 + b].flux); } }
         }
-        if !(restore && t >= tc && t <= tc + tcw) { drive[0] = if sel.is_some() { 0.0 } else { dw * pulse(t, p.tr) }; }
+        if !(restore && t >= tc && t <= tc + tcw) { drive[0] = if sel.is_some() { 0.0 } else if wave.is_some() { wscale * wave_at(t) } else { dw * pulse(t, p.tr) }; }
         if let Some((_, _, v)) = sel { net.emf[k] = v * pulse(t, p.tr); }
         net.step(&drive, DT);
         for b in 0..k {

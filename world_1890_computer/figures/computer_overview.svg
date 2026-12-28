@@ -14,10 +14,10 @@
 <text x="160" y="146" text-anchor="middle">ring registers D, A, PC, IR</text>
 <text x="160" y="164" text-anchor="middle">8-bit parallel ripple-carry ALU, flags</text>
 <text x="160" y="182" text-anchor="middle">jump resolved in an extra state</text>
-<text x="160" y="218" text-anchor="middle" font-weight="bold">4,523 cores</text>
-<text x="160" y="238" text-anchor="middle">tick T = 48 levels = 1.34 ms</text>
-<text x="160" y="256" text-anchor="middle">2.7 ticks per instruction (about 3.7 ms)</text>
-<text x="160" y="290" text-anchor="middle" fill="#555">read data arrives 16 levels</text>
+<text x="160" y="218" text-anchor="middle" font-weight="bold">4,739 cores</text>
+<text x="160" y="238" text-anchor="middle">tick T = 50 levels = 1.4 ms</text>
+<text x="160" y="256" text-anchor="middle">2.7 ticks per instruction (about 3.8 ms)</text>
+<text x="160" y="290" text-anchor="middle" fill="#555">read data arrives 18 levels</text>
 <text x="160" y="306" text-anchor="middle" fill="#555">after the address</text>
 
 <!-- memsel -->
@@ -29,8 +29,8 @@
 <text x="475" y="196" text-anchor="middle" font-size="12">ROM rows a1..a6, cols a7..a11,a13</text>
 <text x="475" y="214" text-anchor="middle" font-size="12">(3-bit predecodes, 8 x 8 products)</text>
 <text x="475" y="232" text-anchor="middle" font-size="12">RAM rows a4..a7, cols a0..a3</text>
-<text x="475" y="268" text-anchor="middle" font-weight="bold">1,092 cores, 7 levels</text>
-<text x="475" y="288" text-anchor="middle" fill="#555" font-size="12">(2,234 with 256 RAM word lines)</text>
+<text x="475" y="268" text-anchor="middle" font-weight="bold">1,352 cores, 7 levels</text>
+<text x="475" y="288" text-anchor="middle" fill="#555" font-size="12">(plus 576 line-driver cores)</text>
 
 <line x1="290" y1="140" x2="360" y2="140" stroke="#333" stroke-width="3" marker-end="url(#ar)"/>
 <text x="325" y="132" text-anchor="middle" font-size="12">addr[14]</text>
@@ -138,18 +138,19 @@
 <!-- totals -->
 <rect x="30" y="490" width="150" height="150" rx="6" fill="#fff" stroke="#bbb"/>
 <text x="105" y="512" text-anchor="middle" font-size="12" font-weight="bold">Core totals</text>
-<text x="42" y="534" font-size="11">CPU           4,523</text>
-<text x="42" y="550" font-size="11">memsel        1,092</text>
-<text x="42" y="566" font-size="11">memout          335</text>
-<text x="42" y="582" font-size="11">ROM          ~4,500</text>
-<text x="42" y="598" font-size="11">RAM          ~2,400</text>
-<text x="42" y="620" font-size="11" font-weight="bold">about 13,000</text>
-<text x="42" y="634" font-size="10" fill="#555">plus tape interface</text>
+<text x="42" y="530" font-size="10">CPU           4,739</text>
+<text x="42" y="543" font-size="10">memsel        1,352</text>
+<text x="42" y="556" font-size="10">memout          335</text>
+<text x="42" y="569" font-size="10">line drivers    576</text>
+<text x="42" y="582" font-size="10">ROM          4,352</text>
+<text x="42" y="595" font-size="10">RAM          2,304</text>
+<text x="42" y="612" font-size="11" font-weight="bold">about 13,700</text>
+<text x="42" y="628" font-size="10" fill="#555">plus tape interface</text>
 
 <!-- clock -->
 <rect x="790" y="690" width="280" height="85" rx="8" fill="#fffbe0" stroke="#b39b00" stroke-width="2"/>
 <text x="930" y="714" text-anchor="middle" font-weight="bold" font-size="14">Clock and supply</text>
 <text x="930" y="734" text-anchor="middle" font-size="12">two-phase pulse source (CLOCK.md), 28 us</text>
-<text x="930" y="750" text-anchor="middle" font-size="12">per level, 48 levels per tick; resets every</text>
+<text x="930" y="750" text-anchor="middle" font-size="12">per level, 50 levels per tick; resets every</text>
 <text x="930" y="766" text-anchor="middle" font-size="12">core and drives the ONE cores (not drawn)</text>
 </svg>

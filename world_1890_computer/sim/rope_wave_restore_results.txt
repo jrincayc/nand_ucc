@@ -1,0 +1,25 @@
+# full restore cycle (select, S0 read, set pulse) with the ROM line-driver waveform; REST_TCW=12 us set pulse
+## k=8 set 0.6 At spreads x1: wave / ideal
+24/24 pass; worst S0 before read 1.000, S0 after read 0.000, R at end 1.000, S0 at end 0.000, disturb 0.000
+24/24 pass; worst S0 before read 1.000, S0 after read 0.000, R at end 1.000, S0 at end 0.000, disturb 0.000
+## k=8 set 0.6 At spreads x1.5: wave / ideal
+24/24 pass; worst S0 before read 1.000, S0 after read 0.018, R at end 1.000, S0 at end 0.000, disturb 0.000
+24/24 pass; worst S0 before read 1.000, S0 after read 0.000, R at end 1.000, S0 at end 0.000, disturb 0.000
+## k=8 set 1.0 At spreads x1: wave / ideal
+24/24 pass; worst S0 before read 1.000, S0 after read 0.000, R at end 1.000, S0 at end 0.000, disturb 0.000
+24/24 pass; worst S0 before read 1.000, S0 after read 0.000, R at end 1.000, S0 at end 0.000, disturb 0.000
+## k=8 set 1.0 At spreads x1.5: wave / ideal
+24/24 pass; worst S0 before read 1.000, S0 after read 0.018, R at end 1.000, S0 at end 0.000, disturb 0.000
+24/24 pass; worst S0 before read 1.000, S0 after read 0.000, R at end 1.000, S0 at end 0.000, disturb 0.000
+## k=16 set 0.6 At spreads x1: wave / ideal
+0/24 pass; worst S0 before read 1.000, S0 after read 0.000, R at end 0.825, S0 at end 0.000, disturb 0.000
+0/24 pass; worst S0 before read 1.000, S0 after read 0.000, R at end 0.766, S0 at end 0.000, disturb 0.000
+## k=16 set 0.6 At spreads x1.5: wave / ideal
+1/24 pass; worst S0 before read 1.000, S0 after read 0.023, R at end 0.800, S0 at end 0.000, disturb 0.000
+0/24 pass; worst S0 before read 1.000, S0 after read 0.001, R at end 0.731, S0 at end 0.000, disturb 0.000
+## k=16 set 1.0 At spreads x1: wave / ideal
+24/24 pass; worst S0 before read 1.000, S0 after read 0.000, R at end 1.000, S0 at end 0.000, disturb 0.000
+24/24 pass; worst S0 before read 1.000, S0 after read 0.000, R at end 0.998, S0 at end 0.000, disturb 0.000
+## k=16 set 1.0 At spreads x1.5: wave / ideal
+24/24 pass; worst S0 before read 1.000, S0 after read 0.023, R at end 1.000, S0 at end 0.000, disturb 0.000
+24/24 pass; worst S0 before read 1.000, S0 after read 0.001, R at end 0.987, S0 at end 0.000, disturb 0.000

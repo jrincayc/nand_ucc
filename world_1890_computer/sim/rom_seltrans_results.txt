@@ -1,0 +1,13 @@
+# ROM select transient with spreads (64x64, N=2, 1 cm2 discs, F0 0.21 At, selected needs 1.2 At)
+## rd=2 ohm, spread x1
+nominal: selected mmf reaches 1.2 At at 4.86 us, peak 2.43 At, final 1.85 At, core flux done at 4.78 us; unselected forward peak 0.0592 At = 28 % of F0 (0.21 At) at 2.00 us in (20,0), first above half F0 at NaN us; reverse peak 0.037 At; peak driver current selected 1.91 A, unselected 0.03 A
+worst of 20: unselected forward peak 0.0853 At = 41 % of F0, selected reaches 1.2 At at 4.78 us, driver peak sel 1.90 A / other 0.04 A
+## rd=2 ohm, spread x1.5
+nominal: selected mmf reaches 1.2 At at 4.86 us, peak 2.43 At, final 1.85 At, core flux done at 4.78 us; unselected forward peak 0.0592 At = 28 % of F0 (0.21 At) at 2.00 us in (20,0), first above half F0 at NaN us; reverse peak 0.037 At; peak driver current selected 1.91 A, unselected 0.03 A
+worst of 20: unselected forward peak 0.0998 At = 48 % of F0, selected reaches 1.2 At at 4.74 us, driver peak sel 1.88 A / other 0.04 A
+## rd=4 ohm, spread x1
+nominal: selected mmf reaches 1.2 At at 7.44 us, peak 1.68 At, final 1.08 At, core flux done at 7.26 us; unselected forward peak 0.0351 At = 17 % of F0 (0.21 At) at 2.00 us in (20,0), first above half F0 at NaN us; reverse peak 0.021 At; peak driver current selected 1.14 A, unselected 0.02 A
+worst of 20: unselected forward peak 0.0508 At = 24 % of F0, selected reaches 1.2 At at 7.28 us, driver peak sel 1.13 A / other 0.03 A
+## rd=4 ohm, spread x1.5
+nominal: selected mmf reaches 1.2 At at 7.44 us, peak 1.68 At, final 1.08 At, core flux done at 7.26 us; unselected forward peak 0.0351 At = 17 % of F0 (0.21 At) at 2.00 us in (20,0), first above half F0 at NaN us; reverse peak 0.021 At; peak driver current selected 1.14 A, unselected 0.02 A
+worst of 20: unselected forward peak 0.0599 At = 29 % of F0, selected reaches 1.2 At at 7.18 us, driver peak sel 1.12 A / other 0.04 A

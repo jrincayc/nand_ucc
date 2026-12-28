@@ -133,3 +133,18 @@ which is still a fitted number.
 `gen_memsel.py` now builds the RAM column line as `ramcol[y] = (RAM region) AND NOT (column y selected)` (one inhibit core each), so every column except the selected one is driven in the read (RAM_LSM.md, anticoincidence select). The old column line was the predecoded address itself. `memsel` mapped: 1,352 cores (was 1,321 in the same mapper, +31), ramcol at levels 4-6 (was 2-3), ramrow 4-5; the rows of the ROM and the arm strobes (levels 6-8) still set the memory latency, so mem=16 is unchanged. Checked: 0 mismatches over addresses 0x0000-0x33FF and 0x3FFF with we=0/1 (RAM row = a7..a4, selected column = a3..a0 is the one idle line). `netlist_sim` now takes the selected RAM word as row active and column idle (`src/main.rs`): K1 (26,475 ticks) and K5fast (220,127 ticks) PASS at mem=16 with `NS_MEMCORES=1 NS_MEMTEST=1 NS_RAM=256`, 0 bad reads.
 
 Not in `memsel`, counted by hand (estimates): the 32 RAM line drivers (a control core and a switch core each, about 64 cores plus 32 batteries and series resistors), the 64 ROM set drivers and about 130 delay cores for the ROM restore (ROM.md). That is about 350 cores, under 3 % of the machine, so the whole computer stays about 14,000 to 15,000 cores. The RAM no longer needs its 256 Cu2O discs (1,230 cm2); the ROM still needs its 4,096 reset discs.
+
+## Line drivers in the totals (2026-12-27)
+
+A mapped netlist cannot hold the driver stages: the mapper folds a buffer (two NANDs in series) away, so putting them into `gen_memsel.py` only added fan-out copies (checked: 1,667 cores with no extra level). They are counted by hand and enter the timing as two more memory levels (a control core and a switch core per line):
+
+| Item | Lines | Cores each | Cores |
+|---|---|---|---|
+| RAM row and column drivers | 32 | 2 | 64 |
+| ROM select drivers (64 rows, 64 columns) | 128 | 2 | 256 |
+| ROM set rows (restore), two-core delay, then control and switch | 64 | 4 | 256 |
+| Total | | | 576 |
+
+`netlist_sim ... mem=18` (memory 16 + 2 levels): CPU 4,739 cores (was 4,637 at mem=16), T = 50 levels (was 48), read data at level 23; K1 and K5fast PASS with the mapped `memsel`/`memout`. Time per instruction about 3.8 ms (2.7 ticks of 1.4 ms).
+
+Whole computer: CPU 4,739 + memsel 1,352 + memout 335 + drivers 576 + ROM 4,352 (4,096 word and 256 sense cores) + RAM 2,304 (256 select and 2,048 memory cores) = **13,658, about 13,700 cores**, plus the tape interface. The earlier figure of 15,000 to 16,000 used the first, much larger `memsel`. The switch cores are power cores (larger flux, a few turns on a heavier wire), not logic cores, so 576 understates the winding cost of the drivers; the 40 V batteries and series resistors are not counted.

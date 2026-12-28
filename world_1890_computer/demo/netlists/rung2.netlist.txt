@@ -1,0 +1,9 @@
+in 2
+dff 0
+w2 = NAND w1 w1
+w3 = NAND w0 w2
+w4 = NAND w0 w0
+w5 = NAND w4 w1
+w6 = NAND w3 w5
+w7 = NAND w0 w1
+w8 = NAND w7 w7

@@ -23,8 +23,7 @@ def build_memsel():
     lo = onehot4(n, a[0:4])
     hi_all = onehot4(n, a[4:8])
     hz = n.not_(or_tree(n, a[8:14]))                    # a13..a8 all zero: RAM region
-    # RAM select cores (RAM_LSM.md) sit in a 16 x 16 diode matrix like the ROM: 16 row lines (gated by the RAM region) and
-    # 16 column lines; the Cu2O disc in series with each select core's drive winding is the AND. No 256 word-line products.
+    # RAM select cores (RAM_LSM.md): 16 row lines (gated by the RAM region) and 16 column lines; anticoincidence select below.
     ramrow = [n.and_(hz, h) for h in hi_all]
     # anticoincidence select (RAM_LSM.md): every column except the selected one is driven during the read,
     # so the column line is (RAM region) AND NOT (column selected): one inhibit core each
@@ -36,28 +35,6 @@ def build_memsel():
         t = [n.and_(t[i], t[i + 1]) if i + 1 < len(t) else t[i] for i in range(0, len(t), 2)]
     armsel = n.and_(we, t[0])
     armstrobe = [n.and_(armsel, l) for l in lo]
+    # Line drivers (a control core and a switch core per line, two levels) are not built here: the mapper folds buffers away.
+    # They are counted by hand in MEMORY_MAP.md and enter the timing as two more memory levels (mem=18).
     return n.finalize({'romrow': romrow, 'romcol': romcol, 'ramrow': ramrow, 'ramcol': ramcol, 'ramwe': [ramwe], 'armstrobe': armstrobe})
-
-def build_memout():
-    n = Net(2)
-    s0 = n.bus_in('s0', 256)
-    a0 = n.input('a0')
-    ramd = n.bus_in('ramd', 8)
-    word = []
-    for k in range(16):
-        word.append(or_tree(n, [s0[g * 16 + k] for g in range(16)]))
-    na0 = n.not_(a0)
-    rd = []
-    for k in range(8):
-        romb = n.or_(n.and_(na0, word[k]), n.and_(a0, word[8 + k]))
-        rd.append(n.or_(romb, ramd[k]))
-    return n.finalize({'rdata': rd})
-
-if __name__ == '__main__':
-    out = sys.argv[1]; os.makedirs(out, exist_ok=True)
-    for name, c in (('memsel', build_memsel()), ('memout', build_memout())):
-        open(f'{out}/{name}.netlist.txt', 'w').write(c.to_text())
-        with open(f'{out}/{name}.iface.txt', 'w') as f:
-            for k, v in c.buses.items(): f.write(f'bus {k} ' + ' '.join(map(str, v)) + '\n')
-            for k, v in c.outs.items(): f.write(f'out {k} ' + ' '.join(map(str, v)) + '\n')
-        print(name, 'NAND gates', len(c.gates), 'inputs', c.n_in)
