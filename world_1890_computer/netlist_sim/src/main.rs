@@ -1,6 +1,7 @@
 //! netlist_sim: layer 1 of the world_1890 computer simulation. Maps a NAND/DFF netlist onto inhibit/OR cores,
 //! builds the explicit balanced physical core netlist (delay chains, fan-out trees, ONE cores), checks it
 //! structurally, and runs programs on it with a memory model. Usage in README.md.
+mod analog;
 mod mapper;
 mod phys;
 use phys::Phys;
@@ -352,6 +353,10 @@ fn load_prog(path: &str) -> Prog {
     p
 }
 
+fn arg_env<T: std::str::FromStr>(k: &str, d: T) -> T {
+    std::env::var(k).ok().and_then(|v| v.parse().ok()).unwrap_or(d)
+}
+
 fn bus(v: &[u64], ids: &[usize]) -> usize {
     ids.iter().enumerate().map(|(i, &c)| ((v[c] & 1) as usize) << i).sum()
 }
@@ -371,6 +376,10 @@ fn run_prog(b: &Built, ifc: &Iface, p: &Prog, mc: Option<&MemCores>) -> (usize, 
     let mut state = vec![0u64; nreg];
     let probe = std::env::var("NS_PROBE").is_ok();
     let mut used = 0usize;
+    // layer 2: analog check of selected ticks (NS_ANALOG=1; NS_ASTART first tick, NS_ASTRIDE spacing, NS_ATICKS how many)
+    let mut an = if std::env::var("NS_ANALOG").is_ok() { Some(analog::Analog::new(ph, net.nin, analog::parse_mode())) } else { None };
+    let (a_start, a_stride, a_max): (usize, usize, usize) = (arg_env("NS_ASTART", 1), arg_env("NS_ASTRIDE", 1), arg_env("NS_ATICKS", 20));
+    let mut tno = 0usize;
     let mut tick = |v: &mut Vec<u64>, state: &mut Vec<u64>, m: &mut Machine, rs: bool, used: &mut usize| {
         for j in 0..nreg {
             for &c in &ph.copies[net.nin + j] {
@@ -394,6 +403,18 @@ fn run_prog(b: &Built, ifc: &Iface, p: &Prog, mc: Option<&MemCores>) -> (usize, 
             }
         }
         ph.eval(v);
+        if let Some(a) = an.as_mut() {
+            if tno >= a_start && (tno - a_start) % a_stride == 0 && a.ticks < a_max {
+                a.tick(ph, v, tno);
+                if a.closed {
+                    for &(cc, b) in &a.out {
+                        if ((v[cc] & 1) == 1) != b { a.diverged += 1; }
+                        v[cc] = b as u64;
+                    }
+                }
+            }
+        }
+        tno += 1;
         if probe && !rs {
             // does the read data change anything this tick? flip every bit and compare captures and write
             let base: Vec<u64> = (0..nreg).map(|j| v[ph.capture[j][0]] & 1).collect();
@@ -421,6 +442,9 @@ fn run_prog(b: &Built, ifc: &Iface, p: &Prog, mc: Option<&MemCores>) -> (usize, 
     }
     if probe {
         println!("  read data used in {} of {} ticks ({:.1} %)", used, p.ticks, 100.0 * used as f64 / p.ticks as f64);
+    }
+    if let Some(a) = an.as_ref() {
+        a.report();
     }
     let ok_ram = m.ram == p.fram;
     let ok_arm = m.arm == p.arm;

@@ -1,0 +1,15 @@
+# rung2, ideal clock, threshold scale KF (x0.21 At), clock N0eq (x0.1125 At), L uH, silicon 5 diodes, 20 builds at book spreads and 1.5x
+KF=5 N0=250 L=30 W=1 |  slow corner: smallest ONE 1.00, largest ZERO 0.00 fast corner: smallest ONE 1.00, largest ZERO 0.00 20 of 20 correct (worst ONE 0.73, worst ZERO 0.00) peak logic-loop current 1.788 A 
+KF=5 N0=250 L=30 W=1.5 |  slow corner: smallest ONE 1.00, largest ZERO 0.00 fast corner: smallest ONE 1.00, largest ZERO 0.00 19 of 20 correct (worst ONE 0.24, worst ZERO 0.00) peak logic-loop current 1.972 A 
+KF=5 N0=250 L=20 W=1 |  slow corner: smallest ONE 1.00, largest ZERO 0.00 fast corner: smallest ONE 1.00, largest ZERO 0.00 20 of 20 correct (worst ONE 1.00, worst ZERO 0.00) peak logic-loop current 2.000 A 
+KF=5 N0=250 L=20 W=1.5 |  slow corner: smallest ONE 1.00, largest ZERO 0.00 fast corner: smallest ONE 1.00, largest ZERO 0.00 20 of 20 correct (worst ONE 0.89, worst ZERO 0.00) peak logic-loop current 2.000 A 
+KF=8 N0=400 L=30 W=1 |  slow corner: smallest ONE 0.00, largest ZERO 0.00 fast corner: smallest ONE 1.00, largest ZERO 0.00 5 of 20 correct (worst ONE 0.00, worst ZERO 0.00) peak logic-loop current 1.914 A 
+KF=8 N0=400 L=30 W=1.5 |  slow corner: smallest ONE 0.00, largest ZERO 0.00 fast corner: smallest ONE 1.00, largest ZERO 0.00 5 of 20 correct (worst ONE 0.00, worst ZERO 0.13) peak logic-loop current 2.000 A 
+KF=8 N0=400 L=20 W=1 |  slow corner: smallest ONE 0.09, largest ZERO 0.00 fast corner: smallest ONE 1.00, largest ZERO 0.00 19 of 20 correct (worst ONE 0.44, worst ZERO 0.00) peak logic-loop current 2.000 A 
+KF=8 N0=400 L=20 W=1.5 |  slow corner: smallest ONE 0.09, largest ZERO 0.00 fast corner: smallest ONE 1.00, largest ZERO 0.00 17 of 20 correct (worst ONE 0.01, worst ZERO 0.00) peak logic-loop current 2.000 A 
+KF=12 N0=600 L=30 W=1 |  slow corner: smallest ONE 0.00, largest ZERO 0.00 fast corner: smallest ONE 0.00, largest ZERO 0.00 0 of 20 correct (worst ONE 0.00, worst ZERO 0.00) peak logic-loop current 1.821 A 
+KF=12 N0=600 L=30 W=1.5 |  slow corner: smallest ONE 0.00, largest ZERO 0.00 fast corner: smallest ONE 0.00, largest ZERO 0.00 0 of 20 correct (worst ONE 0.00, worst ZERO 0.00) peak logic-loop current 1.871 A 
+KF=12 N0=600 L=20 W=1 |  slow corner: smallest ONE 0.00, largest ZERO 0.00 fast corner: smallest ONE 0.77, largest ZERO 0.00 0 of 20 correct (worst ONE 0.00, worst ZERO 0.30) peak logic-loop current 2.000 A 
+KF=12 N0=600 L=20 W=1.5 |  slow corner: smallest ONE 0.00, largest ZERO 0.00 fast corner: smallest ONE 0.77, largest ZERO 0.00 0 of 20 correct (worst ONE 0.00, worst ZERO 0.70) peak logic-loop current 2.000 A 
+KF=16 N0=800 L=20 W=1 |  slow corner: smallest ONE 0.00, largest ZERO 0.00 fast corner: smallest ONE 0.00, largest ZERO 0.00 0 of 20 correct (worst ONE 0.00, worst ZERO 0.00) peak logic-loop current 1.466 A 
+KF=16 N0=800 L=20 W=1.5 |  slow corner: smallest ONE 0.00, largest ZERO 0.00 fast corner: smallest ONE 0.00, largest ZERO 0.00 0 of 20 correct (worst ONE 0.00, worst ZERO 0.00) peak logic-loop current 1.847 A 

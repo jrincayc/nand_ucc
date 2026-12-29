@@ -1,7 +1,8 @@
 # The model simulated by `sim/`
 
 Units: A, V, ohm, ampere-turn (At), us, uWb, uH. (1 uWb/us = 1 V.)
-This describes `sim/src/main.rs` as it is, including its shortcuts.
+This describes `sim/src/main.rs` as it is, including its shortcuts. The first sections are the book design with a germanium diode;
+the demo's values, the silicon diode and the later simulators are in "Update 2026-12-28" at the end.
 
 ## Circuit
 
@@ -11,7 +12,7 @@ One transmitting core A, `n` = 2 identical receiving cores B, one diode.
                                                              |   (n in series)
                                     loop current i(t) >= 0   +-- N2 [core B]
 
-Design simulated: N0 = 29, N1 = 31, N2 = 4 (book, Table 9.2).
+Design simulated here: N0 = 29, N1 = 31, N2 = 4 (book, Table 9.2). The demo uses different turns (see the update at the end).
 
 ## Variables
 * i: loop current. Phi_A, Phi_B: switching flux of one core.
@@ -215,3 +216,37 @@ contains two cores of multiplicity 127.5 (the other 255 words of the plane, stor
 information current as a prescribed ampere-turn drive on memory and unselected cores. `Net.mult`
 multiplies a core's emf contribution. Diode-free loops (`Diode::Short`). See RAM_LSM.md.
 Test: `sdloop chain lsm [name=value ...] [scan|grid|chain|cuchain|words|trace]`.
+
+## Update 2026-12-28: demo values, silicon diode, later simulators
+
+**Demo design values** (DEMO.md, `experiments/BOM.md`; these replace the book turns for anything that is to be built):
+clock N0 = 10 turns, output N1 = 12, data N2 = 2, inhibit Ni = 3, write Nw = 10; loop L 40-70 uH (70 in the CPU run);
+loop resistance Rt 2.7 ohm in the demo (model loop R 1.75 ohm x spread; the CPU run uses a scale of 1.6); 5 x 1N4148 per loop; 47 ohm probe resistor; phase 14 us.
+The clock is given in "units" of the model's 0.1125 A per turn: N0eq = 34 (3.8 At) at the model threshold, and it must scale with the core threshold
+(about 110 units at 3x). The clock driver is an unregulated MOSFET switch with a series resistor from +100 V (150 ohm gives about 0.66 A for a 2x core,
+75 ohm about 1.3 A for 3x), on-time at least 9 us, a string choke of about 10 uH and a UF4007 flyback diode (`sim/src/clockdrv.rs`).
+
+**Silicon diode** (`sim/src/cuox.rs`, `Diode::Silicon(cap_uF)`): v = k (1.752 * 0.02585 * ln(1 + x/2.52e-9) + 0.568 x), x the junction current in A,
+for n diodes in series k = n (times the spread), capacitance 4 pF / n, reverse resistance 10 Mohm, so `x <= 0: v = x * 1e7`.
+It replaces the germanium table above in `rung1.rs`, `rung2.rs` and in the CPU analog run. The germanium sections above still describe `main.rs`.
+
+**Core constants for the demo cores**: the model's flux is scaled by `DEMO_KPHI` (14.4 for Metglas-class ribbon); `DEMO_KF` scales the threshold,
+`DEMO_KGS` the switching constant, `DEMO_KR` the loop resistance. Squareness 0.9. Limits found with these (CORES.md): threshold up to about 3x, Gs up to about 2-3x.
+
+**Demo rungs** (`sim/src/rung1.rs`, `rung2.rs`): rung 1 is a register bit run for over 1,000 cycles; rung 2 is the logic loop pattern the CPU uses:
+one loop per sender holds the sender's N1 winding and its receivers' windings (up to 2, +N2 for an input, -Ni for an inhibit input),
+cores are read by the clock toward ZERO in the phase of their level, a read core ends at ZERO, input and ONE cores are written by a switch (written
+digitally in this model). Corners: slow, fast, random(seed) with the draws given in `rung2.rs`.
+
+**Whole-CPU analog run** (`netlist_sim/src/analog.rs`, ANALOG.md): the same core and diode model, one switching core per physical core and the loops of
+the rung-2 pattern, solved level by level (only active loops are stepped, 40 Gauss-Seidel sweeps, 26-step bisection, 0.05 us). The core model is the
+same as `net.rs` (checked line by line); the loop's L and diode-capacitance terms use the previous time step. Modes: resync (each core compared, then set to
+its digital value), cascade, closed loop (analog register state carried to the next tick) and an ideal restorer after each inhibit/NOT.
+Finding: with these values an inhibit/NOT output with a = ONE, b = ZERO is only 0.56-0.83 of full, so the closed loop fails without a restoring stage.
+
+**Changes to the statements above**
+* "Not modelled" still holds for leakage, temperature, eddy currents, winding resistance of strings, string coupling and flux decay of an idle core.
+* The fan-out limit of 2 receivers per loop (measured in `gate.rs` for the book cores) is used unchanged in the CPU run; it has not been re-measured for the demo cores.
+* Gate defaults in `gate.rs` (L 60 uH, book turns) are not the demo's; the demo values are set by environment variables in `rung2.rs`
+  (`R2_SIL`, `R2_N0`, `R2_L`, `R2_W`, `R2_PHASE`, `R2_TRIALS`) and in `analog.rs` (`NS_A*`).
+* Validation is unchanged: only against the book's numbers; no measured demo circuit exists yet.

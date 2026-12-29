@@ -118,3 +118,7 @@ K5fast: the tuned decoder, 220,127 ticks (80,712 instructions) for the same 600 
 checks all reads. `netlist_sim comb NETLIST IFACE` maps a combinational block alone. See `../MEMORY_MAP.md`.
 
 RAM select (2026-12-27): `memsel` outputs `ramcol[y]` as "RAM region AND NOT column y selected" (anticoincidence, RAM_LSM.md); the memory model in `src/main.rs` takes word (x, y) when `ramrow[x]` is on and `ramcol[y]` is off. K1 and K5fast PASS at mem=16 with `NS_MEMCORES=1 NS_MEMTEST=1 NS_RAM=256`.
+
+## Layer 2: analog run
+
+`NS_ANALOG=1` runs the sampled ticks through an analog model of every core and loop (`src/analog.rs`); see `ANALOG.md`.

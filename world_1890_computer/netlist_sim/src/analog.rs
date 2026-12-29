@@ -1,0 +1,460 @@
+//! Layer 2: the physical core netlist as an analog circuit. Every physical core becomes a switching core with its own drawn
+//! spreads; every sender gets diode loops (silicon stacks, loop L and R) into its receivers' windings, built like the demo
+//! rungs (sdloop rung2). Step s of a tick drives the cores of level s with a clock pulse (a read: it clears them and pushes
+//! their stored ONE through the loops into level s+1). Registers, read data, reset and ONE cores are written digitally at the
+//! start of the tick (switch-written, as in the demo); the capture loops into the register cores are analog.
+//! Each core is compared with the digital reference (`Phys::eval`) just before it is read.
+//!
+//! Env (all optional): NS_AMODE slow | fast | rand:SEED (default rand:1), NS_AW spread multiple (1 = book), NS_AN0 clock
+//! ampere-turns in 0.1125 A units (34), NS_AL loop L uH (70), NS_ASIL diodes per loop (5), NS_AN1/AN2/ANI turns 12/2/3,
+//! NS_AKPHI core flux scale 14.4, NS_AKF threshold scale 1, NS_AKGS switching constant scale 1, NS_APHASE us (14), NS_ADT us (0.05),
+//! NS_AKR loop R scale 1.6.
+use crate::phys::{Phys, PK};
+
+const MID: [f64; 6] = [0.320, 0.210, 0.5075, 0.1125, 1.0, 1.75];
+const BOOK: [f64; 6] = [0.078, 0.048, 0.074, 0.111, 0.15, 0.43];
+
+fn envf(k: &str, d: f64) -> f64 {
+    std::env::var(k).ok().and_then(|v| v.parse().ok()).unwrap_or(d)
+}
+
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub enum Mode {
+    Slow,
+    Fast,
+    Random(u64),
+}
+
+#[derive(Clone, Copy)]
+struct ACore {
+    flux: f64,
+    thr: f64,
+    gs: f64,
+    sq: f64,
+}
+impl ACore {
+    fn switched(&self, old: f64, f: f64, dt: f64) -> f64 {
+        let over = if f > self.thr { f - self.thr } else if f < -self.thr { f + self.thr } else { 0.0 };
+        (old + dt * self.flux * over / self.gs).clamp(0.0, self.flux)
+    }
+    fn reversible(&self, f: f64) -> f64 {
+        let d = self.flux * (1.0 - self.sq) / (1.0 + self.sq);
+        d * (f / (5.0 * self.thr)).clamp(-1.0, 1.0)
+    }
+}
+
+struct ALoop {
+    w: Vec<(usize, f64)>, // sender first (N1 turns), then receiver windings
+    sender: usize,
+    level: usize,
+    k: f64,
+    r: f64,
+    l: f64,
+    cap: f64,
+    i: f64,
+    v: f64,
+    pi: f64,
+    pv: f64,
+}
+
+struct Rng(u64);
+impl Rng {
+    fn u(&mut self) -> f64 {
+        self.0 ^= self.0 >> 12;
+        self.0 ^= self.0 << 25;
+        self.0 ^= self.0 >> 27;
+        (self.0.wrapping_mul(0x2545_F491_4F6C_DD1D) >> 11) as f64 / (1u64 << 52) as f64 - 1.0
+    }
+}
+
+#[derive(Default, Clone)]
+pub struct KindStat {
+    pub n: usize,
+    pub bad: usize,
+    pub min_one: f64,
+    pub max_zero: f64,
+}
+
+pub struct Analog {
+    cores: Vec<ACore>,
+    phi: Vec<f64>,
+    psi: Vec<f64>,
+    loops: Vec<ALoop>,
+    level: Vec<usize>,
+    by_level: Vec<Vec<usize>>,
+    send_by_level: Vec<Vec<usize>>,
+    amp: Vec<f64>,
+    rise: f64,
+    phase: f64,
+    dt: f64,
+    ph_n: usize,
+    ling: Vec<usize>,
+    pub kinds: Vec<(String, KindStat)>,
+    pub ticks: usize,
+    pub ticks_bad_core: usize,
+    pub ticks_bad_out: usize,
+    pub first_bad: Vec<(usize, String)>,
+    reg_pairs: Vec<(usize, usize)>, // (capture core, register copy core)
+    taps: Vec<usize>,
+    pub peak_i: f64,
+    pub n_loops: usize,
+    pub out: Vec<(usize, bool)>,
+    pub closed: bool,
+    pub diverged: usize,
+}
+
+fn kind_of(ph: &Phys, i: usize) -> usize {
+    let c = &ph.cores[i];
+    match c.k {
+        PK::Src => 0,
+        PK::One => 1,
+        PK::Inh if c.is_not => 2,
+        PK::Inh => 3,
+        PK::Or => 4,
+        PK::Dly => 5,
+    }
+}
+const KNAMES: [&str; 6] = ["source/register", "ONE", "NOT", "inhibit", "OR", "delay"];
+
+pub fn parse_mode() -> Mode {
+    match std::env::var("NS_AMODE").unwrap_or("rand:1".to_string()).as_str() {
+        "slow" => Mode::Slow,
+        "fast" => Mode::Fast,
+        s => Mode::Random(s.strip_prefix("rand:").and_then(|v| v.parse().ok()).unwrap_or(1)),
+    }
+}
+
+impl Analog {
+    pub fn new(ph: &Phys, nin: usize, mode: Mode) -> Analog {
+        let w = envf("NS_AW", 1.0);
+        let (n1, n2, ni) = (envf("NS_AN1", 12.0), envf("NS_AN2", 2.0), envf("NS_ANI", 3.0));
+        let (l, sil, kr) = (envf("NS_AL", 70.0), envf("NS_ASIL", 5.0), envf("NS_AKR", 1.6));
+        let (kphi, kf, kgs) = (envf("NS_AKPHI", 14.4), envf("NS_AKF", 1.0), envf("NS_AKGS", 1.0));
+        let n0eq = envf("NS_AN0", 34.0);
+        let mut rng = Rng(match mode { Mode::Random(s) => s.wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1, _ => 1 });
+        let mut pick = |slow: f64| match mode { Mode::Slow => slow, Mode::Fast => -slow, Mode::Random(_) => rng.u() * w };
+        let nphys = ph.cores.len();
+        let mut cores: Vec<ACore> = vec![];
+        let mut mkcore = |pick: &mut dyn FnMut(f64) -> f64| {
+            let flux = MID[0] * kphi * (1.0 + BOOK[0] * if let Mode::Random(_) = mode { pick(0.0) } else { 0.0 });
+            let thr = kf * match mode {
+                Mode::Slow => MID[1] * (1.0 + BOOK[1]),
+                Mode::Fast => 0.15,
+                Mode::Random(_) => 0.185 + 0.035 * pick(0.0),
+            };
+            let gs = kgs * MID[2] * (1.0 + BOOK[2] * pick(1.0));
+            ACore { flux, thr, gs, sq: envf("NS_ASQ", 0.9) }
+        };
+        for _ in 0..nphys {
+            cores.push(mkcore(&mut pick));
+        }
+        // consumers per sender
+        let mut cons: Vec<Vec<(usize, f64)>> = vec![vec![]; nphys];
+        for (i, c) in ph.cores.iter().enumerate() {
+            match c.k {
+                PK::Src | PK::One => {}
+                PK::Dly => cons[c.a].push((i, n2)),
+                PK::Or => {
+                    cons[c.a].push((i, n2));
+                    cons[c.b].push((i, n2));
+                }
+                PK::Inh => {
+                    cons[c.a].push((i, n2));
+                    cons[c.b].push((i, -ni));
+                }
+            }
+        }
+        // sinks: capture core -> register copy (analog), taps -> a dummy external receiver
+        let mut reg_pairs = vec![];
+        for (j, caps) in ph.capture.iter().enumerate() {
+            for (cidx, &cc) in caps.iter().enumerate() {
+                let rc = ph.copies[nin + j][cidx];
+                cons[cc].push((rc, n2));
+                reg_pairs.push((cc, rc));
+            }
+        }
+        let mut taps = vec![];
+        for &(_, tc) in &ph.taps {
+            let d = cores.len();
+            cores.push(mkcore(&mut pick));
+            cons[tc].push((d, n2));
+            taps.push(tc);
+        }
+        let nt = cores.len();
+        let mut level = vec![0usize; nt];
+        for i in 0..nphys {
+            level[i] = ph.cores[i].level;
+        }
+        // Src/ONE cores are read one step before their consumers, whatever nominal level they carry
+        let mut mism = 0;
+        for i in 0..nphys {
+            if matches!(ph.cores[i].k, PK::Src | PK::One) && !cons[i].is_empty() {
+                let lv: Vec<usize> = cons[i].iter().map(|&(c, _)| ph.cores[c.min(nphys - 1)].level).collect();
+                let mn = *lv.iter().min().unwrap();
+                if lv.iter().any(|&x| x != mn) { mism += 1; }
+                level[i] = mn.saturating_sub(1);
+            }
+        }
+        if mism > 0 { eprintln!("analog: {mism} source/ONE cores feed consumers at different levels (read at the earliest)"); }
+        // dummy receivers read after their sender
+        for (d, &tc) in (nphys..nt).zip(taps.iter()) {
+            level[d] = ph.cores[tc].level + 1;
+        }
+        let tmax = ph.t + 2;
+        let mut loops: Vec<ALoop> = vec![];
+        for s in 0..nphys {
+            for chunk in cons[s].chunks(2) {
+                let mut w = vec![(s, n1)];
+                w.extend(chunk.iter().cloned());
+                let k = sil * (1.0 + BOOK[4] * pick(1.0));
+                loops.push(ALoop {
+                    w,
+                    sender: s,
+                    level: level[s],
+                    k,
+                    r: MID[5] * kr * (1.0 + BOOK[5] * pick(1.0)),
+                    l: l * (1.0 + 0.15 * pick(0.0)),
+                    cap: 4.0e-6 / sil,
+                    i: 0.0,
+                    v: 0.0,
+                    pi: 0.0,
+                    pv: 0.0,
+                });
+            }
+        }
+        let mut by_level = vec![vec![]; tmax + 1];
+        for i in 0..nt {
+            by_level[level[i].min(tmax)].push(i);
+        }
+        let mut send_by_level = vec![vec![]; tmax + 1];
+        for (m, lp) in loops.iter().enumerate() {
+            send_by_level[lp.level.min(tmax)].push(m);
+        }
+        let amp = (0..=tmax).map(|_| n0eq * MID[3] * (1.0 + BOOK[3] * pick(-1.0))).collect();
+        let rise = if mode == Mode::Fast { 1.0 } else { 2.0 };
+        let phase = envf("NS_APHASE", 14.0);
+        let dt = envf("NS_ADT", 0.05);
+        let kinds = KNAMES.iter().map(|s| (s.to_string(), KindStat { min_one: 9.0, ..Default::default() })).collect();
+        let n_loops = loops.len();
+        Analog {
+            cores, phi: vec![0.0; nt], psi: vec![0.0; nt], loops, level, by_level, send_by_level, amp, rise, phase, dt,
+            ph_n: nphys, ling: vec![], kinds, ticks: 0, ticks_bad_core: 0, ticks_bad_out: 0, first_bad: vec![], reg_pairs, taps,
+            peak_i: 0.0, n_loops, out: vec![], closed: envf("NS_ACLOSED", 0.0) > 0.5, diverged: 0,
+        }
+    }
+
+    fn diode_v(x: f64, k: f64) -> f64 {
+        if x > 0.0 { k * (1.752 * 0.02585 * (1.0 + x / 2.52e-9).ln() + x * 0.568) } else { x * 1e7 }
+    }
+
+    /// Run one tick against the reference values `v` (bit 0 of each entry; sources already set). `ph` supplies kinds and capture.
+    pub fn tick(&mut self, ph: &Phys, v: &[u64], tick_no: usize) {
+        let nphys = self.ph_n;
+        // digital writes: sources and ONE cores
+        for i in 0..nphys {
+            if matches!(ph.cores[i].k, PK::Src | PK::One) {
+                let one = ph.cores[i].k == PK::One || (v[i] & 1) == 1;
+                self.phi[i] = if one { self.cores[i].flux } else { 0.0 };
+                self.psi[i] = 0.0;
+            }
+        }
+        for lp in self.loops.iter_mut() {
+            lp.i = 0.0;
+            lp.v = 0.0;
+            lp.pi = 0.0;
+            lp.pv = 0.0;
+        }
+        self.ling.clear();
+        let mut bad_core = false;
+        let mut first: Option<String> = None;
+        let tmax = self.by_level.len() - 1;
+        let steps = (self.phase / self.dt) as usize;
+        let ton = self.phase - 2.0;
+        let mut mmf = vec![0.0f64; self.cores.len()];
+        let mut pre = vec![-1.0f64; self.cores.len()];
+        let cons_n: Vec<usize> = (0..self.cores.len()).map(|i| self.loops.iter().filter(|l| l.sender == i).count()).collect();
+        for s in 0..=tmax {
+            // compare with the reference just before the read
+            for &c in &self.by_level[s] {
+                if c >= nphys {
+                    continue;
+                }
+                let kd = kind_of(ph, c);
+                let frac = self.phi[c] / self.cores[c].flux;
+                pre[c] = frac;
+                let want = (v[c] & 1) == 1;
+                let st = &mut self.kinds[kd].1;
+                st.n += 1;
+                if want {
+                    if frac < st.min_one { st.min_one = frac; }
+                } else if frac > st.max_zero {
+                    st.max_zero = frac;
+                }
+                if want && frac < 0.85 && std::env::var("NS_AWEAK").is_ok() && kd != 0 && kd != 1 {
+                    let pc = &ph.cores[c];
+                    eprintln!("WEAK {:.2} lvl {s} core {c} {:?} a={} pre {:.2} (ref {}) b={} pre {:.2} (ref {}) fan a/b loops: {}/{}", frac, pc.k, pc.a, pre[pc.a], v[pc.a]&1, pc.b, pre[pc.b], v[pc.b]&1, cons_n[pc.a], cons_n[pc.b]);
+                }
+                if (frac > 0.5) != want {
+                    st.bad += 1;
+                    if !bad_core {
+                        first = Some(format!("tick {tick_no} level {s} core {c} ({}) wants {} flux {:.2}", KNAMES[kd], want as u8, frac));
+                    }
+                    bad_core = true;
+                    if std::env::var("NS_ADBG").is_ok() && st.bad <= 6 {
+                        let pc = &ph.cores[c];
+                        let fa = pre[pc.a];
+                        let fb = pre[pc.b];
+                        eprintln!("DBG own {:.2} tick {tick_no} lvl {s} core {c} {:?} a={} (lvl {}, ref {}, pre {:.2}) b={} (lvl {}, ref {}, pre {:.2}) want {}",
+                            frac, pc.k, pc.a, ph.cores[pc.a].level, v[pc.a] & 1, fa, pc.b, ph.cores[pc.b].level, v[pc.b] & 1, fb, want as u8);
+                    }
+                }
+            }
+            if envf("NS_ARESYNC", 1.0) > 0.5 && !self.closed {
+                for &c in &self.by_level[s] {
+                    if c < nphys && !matches!(ph.cores[c].k, PK::Src | PK::One) {
+                        self.phi[c] = if (v[c] & 1) == 1 { self.cores[c].flux } else { 0.0 };
+                    }
+                }
+            }
+            if envf("NS_ARESTORE", 0.0) > 0.5 {
+                // ideal restoring stage after every inhibit/NOT: level above 0.5 -> full ONE, else ZERO
+                for &c in &self.by_level[s] {
+                    if c < nphys && ph.cores[c].k == PK::Inh {
+                        self.phi[c] = if self.phi[c] / self.cores[c].flux > 0.5 { self.cores[c].flux } else { 0.0 };
+                    }
+                }
+            }
+            // active loops: senders at this level plus loops still carrying current
+            let mut act: Vec<usize> = self.send_by_level[s].clone();
+            for &m in &self.ling {
+                if !act.contains(&m) {
+                    act.push(m);
+                }
+            }
+            let driven = &self.by_level[s];
+            let mut touched: Vec<usize> = driven.clone();
+            for &m in &act {
+                for &(c, _) in &self.loops[m].w {
+                    touched.push(c);
+                }
+            }
+            touched.sort();
+            touched.dedup();
+            let amp = self.amp[s];
+            let dt = self.dt;
+            for st in 0..steps {
+                let t = (st as f64 + 0.5) * dt;
+                let pulse = (t / self.rise).min(1.0).min((ton - t).max(0.0));
+                for &c in &touched {
+                    mmf[c] = 0.0;
+                }
+                for &c in driven {
+                    mmf[c] -= amp * pulse;
+                }
+                for &m in &act {
+                    let lp = &self.loops[m];
+                    for &(c, n) in &lp.w {
+                        mmf[c] += n * lp.pi;
+                    }
+                }
+                for _sweep in 0..40 {
+                    let mut change: f64 = 0.0;
+                    for &m in &act {
+                        let (old_i, old_v) = (self.loops[m].pi, self.loops[m].pv);
+                        let iter_i = self.loops[m].i;
+                        for &(c, n) in &self.loops[m].w {
+                            mmf[c] -= n * iter_i;
+                        }
+                        let lp = &self.loops[m];
+                        let (cap, k, r, l) = (lp.cap, lp.k, lp.r, lp.l);
+                        let resid = |x: f64| {
+                            let vd = Self::diode_v(x, k);
+                            let cur = x + cap * (vd - old_v) / dt;
+                            let mut e = -vd - r * cur - l * (cur - old_i) / dt;
+                            for &(c, n) in &lp.w {
+                                let core = &self.cores[c];
+                                let f = mmf[c] + n * cur;
+                                let new = core.switched(self.phi[c], f, dt) + core.reversible(f);
+                                e -= n * (new - self.phi[c] - self.psi[c]) / dt;
+                            }
+                            (e, cur, vd)
+                        };
+                        let (mut lo, mut hi) = (-1.0, 2.0);
+                        for _ in 0..26 {
+                            let x = 0.5 * (lo + hi);
+                            if resid(x).0 > 0.0 { lo = x; } else { hi = x; }
+                        }
+                        let (_, cur, vd) = resid(lo);
+                        change = change.max((cur - old_i).abs());
+                        let lp = &mut self.loops[m];
+                        lp.i = cur;
+                        lp.v = vd;
+                        for &(c, n) in &self.loops[m].w {
+                            mmf[c] += n * cur;
+                        }
+                    }
+                    if change < 2e-4 { break; }
+                }
+                for &c in &touched {
+                    let core = self.cores[c];
+                    self.phi[c] = core.switched(self.phi[c], mmf[c], dt);
+                    self.psi[c] = core.reversible(mmf[c]);
+                }
+                for &m in &act {
+                    self.loops[m].pi = self.loops[m].i;
+                    self.loops[m].pv = self.loops[m].v;
+                    let a = self.loops[m].i.abs();
+                    if a > self.peak_i { self.peak_i = a; }
+                }
+            }
+            // loops that still carry current continue into the next step
+            let mut next: Vec<usize> = vec![];
+            for &m in &act {
+                if self.loops[m].i.abs() > 1e-5 {
+                    next.push(m);
+                } else {
+                    self.loops[m].i = 0.0;
+                    self.loops[m].v = 0.0;
+                    self.loops[m].pi = 0.0;
+                    self.loops[m].pv = 0.0;
+                }
+            }
+            self.ling = next;
+        }
+        // outputs: capture into register copies, taps
+        let mut bad_out = false;
+        self.out.clear();
+        for &(cc, rc) in &self.reg_pairs.clone() {
+            let frac = self.phi[rc] / self.cores[rc].flux;
+            let want = (v[cc] & 1) == 1;
+            self.out.push((cc, frac > 0.5));
+            let st = &mut self.kinds[0].1;
+            if want { if frac < st.min_one { st.min_one = frac; } } else if frac > st.max_zero { st.max_zero = frac; }
+            if (frac > 0.5) != want {
+                bad_out = true;
+                if first.is_none() { first = Some(format!("tick {tick_no} register copy {rc} wants {} got {:.2}", want as u8, frac)); }
+            }
+        }
+        let _ = &self.taps;
+        self.ticks += 1;
+        if bad_core { self.ticks_bad_core += 1; }
+        if bad_out { self.ticks_bad_out += 1; }
+        if let Some(f) = first { if self.first_bad.len() < 8 { self.first_bad.push((tick_no, f)); } }
+    }
+
+    pub fn report(&self) {
+        println!("analog layer 2: {} cores, {} loops, {} ticks run", self.ph_n, self.n_loops, self.ticks);
+        println!("  ticks with any wrong core before its read: {} ; ticks with a wrong register capture: {}", self.ticks_bad_core, self.ticks_bad_out);
+        if self.closed { println!("  closed loop: analog register state replaced the digital one; {} register bits differed from the reference in {} ticks", self.diverged, self.ticks_bad_out); }
+        println!("  peak loop current {:.3} A", self.peak_i);
+        println!("  kind              reads   wrong  weakest ONE  strongest ZERO");
+        for (n, s) in &self.kinds {
+            if s.n > 0 {
+                println!("  {:<16} {:>8} {:>7}   {:>8.2}   {:>8.2}", n, s.n, s.bad, if s.min_one > 8.0 { f64::NAN } else { s.min_one }, s.max_zero);
+            }
+        }
+        for (t, m) in &self.first_bad {
+            println!("  first problems: {m} (tick {t})");
+        }
+    }
+}

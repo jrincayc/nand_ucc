@@ -1,0 +1,25 @@
+physical netlist: 3610 cores = gates 754 + NOT 69 + ONE 35 + delay chain 2371 + fan-out copies 381
+  (core list holds 3561 entries incl. 66 sources)
+  T = 38 levels (even), address ready at level 5, read data enters at level 11 (memory 6 levels)
+  register write strobes at 3 distinct levels: [16, 32, 38]
+  fan-out legalisation: 108 consumer moves in 6 passes; structure checked, 12,800 random vectors equal to the NAND netlist
+analog: 10 source/ONE cores feed consumers at different levels (read at the earliest)
+analog layer 2: 3561 cores, 3557 loops, 8 ticks run
+  ticks with any wrong core before its read: 8 ; ticks with a wrong register capture: 0
+  peak loop current 0.354 A
+  kind              reads   wrong  weakest ONE  strongest ZERO
+  source/register       944       0       1.00       0.08
+  ONE                   280       0       1.00       0.00
+  NOT                   552       0       0.62       0.40
+  inhibit              3600      24       0.31       0.70
+  OR                   2432       0       1.00       0.10
+  delay               20680       0       1.00       0.09
+  first problems: tick 100 level 25 core 1802 (inhibit) wants 0 flux 0.52 (tick 100)
+  first problems: tick 2603 level 5 core 810 (inhibit) wants 1 flux 0.31 (tick 2603)
+  first problems: tick 5106 level 16 core 1425 (inhibit) wants 0 flux 0.58 (tick 5106)
+  first problems: tick 7609 level 12 core 1381 (inhibit) wants 0 flux 0.51 (tick 7609)
+  first problems: tick 10112 level 16 core 1428 (inhibit) wants 0 flux 0.50 (tick 10112)
+  first problems: tick 12615 level 16 core 1428 (inhibit) wants 0 flux 0.50 (tick 12615)
+  first problems: tick 15118 level 16 core 1428 (inhibit) wants 0 flux 0.50 (tick 15118)
+  first problems: tick 17621 level 12 core 1381 (inhibit) wants 0 flux 0.51 (tick 17621)
+data/K1.prog.txt: 26475 ticks, ram equal arm equal (1200 writes) (2389.3s) -> PASS

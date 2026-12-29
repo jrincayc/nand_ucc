@@ -1,0 +1,18 @@
+# rung2, silicon 5 diodes, ideal clock; KGS = switching-constant multiplier (tape thickness / eddy limit), KF = threshold multiplier
+KF=1 N0=34 L=40 KGS=1 |  slow corner: smallest ONE 1.00, largest ZERO 0.00 fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 20 of 20 correct on all four inputs (worst ONE 1.00, worst ZERO 0.16) 
+KF=1 N0=34 L=40 KGS=10 |  slow corner: smallest ONE 0.01, largest ZERO 0.00 fast corner: smallest ONE 0.52, largest ZERO 0.00 random builds at 1x book spreads: 0 of 20 correct on all four inputs (worst ONE 0.04, worst ZERO 0.03) 
+KF=1 N0=34 L=40 KGS=30 |  slow corner: smallest ONE 0.00, largest ZERO 0.00 fast corner: smallest ONE 0.02, largest ZERO 0.00 random builds at 1x book spreads: 0 of 20 correct on all four inputs (worst ONE 0.00, worst ZERO 0.00) 
+KF=1 N0=60 L=40 KGS=60 |  slow corner: smallest ONE 0.00, largest ZERO 0.00 fast corner: smallest ONE 0.00, largest ZERO 0.00 random builds at 1x book spreads: 0 of 20 correct on all four inputs (worst ONE 0.00, worst ZERO 0.00) 
+KF=1 N0=100 L=40 KGS=100 |  slow corner: smallest ONE 0.00, largest ZERO 0.00 fast corner: smallest ONE 0.00, largest ZERO 0.00 random builds at 1x book spreads: 0 of 20 correct on all four inputs (worst ONE 0.00, worst ZERO 0.00) 
+KF=3 N0=110 L=40 KGS=1 |  slow corner: smallest ONE 1.00, largest ZERO 0.00 fast corner: smallest ONE 1.00, largest ZERO 0.00 random builds at 1x book spreads: 20 of 20 correct on all four inputs (worst ONE 1.00, worst ZERO 0.00) 
+KF=3 N0=110 L=40 KGS=10 |  slow corner: smallest ONE 0.00, largest ZERO 0.00 fast corner: smallest ONE 0.66, largest ZERO 0.00 random builds at 1x book spreads: 0 of 20 correct on all four inputs (worst ONE 0.01, worst ZERO 0.00) 
+KF=3 N0=160 L=40 KGS=30 |  slow corner: smallest ONE 0.00, largest ZERO 0.00 fast corner: smallest ONE 0.04, largest ZERO 0.00 random builds at 1x book spreads: 0 of 20 correct on all four inputs (worst ONE 0.00, worst ZERO 0.00) 
+# rung2 KF=1 N0=34 L=40 silicon 5 diodes: KGS x phase length
+PHASE=14 KGS=2 |  slow corner: smallest ONE 1.00, largest ZERO 0.00 fast corner: smallest ONE 1.00, largest ZERO 0.00 20 of 20 correct  (worst ONE 1.00, worst ZERO 0.13) 
+PHASE=14 KGS=3 |  slow corner: smallest ONE 0.59, largest ZERO 0.00 fast corner: smallest ONE 1.00, largest ZERO 0.00 20 of 20 correct  (worst ONE 0.98, worst ZERO 0.11) 
+PHASE=14 KGS=5 |  slow corner: smallest ONE 0.18, largest ZERO 0.00 fast corner: smallest ONE 1.00, largest ZERO 0.00 17 of 20 correct  (worst ONE 0.38, worst ZERO 0.09) 
+PHASE=14 KGS=10 |  slow corner: smallest ONE 0.01, largest ZERO 0.00 fast corner: smallest ONE 0.52, largest ZERO 0.00 0 of 20 correct  (worst ONE 0.04, worst ZERO 0.03) 
+PHASE=40 KGS=2 |  slow corner: smallest ONE 1.00, largest ZERO 0.00 fast corner: smallest ONE 1.00, largest ZERO 0.00 20 of 20 correct  (worst ONE 1.00, worst ZERO 0.13) 
+PHASE=40 KGS=3 |  slow corner: smallest ONE 0.59, largest ZERO 0.00 fast corner: smallest ONE 1.00, largest ZERO 0.00 20 of 20 correct  (worst ONE 0.98, worst ZERO 0.11) 
+PHASE=40 KGS=5 |  slow corner: smallest ONE 0.18, largest ZERO 0.00 fast corner: smallest ONE 1.00, largest ZERO 0.00 17 of 20 correct  (worst ONE 0.38, worst ZERO 0.09) 
+PHASE=40 KGS=10 |  slow corner: smallest ONE 0.01, largest ZERO 0.00 fast corner: smallest ONE 0.52, largest ZERO 0.00 0 of 20 correct  (worst ONE 0.04, worst ZERO 0.03) 
