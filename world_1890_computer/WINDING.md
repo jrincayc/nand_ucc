@@ -25,6 +25,8 @@ turns (148,000): the delay padding of NATIVE_CARRY.md is also most of the windin
 Clock windings alone are 43 percent (85,500 turns). They sit in strings of 20 to 40 cores (CLOCK.md) and can be
 wound as one continuous wire per string.
 
+**Update 2026-12-29 (closed-loop fix, netlist_sim/ANALOG.md):** one loop per inhibit winding adds 230 loops (3,557 to 3,787), about 1,150 diodes and 2,760 turns (about 1 percent of the turns); the CPU now has about 19,000 loop diodes at 5 per loop. The 45-unit clock raises the clock current to 0.51 A at 10 turns; the clock winding counts above (29 turns book, 10 turns demo) are unchanged. Joints: add about 2 per new loop (about 460).
+
 ## 3. Wire (estimates)
 - Core: 16 mm mean path, tape 1/16 inch wide, 22 wraps of 1/4 mil tape (CORES.md); in a case, hole about 4 mm,
   height about 2.5 mm. One turn is about 8 mm of wire.

@@ -1,0 +1,30 @@
+== GATE=1 mem=14
+physical netlist: 3230 cores = gates 799 + NOT 70 + ONE 35 + delay chain 1913 + fan-out copies 413
+  T = 26 levels (even), address ready at level 5, read data enters at level 19 (memory 14 levels)
+    level 16: 40 registers, 96 register copy cores to write
+    level 26: 26 registers, 37 register copy cores to write
+  netlist MDR: 26475 ticks + 22862 wait ticks = 49337 (86.4 % more)
+data/K1.prog.txt: 26475 ticks, ram equal arm equal (1200 writes) (0.7s) -> PASS
+  netlist MDR: 29730 ticks + 26230 wait ticks = 55960 (88.2 % more)
+data/K2.prog.txt: 29730 ticks, ram equal arm equal (0 writes) (0.8s) -> PASS
+  netlist MDR: 7979 ticks + 7068 wait ticks = 15047 (88.6 % more)
+data/K3.prog.txt: 7979 ticks, ram equal arm equal (0 writes) (0.2s) -> PASS
+  netlist MDR: 90286 ticks + 75832 wait ticks = 166118 (84.0 % more)
+data/K4.prog.txt: 90286 ticks, ram equal arm equal (5202 writes) (2.3s) -> PASS
+  netlist MDR: 220127 ticks + 195603 wait ticks = 415730 (88.9 % more)
+data/K5fast.prog.txt: 220127 ticks, ram equal arm equal (600 writes) (6.1s) -> PASS
+== GATE=1 mem=17
+physical netlist: 3228 cores = gates 799 + NOT 70 + ONE 35 + delay chain 1913 + fan-out copies 411
+  T = 26 levels (even), address ready at level 5, read data enters at level 22 (memory 17 levels)
+    level 16: 40 registers, 96 register copy cores to write
+    level 26: 26 registers, 37 register copy cores to write
+  netlist MDR: 26475 ticks + 22862 wait ticks = 49337 (86.4 % more)
+data/K1.prog.txt: 26475 ticks, ram equal arm equal (1200 writes) (0.7s) -> PASS
+  netlist MDR: 29730 ticks + 26230 wait ticks = 55960 (88.2 % more)
+data/K2.prog.txt: 29730 ticks, ram equal arm equal (0 writes) (0.8s) -> PASS
+  netlist MDR: 7979 ticks + 7068 wait ticks = 15047 (88.6 % more)
+data/K3.prog.txt: 7979 ticks, ram equal arm equal (0 writes) (0.2s) -> PASS
+  netlist MDR: 90286 ticks + 75832 wait ticks = 166118 (84.0 % more)
+data/K4.prog.txt: 90286 ticks, ram equal arm equal (5202 writes) (2.5s) -> PASS
+  netlist MDR: 220127 ticks + 195603 wait ticks = 415730 (88.9 % more)
+data/K5fast.prog.txt: 220127 ticks, ram equal arm equal (600 writes) (6.1s) -> PASS

@@ -1,0 +1,5 @@
+rung 1 register bit: 100 cycles per run (load 1, hold, load 0, hold, random), N0eq 45 L 70 sil 5
+  slow corner: worst stored ONE 1.00, worst ZERO 0.00, wrong cycles 0
+  fast corner: worst stored ONE 1.00, worst ZERO 0.00, wrong cycles 0
+random builds at 1x book spreads: 8 of 8 held and loaded correctly every cycle (worst ONE 1.00, worst ZERO 0.00)
+random builds at 1.5x book spreads: 8 of 8 held and loaded correctly every cycle (worst ONE 1.00, worst ZERO 0.18)

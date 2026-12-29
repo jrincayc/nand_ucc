@@ -1,0 +1,49 @@
+== NS_MDR=always
+  MDR mode always: 26475 ticks + 26475 wait ticks = 52950 (100.0 % more)
+data/K1.prog.txt: 26475 ticks, ram equal arm equal (1200 writes) (0.4s) -> PASS
+  MDR mode always: 29730 ticks + 29730 wait ticks = 59460 (100.0 % more)
+data/K2.prog.txt: 29730 ticks, ram equal arm equal (0 writes) (0.4s) -> PASS
+  MDR mode always: 7979 ticks + 7979 wait ticks = 15958 (100.0 % more)
+data/K3.prog.txt: 7979 ticks, ram equal arm equal (0 writes) (0.1s) -> PASS
+  MDR mode always: 90286 ticks + 90286 wait ticks = 180572 (100.0 % more)
+data/K4.prog.txt: 90286 ticks, ram equal arm equal (5202 writes) (1.2s) -> PASS
+  MDR mode always: 220127 ticks + 220127 wait ticks = 440254 (100.0 % more)
+data/K5fast.prog.txt: 220127 ticks, ram equal arm equal (600 writes) (3.0s) -> PASS
+== NS_MDR=cmp
+  MDR mode cmp: 26475 ticks + 24673 wait ticks = 51148 (93.2 % more)
+data/K1.prog.txt: 26475 ticks, ram equal arm equal (1200 writes) (0.5s) -> PASS
+  MDR mode cmp: 29730 ticks + 26997 wait ticks = 56727 (90.8 % more)
+data/K2.prog.txt: 29730 ticks, ram equal arm equal (0 writes) (0.4s) -> PASS
+  MDR mode cmp: 7979 ticks + 7259 wait ticks = 15238 (91.0 % more)
+data/K3.prog.txt: 7979 ticks, ram equal arm equal (0 writes) (0.1s) -> PASS
+  MDR mode cmp: 90286 ticks + 84192 wait ticks = 174478 (93.3 % more)
+data/K4.prog.txt: 90286 ticks, ram equal arm equal (5202 writes) (1.2s) -> PASS
+  MDR mode cmp: 220127 ticks + 204731 wait ticks = 424858 (93.0 % more)
+data/K5fast.prog.txt: 220127 ticks, ram equal arm equal (600 writes) (3.2s) -> PASS
+== NS_MDR=pred
+  MDR mode pred: 26475 ticks + 22862 wait ticks = 49337 (86.4 % more)
+data/K1.prog.txt: 26475 ticks, ram equal arm equal (1200 writes) (0.5s) -> PASS
+  MDR mode pred: 29730 ticks + 26230 wait ticks = 55960 (88.2 % more)
+data/K2.prog.txt: 29730 ticks, ram equal arm equal (0 writes) (0.4s) -> PASS
+  MDR mode pred: 7979 ticks + 7068 wait ticks = 15047 (88.6 % more)
+data/K3.prog.txt: 7979 ticks, ram equal arm equal (0 writes) (0.1s) -> PASS
+  MDR mode pred: 90286 ticks + 75832 wait ticks = 166118 (84.0 % more)
+data/K4.prog.txt: 90286 ticks, ram equal arm equal (5202 writes) (1.2s) -> PASS
+  MDR mode pred: 220127 ticks + 195603 wait ticks = 415730 (88.9 % more)
+data/K5fast.prog.txt: 220127 ticks, ram equal arm equal (600 writes) (3.1s) -> PASS
+== in-tick memory (no MDR), CPU size by memory latency
+mem=10
+physical netlist: 4195 cores = gates 753 + NOT 69 + ONE 35 + delay chain 2961 + fan-out copies 377
+  T = 42 levels (even), address ready at level 5, read data enters at level 15 (memory 10 levels)
+mem=14
+physical netlist: 4489 cores = gates 753 + NOT 69 + ONE 35 + delay chain 3255 + fan-out copies 377
+  T = 46 levels (even), address ready at level 5, read data enters at level 19 (memory 14 levels)
+mem=18
+physical netlist: 4739 cores = gates 753 + NOT 69 + ONE 35 + delay chain 3505 + fan-out copies 377
+  T = 50 levels (even), address ready at level 5, read data enters at level 23 (memory 18 levels)
+mem=23
+physical netlist: 5157 cores = gates 758 + NOT 69 + ONE 35 + delay chain 3916 + fan-out copies 379
+  T = 54 levels (even), address ready at level 5, read data enters at level 28 (memory 23 levels)
+== MDR CPU (read data at level 0)
+physical netlist: 2947 cores = gates 759 + NOT 69 + ONE 35 + delay chain 1700 + fan-out copies 384
+  T = 26 levels (even), address ready at level 5, read data enters at level 0 (memory 18446744073709551611 levels)

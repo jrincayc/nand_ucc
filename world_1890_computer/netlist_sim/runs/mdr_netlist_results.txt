@@ -1,0 +1,52 @@
+== HOLD=1 mem=14
+physical netlist: 4033 cores = gates 950 + NOT 66 + ONE 33 + delay chain 2456 + fan-out copies 528
+  T = 28 levels (even), address ready at level 5, read data enters at level 19 (memory 14 levels)
+  netlist MDR: 26475 ticks + 22862 wait ticks = 49337 (86.4 % more)
+data/K1.prog.txt: 26475 ticks, ram equal arm equal (1200 writes) (1.2s) -> PASS
+  netlist MDR: 29730 ticks + 26230 wait ticks = 55960 (88.2 % more)
+data/K2.prog.txt: 29730 ticks, ram equal arm equal (0 writes) (1.2s) -> PASS
+  netlist MDR: 7979 ticks + 7068 wait ticks = 15047 (88.6 % more)
+data/K3.prog.txt: 7979 ticks, ram equal arm equal (0 writes) (0.3s) -> PASS
+  netlist MDR: 90286 ticks + 75832 wait ticks = 166118 (84.0 % more)
+data/K4.prog.txt: 90286 ticks, ram equal arm equal (5202 writes) (3.4s) -> PASS
+  netlist MDR: 220127 ticks + 195603 wait ticks = 415730 (88.9 % more)
+data/K5fast.prog.txt: 220127 ticks, ram equal arm equal (600 writes) (9.1s) -> PASS
+== HOLD=1 mem=17
+physical netlist: 4032 cores = gates 950 + NOT 66 + ONE 33 + delay chain 2456 + fan-out copies 527
+  T = 28 levels (even), address ready at level 5, read data enters at level 22 (memory 17 levels)
+  netlist MDR: 26475 ticks + 22862 wait ticks = 49337 (86.4 % more)
+data/K1.prog.txt: 26475 ticks, ram equal arm equal (1200 writes) (1.0s) -> PASS
+  netlist MDR: 29730 ticks + 26230 wait ticks = 55960 (88.2 % more)
+data/K2.prog.txt: 29730 ticks, ram equal arm equal (0 writes) (1.1s) -> PASS
+  netlist MDR: 7979 ticks + 7068 wait ticks = 15047 (88.6 % more)
+data/K3.prog.txt: 7979 ticks, ram equal arm equal (0 writes) (0.3s) -> PASS
+  netlist MDR: 90286 ticks + 75832 wait ticks = 166118 (84.0 % more)
+data/K4.prog.txt: 90286 ticks, ram equal arm equal (5202 writes) (3.3s) -> PASS
+  netlist MDR: 220127 ticks + 195603 wait ticks = 415730 (88.9 % more)
+data/K5fast.prog.txt: 220127 ticks, ram equal arm equal (600 writes) (9.8s) -> PASS
+== HOLD=0 mem=14
+physical netlist: 3217 cores = gates 797 + NOT 70 + ONE 35 + delay chain 1903 + fan-out copies 412
+  T = 26 levels (even), address ready at level 5, read data enters at level 19 (memory 14 levels)
+  netlist MDR: 26475 ticks + 22862 wait ticks = 49337 (86.4 % more)
+data/K1.prog.txt: 26475 ticks, ram equal arm equal (1200 writes) (0.8s) -> PASS
+  netlist MDR: 29730 ticks + 26230 wait ticks = 55960 (88.2 % more)
+data/K2.prog.txt: 29730 ticks, ram equal arm equal (0 writes) (0.9s) -> PASS
+  netlist MDR: 7979 ticks + 7068 wait ticks = 15047 (88.6 % more)
+data/K3.prog.txt: 7979 ticks, ram equal arm equal (0 writes) (0.2s) -> PASS
+  netlist MDR: 90286 ticks + 75832 wait ticks = 166118 (84.0 % more)
+data/K4.prog.txt: 90286 ticks, ram equal arm equal (5202 writes) (2.6s) -> PASS
+  netlist MDR: 220127 ticks + 195603 wait ticks = 415730 (88.9 % more)
+data/K5fast.prog.txt: 220127 ticks, ram equal arm equal (600 writes) (6.3s) -> PASS
+== HOLD=0 mem=17
+physical netlist: 3216 cores = gates 797 + NOT 70 + ONE 35 + delay chain 1903 + fan-out copies 411
+  T = 26 levels (even), address ready at level 5, read data enters at level 22 (memory 17 levels)
+  netlist MDR: 26475 ticks + 22862 wait ticks = 49337 (86.4 % more)
+data/K1.prog.txt: 26475 ticks, ram equal arm equal (1200 writes) (0.8s) -> PASS
+  netlist MDR: 29730 ticks + 26230 wait ticks = 55960 (88.2 % more)
+data/K2.prog.txt: 29730 ticks, ram equal arm equal (0 writes) (0.9s) -> PASS
+  netlist MDR: 7979 ticks + 7068 wait ticks = 15047 (88.6 % more)
+data/K3.prog.txt: 7979 ticks, ram equal arm equal (0 writes) (0.3s) -> PASS
+  netlist MDR: 90286 ticks + 75832 wait ticks = 166118 (84.0 % more)
+data/K4.prog.txt: 90286 ticks, ram equal arm equal (5202 writes) (3.1s) -> PASS
+  netlist MDR: 220127 ticks + 195603 wait ticks = 415730 (88.9 % more)
+data/K5fast.prog.txt: 220127 ticks, ram equal arm equal (600 writes) (6.5s) -> PASS

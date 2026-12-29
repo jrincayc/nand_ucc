@@ -225,3 +225,7 @@ cores, 64 set drivers, and the 64 row decode outputs delayed by 2 levels (about 
 row are already ONE and do not change.
 
 **Correction (2026-12-27):** the 0.6 At set pulse above was found with 8 sense wires per word core. With the real 16 wires it fails (0/24); **1.0 At for 12 us (1.0 A in the one-turn set winding) passes 24/24 at book spreads x1 and x1.5**, also with the real line-driver select waveform (MATRIX.md, `sim/rope_wave_restore_results.txt`). Set drivers: 64, 1.0 A each.
+
+
+## Status of the R5 decision (2026-12-29)
+Done in simulation: rope read to nu = 255 (about 16 sense wires per word core), Cu2O select discs of 0.5 to 1 cm2 at 1.6 V, push-pull driven lines (floating lines fail: MATRIX.md), line-driver waveform with release undershoot, restore pulse 1.0 At for 12 us. Read budget 17 levels, which fits only with the memory data register (MEMORY_LATENCY.md). Still not simulated: the S0 to S3 chain on the rope's own S0 (the RAM sense chain is assumed), a current-limited line driver, the real wire R and L for nu = 255 (my guess 0.7 ohm and 1 uH), the threading procedure and its error rate, and about 2,000 to 4,000 cm2 of Cu2O plate (4,096 discs): the plate area and the pulse rating (0.5 to 0.85 A per disc) are the findings the material matrix flagged as above the assumed rating, so the Cu2O measurement experiment gates this decision. The fall-back stays R4 (2 KiB plus tape streaming).

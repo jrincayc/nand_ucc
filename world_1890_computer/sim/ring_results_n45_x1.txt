@@ -1,0 +1,4 @@
+tick one-shot ring: 26 cores, 12 periods per run, N0eq 45 sil 5 L 70
+  slow corner: worst ONE 1.00, worst ZERO 0.08, wrong core-phases 0 in 312 phases
+  fast corner: worst ONE 1.00, worst ZERO 0.15, wrong core-phases 0 in 312 phases
+random builds at 1x book spreads: 6 of 6 circulate the token correctly for 12 periods (worst ONE 1.00, worst ZERO 0.11)

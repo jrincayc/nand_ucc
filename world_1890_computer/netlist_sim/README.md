@@ -56,7 +56,7 @@ netlist run).
 - Real memory latencies (`MEMORY_LATENCY.md`): RAM 10 levels, ROM R2 14, ROM R3 style 23. CPU at those: 4,105 / 4,308 / 4,906 cores at T = 42 / 44 / 54 (the table above used a 6-level placeholder).
 
 ## Not done yet
-- The memory latencies are budgets from the existing designs, not simulated; a memory data register with wait ticks would take them out of T (about 2,840 cores at T = 26 for about 9 percent more machine time than R2; see `MEMORY_LATENCY.md`) but needs an ISA change.
+- The memory latencies are budgets from the existing designs, not simulated; a memory data register with wait ticks takes them out of T: DONE 2026-12-29 (`NS_MDR=always|cmp|pred`, `run_mdr.sh`, MEMORY_LATENCY.md last section): all kernels pass, 2,947 cores at T = 26 instead of 4,489 at T = 46 (R2), 4 percent more machine time; the MDR, wait rule and register hold are in the netlist too (`add_mdr.py`, `run_mdr_netlist.sh`): 3,230 cores at T = 26 with the strobe gate built as cores (`GATE=1`, `../STROBE_GATE.md`), 4,032 at T = 28 with logic hold.
 - Cloning adds about 100 cores of logic; whether a cloned core is practical (its inputs then drive more loops) is checked
   structurally (fan-out <= 2) but not electrically.
 - Layer 2 (per-core parameters, diode models, failures drawn from the `sdloop` pass tables) and layer 3 (placement and

@@ -7,11 +7,13 @@ Parts are from NATIVE_CARRY.md (CPU), RAM_LSM.md (RAM), ROM.md scaled up (ROM, *
 ## Totals for one computer
 | part | cores | diodes | turns (approx.) |
 |---|---|---|---|
-| CPU, Hack-vN, prefix carries and registered flags (T = 26, NATIVE_CARRY.md) | 2,950 | none counted | 200,000 |
+| CPU, Hack-vN, prefix carries and registered flags (T = 26, NATIVE_CARRY.md; the netlist_sim CPU is 3,610 cores at T = 38) | 2,950 | **about 19,000** (3,787 loops x 5 diodes, ANALOG.md; was none counted) | 200,000 (+2,760 for the split loops) |
 | RAM 256 x 8, word-organised metal cores (RAM_LSM.md) | about 2,400 | 256 to 512 selection | 17,000 |
 | ROM 8 KiB, ROM.md design scaled up (option R1 below) | **about 25,500** | **about 29,000 data** | **about 1.7 million** |
 | tape reader interface (8 contact input cores, strobe, counter) | about 100 | | |
 | **Total** | **about 31,000** | about 29,500 | **about 1.9 million turns, about 15 km of wire** |
+
+**Diode count (added 2026-12-29):** the closed-loop fix needs 5 diodes per loop and one loop per inhibit winding: 3,787 loops, about 19,000 loop diodes for the CPU alone (1N4148 in the demo; Cu2O discs in the 1890 version, which the material matrix says run above their assumed rating). The RAM adds its selection discs, the ROM its own.
 
 **The ROM is about 80 percent of the cores and of the winding.** The CPU is about 10 percent.
 
@@ -67,3 +69,14 @@ CPU 3,100-4,300 + RAM 256 B + ROM 4,500 + tape interface = about 12,000-14,000 c
 (SHOP option B): about 110,000-130,000 cores, of which the ROM is a third.
 Reliability: netlist_sim fault injection (README) shows nearly every stuck core is fatal; at 12,000+ cores a per-core defect
 rate of 1e-5 gives about 11 percent chance that a machine is fully good, so a core tester and plug-in replacement are required.
+
+## Update 2026-12-29: with the memory data register (MEMORY_LATENCY.md, last sections)
+CPU 2,947 (netlist_sim, T = 26) + MDR and wait logic about 90 (estimate) + memsel 1,352 + memout 335 + drivers 576 + ROM R5 4,352 + RAM 2,304 = **about 11,950 cores**, against 13,658 with the 4,739-core in-tick CPU (MEMORY_MAP.md). If the register hold in a wait tick is built as logic (about 165 cores) instead of gated strobes: about 12,100. K4 takes about 121 s instead of 116 s (R2) or 137 s (R3 style). Counts of diodes (CPU about 19,000 loop diodes) and turns above are for the in-tick CPU and shrink by about a third for the CPU part; they have not been recounted.
+
+**Correction 2026-12-29 (MDR built into the netlist, MEMORY_LATENCY.md last section):** the CPU with MDR is 3,216 cores at T = 26 with gated register strobes (not 2,947 + 90), 4,032 at T = 28 with logic hold. Whole computer about 12,100 (gated) or 12,950 (logic hold), against 13,658 in-tick. The 11,950 above is superseded.
+
+Strobe gate built as cores (STROBE_GATE.md): CPU with MDR 3,230 cores at T = 26; whole computer about 12,150.
+
+With the 26-core tick one-shot ring (STROBE_GATE.md): CPU with MDR, strobe gate and one-shot 3,256 cores at T = 26; whole computer about 12,180, plus register cells and strobe trees (about 530) that no variant counts.
+
+**All-in count 2026-12-29 (STROBE_GATE.md, last section): CPU with MDR, strobe gate, tick ring, register cells and strobe trees = 3,853 cores at T = 30; whole computer about 12,770 cores (in-tick CPU: 4,914 at T = 50, whole computer about 13,830). This supersedes the 12,150 above, which left out the cells and trees.**

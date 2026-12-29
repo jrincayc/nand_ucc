@@ -82,6 +82,9 @@ pub fn build(net: &Net, m: &Mapped, src_lvl: &[usize], taps_req: &[(usize, bool)
     let clone_cap: usize = std::env::var("NS_CLONE").ok().and_then(|v| v.parse().ok()).unwrap_or(8);
     let mut repl = vec![1usize; nc];
     let mut stats = Stats::default();
+    // NS_CELL=k: the register is a stored cell (REGISTER.md / rung 1: write core + O,R,Q): its write takes k extra levels after the
+    // capture core, so the strobe is k levels before T and T grows by k.
+    let cell: usize = std::env::var("NS_CELL").ok().and_then(|v| v.parse().ok()).unwrap_or(0);
     let quant: usize = std::env::var("NS_QUANT").ok().and_then(|v| v.parse().ok()).unwrap_or(16);
     // NS_RESTORE=1: the output of every inhibit/NOT core must pass through a delay core (a restoring stage) before
     // it is used, because an inhibit output can be weak (netlist_sim/ANALOG.md); consumers, registers and taps move one level later.
@@ -113,7 +116,7 @@ pub fn build(net: &Net, m: &Mapped, src_lvl: &[usize], taps_req: &[(usize, bool)
         }
         let mut tt = tmin;
         for &d in &net.dff_d {
-            tt = tt.max(lvl[m.cid[d]] + bump(m.cid[d]));
+            tt = tt.max(lvl[m.cid[d]] + bump(m.cid[d]) + cell);
         }
         for &(w, pad) in taps_req {
             if pad {
@@ -135,7 +138,7 @@ pub fn build(net: &Net, m: &Mapped, src_lvl: &[usize], taps_req: &[(usize, bool)
         }
         for (j, &d) in net.dff_d.iter().enumerate() {
             let x = m.cid[d];
-            let tg = cap_level(lvl[x] + bump(x), t, quant);
+            let tg = cap_level(lvl[x] + bump(x), t - cell, quant);
             for _ in 0..repl[net.nin + j] {
                 dem[x].push((tg - lvl[x], usize::MAX));
             }
@@ -314,8 +317,8 @@ pub fn build(net: &Net, m: &Mapped, src_lvl: &[usize], taps_req: &[(usize, bool)
     let mut cap_levels: Vec<usize> = vec![];
     for (j, &d) in net.dff_d.iter().enumerate() {
         let x = m.cid[d];
-        let off = cap_level(lvl[x] + bump(x), t, quant) - lvl[x];
-        cap_levels.push(cap_level(lvl[x], t, quant));
+        let off = cap_level(lvl[x] + bump(x), t - cell, quant) - lvl[x];
+        cap_levels.push(cap_level(lvl[x], t - cell, quant));
         let mut v = vec![];
         for _ in 0..repl[net.nin + j] {
             let c = take(&mut free[x], off);

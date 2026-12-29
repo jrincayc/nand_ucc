@@ -1,0 +1,3 @@
+tick one-shot ring: 26 cores, 20 periods per run, N0eq 45 sil 5 L 70
+  slow corner: worst ONE 1.00, worst ZERO 0.08, wrong core-phases 0 in 520 phases
+  fast corner: worst ONE 1.00, worst ZERO 0.15, wrong core-phases 0 in 520 phases

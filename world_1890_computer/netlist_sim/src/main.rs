@@ -43,8 +43,8 @@ fn arg<T: std::str::FromStr>(args: &[String], k: &str, d: T) -> T {
 
 fn make(nl: &str, ifc: &Iface, lib: &mapper::Lib, k: usize, w: f64, mem: usize) -> Built {
     let mut roots: Vec<usize> = vec![];
-    for n in ["addr", "wdata", "we"] {
-        roots.extend(&ifc.outs[n]);
+    for n in ["addr", "wdata", "we", "hold", "wstrobe"] {
+        if let Some(w) = ifc.outs.get(n) { roots.extend(w); }
     }
     roots.sort();
     roots.dedup();
@@ -53,10 +53,8 @@ fn make(nl: &str, ifc: &Iface, lib: &mapper::Lib, k: usize, w: f64, mem: usize) 
     for &a in &ifc.outs["addr"] {
         taps.push((a, false));
     }
-    for n in ["wdata", "we"] {
-        for &x in &ifc.outs[n] {
-            taps.push((x, true));
-        }
+    for n in ["wdata", "we", "hold", "wstrobe"] {
+        if let Some(w) = ifc.outs.get(n) { for &x in w { taps.push((x, true)); } }
     }
     let zeros = vec![0usize; net.nsrc];
     let rdata = &ifc.buses["rdata"];
@@ -77,6 +75,18 @@ fn make(nl: &str, ifc: &Iface, lib: &mapper::Lib, k: usize, w: f64, mem: usize) 
         for &i in rdata {
             arr[i] = r as f64;
             lv[i] = r;
+        }
+        // NS_SRCLVL=k: register outputs arrive at level k (the reader tree below a stored cell's Q core)
+        let srclvl: usize = std::env::var("NS_SRCLVL").ok().and_then(|v| v.parse().ok()).unwrap_or(0);
+        if let Ok(f) = std::env::var("NS_SRCLVL_FILE") {
+            // one level per register (reader tree depth below its stored cell), one number per line
+            for (j, l) in std::fs::read_to_string(f).unwrap().lines().enumerate() { let l: usize = l.trim().parse().unwrap(); arr[net.nin + j] = l as f64; lv[net.nin + j] = l; }
+        }
+        if srclvl > 0 { for j in 0..net.dff_d.len() { arr[net.nin + j] = srclvl as f64; lv[net.nin + j] = srclvl; } }
+        if let Some(sb) = ifc.buses.get("strobe") {
+            // strobe pulses arrive at levels 16 and T (NS_STROBE_T, default 26): the gate inputs sit one level below
+            let tt: usize = std::env::var("NS_STROBE_T").ok().and_then(|v| v.parse().ok()).unwrap_or(26);
+            for (q, &i) in sb.iter().enumerate() { let cell: usize = std::env::var("NS_CELL").ok().and_then(|v| v.parse().ok()).unwrap_or(0); let l = if q == 0 { 15 } else { tt - cell - 1 }; arr[i] = l as f64; lv[i] = l; }
         }
         let m2 = mapper::map_logic(&net, lib, k, w, true, &arr, &pen);
         let ph = phys::build(&net, &m2, &lv, &taps);
@@ -151,6 +161,17 @@ fn report(b: &Built) {
     cl.sort();
     cl.dedup();
     println!("  register write strobes at {} distinct levels: {:?}", cl.len(), cl);
+    let mut hist = std::collections::BTreeMap::new();
+    for j in 0..b.net.dff_d.len() { *hist.entry(b.ph.copies[b.net.nin + j].len()).or_insert(0usize) += 1; }
+    println!("  register copies (readers) per register: {:?}", hist);
+    if let Ok(f) = std::env::var("NS_COPIES_OUT") {
+        let v: Vec<String> = (0..b.net.dff_d.len()).map(|j| format!("{} {}", b.ph.copies[b.net.nin + j].len(), b.ph.cap_levels[j])).collect();
+        std::fs::write(f, v.join("\n")).unwrap();
+    }
+    for &l in &cl {
+        let (regs, copies) = b.ph.cap_levels.iter().enumerate().filter(|(_, &x)| x == l).fold((0, 0), |a, (j, _)| (a.0 + 1, a.1 + b.ph.copies[b.net.nin + j].len()));
+        println!("    level {l}: {regs} registers, {copies} register copy cores to write");
+    }
     println!("  fan-out legalisation: {} consumer moves in {} passes; structure checked, 12,800 random vectors equal to the NAND netlist", s.bumps, s.iters);
 }
 
@@ -376,6 +397,22 @@ fn run_prog(b: &Built, ifc: &Iface, p: &Prog, mc: Option<&MemCores>) -> (usize, 
     let mut state = vec![0u64; nreg];
     let probe = std::env::var("NS_PROBE").is_ok();
     let mut used = 0usize;
+    let strobe_in: Vec<usize> = ifc.buses.get("strobe").cloned().unwrap_or_default();
+    let wtaps: Vec<usize> = ifc.outs.get("wstrobe").map(|w| w.iter().map(|&x| tap(x)).collect()).unwrap_or_default();
+    let hold_tap: Option<usize> = ifc.outs.get("hold").map(|w| tap(w[0]));
+    let wait_cnt = std::cell::Cell::new(0usize);
+    let real_cnt = std::cell::Cell::new(0usize);
+    let st_idx: Vec<usize> = ifc.outs["st"].iter().map(|&w| w - net.nin).collect();
+    let mut st_stat = vec![(0usize, 0usize); 64];
+    let ir_idx: Vec<usize> = ifc.outs["ir"].iter().map(|&w| w - net.nin).collect();
+    let mut sir: std::collections::BTreeMap<(usize, usize), (usize, usize)> = Default::default();
+    // memory data register (NS_MDR=always|cmp|st|oracle): read data comes from the MDR, loaded in a wait tick in which no register
+    // changes; wait ticks are counted. Build with NS_R0=1 so that the read data enters at level 0.
+    let mdr_mode = std::env::var("NS_MDR").unwrap_or_default();
+    let mut mdr: u8 = 0;
+    let mut mdr_tag: usize = usize::MAX;
+    let mut waits = 0usize;
+    let st_wait: u64 = std::env::var("NS_STWAIT").ok().and_then(|x| u64::from_str_radix(x.trim_start_matches("0x"), 16).ok()).unwrap_or(u64::MAX);
     // layer 2: analog check of selected ticks (NS_ANALOG=1; NS_ASTART first tick, NS_ASTRIDE spacing, NS_ATICKS how many)
     let mut an = if std::env::var("NS_ANALOG").is_ok() { Some(analog::Analog::new(ph, net.nin, analog::parse_mode())) } else { None };
     let (a_start, a_stride, a_max): (usize, usize, usize) = (arg_env("NS_ASTART", 1), arg_env("NS_ASTRIDE", 1), arg_env("NS_ATICKS", 20));
@@ -389,14 +426,29 @@ fn run_prog(b: &Built, ifc: &Iface, p: &Prog, mc: Option<&MemCores>) -> (usize, 
         for &c in &ph.copies[reset] {
             v[c] = rs as u64;
         }
+        for &i in &strobe_in {
+            for &c in &ph.copies[i] { v[c] = 1; }
+        }
         for &i in &rdata {
             for &c in &ph.copies[i] {
-                v[c] = 0;
+                v[c] = if mdr_mode.is_empty() { 0 } else { mdr as u64 >> rdata.iter().position(|&x| x == i).unwrap() & 1 };
             }
         }
         ph.eval(v);
         let a = bus(v, &addr);
-        let d = if let Some(mc) = mc { mc.read(a, v[we] & 1, m) } else { m.peek(a) };
+        let mut d = if let Some(mc) = mc { mc.read(a, v[we] & 1, m) } else { m.peek(a) };
+        if !mdr_mode.is_empty() && !rs {
+            let stv = st_idx.iter().enumerate().map(|(k, &j)| (state[j] as usize) << k).sum::<usize>();
+            let wait = match mdr_mode.as_str() {
+                "always" => true,
+                "cmp" => mdr_tag != a,
+                "st" => (st_wait >> stv) & 1 == 1,
+                "pred" => (stv & (1 | 2 | 8 | 16)) != 0 || (stv & 4 != 0 && state[ir_idx[12]] == 1),
+                _ => false,
+            };
+            if wait { waits += 1; mdr = d as u8; mdr_tag = a; }
+            d = mdr;
+        }
         for (k, &i) in rdata.iter().enumerate() {
             for &c in &ph.copies[i] {
                 v[c] = ((d >> k) & 1) as u64;
@@ -415,6 +467,8 @@ fn run_prog(b: &Built, ifc: &Iface, p: &Prog, mc: Option<&MemCores>) -> (usize, 
             }
         }
         tno += 1;
+        let held = hold_tap.map_or(false, |h| v[h] & 1 == 1 && !rs);
+        if held { wait_cnt.set(wait_cnt.get() + 1); } else if !rs { real_cnt.set(real_cnt.get() + 1); }
         if probe && !rs {
             // does the read data change anything this tick? flip every bit and compare captures and write
             let base: Vec<u64> = (0..nreg).map(|j| v[ph.capture[j][0]] & 1).collect();
@@ -428,19 +482,39 @@ fn run_prog(b: &Built, ifc: &Iface, p: &Prog, mc: Option<&MemCores>) -> (usize, 
             ph.eval(&mut w);
             let diff = (0..nreg).any(|j| (w[ph.capture[j][0]] & 1) != base[j]) || (w[we] & 1) != bw || (bw == 1 && bus(&w, &wdata) != bd);
             if diff { *used += 1; }
+            let sv = st_idx.iter().enumerate().map(|(k, &j)| (state[j] as usize) << k).sum::<usize>(); st_stat[sv].0 += 1; if diff { st_stat[sv].1 += 1; }
+            let iv = ir_idx.iter().enumerate().map(|(k, &j)| (state[j] as usize) << k).sum::<usize>(); let e = sir.entry((sv, iv)).or_insert((0, 0)); e.0 += 1; if diff { e.1 += 1; }
         }
         if v[we] & 1 == 1 && !rs {
+            mdr_tag = usize::MAX;
             if let Some(mc) = mc { mc.write(a, bus(v, &wdata) as u8, m); } else { m.wr(a, bus(v, &wdata) as u8); }
         }
+        let gated = std::env::var("NS_GATED").is_ok() && held;
         for j in 0..nreg {
+            if gated && j < 57 { continue; }   // ideal gated strobes: the 57 CPU registers do not capture in a wait tick
+            if !wtaps.is_empty() && j < 57 && !rs {
+                // strobe gate cores: register j is written only if the gate core of its strobe level (16 or T) passes
+                let wt = if ph.cap_levels[j] == 16 { wtaps[0] } else { wtaps[1] };
+                if v[wt] & 1 == 0 { continue; }
+            }
             state[j] = v[ph.capture[j][0]] & 1;
         }
     };
     tick(&mut v, &mut state, &mut m, true, &mut used);
-    for _ in 0..p.ticks {
+    while real_cnt.get() < p.ticks {
         tick(&mut v, &mut state, &mut m, false, &mut used);
     }
+    if hold_tap.is_some() {
+        println!("  netlist MDR: {} ticks + {} wait ticks = {} ({:.1} % more)", p.ticks, wait_cnt.get(), p.ticks + wait_cnt.get(), 100.0 * wait_cnt.get() as f64 / p.ticks as f64);
+    }
+    if !mdr_mode.is_empty() {
+        println!("  MDR mode {}: {} ticks + {} wait ticks = {} ({:.1} % more)", mdr_mode, p.ticks, waits, p.ticks + waits, 100.0 * waits as f64 / p.ticks as f64);
+    }
     if probe {
+        let mut t = String::new();
+        for (i, x) in st_stat.iter().enumerate() { if x.0 > 0 { t += &format!(" st{}:{}/{}", i, x.1, x.0); } }
+        println!("  by st (used/ticks):{}", t);
+        if let Ok(f) = std::env::var("NS_SIRDUMP") { let mut o = String::new(); for ((a, b), x) in &sir { o += &format!("{} {} {} {}\n", a, b, x.0, x.1); } std::fs::write(f, o).unwrap(); }
         println!("  read data used in {} of {} ticks ({:.1} %)", used, p.ticks, 100.0 * used as f64 / p.ticks as f64);
     }
     if let Some(a) = an.as_ref() {
