@@ -94,3 +94,16 @@ earlier, because the padding is not removed entirely. Not worth the design risk 
 - Winding labour is probably the larger cost: about 29 clock + 31 output + 6 per input turns, about 70 turns per core
   x 3,000 logic cores = about 200,000 turns on small cores (hand winding, or a winding machine, which is another
   machine to build and to count). Not in any current estimate.
+
+## Update 2026-12-28: the clock of the demo and of the CPU run
+
+The earlier sections study an LC oscillator and a half-sine drive with the book's 29-turn windings. The demo does not use that.
+* **Demo clock driver (`sim/src/clockdrv.rs`, DEMO.md):** an unregulated MOSFET switch with a series resistor from +100 V (150 ohm gives about 0.66 A for a 2x-threshold core, 75 ohm about 1.3 A for 3x),
+  clock winding N0 = 10 turns, on-time at least 9 us in a 14 us phase, a string choke of about 10 uH, and a UF4007 flyback diode. The drive is a switched, current-limited pulse, not a half-sine. The clock must scale with the core threshold
+  (about 34 units, 3.8 At, at the model threshold; about 110 units at 3x).
+* **CPU analog run (netlist_sim/ANALOG.md):** one clock string per logic level with its own amplitude spread (11 %), 14 us phase, 2 us rise (1 us in the fast corner). A two-phase A/B clock, the real driver impedance and the distribution network are NOT modelled there.
+  Clock amplitude alone made no difference to the weak inhibit output (0.54 vs 0.56 for NOT); the weak output had another cause (ANALOG.md). With one loop per inhibit winding the CPU needs 45 units (see below).
+* **Still open:** clock distribution for about 3,600 cores in 38 levels (each level's string current, winding resistance and coupling between strings), and the real timing of the 38 level strobes. The 11 % per-level spread is the book's drive spread, not a measured driver.
+* The power estimates above (35 mW per core if every core switches) were for book cores; demo ribbon cores have about 14.4 x the flux, so recompute before sizing a supply.
+
+* **Update (end of 2026-12-28): the CPU run now wants 45 units (5.1 A-turns, 0.51 A at 10 turns)**, with 5 diodes per loop and one loop per inhibit winding; at 34 units some OR and delay cores fall to 0.4-0.75 of full when a sender drives two loops, and at 45 units with 3 diodes ZERO noise appears. The driver of the demo (150 ohm from 100 V gave 0.66 A for a 2x core) must be rechecked for this current, and the loop peak of 0.45-0.5 A is at the 1N4148's 450 mA repetitive rating.

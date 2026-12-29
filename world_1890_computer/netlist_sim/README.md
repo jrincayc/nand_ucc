@@ -122,3 +122,5 @@ RAM select (2026-12-27): `memsel` outputs `ramcol[y]` as "RAM region AND NOT col
 ## Layer 2: analog run
 
 `NS_ANALOG=1` runs the sampled ticks through an analog model of every core and loop (`src/analog.rs`); see `ANALOG.md`.
+Closed-loop recommended configuration: `./run_closed_loop.sh SEED [SPREAD] [TICKS]` (one loop per inhibit winding, 5 diodes, clock 45 units). Single-gate test: `./target/release/netlist_sim inhtest` (`NS_ATWO=1`, `NS_ASPLIT=1`).
+Mapper option `NS_RESTORE=1|2|3` inserts restoring delay cores after inhibit/NOT outputs (not needed after the fix; sizes in ANALOG.md).

@@ -314,3 +314,8 @@ Sources:
 - [NASA note on multilayer plated wire](https://ntrs.nasa.gov/api/citations/19680000205/downloads/19680000205.pdf)
 - [Plated wire with field applied during plating, US3569946](https://patentimages.storage.googleapis.com/0b/e7/d8/be2598ca7c6a7d/US3569946.pdf)
 - [Retrospective on nickel plating (Watts bath 1916)](https://pfonline.com/articles/a-retrospective-view-of-nickel-plating)
+
+## Update 2026-12-28 (later): the weak-ONE problem is not a material limit
+In the whole-CPU analog run (netlist_sim/ANALOG.md) an inhibit/NOT core outputs only 0.56-0.83 of full flux. Making the core ideal in squareness (0.99 instead of 0.9), lengthening the phase to 30 us,
+or raising the clock from 34 to 45 units did not change it (0.56 for NOT in all three), so a better core material does not remove it. (The cause was later found to be wiring, two inhibit windings in one loop, and fixed: ANALOG.md, last section.) Core spread still matters for the margins of the other cores
+(headroom about 1.0-1.3x the book spreads, TOLERANCES.md), so sorting cores (x0.5) is still wanted. The material ranking above is unchanged.

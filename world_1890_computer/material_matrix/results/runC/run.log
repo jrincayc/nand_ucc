@@ -1,0 +1,15 @@
+  attempt: z 0.5 s 1 nd 3 m 60 phase 14: window [(18, false), (24, false), (32, true), (44, true), (60, true), (84, true)] -> R0 12/12 R1 10/12 peak 0.485
+  attempt: z 0.5 s 1 nd 3 m 60 phase 14: window [(18, false), (24, false), (32, true), (44, true), (60, true), (84, true)] -> R0 12/12 R1 10/12 peak 0.485
+[2/8] Mo-permalloy 4-79 | Cu2O disc 2 cm2 -> MARGINAL
+[1/8] 2714A | Cu2O disc 2 cm2 -> MARGINAL
+  attempt: z 1 s 1 nd 1 m 14 phase 56: window [(11, false), (14, true), (18, false), (24, false), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 12/12 peak 0.387
+[3/8] 50-50 NiFe (Orthonol) 12.7um | Cu2O disc 2 cm2 -> WORKS
+[5/8] Mn-Mg-Zn ferrite (NASA 1967) | Cu2O disc 2 cm2 -> NONE FOUND
+[6/8] Mg-Mn ferrite (memory core) | Cu2O disc 2 cm2 -> NONE FOUND
+  attempt: z 2 s 1 nd 5 m 14 phase 56: window [(11, false), (14, true), (18, false), (24, false), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 12/12 peak 1.023
+[7/8] Stock iron 50um (annealed wrought iron) | Cu2O disc 2 cm2 -> NONE FOUND
+[8/8] Iron foil 12um (best case annealed electrolytic) | Cu2O disc 2 cm2 -> NONE FOUND
+  attempt: z 2 s 2 nd 3 m 18 phase 56: window [(11, false), (14, true), (18, true), (24, false), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 9/12 peak 0.666
+  attempt: z 2 s 2 nd 5 m 14 phase 56: window [(11, false), (14, true), (18, false), (24, false), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 12/12 peak 0.510
+[4/8] 3.5% Si-Fe (Magnesil) 12um | Cu2O disc 2 cm2 -> WORKS OVER RATING
+wrote results/runC/matrix.csv

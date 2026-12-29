@@ -1,0 +1,10 @@
+# Diode types. kind: shockley | bookge | cuox | ideal.
+# shockley: v = k*(n*0.02585*ln(1+x/Is) + x*Rs) per diode, reverse v = x*Rrev (ohm per diode), cap in pF per diode.
+# bookge:   the book's germanium curve (Meyerhoff fig. A.9, MODEL.md), reverse Rrev ohm, cap pF.
+# cuox:     v = k*(vk*(1-exp(-x/(0.005*area))) + x*rs/area), reverse x*Rrev/area (Rrev in ohm*cm2), cap in uF/cm2 (MODEL.md, RECTIFIERS.md).
+# ideal:    control (no drop, no leakage, no capacitance).
+# rating_A: repetitive forward current the part is rated for (0 = no limit); designs above it are flagged, not rejected.
+# nd (diodes in series) is searched by the program: 1, 2, 3 or 5.
+name,kind,n,Is_A,Rs_ohm,vk_V,rs_ohmcm2,area_cm2,Rrev,cap,rating_A,basis
+Silicon 1N4148,shockley,1.752,2.52e-9,0.568,0,0,0,1e7,4,0.45,SPICE model used by the demo (IS 2.52 nA; N 1.752; RS 0.568 ohm; CJ 4 pF); 0.45 A repetitive rating as recalled in CORES.md (check the datasheet)
+Germanium junction (book fig A.9),bookge,0,0,0,0,0,0,1e7,0,1.0,Table read from Meyerhoff fig. A.9 (0.31 V at 1 mA to 1.6 V at 1 A); no leakage or capacitance in the source; 1 A rating is the top of the plotted curve

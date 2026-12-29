@@ -1,0 +1,57 @@
+core,diode,status,z,turn_scale,N1,N2,Ni,diodes_per_loop,clock_At,clock_over_F0,phase_us,N0_turns_at_0.4A,flux_uWb,area_mm2,path_mm,F0_At,Gs_Atus,Sw_Apm_us,R0_builds_ok,R1_builds_ok,builds,R0_one_min,R0_zero_max,R1_one_min,R1_zero_max,peak_loop_A,diode_rating_A,designs_tried
+2714A,Ideal diode (control),NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0,648
+2714A,Silicon 1N4148,WORKS,0.5,2,24,4,6,5,9.240,44.0,14,24,2.304,2.0,16.0,0.210,0.508,31.7,12,12,12,1.00,0.00,1.00,0.06,0.231,0.45,288
+2714A,Germanium junction (book fig A.9),WORKS,1,1,12,2,3,5,5.040,24.0,14,13,4.608,4.0,16.0,0.210,0.508,31.7,12,12,12,1.00,0.00,1.00,0.00,0.450,1,36
+2714A,Germanium point-contact 1N34A,WORKS,0.5,2,24,4,6,1,3.780,18.0,56,10,2.304,2.0,16.0,0.210,0.508,31.7,12,12,12,1.00,0.00,0.73,0.12,0.167,0.2,585
+2714A,Cu2O disc 0.2 cm2,WORKS OVER RATING,0.5,2,24,4,6,5,9.240,44.0,14,24,2.304,2.0,16.0,0.210,0.508,31.7,12,11,12,1.00,0.01,0.82,1.00,0.228,0.04,324
+2714A,Cu2O disc 0.65 cm2,WORKS OVER RATING,0.5,1,12,2,3,3,12.600,60.0,14,32,2.304,2.0,16.0,0.210,0.508,31.7,12,11,12,1.00,0.01,0.66,1.00,0.473,0.13,324
+2714A,Galena point contact (SIMULATION ONLY),R0 ONLY (corners),1,1,12,2,3,1,9.240,44.0,14,24,4.608,4.0,16.0,0.210,0.508,31.7,,,,,,,,0.657,0.02,648
+Mo-permalloy 4-79,Ideal diode (control),NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0,648
+Mo-permalloy 4-79,Silicon 1N4148,WORKS,0.5,2,24,4,6,5,9.240,44.0,14,24,2.304,1.6,16.0,0.210,0.508,31.7,12,12,12,1.00,0.00,1.00,0.06,0.231,0.45,288
+Mo-permalloy 4-79,Germanium junction (book fig A.9),WORKS,1,1,12,2,3,5,5.040,24.0,14,13,4.608,3.3,16.0,0.210,0.508,31.7,12,12,12,1.00,0.00,1.00,0.00,0.450,1,36
+Mo-permalloy 4-79,Germanium point-contact 1N34A,WORKS,0.5,2,24,4,6,1,3.780,18.0,56,10,2.304,1.6,16.0,0.210,0.508,31.7,12,12,12,1.00,0.00,0.73,0.12,0.167,0.2,585
+Mo-permalloy 4-79,Cu2O disc 0.2 cm2,WORKS OVER RATING,0.5,2,24,4,6,5,9.240,44.0,14,24,2.304,1.6,16.0,0.210,0.508,31.7,12,11,12,1.00,0.01,0.82,1.00,0.228,0.04,324
+Mo-permalloy 4-79,Cu2O disc 0.65 cm2,WORKS OVER RATING,0.5,1,12,2,3,3,12.600,60.0,14,32,2.304,1.6,16.0,0.210,0.508,31.7,12,11,12,1.00,0.01,0.66,1.00,0.473,0.13,324
+Mo-permalloy 4-79,Galena point contact (SIMULATION ONLY),R0 ONLY (corners),1,1,12,2,3,1,9.240,44.0,14,24,4.608,3.3,16.0,0.210,0.508,31.7,,,,,,,,0.657,0.02,648
+50-50 NiFe (Orthonol) 12.7um,Ideal diode (control),NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0,648
+50-50 NiFe (Orthonol) 12.7um,Silicon 1N4148,WORKS OVER RATING,1,1,12,2,3,3,5.616,18.0,14,15,4.608,1.5,16.0,0.312,1.075,67.2,12,11,12,1.00,0.00,1.00,1.00,0.496,0.45,324
+50-50 NiFe (Orthonol) 12.7um,Germanium junction (book fig A.9),WORKS,1,1,12,2,3,3,5.616,18.0,14,15,4.608,1.5,16.0,0.312,1.075,67.2,12,11,12,1.00,0.00,0.94,1.00,0.495,1,27
+50-50 NiFe (Orthonol) 12.7um,Germanium point-contact 1N34A,WORKS OVER RATING,1,2,24,4,6,3,9.984,32.0,56,25,4.608,1.5,16.0,0.312,1.075,67.2,12,12,12,1.00,0.00,0.77,0.19,0.408,0.2,648
+50-50 NiFe (Orthonol) 12.7um,Cu2O disc 0.2 cm2,R0 ONLY (corners),1,1,12,2,3,2,13.728,44.0,14,35,4.608,1.5,16.0,0.312,1.075,67.2,,,,,,,,0.784,0.04,648
+50-50 NiFe (Orthonol) 12.7um,Cu2O disc 0.65 cm2,WORKS OVER RATING,1,1,12,2,3,5,9.984,32.0,14,25,4.608,1.5,16.0,0.312,1.075,67.2,12,12,12,1.00,0.02,1.00,0.42,0.817,0.13,324
+50-50 NiFe (Orthonol) 12.7um,Galena point contact (SIMULATION ONLY),R0 ONLY (corners),1,2,24,4,6,1,13.728,44.0,14,35,4.608,1.5,16.0,0.312,1.075,67.2,,,,,,,,0.396,0.02,648
+3.5% Si-Fe (Magnesil) 12um,Ideal diode (control),NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0,648
+3.5% Si-Fe (Magnesil) 12um,Silicon 1N4148,WORKS OVER RATING,2,1,12,2,3,5,11.491,14.0,14,29,9.216,2.6,16.0,0.821,1.037,64.8,12,11,12,1.00,0.00,0.82,1.00,1.009,0.45,324
+3.5% Si-Fe (Magnesil) 12um,Germanium junction (book fig A.9),WORKS OVER RATING,2,1,12,2,3,5,14.774,18.0,14,37,9.216,2.6,16.0,0.821,1.037,64.8,12,12,12,1.00,0.00,0.94,0.37,1.312,1,324
+3.5% Si-Fe (Magnesil) 12um,Germanium point-contact 1N34A,WORKS OVER RATING,2,2,24,4,6,5,68.947,84.0,14,173,9.216,2.6,16.0,0.821,1.037,64.8,12,12,12,1.00,0.00,0.70,0.21,0.913,0.2,324
+3.5% Si-Fe (Magnesil) 12um,Cu2O disc 0.2 cm2,R0 ONLY (corners),2,1,12,2,3,2,26.266,32.0,14,66,9.216,2.6,16.0,0.821,1.037,64.8,,,,,,,,1.601,0.04,648
+3.5% Si-Fe (Magnesil) 12um,Cu2O disc 0.65 cm2,R0 ONLY (corners),2,1,12,2,3,5,26.266,32.0,14,66,9.216,2.6,16.0,0.821,1.037,64.8,,,,,,,,1.583,0.13,648
+3.5% Si-Fe (Magnesil) 12um,Galena point contact (SIMULATION ONLY),WORKS OVER RATING,2,2,24,4,6,1,49.248,60.0,56,124,9.216,2.6,16.0,0.821,1.037,64.8,12,12,12,1.00,0.00,0.65,0.24,0.933,0.02,648
+Mn-Mg-Zn ferrite (NASA 1967),Ideal diode (control),NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0,648
+Mn-Mg-Zn ferrite (NASA 1967),Silicon 1N4148,NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0.45,648
+Mn-Mg-Zn ferrite (NASA 1967),Germanium junction (book fig A.9),NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,1,648
+Mn-Mg-Zn ferrite (NASA 1967),Germanium point-contact 1N34A,NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0.2,648
+Mn-Mg-Zn ferrite (NASA 1967),Cu2O disc 0.2 cm2,NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0.04,648
+Mn-Mg-Zn ferrite (NASA 1967),Cu2O disc 0.65 cm2,NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0.13,648
+Mn-Mg-Zn ferrite (NASA 1967),Galena point contact (SIMULATION ONLY),NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0.02,648
+Mg-Mn ferrite (memory core),Ideal diode (control),NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0,648
+Mg-Mn ferrite (memory core),Silicon 1N4148,NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0.45,648
+Mg-Mn ferrite (memory core),Germanium junction (book fig A.9),NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,1,648
+Mg-Mn ferrite (memory core),Germanium point-contact 1N34A,NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0.2,648
+Mg-Mn ferrite (memory core),Cu2O disc 0.2 cm2,NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0.04,648
+Mg-Mn ferrite (memory core),Cu2O disc 0.65 cm2,NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0.13,648
+Mg-Mn ferrite (memory core),Galena point contact (SIMULATION ONLY),NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0.02,648
+Stock iron 50um (annealed wrought iron),Ideal diode (control),NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0,648
+Stock iron 50um (annealed wrought iron),Silicon 1N4148,NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0.45,648
+Stock iron 50um (annealed wrought iron),Germanium junction (book fig A.9),NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,1,648
+Stock iron 50um (annealed wrought iron),Germanium point-contact 1N34A,NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0.2,648
+Stock iron 50um (annealed wrought iron),Cu2O disc 0.2 cm2,NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0.04,648
+Stock iron 50um (annealed wrought iron),Cu2O disc 0.65 cm2,NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0.13,648
+Stock iron 50um (annealed wrought iron),Galena point contact (SIMULATION ONLY),NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0.02,648
+Iron foil 12um (best case annealed electrolytic),Ideal diode (control),NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0,648
+Iron foil 12um (best case annealed electrolytic),Silicon 1N4148,R0 ONLY (corners),2,1,12,2,3,5,20.768,44.0,14,52,9.216,2.1,16.0,0.472,6.384,399.0,,,,,,,,1.662,0.45,648
+Iron foil 12um (best case annealed electrolytic),Germanium junction (book fig A.9),R0 ONLY (corners),2,1,12,2,3,5,28.320,60.0,14,71,9.216,2.1,16.0,0.472,6.384,399.0,,,,,,,,1.700,1,648
+Iron foil 12um (best case annealed electrolytic),Germanium point-contact 1N34A,R0 ONLY (corners),2,2,24,4,6,2,15.104,32.0,56,38,9.216,2.1,16.0,0.472,6.384,399.0,,,,,,,,0.657,0.2,648
+Iron foil 12um (best case annealed electrolytic),Cu2O disc 0.2 cm2,NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0.04,648
+Iron foil 12um (best case annealed electrolytic),Cu2O disc 0.65 cm2,NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0.13,648
+Iron foil 12um (best case annealed electrolytic),Galena point contact (SIMULATION ONLY),NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0.02,648

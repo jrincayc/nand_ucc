@@ -1,0 +1,18 @@
+CORE: Mo-permalloy 4-79; DIODE: Cu2O disc 0.2 cm2 x5 in series per loop; matrix status: WORKS OVER RATING.
+Clock 9.24 At per core = 24 turns x 0.39 A, phase 14 us; N1=24 output, N2=4 input, Ni=6 inhibit; loop Ls 280uH, Rt 10.8R; probe Rp 188R.
+Core: flux 2.304 uWb, section 1.6 mm2, path 16.0 mm (F0 0.210 At, Gs 0.508 At.us). Peak loop current in simulation 0.228 A (diode rating 0.04 A).
+Input-core write (switch, MOSFET, Rw) is NOT simulated: input cores were set directly; Nw=10 turns would give about 4.0 At at 0.4 A (3 x F0 needed).
+
+rung1 wiring list. Every loop: out winding (N1=24) -> Ls 280uH -> Rt 10.8R -> 5 diodes in series -> receiver windings in the order shown -> back to the out winding.
+Windings: clock N0=24 (one series string per phase, pulse 0.39 A), data in N2=4, inhibit in Ni=6 (wound opposite), write Nw=10, tap N1=24.
+
+loop L1: out of Q -> O (data N2=4)
+loop L2: out of LD -> O (data N2=4) -> R (data N2=4)
+loop L3: out of D -> R (INHIBIT Ni=6)
+loop L4: out of O -> Q (data N2=4)
+loop L5: out of R -> Q (INHIBIT Ni=6)
+tap on Q: out winding N1=24 -> 5 diodes -> Rp 188R to the probe
+write LD: +9 V -> Rw 22R -> LD write winding Nw=10 -> MOSFET Q drain..source -> ground; Q gate from the WRG pulse through the switch (gate pulldown 100k)
+write D: +9 V -> Rw 22R -> D write winding Nw=10 -> MOSFET Q drain..source -> ground; Q gate from the WRG pulse through the switch (gate pulldown 100k)
+clock string A: LD -> D -> Q
+clock string B: O -> R

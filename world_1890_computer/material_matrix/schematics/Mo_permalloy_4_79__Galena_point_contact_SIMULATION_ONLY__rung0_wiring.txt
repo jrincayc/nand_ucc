@@ -1,0 +1,21 @@
+CORE: Mo-permalloy 4-79; DIODE: Galena point contact (SIMULATION ONLY) x5 in series per loop; matrix status: WORKS OVER RATING.
+Clock 12.60 At per core = 32 turns x 0.39 A, phase 56 us; N1=96 output, N2=16 input, Ni=24 inhibit; loop Ls 4.48e+03uH, Rt 173R; probe Rp 3008R.
+Core: flux 2.304 uWb, section 1.6 mm2, path 16.0 mm (F0 0.210 At, Gs 0.508 At.us). Peak loop current in simulation 0.061 A (diode rating 0.02 A).
+Input-core write (switch, MOSFET, Rw) is NOT simulated: input cores were set directly; Nw=10 turns would give about 4.0 At at 0.4 A (3 x F0 needed).
+SIMULATION ONLY: galena is a lead compound. No contact or build guidance is given for it in this project.
+
+rung0 wiring list. Every loop: out winding (N1=96) -> Ls 4.48e+03uH -> Rt 173R -> 5 diodes in series -> receiver windings in the order shown -> back to the out winding.
+Windings: clock N0=32 (one series string per phase, pulse 0.39 A), data in N2=16, inhibit in Ni=24 (wound opposite), write Nw=10, tap N1=96.
+
+loop L1: out of IA -> G1 (data N2=16)
+loop L2: out of IB -> G1 (INHIBIT Ni=24)
+loop L3: out of IC -> D1 (data N2=16)
+loop L4: out of G1 -> G2 (data N2=16)
+loop L5: out of D1 -> G2 (data N2=16)
+loop L6: out of G2 -> Y (data N2=16)
+tap on Y: out winding N1=96 -> 5 diodes -> Rp 3008R to the probe
+write IA: +9 V -> Rw 22R -> IA write winding Nw=10 -> MOSFET Q drain..source -> ground; Q gate from the WRG pulse through the switch (gate pulldown 100k)
+write IB: +9 V -> Rw 22R -> IB write winding Nw=10 -> MOSFET Q drain..source -> ground; Q gate from the WRG pulse through the switch (gate pulldown 100k)
+write IC: +9 V -> Rw 22R -> IC write winding Nw=10 -> MOSFET Q drain..source -> ground; Q gate from the WRG pulse through the switch (gate pulldown 100k)
+clock string A: IA -> IB -> IC -> G2
+clock string B: G1 -> D1 -> Y

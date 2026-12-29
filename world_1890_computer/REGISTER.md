@@ -1,3 +1,7 @@
+> Status 2026-12-28: the margins and yields on this page are for the BOOK cores (0.32 uWb, N0 29, N1 31, germanium or Cu2O diodes), not for the demo's Metglas-class cores with silicon diodes
+> (N0 10, N1 12, N2 2, Ni 3; see MODEL.md, DEMO.md). The demo's register bit is the rung 1 loop of cores (`sim/src/rung1.rs`), not this ring-and-reader cell. The whole-CPU analog run (netlist_sim/ANALOG.md)
+> found a weakness these tests did not show: an inhibit gate with a = ONE, b = ZERO outputs only 0.56-0.83 of full flux, and the next stage can misread it. Margins here were measured over short circuits and a 0.5 pass line.
+
 # One-bit register with write enable, read port, and power-off storage
 
 Simulated with `sim/` (`sdloop chain register`, output `sim/register_results.txt`). Builds on MEMORY.md.

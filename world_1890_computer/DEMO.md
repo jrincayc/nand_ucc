@@ -47,3 +47,15 @@ Clock driver: use a MOSFET switch with a series resistor (150 ohm at 100 V for a
 Clock driver with finite compliance (sim/rung2_driver_scan.txt): rail 100 V, current 0.3-1.5 A, 10 turns covers thresholds 1x-3x; 60 V only at 1x.
 Retune scan for a higher core threshold (2026-12-28, `sim/rung2_retune_scan*.txt`): clock current must scale with the threshold (0.34 A at 1x, 0.7 A at 2x, 1.2 A at 3x) and L drop to 30-40 uH; phase length does not matter in the model. See experiments/EXPERIMENT_DEMO_RUNGS.md.
 Values changed from the first scan: series inductance 100 -> 70 uH, write resistor 27 -> 22 ohm (+ MOSFET), clock 2.9 -> 3.4 At, write loop diode replaced by a MOSFET.
+
+## Update 2026-12-28 (later): what the whole-CPU analog run says about these rungs
+The rungs pass as simulated (rung 2 as built, rung 1 over 1,000 cycles). The whole-CPU analog run (netlist_sim/ANALOG.md) uses the same turns (10/12/2/3), 5 silicon diodes and 34-unit clock and found, over 38 levels, that
+an inhibit/NOT core with a = ONE, b = ZERO outputs only 0.56-0.83 of full flux and the chain fails in closed loop; a restoring (delay) core after each inhibit/NOT fixes it in simulation. Rungs 3 and 4 have chains of 4-6 levels with
+inhibit/NOT cores; this effect has not been looked for in them, and rung 4 is the first rung where it could show. If a rung misbehaves in the bench test, check the ONE level out of the inhibit/NOT cores first (probe tap), and expect to add a delay core
+after them. Other turns ratios (N2/Ni 3/4, 3/5, 4/5, 1/2) and 8-12 diodes were tried in that run and did not help at this clock.
+
+## Update 2026-12-28 (end): wiring and clock changes from the CPU run
+The cause of the weak inhibit/NOT output was found (ANALOG.md, last section): two inhibit windings in one loop. This replaces the advice earlier on this page about adding delay cores. For anything built from these rungs:
+* **A loop holding an inhibit (negative) winding holds only that winding**: its own diode stack and its own N1 winding on the sender. Check the rung 2 and rung 4 wiring lists (`demo/figures/rungN_wiring.txt`) for loops that put two inhibit windings, or an inhibit and another winding, in series;
+  these are the ones to split. `sim/src/rung2.rs` shares one loop between two receivers (IA to G1 and DA); that loop has only positive windings, but the inhibit side was not checked there. Each split adds 5 diodes (BOM) and a 12-turn winding.
+* **Clock: 45 units (5.1 A-turns), 0.51 A at 10 turns**, with 5 diodes per loop, in the CPU run; rung 2 as built used 34 units (0.34 A). The driver (MOSFET with series resistor from 100 V) must supply about 1.5x the current; recheck the resistor with `sim/clockdrv.rs` and the 1N4148's 450 mA repetitive peak (the CPU loops peak at 0.45-0.5 A).

@@ -1,0 +1,20 @@
+CORE: Mn-Mg-Zn ferrite (NASA 1967); DIODE: Germanium point-contact 1N34A x1 in series per loop; matrix status: R0 ONLY (corners).
+Clock 70.85 At per core = 178 turns x 0.40 A, phase 14 us; N1=24 output, N2=4 input, Ni=6 inhibit; loop Ls 26.6uH, Rt 1.02R; probe Rp 188R.
+Core: flux 4.608 uWb, section 21.7 mm2, path 36.6 mm (F0 2.214 At, Gs 1.457 At.us). Peak loop current in simulation 2.000 A (diode rating 0.2 A).
+Input-core write (switch, MOSFET, Rw) is NOT simulated: input cores were set directly; Nw=17 turns would give about 6.8 At at 0.4 A (3 x F0 needed).
+
+rung0 wiring list. Every loop: out winding (N1=24) -> Ls 26.6uH -> Rt 1.02R -> 1 diodes in series -> receiver windings in the order shown -> back to the out winding.
+Windings: clock N0=178 (one series string per phase, pulse 0.40 A), data in N2=4, inhibit in Ni=6 (wound opposite), write Nw=17, tap N1=24.
+
+loop L1: out of IA -> G1 (data N2=4)
+loop L2: out of IB -> G1 (INHIBIT Ni=6)
+loop L3: out of IC -> D1 (data N2=4)
+loop L4: out of G1 -> G2 (data N2=4)
+loop L5: out of D1 -> G2 (data N2=4)
+loop L6: out of G2 -> Y (data N2=4)
+tap on Y: out winding N1=24 -> 1 diodes -> Rp 188R to the probe
+write IA: +9 V -> Rw 22R -> IA write winding Nw=17 -> MOSFET Q drain..source -> ground; Q gate from the WRG pulse through the switch (gate pulldown 100k)
+write IB: +9 V -> Rw 22R -> IB write winding Nw=17 -> MOSFET Q drain..source -> ground; Q gate from the WRG pulse through the switch (gate pulldown 100k)
+write IC: +9 V -> Rw 22R -> IC write winding Nw=17 -> MOSFET Q drain..source -> ground; Q gate from the WRG pulse through the switch (gate pulldown 100k)
+clock string A: IA -> IB -> IC -> G2
+clock string B: G1 -> D1 -> Y

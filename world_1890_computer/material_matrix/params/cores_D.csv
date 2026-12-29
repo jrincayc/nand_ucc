@@ -1,0 +1,13 @@
+# Core materials for the rung 0 / rung 1 matrix. Edit a row (or add one) and re-run to test measured values.
+# Bs_T: saturation induction (T).  F0_Apm: dynamic switching threshold (A/m).  Sw_wall_Apm_us: wall-limited switching constant (A/m*us).
+# Sw used by the simulator = max(Sw_wall, Bs*t^2/(8*rho)) with t = thick_um, rho = rho_uOhmcm (eddy-current estimate of CORES.md; 0 thickness = no eddy term).
+# squareness: S of the model (reversible flux (1-S)/(1+S) at 5*F0).  flux_uWb: switching flux of the reference core (all materials start from the demo core 4.608 uWb).
+# path_mm: mean magnetic path of the reference core; 0 = computed as 7.85*sqrt(area), area = flux/(2*Bs) (square-section ring, ID = 1.5 x side).
+# A core-size factor z (flux x z, path x sqrt(z)) is searched by the program. Fields are separated by commas; text in 'basis' must not contain commas.
+name,Bs_T,F0_Apm,Sw_wall_Apm_us,squareness,rho_uOhmcm,thick_um,flux_uWb,path_mm,basis
+50-50 NiFe (Orthonol) 12.7um,1.50,19.5,31.72,0.90,45,12.7,4.608,0,F0 = book 13.1 + (DC Hc 0.1 Oe = 8 A/m minus book DC 1.6 A/m) (CORES.md table); Sw = eddy estimate; squareness assumed
+3.5% Si-Fe (Magnesil) 12um,1.80,51.3,31.72,0.90,50,12,4.608,0,F0 = book 13.1 + (DC Hc 0.5 Oe = 39.8 A/m minus 1.6) (CORES.md table); Sw eddy estimate; squareness assumed (grain-oriented can be high)
+Mn-Mg-Zn ferrite (NASA 1967),0.106,60.5,39.8,0.95,0,0,4.608,0,NASA NTRS 19670006062 Table IV best composition: Hc 0.76 Oe; Sw 0.50 us.Oe; Br 1010 G; Br/Bm 0.95 (Bm = 1010/0.95 G); laminated-array ferrite
+Mg-Mn ferrite (memory core),0.22,150,63.7,0.95,0,0,4.608,0,Patent US2877183: rectangular Mg-Mn ferrites have Hc about 1.5-3 At/cm (low end used); Sw 0.8 us.Oe and Bs 0.22 T are RECALLED typical values not verified
+Stock iron 50um (annealed wrought iron),2.15,123.5,31.72,0.60,9.7,50,4.608,0,Hc 112 A/m for 99.8% ingot iron (arXiv 1103.1069 table) + 11.5 A/m dynamic excess; Bs 2.15 T; rho 9.71 uOhm.cm (NIST); thinnest stock sheet 50 um assumed; squareness ASSUMED (iron has no square loop)
+Iron foil 12um (best case annealed electrolytic),2.15,29.5,31.72,0.75,9.7,12,4.608,0,Electrolytic annealed iron Hc 18 A/m (arXiv 1103.1069) + 11.5; 12 um foil is an OPTIMISTIC assumption (rolled or electrodeposited foil); squareness ASSUMED

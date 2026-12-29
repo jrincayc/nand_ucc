@@ -452,6 +452,10 @@ fn run_prog(b: &Built, ifc: &Iface, p: &Prog, mc: Option<&MemCores>) -> (usize, 
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("inhtest") {
+        analog::inhtest(analog::parse_mode());
+        return;
+    }
     let args: Vec<String> = std::env::args().collect();
     let cmd = args.get(1).map(|s| s.as_str()).unwrap_or("");
     match cmd {

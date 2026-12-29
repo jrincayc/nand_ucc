@@ -1,5 +1,7 @@
 # Whole-CPU analog tolerance run (netlist_sim layer 2)
 
+> Status 2026-12-28 (end): the weak-ONE failure of the closed loop described below was DIAGNOSED AND FIXED without extra cores: see the last section ("Diagnosis and fix"). The sections before it are the history; the restoring-stage remedy they propose is not needed.
+
 Date: 2026-12-29. Code: `src/analog.rs`, hook in `src/main.rs` (`NS_ANALOG=1`), sweep script `run_analog_sweep.sh`, raw outputs `runs/*.txt`.
 
 ## What it does
@@ -132,3 +134,46 @@ inhibit on a path (T 38 grows) and about 520 cores (+14 %), and its own margin i
 insert them (it would have to re-level and re-balance the delay chains, which already hold 2,371 cores; some inhibit outputs already go
 through a delay, and these do not need one). Next steps: insert Dly after inhibit/NOT in the mapper (or only where the output feeds an inhibit
 input or another inhibit signal input) and rerun the closed loop with real cores; then 1.5x spreads closed loop.
+
+## Diagnosis and fix (2026-12-28, last section)
+
+**Cause (shown, not just suspected).** The weak ONEs were all at inhibit/NOT cores that sit in pairs: one ZERO sender (a source or delay core) drives the inhibit windings (-3 turns) of two cores through ONE shared loop,
+and one ONE core drives their +2 windings through another shared loop. The two inhibit receivers rise together, their emfs add in the idle sender's loop, the diodes conduct, and the loop current opposes the rise
+(a shorted turn with twice the emf). Test circuit (`netlist_sim inhtest`, sources A, B, inhibit A and not B, delay; `NS_ATWO=1` adds a second inhibit core on the same two senders):
+
+| circuit | inhibit ONE output before its read |
+|---|---|
+| one inhibit core | 1.000 (slow, fast, random seeds 1, 2) |
+| two inhibit cores sharing the loops (as in the CPU) | 0.79 (slow), 0.62 (seed 1), 0.72 (seed 2) |
+| the same two cores, one loop per inhibit winding (`NS_ASPLIT=1`) | 1.000 (slow, seeds 1, 2) |
+
+The ZERO case (a = ONE, b = ONE) stays at 0.000 in all of them.
+
+**Fix: each inhibit winding gets its own loop** (its own diode stack and its own 12-turn winding on the sender). A core still drives at most two loops, so the fan-out rule is not broken (a core has at most 2 consumers).
+Cost in the CPU: 3,787 loops instead of 3,557 (+230, +6.5 %): about 1,150 more diodes and 2,760 more turns (about 1 percent of the winding count), no extra cores, no extra level.
+It also needs the clock raised: with split loops each sender's flux feeds two loops in parallel (flux budget shared), and at 34 units some OR/delay cores came out at 0.4-0.75 of full.
+With 5 diodes and 45 units (5.1 At, 0.51 A at 10 turns) all core types reach 0.9-1.00.
+Three diodes with 45 units fail (ZERO noise), 3 diodes with 34 units leave a few weak delay cores; larger N1 (15, 18) is worse.
+
+**Closed loop with the fix** (`run_closed_loop.sh`, K1 ticks 0-7, 5 diodes, split loops, 45 units; `runs/final_*.txt`):
+
+| spread | seed | wrong cores | wrong register bits | weakest ONE NOT / inhibit / OR / delay | strongest ZERO | program |
+|---|---|---|---|---|---|---|
+| 1x book | 1 | 0 | 0 | 0.66 / 1.00 / 1.00 / 0.93 | 0.17 | RAM and ARM correct |
+| 1x | 2 | 0 | 0 | 0.95 / 0.94 / 0.87 / 0.96 | 0.14 | correct |
+| 1x | 3 | 0 | 0 | 0.72 / 1.00 / 0.96 / 0.91 | 0.31 | correct |
+| 1x | 4 | 0 | 0 | 0.58 / 1.00 / 0.54 / 0.69 | 0.34 | correct |
+| 1.5x | 1 | 6 ticks with wrong cores (81 reads) | 2 bits | - | 1.00 | wrong |
+| 1.5x | 2 | 3 ticks (39 reads) | 4 bits | 0.78 / 0.70 / 0.53 / 0.69 | 1.00 | wrong |
+| 2x | 1 | 8 ticks (212 reads) | 15 bits | - | 1.00 | wrong |
+
+So at book spreads the CPU now passes the closed loop on 4 of 4 random builds (8 ticks of K1), with no restoring cores and no extra levels. Margins are not large (weakest ONE 0.54-0.7 on the worst build),
+and at 1.5x and 2x spreads it fails again, so the earlier conclusion stands that selected cores (spreads about x0.5-x1) are needed; the weak points at 1.5x are now spread in all core types (delay, OR, inhibit, NOT).
+Peak loop current is 0.45-0.5 A, at the 1N4148's 450 mA repetitive peak rating: check the datasheet of the part bought, or use a faster part.
+
+**Restoring cores in the mapper, for the record** (`NS_RESTORE=1|2|3` in `phys.rs`; digital kernel K1 passes with each): every inhibit/NOT output through a delay core 5,016 cores at T = 54; only uses by inhibit/NOT cores 4,358 at T = 42;
+only uses as an inhibit input 4,282 at T = 42 (3,610 at T = 38 without). They were not needed after the fix, and their analog runs were stopped before finishing; they remain as an option if real cores show weak ONEs again.
+(`NS_ARESTORE=1` is the ideal-restorer emulation of the earlier section.)
+
+**Caveats.** 8 ticks of K1 per build, 4 builds at 1x; memory and sense digital; one clock string per level (the clock must now be 45 units, so check the driver: 0.51 A at 10 turns, about 1.5x the 0.34 A of the earlier design);
+the loop model is mine and unvalidated against hardware. A second single-gate test with two OR/delay receivers on one loop was not run (the CPU runs show no weak OR/delay at 45 units).

@@ -1,3 +1,8 @@
+> Status 2026-12-28: this is the FIRST count, an upper bound with direct mapping. Later numbers: native inhibit/OR mapping 4,555 cores at T = 38 (NATIVE_MAP.md), registered flags 2,950 at T = 26 (NATIVE_CARRY.md),
+> and the explicit physical netlist of netlist_sim/ with real fan-out and a 6-level memory in the loop: 3,610 cores at T = 38 (with the memory latency budgets of MEMORY_LATENCY.md, 4,105-4,906 cores at T = 42-54).
+> The whole-CPU analog run (netlist_sim/ANALOG.md) found that the CPU needs a restoring stage after each inhibit/NOT (about 520 more cores, not in any count here). The speed paragraph below assumes the 28 us phase and T = 84;
+> with the demo's 14 us phase and T = 38 a tick is 38 x 14 us = 0.53 ms by arithmetic (not simulated for timing). "A check that the mapped network works" at the end is now done in netlist_sim (digital kernels, analog layer).
+
 # First core count for a whole computer: Hack-vN mapped onto inhibit/OR cores
 
 Tool: `sim/src/netcount.rs` (`sdloop chain count <netlist> [raw]`, dependency-free Rust), output `sim/count_results.txt`.

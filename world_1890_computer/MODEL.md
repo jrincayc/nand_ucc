@@ -242,7 +242,7 @@ digitally in this model). Corners: slow, fast, random(seed) with the draws given
 the rung-2 pattern, solved level by level (only active loops are stepped, 40 Gauss-Seidel sweeps, 26-step bisection, 0.05 us). The core model is the
 same as `net.rs` (checked line by line); the loop's L and diode-capacitance terms use the previous time step. Modes: resync (each core compared, then set to
 its digital value), cascade, closed loop (analog register state carried to the next tick) and an ideal restorer after each inhibit/NOT.
-Finding: with these values an inhibit/NOT output with a = ONE, b = ZERO is only 0.56-0.83 of full, so the closed loop fails without a restoring stage.
+Finding and fix: two inhibit windings in one loop (a ZERO sender's loop) make the inhibit outputs weak (0.56-0.83 of full) and the closed loop fails; one loop per inhibit winding (`NS_ASPLIT=1`) with 5 diodes and a 45-unit clock gives full outputs and a passing closed loop at book spreads (ANALOG.md, last section).
 
 **Changes to the statements above**
 * "Not modelled" still holds for leakage, temperature, eddy currents, winding resistance of strings, string coupling and flux decay of an idle core.
@@ -250,3 +250,5 @@ Finding: with these values an inhibit/NOT output with a = ONE, b = ZERO is only 
 * Gate defaults in `gate.rs` (L 60 uH, book turns) are not the demo's; the demo values are set by environment variables in `rung2.rs`
   (`R2_SIL`, `R2_N0`, `R2_L`, `R2_W`, `R2_PHASE`, `R2_TRIALS`) and in `analog.rs` (`NS_A*`).
 * Validation is unchanged: only against the book's numbers; no measured demo circuit exists yet.
+
+**Wiring rule found by the CPU run (2026-12-28): a loop that holds an inhibit (negative) winding holds only that winding.** Positive windings may share a loop in pairs as before; every inhibit winding gets its own loop with its own diode stack and its own N1 winding on the sender (the sender still drives at most two loops). Clock for this design: 45 units (5.1 At, 0.51 A at 10 turns), not 34.

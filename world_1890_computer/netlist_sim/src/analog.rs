@@ -160,7 +160,9 @@ impl Analog {
                 }
                 PK::Inh => {
                     cons[c.a].push((i, n2));
-                    cons[c.b].push((i, -ni));
+                    if envf("NS_ANOB", 0.0) < 0.5 {
+                        cons[c.b].push((i, -ni));
+                    }
                 }
             }
         }
@@ -203,7 +205,11 @@ impl Analog {
         let tmax = ph.t + 2;
         let mut loops: Vec<ALoop> = vec![];
         for s in 0..nphys {
-            for chunk in cons[s].chunks(2) {
+            // a loop with an inhibit (negative) winding carries only that winding: two inhibit receivers in one loop add their
+            // emf in the idle ZERO sender's loop and choke each other (netlist_sim/ANALOG.md); a core drives at most two loops anyway
+            let split = envf("NS_ASPLIT", 0.0) > 0.5 && cons[s].iter().any(|&(_, n)| n < 0.0);
+            let chunks: Vec<Vec<(usize, f64)>> = if split { cons[s].iter().map(|&x| vec![x]).collect() } else { cons[s].chunks(2).map(|c| c.to_vec()).collect() };
+            for chunk in chunks.iter() {
                 let mut w = vec![(s, n1)];
                 w.extend(chunk.iter().cloned());
                 let k = sil * (1.0 + BOOK[4] * pick(1.0));
@@ -293,6 +299,14 @@ impl Analog {
                 if want && frac < 0.85 && std::env::var("NS_AWEAK").is_ok() && kd != 0 && kd != 1 {
                     let pc = &ph.cores[c];
                     eprintln!("WEAK {:.2} lvl {s} core {c} {:?} a={} pre {:.2} (ref {}) b={} pre {:.2} (ref {}) fan a/b loops: {}/{}", frac, pc.k, pc.a, pre[pc.a], v[pc.a]&1, pc.b, pre[pc.b], v[pc.b]&1, cons_n[pc.a], cons_n[pc.b]);
+                    for lp in self.loops.iter().filter(|l| l.w.iter().skip(1).any(|&(cc, _)| cc == c)) {
+                        let desc: Vec<String> = lp.w.iter().map(|&(cc, n)| {
+                            let kk = if cc < nphys { format!("{:?}{}", ph.cores[cc].k, if ph.cores[cc].is_not { "N" } else { "" }) } else { "tap".to_string() };
+                            let rf = if cc < nphys { (v[cc] & 1).to_string() } else { "-".to_string() };
+                            format!("{cc}:{kk}:{n}:ref{rf}:lvl{}", self.level[cc])
+                        }).collect();
+                        eprintln!("      loop k={:.2} r={:.2} l={:.0}: {}", lp.k, lp.r, lp.l, desc.join("  "));
+                    }
                 }
                 if (frac > 0.5) != want {
                     st.bad += 1;
@@ -456,5 +470,38 @@ impl Analog {
         for (t, m) in &self.first_bad {
             println!("  first problems: {m} (tick {t})");
         }
+    }
+}
+
+/// Minimal single-gate test: sources A, B (level 0), inhibit A and not B (level 1), delay (level 2).
+/// `inhtest` prints the inhibit core's flux fraction before its read for the four input pairs. Uses the same env as the CPU run.
+pub fn inhtest(mode: Mode) {
+    use crate::phys::{PCore, Phys, Stats};
+    let nsrc = 2;
+    for &(a, b) in &[(1u64, 0u64), (1, 1), (0, 1), (0, 0)] {
+        let two = envf("NS_ATWO", 0.0) > 0.5;
+        let mut cores = vec![
+            PCore { k: PK::Src, a: 0, b: 0, level: 0, is_not: false },
+            PCore { k: PK::Src, a: 0, b: 0, level: 0, is_not: false },
+            PCore { k: PK::Inh, a: 0, b: 1, level: 1, is_not: false },
+            PCore { k: PK::Dly, a: 2, b: 2, level: 2, is_not: false },
+        ];
+        if two {
+            cores.push(PCore { k: PK::Inh, a: 0, b: 1, level: 1, is_not: false });
+            cores.push(PCore { k: PK::Dly, a: 4, b: 4, level: 2, is_not: false });
+        }
+        let ph = Phys {
+            cores, t: 2, nsrc, capture: vec![], copies: vec![], taps: vec![], node: vec![], cid: vec![], ext_users: vec![0; if two { 6 } else { 4 }],
+            cap_levels: vec![], fanout: vec![], stats: Stats::default(), stuck: vec![],
+        };
+        let mut an = Analog::new(&ph, 2, mode);
+        let o = a & !b & 1;
+        let v = if two { vec![a, b, o, o, o, o] } else { vec![a, b, o, o] };
+        an.tick(&ph, &v, 0);
+        let st = &an.kinds[3].1;
+        let dl = &an.kinds[5].1;
+        println!("a={a} b={b}: inhibit flux before read  ONE-case {:.3}  ZERO-case {:.3};  delay after: ONE {:.3} ZERO {:.3}",
+            if st.min_one > 8.0 { f64::NAN } else { st.min_one }, st.max_zero,
+            if dl.min_one > 8.0 { f64::NAN } else { dl.min_one }, dl.max_zero);
     }
 }

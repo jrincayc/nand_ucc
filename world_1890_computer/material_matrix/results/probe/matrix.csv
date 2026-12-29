@@ -1,0 +1,9 @@
+core,diode,status,z,turn_scale,N1,N2,Ni,diodes_per_loop,clock_At,clock_over_F0,phase_us,N0_turns_at_0.4A,flux_uWb,area_mm2,path_mm,F0_At,Gs_Atus,Sw_Apm_us,R0_builds_ok,R1_builds_ok,builds,R0_one_min,R0_zero_max,R1_one_min,R1_zero_max,peak_loop_A,diode_rating_A,designs_tried
+Mn-Mg-Zn ferrite (NASA 1967) small core 1.15uWb,Silicon 1N4148,NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0.45,1080
+Mn-Mg-Zn ferrite (NASA 1967) small core 1.15uWb,Germanium junction (book fig A.9),NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,1,1080
+Mn-Mg-Zn ferrite (NASA 1967) small core 0.46uWb,Silicon 1N4148,NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0.45,1080
+Mn-Mg-Zn ferrite (NASA 1967) small core 0.46uWb,Germanium junction (book fig A.9),NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,1,1080
+Mg-Mn ferrite (memory core) small core 1.15uWb,Silicon 1N4148,NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0.45,1080
+Mg-Mn ferrite (memory core) small core 1.15uWb,Germanium junction (book fig A.9),NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,1,1080
+Mg-Mn ferrite (memory core) small core 0.46uWb,Silicon 1N4148,NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0.45,1080
+Mg-Mn ferrite (memory core) small core 0.46uWb,Germanium junction (book fig A.9),NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,1,1080

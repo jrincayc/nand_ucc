@@ -83,6 +83,21 @@ pub fn build(net: &Net, m: &Mapped, src_lvl: &[usize], taps_req: &[(usize, bool)
     let mut repl = vec![1usize; nc];
     let mut stats = Stats::default();
     let quant: usize = std::env::var("NS_QUANT").ok().and_then(|v| v.parse().ok()).unwrap_or(16);
+    // NS_RESTORE=1: the output of every inhibit/NOT core must pass through a delay core (a restoring stage) before
+    // it is used, because an inhibit output can be weak (netlist_sim/ANALOG.md); consumers, registers and taps move one level later.
+    // 1: every use; 2: only uses by inhibit/NOT cores; 3: only uses as an inhibit input (b of an inhibit, the input of a NOT)
+    let restore: usize = std::env::var("NS_RESTORE").ok().and_then(|v| v.parse().ok()).unwrap_or(0);
+    let bump = |i: usize| -> usize { if restore == 1 && matches!(m.cores[i].k, K::Inh | K::Not) { 1 } else { 0 } };
+    // bump for input x of consumer c (is_b: the second input of an inhibit)
+    let bumpc = |x: usize, c: usize, is_b: bool| -> usize {
+        if !matches!(m.cores[x].k, K::Inh | K::Not) { return 0; }
+        match restore {
+            1 => 1,
+            2 => if matches!(m.cores[c].k, K::Inh | K::Not) { 1 } else { 0 },
+            3 => if m.cores[c].k == K::Not || (m.cores[c].k == K::Inh && is_b) { 1 } else { 0 },
+            _ => 0,
+        }
+    };
     let (mut lvl, mut t, mut dem);
     loop {
         stats.iters += 1;
@@ -92,17 +107,17 @@ pub fn build(net: &Net, m: &Mapped, src_lvl: &[usize], taps_req: &[(usize, bool)
             let c = &m.cores[i];
             lvl[i] = match c.k {
                 K::Src => src_lvl[i],
-                K::Not => (lvl[c.a] + 1).max(minlvl[i]),
-                _ => (lvl[c.a].max(lvl[c.b]) + 1).max(minlvl[i]),
+                K::Not => (lvl[c.a] + bumpc(c.a, i, false) + 1).max(minlvl[i]),
+                _ => ((lvl[c.a] + bumpc(c.a, i, false)).max(lvl[c.b] + bumpc(c.b, i, true)) + 1).max(minlvl[i]),
             };
         }
         let mut tt = tmin;
         for &d in &net.dff_d {
-            tt = tt.max(lvl[m.cid[d]]);
+            tt = tt.max(lvl[m.cid[d]] + bump(m.cid[d]));
         }
         for &(w, pad) in taps_req {
             if pad {
-                tt = tt.max(lvl[m.cid[w]]);
+                tt = tt.max(lvl[m.cid[w]] + bump(m.cid[w]));
             }
         }
         t = tt + tt % 2;
@@ -120,14 +135,14 @@ pub fn build(net: &Net, m: &Mapped, src_lvl: &[usize], taps_req: &[(usize, bool)
         }
         for (j, &d) in net.dff_d.iter().enumerate() {
             let x = m.cid[d];
-            let tg = cap_level(lvl[x], t, quant);
+            let tg = cap_level(lvl[x] + bump(x), t, quant);
             for _ in 0..repl[net.nin + j] {
                 dem[x].push((tg - lvl[x], usize::MAX));
             }
         }
         for &(w, pad) in taps_req {
             let x = m.cid[w];
-            dem[x].push((if pad { t - lvl[x] } else { 0 }, usize::MAX));
+            dem[x].push((if pad { t - lvl[x] } else { bump(x) }, usize::MAX));
         }
         // legality: layer j can hold at most 2^j copies
         let mut changed = false;
@@ -299,7 +314,7 @@ pub fn build(net: &Net, m: &Mapped, src_lvl: &[usize], taps_req: &[(usize, bool)
     let mut cap_levels: Vec<usize> = vec![];
     for (j, &d) in net.dff_d.iter().enumerate() {
         let x = m.cid[d];
-        let off = cap_level(lvl[x], t, quant) - lvl[x];
+        let off = cap_level(lvl[x] + bump(x), t, quant) - lvl[x];
         cap_levels.push(cap_level(lvl[x], t, quant));
         let mut v = vec![];
         for _ in 0..repl[net.nin + j] {
@@ -312,7 +327,7 @@ pub fn build(net: &Net, m: &Mapped, src_lvl: &[usize], taps_req: &[(usize, bool)
     let mut taps = vec![];
     for &(w, pad) in taps_req {
         let x = m.cid[w];
-        let off = if pad { t - lvl[x] } else { 0 };
+        let off = if pad { t - lvl[x] } else { bump(x) };
         let c = take(&mut free[x], off);
         ext_users[c] += 1;
         taps.push((w, c));

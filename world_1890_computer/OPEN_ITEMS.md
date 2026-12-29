@@ -1,9 +1,9 @@
-# Open items: the world_1890_a computer (2026-12-20)
+# Open items: the world_1890_a computer (updated 2026-12-28)
 
 (The arm/lathe list is the project doc OPEN_ITEMS.md; this one is only for the computer.)
 
 ## Decided / done (for orientation)
-Parallel magnetic pulse-amplifier logic with germanium or other diodes, two-phase clock (14 us phase),
+Parallel magnetic pulse-amplifier logic with germanium, copper-oxide or (for the demo) silicon 1N4148 diodes, two-phase clock (14 us phase),
 2-input inhibit/OR cores, word-organised metal-core RAM (RAM_LSM.md), native-mapped CPU (NATIVE_MAP.md:
 Hack-vN 4,555 cores, T = 38).
 
@@ -15,8 +15,8 @@ Hack-vN 4,555 cores, T = 38).
 2. Fan-out buffers (273 for Hack-vN) not optimised; a core with a split output winding is not simulated.
 3. Per-register hold circuits, bit-serial datapath, DC-bias ONE: listed in COUNT.md, none tried.
 4. Mapper is a tree cost per cone; DAG sharing inside cones would lower the count a little.
-5. Whole-CPU timing and tolerance run: only gates, adder, register bit, memory cell and the sense chain
-   were simulated, never the full netlist.
+5. Whole-CPU tolerance run: DONE as a first pass 2026-12-28 (ANALOG.md in netlist_sim/): resync passes at book spreads, closed loop FAILS (weak ONE out of inhibit/NOT);
+   an ideal restoring stage fixes it. Timing (clock distribution, two-phase clock) is still not simulated.
 6. The Hack-vN instruction set vs. the replication program: how many ticks per replication step.
 
 ## Open: memory
@@ -29,12 +29,13 @@ Hack-vN 4,555 cores, T = 38).
 12. Power-off storage and its refresh/backup.
 
 ## Open: materials and parts
-13. Copper-oxide rectifiers: measurements (experiments/EXPERIMENT_COPPER_OXIDE.md, Joshua, not yet done). The Cu2O sense
+13. Copper-oxide rectifiers (the demo itself uses 1N4148 silicon diodes, 5 per loop; Cu2O is the 1890 target): measurements (experiments/EXPERIMENT_COPPER_OXIDE.md, Joshua, not yet done). The Cu2O sense
     chain fails at these signal sizes even with 0.4 V input; germanium works. Selection diodes in copper
     oxide need about 4.8 cm2 each (256 of them).
 14. Core material: ultrathin 4-79 Mo-permalloy tape-wound cores assumed from the book; the 1890 route to
     the alloy and to tape that thin is not worked out, nor are ferrite substitutes for the plane.
 15. Real spreads of cores and diodes vs. the book's spreads.
+16. Material matrix (rung 0 and rung 1 over core x diode, material_matrix/MATERIAL_MATRIX.md): first pass DONE 2026-12-29 with assumed parameters (params/*.csv). Open: replace assumed F0, Sw, squareness and diode pulse ratings with measurements and re-run; Cu2O disc area and pulse rating; ferrite/iron-foil designs need the large-turn variants checked for winding leakage and stray capacitance.
 
 ## Open: system
 15b. Winding: counted in WINDING.md (about 216,000 turns, 1.8 km of d0.13 wire, about 10,500 winding operations); the ring-shuttle winder is a concept only; joints (about 15,000 for CPU and RAM) are not in the shop design. Wire and covering are stock.
@@ -67,3 +68,13 @@ Hack-vN 4,555 cores, T = 38).
 - RAM select matrix done in MATRIX.md (10 turns, 0.73 A, 4.8 cm2 discs). RAM select transient done in MATRIX.md: the disc capacitance sends displacement current through every unselected winding, so the 32 RAM line drivers must be slow resistive push-pull stages (about 5 ohm, 12.3 V and 8.5 V rails, about 10 us edges); thin margin (51 % of the set threshold at book spreads, 91 % at x1.5), set by the disc capacitance, which must be measured. RAM_LSM rerun with the real waveform FAILS (0/12 builds, MATRIX.md): anticoincidence select analysed in RAM_LSM.md and with the full 16x16 line model (works: 12/12 builds; needs the 32 driver edges matched to 0.5 us, column current within 20 % of the row current, battery 12 V or more, selected column open; driver start-time spread derived: about 0.4 to 0.5 us worst case with all 32 drivers on one clock string, see RAM_LSM.md). ROM transient run once (nominal): OK with 2 to 4 ohm drivers. Done 2026-12-27 (MATRIX.md): ROM select spread runs (worst spurious 41 to 48 % of threshold), rope read and restore cycle with the real waveform (24/24 with a 1.0 At set pulse for 16 sense wires; 0.6 At fails). Still open: the 4 V back-emf model, push-pull drivers on all 192 lines, leakage current 1-2 A from the unselected drivers, line R/L, per-row set winding for the ROM (simulated in ROM.md, not yet in the netlist or the cost counts: 64 drivers, about 130 delay cores, one more wire per core), measured reverse resistance of the discs.
 - `stats.total` overstates physical cores by 2.5 % (CPU) to 20 % (memsel); fix the estimate or report list sizes everywhere.
 - Anticoincidence RAM select is in `gen_memsel.py` and `netlist_sim` (MEMORY_MAP.md, 2026-12-27): memsel 1,352 cores, K1 and K5fast pass. Line drivers are now counted by hand (576 cores, MEMORY_MAP.md, whole computer about 13,700 cores, CPU at mem=18: 4,739 cores, T = 50; the mapper folds buffers so they cannot sit in the netlist); `figures/ram_word_detail.svg` and `computer_overview.svg` updated, but `rom_rope_detail.svg` and the overview's ROM box still describe the 128 push-pull line drivers only.
+
+## Added 2026-12-28 (this session)
+- **CPU closed loop (netlist_sim/ANALOG.md): FIXED 2026-12-28 without extra cores** (one loop per inhibit winding, 5 diodes, clock 45 units; closed loop passes on 4 of 4 random builds at book spreads, fails at 1.5x). Old text, kept for history: an inhibit/NOT core with a = ONE, b = ZERO outputs only 0.56-0.83 of full flux; the next stage that reads it as an inhibit input fails
+  (seeds 1, 2, K1 ticks 0-29: 15 and 19 ticks with a wrong register capture). Ideal restoring stage after each inhibit/NOT passes (0 wrong, 8 ticks). (The restoring cores are not needed: `NS_RESTORE` in the mapper would cost 4,282-5,016 cores at T = 42-54.) TO DO now: update the winding counts (+230 loops, +1,150 diodes, +2,760 turns), the demo wiring and the clock driver (0.51 A at 10 turns instead of 0.34 A), rerun with K3 and more ticks, and at 1.5x with selected cores (x0.5-x1 spreads); check the 1N4148's 450 mA repetitive peak against the 0.45-0.5 A loop peak.
+- Current CPU size in netlist_sim: 3,610 cores at T = 38 (14-bit address, mem = 6), not the 3,414 at T = 36 above; with memory latency budgets 4,105-4,906 cores at T = 42-54.
+- Single-rung limits (CORES.md update): threshold up to about 3x book, Gs up to 2-3x; spread headroom of the CPU is only about 1.0-1.3x book (TOLERANCES.md).
+- Core materials (CORES.md): melt-spun Co-based ribbon ranked best; no experiment document written; melt-spinning hazards need their own safety text if it is.
+- Information count (INFO_COUNT.md): one computer 0.14-0.16 Mbit LZMA2, 0.25-0.26 Mbit Huffman; item 19 is done. Open: the ROM image does not exist yet (estimated 22,000-43,000 bits), a structured tape coding of the netlist might halve its Huffman cost (not built). Always report both coders.
+- Housekeeping: `experiments/bom.csv` is stale (should match BOM.md: 150 diodes, 47 ohm probe resistors, new clock-driver rows); `figures/rom_rope_detail.svg` still to redraw; measure the Cu2O disc capacitance and reverse resistance;
+  clock distribution network and the real tape reader/writer are not designed; set `rung2.rs` defaults to the recommended demo values.

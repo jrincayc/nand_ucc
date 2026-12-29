@@ -1,0 +1,80 @@
+  attempt: z 0.5 s 2 nd 5 m 24 phase 14: window [(14, false), (18, true), (24, true), (32, true), (44, false), (60, false), (84, false)] -> R0 12/12 R1 12/12 peak 0.334
+[2/48] 50-50 NiFe (Orthonol) 12.7um | Silicon 1N4148 -> WORKS
+  attempt: z 0.5 s 2 nd 5 m 24 phase 14: window [(14, false), (18, true), (24, true), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 12/12 peak 0.333
+[3/48] 50-50 NiFe (Orthonol) 12.7um | Germanium junction (book fig A.9) -> WORKS
+[1/48] 50-50 NiFe (Orthonol) 12.7um | Ideal diode (control) -> NONE FOUND
+  attempt: z 0.5 s 2 nd 5 m 24 phase 14: window [(18, false), (24, true), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 12/12 peak 0.330
+[5/48] 50-50 NiFe (Orthonol) 12.7um | Cu2O disc 0.2 cm2 -> WORKS OVER RATING
+  attempt: z 0.5 s 8 nd 5 m 11 phase 56: window [(11, true), (14, false), (18, false), (24, false)] -> R0 12/12 R1 12/12 peak 0.037
+[4/48] 50-50 NiFe (Orthonol) 12.7um | Germanium point-contact 1N34A -> WORKS
+  attempt: z 0.5 s 2 nd 5 m 18 phase 56: window [(14, false), (18, true), (24, false), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 12/12 peak 0.249
+[6/48] 50-50 NiFe (Orthonol) 12.7um | Cu2O disc 0.65 cm2 -> WORKS OVER RATING
+  attempt: z 0.5 s 4 nd 3 m 14 phase 56: window [(11, false), (14, true), (18, false), (24, false), (32, false), (44, false), (60, false), (84, false)] -> R0 11/12 R1 11/12 peak 0.107
+[7/48] 50-50 NiFe (Orthonol) 12.7um | Cu2O disc 2 cm2 -> WORKS
+[8/48] 50-50 NiFe (Orthonol) 12.7um | Galena point contact (SIMULATION ONLY) -> R0 ONLY (corners)
+[9/48] 3.5% Si-Fe (Magnesil) 12um | Ideal diode (control) -> NONE FOUND
+  attempt: z 0.5 s 2 nd 5 m 18 phase 14: window [(11, true), (14, true), (18, true), (24, true), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 12/12 peak 0.655
+[10/48] 3.5% Si-Fe (Magnesil) 12um | Silicon 1N4148 -> WORKS OVER RATING
+  attempt: z 0.5 s 2 nd 5 m 18 phase 14: window [(11, false), (14, true), (18, true), (24, true), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 12/12 peak 0.655
+[11/48] 3.5% Si-Fe (Magnesil) 12um | Germanium junction (book fig A.9) -> WORKS
+[12/48] 3.5% Si-Fe (Magnesil) 12um | Germanium point-contact 1N34A -> R0 ONLY (corners)
+  attempt: z 0.5 s 2 nd 5 m 18 phase 14: window [(11, false), (14, true), (18, true), (24, false), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 12/12 peak 0.658
+  attempt: z 0.5 s 4 nd 5 m 11 phase 56: window [(11, true), (14, false), (18, false)] -> R0 12/12 R1 12/12 peak 0.197
+[14/48] 3.5% Si-Fe (Magnesil) 12um | Cu2O disc 0.65 cm2 -> WORKS OVER RATING
+[13/48] 3.5% Si-Fe (Magnesil) 12um | Cu2O disc 0.2 cm2 -> WORKS OVER RATING
+[15/48] 3.5% Si-Fe (Magnesil) 12um | Cu2O disc 2 cm2 -> R0 ONLY (corners)
+[16/48] 3.5% Si-Fe (Magnesil) 12um | Galena point contact (SIMULATION ONLY) -> R0 ONLY (corners)
+  attempt: z 1 s 2 nd 5 m 18 phase 14: window [(11, false), (14, true), (18, true), (24, false), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 11/12 peak 1.774
+  attempt: z 0.5 s 2 nd 3 m 18 phase 14: window [(11, false), (14, true), (18, true), (24, false), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 11/12 peak 1.255
+  attempt: z 0.5 s 2 nd 5 m 18 phase 14: window [(11, true), (14, true), (18, true), (24, true), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 12/12 peak 1.253
+[18/48] Mn-Mg-Zn ferrite (NASA 1967) | Silicon 1N4148 -> WORKS OVER RATING
+  attempt: z 1 s 2 nd 5 m 14 phase 14: window [(11, true), (14, true), (18, true), (24, false), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 11/12 peak 1.365
+  attempt: z 0.5 s 2 nd 3 m 14 phase 14: window [(11, true), (14, true), (18, true), (24, false), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 11/12 peak 0.965
+[19/48] Mn-Mg-Zn ferrite (NASA 1967) | Germanium junction (book fig A.9) -> WORKS
+[17/48] Mn-Mg-Zn ferrite (NASA 1967) | Ideal diode (control) -> NONE FOUND
+  attempt: z 0.5 s 4 nd 5 m 14 phase 14: window [(11, false), (14, true), (18, false), (24, false), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 12/12 peak 0.485
+[21/48] Mn-Mg-Zn ferrite (NASA 1967) | Cu2O disc 0.2 cm2 -> WORKS OVER RATING
+  attempt: z 1 s 2 nd 5 m 14 phase 14: window [(11, true), (14, true), (18, false), (24, false), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 12/12 peak 1.374
+  attempt: z 0.5 s 2 nd 3 m 14 phase 14: window [(11, true), (14, true), (18, false), (24, false), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 12/12 peak 0.971
+  attempt: z 0.5 s 2 nd 5 m 18 phase 14: window [(11, false), (14, true), (18, true), (24, false), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 12/12 peak 1.257
+[22/48] Mn-Mg-Zn ferrite (NASA 1967) | Cu2O disc 0.65 cm2 -> WORKS OVER RATING
+  attempt: z 0.5 s 2 nd 5 m 18 phase 14: window [(11, true), (14, true), (18, true), (24, true), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 12/12 peak 1.266
+[23/48] Mn-Mg-Zn ferrite (NASA 1967) | Cu2O disc 2 cm2 -> WORKS OVER RATING
+[20/48] Mn-Mg-Zn ferrite (NASA 1967) | Germanium point-contact 1N34A -> R0 ONLY (corners)
+[25/48] Mg-Mn ferrite (memory core) | Ideal diode (control) -> NONE FOUND
+  attempt: z 1 s 2 nd 5 m 11 phase 14: window [(11, true), (14, false), (18, false), (24, false), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 11/12 peak 1.822
+  attempt: z 0.5 s 2 nd 3 m 14 phase 14: window [(11, true), (14, true), (18, false), (24, false), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 12/12 peak 1.662
+  attempt: z 0.5 s 2 nd 5 m 14 phase 14: window [(11, true), (14, true), (18, false), (24, false), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 12/12 peak 1.659
+[26/48] Mg-Mn ferrite (memory core) | Silicon 1N4148 -> WORKS OVER RATING
+  attempt: z 1 s 2 nd 5 m 11 phase 14: window [(11, true), (14, false), (18, false), (24, false), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 11/12 peak 1.822
+[24/48] Mn-Mg-Zn ferrite (NASA 1967) | Galena point contact (SIMULATION ONLY) -> R0 ONLY (corners)
+  attempt: z 0.5 s 2 nd 3 m 14 phase 14: window [(11, true), (14, true), (18, false), (24, false), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 12/12 peak 1.662
+  attempt: z 0.5 s 2 nd 5 m 14 phase 14: window [(11, true), (14, true), (18, false), (24, false), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 12/12 peak 1.660
+[27/48] Mg-Mn ferrite (memory core) | Germanium junction (book fig A.9) -> WORKS OVER RATING
+  attempt: z 0.5 s 4 nd 5 m 14 phase 14: window [(14, true), (18, false), (24, false), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 12/12 peak 0.829
+[29/48] Mg-Mn ferrite (memory core) | Cu2O disc 0.2 cm2 -> WORKS OVER RATING
+  attempt: z 0.5 s 2 nd 2 m 11 phase 14: window [(11, true), (14, false), (18, false), (24, false), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 11/12 peak 1.343
+  attempt: z 0.5 s 2 nd 3 m 14 phase 14: window [(11, false), (14, true), (18, false), (24, false), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 12/12 peak 1.666
+[30/48] Mg-Mn ferrite (memory core) | Cu2O disc 0.65 cm2 -> WORKS OVER RATING
+  attempt: z 0.5 s 2 nd 5 m 14 phase 14: window [(11, true), (14, true), (18, false), (24, false), (32, false), (44, false), (60, false), (84, false)] -> R0 12/12 R1 12/12 peak 1.673
+[31/48] Mg-Mn ferrite (memory core) | Cu2O disc 2 cm2 -> WORKS OVER RATING
+[28/48] Mg-Mn ferrite (memory core) | Germanium point-contact 1N34A -> R0 ONLY (corners)
+[33/48] Stock iron 50um (annealed wrought iron) | Ideal diode (control) -> NONE FOUND
+[34/48] Stock iron 50um (annealed wrought iron) | Silicon 1N4148 -> NONE FOUND
+[32/48] Mg-Mn ferrite (memory core) | Galena point contact (SIMULATION ONLY) -> R0 ONLY (corners)
+[35/48] Stock iron 50um (annealed wrought iron) | Germanium junction (book fig A.9) -> NONE FOUND
+[36/48] Stock iron 50um (annealed wrought iron) | Germanium point-contact 1N34A -> NONE FOUND
+[37/48] Stock iron 50um (annealed wrought iron) | Cu2O disc 0.2 cm2 -> NONE FOUND
+[38/48] Stock iron 50um (annealed wrought iron) | Cu2O disc 0.65 cm2 -> NONE FOUND
+[40/48] Stock iron 50um (annealed wrought iron) | Galena point contact (SIMULATION ONLY) -> NONE FOUND
+[41/48] Iron foil 12um (best case annealed electrolytic) | Ideal diode (control) -> NONE FOUND
+[39/48] Stock iron 50um (annealed wrought iron) | Cu2O disc 2 cm2 -> NONE FOUND
+  attempt: z 0.5 s 2 nd 3 m 32 phase 56: window [(24, false), (32, true), (44, false), (60, false), (84, false)] -> R0 12/12 R1 12/12 peak 0.667
+[43/48] Iron foil 12um (best case annealed electrolytic) | Germanium junction (book fig A.9) -> R0 ONLY (corners)
+[42/48] Iron foil 12um (best case annealed electrolytic) | Silicon 1N4148 -> WORKS OVER RATING
+[45/48] Iron foil 12um (best case annealed electrolytic) | Cu2O disc 0.2 cm2 -> NONE FOUND
+[44/48] Iron foil 12um (best case annealed electrolytic) | Germanium point-contact 1N34A -> R0 ONLY (corners)
+[46/48] Iron foil 12um (best case annealed electrolytic) | Cu2O disc 0.65 cm2 -> NONE FOUND
+[47/48] Iron foil 12um (best case annealed electrolytic) | Cu2O disc 2 cm2 -> NONE FOUND
+[48/48] Iron foil 12um (best case annealed electrolytic) | Galena point contact (SIMULATION ONLY) -> NONE FOUND
+wrote results/runD/matrix.csv

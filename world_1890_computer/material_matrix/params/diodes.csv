@@ -1,0 +1,16 @@
+# Diode types. kind: shockley | bookge | cuox | ideal.
+# shockley: v = k*(n*0.02585*ln(1+x/Is) + x*Rs) per diode, reverse v = x*Rrev (ohm per diode), cap in pF per diode.
+# bookge:   the book's germanium curve (Meyerhoff fig. A.9, MODEL.md), reverse Rrev ohm, cap pF.
+# cuox:     v = k*(vk*(1-exp(-x/(0.005*area))) + x*rs/area), reverse x*Rrev/area (Rrev in ohm*cm2), cap in uF/cm2 (MODEL.md, RECTIFIERS.md).
+# ideal:    control (no drop, no leakage, no capacitance).
+# rating_A: repetitive forward current the part is rated for (0 = no limit); designs above it are flagged, not rejected.
+# nd (diodes in series) is searched by the program: 1, 2, 3 or 5.
+name,kind,n,Is_A,Rs_ohm,vk_V,rs_ohmcm2,area_cm2,Rrev,cap,rating_A,basis
+Ideal diode (control),ideal,0,0,0,0,0,0,1e9,0,0,Control: no forward drop or leakage; shows what the core alone allows
+Silicon 1N4148,shockley,1.752,2.52e-9,0.568,0,0,0,1e7,4,0.45,SPICE model used by the demo (IS 2.52 nA; N 1.752; RS 0.568 ohm; CJ 4 pF); 0.45 A repetitive rating as recalled in CORES.md (check the datasheet)
+Germanium junction (book fig A.9),bookge,0,0,0,0,0,0,1e7,0,1.0,Table read from Meyerhoff fig. A.9 (0.31 V at 1 mA to 1.6 V at 1 A); no leakage or capacitance in the source; 1 A rating is the top of the plotted curve
+Germanium point-contact 1N34A,shockley,1.5,5e-7,15,0,0,0,3e5,1,0.2,Fitted loosely to 1N34A datasheets: VF max 1 V at 5 mA; IR 30 uA at 10 V; Cj 1 pF; IFSR repetitive 200 mA; typical curve not available (fit is a guess within those limits)
+Cu2O disc 0.2 cm2,cuox,0,0,0,0.43,1.1,0.2,11000,0.02,0.04,Project fit (MODEL.md/RECTIFIERS.md: Sams 1957 and NBS); rating 0.2 A/cm2 is the continuous-use figure scaled (pulse rating unknown)
+Cu2O disc 0.65 cm2,cuox,0,0,0,0.43,1.1,0.65,11000,0.02,0.13,As above for a 0.65 cm2 disc (the project nominal)
+Cu2O disc 2 cm2,cuox,0,0,0,0.43,1.1,2.0,11000,0.02,0.4,As above for a 2 cm2 disc: large enough that the loop current stays within the continuous rating scaled from 0.2 A/cm2 (capacitance 40 nF)
+Galena point contact (SIMULATION ONLY),shockley,2,5e-5,40,0,0,0,1e4,1,0.02,ASSUMED: no measured data found. Forward about 0.2 V at 1 mA and 0.7 V at 10 mA; reverse 10 kohm; rating 20 mA is a guess (contact fuses). Lead compound: no build guidance is given anywhere in this project

@@ -10,7 +10,7 @@ Figures come from the files named; nothing here has been built, so every "works"
 |---|---|---|---|
 | 1 | Model and real part disagree (diode, core, driver) | Simulating the demo with the real 1N4148 curve, a real driver | Re-tuned values; model now uses the silicon diode; open: bench measurements |
 | 2 | Narrow tolerance windows (core threshold, switching constant, clock) | Scans over spread, corners, random builds | Limits written down (threshold up to about 3x book, Gs 2-3x); BOM and turns set inside them |
-| 3 | Signal-level degradation through a logic chain | Closed-loop whole-CPU analog run | Open: ideal restoring stage passes; real one not yet built into the mapper |
+| 3 | Signal-level degradation through a logic chain | Closed-loop whole-CPU analog run | Fixed in simulation: cause was two inhibit windings sharing a loop; one loop per inhibit winding + clock 45 units, no extra cores |
 | 4 | Errors that average out in small tests but not in 3,500 cores | Whole-CPU run vs single-rung runs | Tail risk quantified; selection, trimming or restoring needed |
 | 5 | Materials not obtainable from 1890 stock | Core-material survey | Four routes ranked; melt-spun Co ribbon best; open |
 | 6 | Information cost counted with the wrong tool | Info count review | Both LZMA and Huffman reported; ESTIMATE.md convention kept |
@@ -39,7 +39,7 @@ Figures come from the files named; nothing here has been built, so every "works"
   My prediction that thick tape would tolerate about 30x in Gs was wrong and is documented as measured.
 - **Fix.** Core material choice is constrained by these limits (see 2.5); values in the BOM are set well inside them.
 
-### 2.3 Signal-level degradation (the main finding of the whole-CPU run)
+### 2.3 Signal-level degradation (the main finding of the whole-CPU run; RESOLVED, see the end of this section)
 
 - **Problem.** In the physical netlist (3,610 cores, 38 levels), an inhibit core, and NOT which is built as an inhibit, with a = ONE, b = ZERO and full inputs
   outputs a ONE of only 0.56-0.83 of saturation. Delay and OR cores output 1.00. A later stage that reads a weak ONE as its inhibit input
@@ -101,8 +101,8 @@ Figures come from the files named; nothing here has been built, so every "works"
 
 ## 4. Open items, in order
 
-1. Insert restoring delay cores after inhibit/NOT in the mapper; rerun the closed loop with real cores, then at 1.5x spreads, then more of K1 and K3.
-2. Prove or refute the shorted-turn explanation (2.3) with a single-loop test; try a different inhibit winding arrangement.
+1. Done 2026-12-28: single-gate test proved the shared-loop cause, and the fix passes the closed loop on 4 of 4 builds at book spreads. Next: K3 and more ticks, 1.5x with selected cores, a single-gate test for OR/delay pairs, and updating the BOM, winding counts and clock driver for the fix.
+2. (done, see 1) the shorted-turn explanation is confirmed by `netlist_sim inhtest`.
 3. Measure real demo cores and Cu2O discs; replace model constants.
 4. Update `experiments/bom.csv`, `OPEN_ITEMS.md` and `TOLERANCES.md` with these findings.
 5. Clock distribution and a two-phase clock (the analog run uses one clock string per level).
@@ -112,3 +112,10 @@ Figures come from the files named; nothing here has been built, so every "works"
 
 All results are from my own models (`sim/`, `netlist_sim/`) with literature-based constants. The whole-CPU runs sample 8 ticks per build (closed loop 8-30 ticks), core spreads are
 independent draws, memory and sensing are digital, and one clock string per level is assumed. Details and raw outputs: `netlist_sim/ANALOG.md`, `netlist_sim/runs/`, `sim/*.txt`.
+
+### Update (end of 2026-12-28): the 2.3 problem solved
+- **Cause shown:** pairs of inhibit/NOT cores shared one loop for their inhibit windings (and one for their +2 windings). With two inhibit receivers rising together, their emfs add in the idle ZERO sender's loop, the diodes conduct, and the current opposes the rise.
+  Single inhibit core: ONE output 1.000; two sharing the loops: 0.62-0.79; two with one loop per inhibit winding: 1.000 (`netlist_sim inhtest`).
+- **Fix:** one loop per inhibit winding (+230 loops, +1,150 diodes, +2,760 turns, no extra cores or levels), 5 diodes, clock 45 units. Closed loop at book spreads: 4 of 4 random builds pass (K1 ticks 0-7). At 1.5x and 2x it fails again, so selected cores are still needed.
+- **Things that did not help or were not needed:** ideal and real restoring stages (the mapper option `NS_RESTORE` costs 4,282-5,016 cores at T = 42-54), more diodes, other turns ratios, larger N1, and 3 diodes (with 45 units ZERO noise returns).
+- **New caveats:** the fix changes the BOM, winding counts and the clock driver (0.51 A at 10 turns); peak loop current 0.45-0.5 A is at the 1N4148's repetitive rating; the new wiring rule must be checked in the rung 2 and 4 wiring lists.

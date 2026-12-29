@@ -1,0 +1,6 @@
+physical netlist: 5016 cores = gates 722 + NOT 55 + ONE 28 + delay chain 3892 + fan-out copies 319
+  (core list holds 5013 entries incl. 66 sources)
+  T = 54 levels (even), address ready at level 6, read data enters at level 12 (memory 6 levels)
+  register write strobes at 4 distinct levels: [16, 32, 48, 54]
+  fan-out legalisation: 56 consumer moves in 4 passes; structure checked, 12,800 random vectors equal to the NAND netlist
+analog: 9 source/ONE cores feed consumers at different levels (read at the earliest)

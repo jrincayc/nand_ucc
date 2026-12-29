@@ -1,0 +1,9 @@
+[1/8] Mn-Mg-Zn ferrite (NASA 1967) small core 1.15uWb | Silicon 1N4148 -> NONE FOUND
+[2/8] Mn-Mg-Zn ferrite (NASA 1967) small core 1.15uWb | Germanium junction (book fig A.9) -> NONE FOUND
+[3/8] Mn-Mg-Zn ferrite (NASA 1967) small core 0.46uWb | Silicon 1N4148 -> NONE FOUND
+[4/8] Mn-Mg-Zn ferrite (NASA 1967) small core 0.46uWb | Germanium junction (book fig A.9) -> NONE FOUND
+[5/8] Mg-Mn ferrite (memory core) small core 1.15uWb | Silicon 1N4148 -> NONE FOUND
+[6/8] Mg-Mn ferrite (memory core) small core 1.15uWb | Germanium junction (book fig A.9) -> NONE FOUND
+[7/8] Mg-Mn ferrite (memory core) small core 0.46uWb | Silicon 1N4148 -> NONE FOUND
+[8/8] Mg-Mn ferrite (memory core) small core 0.46uWb | Germanium junction (book fig A.9) -> NONE FOUND
+wrote results/probe/matrix.csv

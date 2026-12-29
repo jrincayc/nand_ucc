@@ -1,0 +1,9 @@
+core,diode,status,z,turn_scale,N1,N2,Ni,diodes_per_loop,clock_At,clock_over_F0,phase_us,N0_turns_at_0.4A,flux_uWb,area_mm2,path_mm,F0_At,Gs_Atus,Sw_Apm_us,R0_builds_ok,R1_builds_ok,builds,R0_one_min,R0_zero_max,R1_one_min,R1_zero_max,peak_loop_A,diode_rating_A,designs_tried
+2714A,Cu2O disc 2 cm2,MARGINAL,0.5,1,12,2,3,3,12.600,60.0,14,32,2.304,2.0,16.0,0.210,0.508,31.7,12,10,12,1.00,0.00,0.62,1.00,0.485,0.4,324
+Mo-permalloy 4-79,Cu2O disc 2 cm2,MARGINAL,0.5,1,12,2,3,3,12.600,60.0,14,32,2.304,1.6,16.0,0.210,0.508,31.7,12,10,12,1.00,0.00,0.62,1.00,0.485,0.4,324
+50-50 NiFe (Orthonol) 12.7um,Cu2O disc 2 cm2,WORKS,1,1,12,2,3,1,4.368,14.0,56,11,4.608,1.5,16.0,0.312,1.075,67.2,12,12,12,1.00,0.01,0.97,0.14,0.387,0.4,333
+3.5% Si-Fe (Magnesil) 12um,Cu2O disc 2 cm2,WORKS OVER RATING,2,1,12,2,3,5,11.491,14.0,56,29,9.216,2.6,16.0,0.821,1.037,64.8,12,12,12,1.00,0.00,1.00,0.05,1.023,0.4,648
+Mn-Mg-Zn ferrite (NASA 1967),Cu2O disc 2 cm2,NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0.4,648
+Mg-Mn ferrite (memory core),Cu2O disc 2 cm2,NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0.4,648
+Stock iron 50um (annealed wrought iron),Cu2O disc 2 cm2,NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0.4,648
+Iron foil 12um (best case annealed electrolytic),Cu2O disc 2 cm2,NONE FOUND,,,,,,,,,,,,,,,,,,,,,,,,,0.4,648

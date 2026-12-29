@@ -1,5 +1,7 @@
 # First tolerance results (single-diode loop)
 
+(Status 2026-12-28: this page is the book design with germanium or Cu2O diodes. The demo's silicon-diode values, the single-rung limits and the whole-CPU analog run are in "Update 2026-12-28" at the end.)
+
 Code: `sim/`. Output: `sim/results.txt`. Circuit: the book's N2=4 design
 (N0=29, N1=31, two receiving cores), germanium diode, ferrite bobbin core.
 
@@ -113,3 +115,34 @@ Gaussian-in-z fit, stuck-at equivalence assumed, no correlation (a bad batch of 
 Cu2O 0.2 cm2 inhibit 0/5000. At the fitted 1e-5 rate 0.05 failures were expected, so this cannot confirm 1e-5; it does show the
 rate is below about 6e-4 (95 percent bound, 3/5000), i.e. not worse than the x1 extrapolation, and agrees with the fit. A direct
 test of 1e-5 needs about 300,000 builds per point (about 45 hours here); a sorting test rig measuring real cores is the better route.
+
+## Update 2026-12-28: demo values and the whole CPU
+
+Demo design (N0 10, N1 12, N2 2, Ni 3, 5 x 1N4148 per loop, L 40-70 uH, clock 34 units = 3.8 At): see MODEL.md. Results:
+
+**Single logic loop (`sdloop rung2`, 20 random builds per point; CORES.md).** Core threshold up to about 3x the book value works (5x passes 19-20 of 20 but loop current of 1.8-2 A is above the 1N4148 rating; 8x and more fail),
+with the clock scaled to the threshold. Switching constant Gs up to 2-3x (2x: 20/20; 3x: 20/20 with the slow corner marginal at 0.59; 5x: 17/20; 10x: 0/20). Phase length 14 versus 40 us makes no difference.
+
+**Whole CPU (netlist_sim layer 2; ANALOG.md).** 3,561 listed cores, each with its own spreads, 8 sampled K1 ticks per build, resync mode (every core judged on its own margin):
+
+| spread | result |
+|---|---|
+| slow corner, fast corner | 0 wrong reads |
+| random, book spreads (7 builds counting the 3-diode case) | 5 clean; 2 had one inhibit core at 0.46 flux |
+| random, 1.5x book | 20-35 wrong inhibit/NOT reads per 8 ticks in every build |
+| random, 2x book | about 62 |
+
+Only inhibit and NOT cores fail (OR, delay and register capture have large margins). Against the stuck-at yield table above (p about 4e-4 per core at x1, CPU yield 24 %): the analog run saw about 1 failing
+inhibit read in 3,600 at x1, and 0.3-0.7 % at x1.5, which is the same order as the fitted per-gate tail (about 1 in 100 at x1.5 for a gate), so the two methods agree roughly; neither is a measurement.
+Headroom for the CPU is therefore roughly 1.0-1.3x book spreads, as the stuck-at table says (x0.5 needed for 90 % machines).
+
+**[Superseded by the fix at the end of this page.] Closed loop failed regardless of spread** (ANALOG.md): the output ONE of an inhibit/NOT core is only 0.56-0.83 of full flux, and the next stage reads it wrongly. The resync numbers above hide this.
+With an ideal restoring stage after each inhibit/NOT the closed loop passes (2 seeds, 8 ticks) with margins still thin: weakest ONE 0.56-0.61, strongest ZERO 0.39-0.48. Selection of cores (x0.5 spreads) and the restoring stage are both needed;
+neither has been combined in a run yet.
+
+Caveats: 8 ticks of K1 per build, independent core spreads, one clock string per level, digital memory and sense path, success criterion 0.5 flux.
+
+### Closed loop after the fix (2026-12-28)
+Cause found: two inhibit windings in one loop (shorted-turn coupling). Fix: one loop per inhibit winding, 5 diodes, clock 45 units (ANALOG.md, last section). Closed loop, K1 ticks 0-7:
+book spreads 4 of 4 random builds pass (RAM and ARM correct; weakest ONE 0.54-0.72 on the worst core types, strongest ZERO 0.14-0.34); 1.5x book: 2 of 2 fail (39-81 wrong reads per 8 ticks, spread over all core types);
+2x: fails (212). So the CPU headroom is about 1.0-1.3x the book spreads, as before, but now there is no restoring stage to pay for; sorted cores (x0.5) are still the route to a robust machine and have not been run in closed loop.
