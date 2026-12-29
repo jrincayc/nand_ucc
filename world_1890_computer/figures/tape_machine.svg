@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="sans-serif" font-size="13">
+<rect width="900" height="520" fill="#fff"/>
+<text x="20" y="26" font-size="16" font-weight="bold">Tape reader and punch: side view (left) and one reader contact channel (right)</text>
+<!-- side view -->
+<g stroke="#222" fill="none" stroke-width="1.5">
+<line x1="20" y1="260" x2="470" y2="260" stroke-width="3" stroke="#a66"/>
+<text x="24" y="250" fill="#a66" stroke="none">paper tape 25.4 wide, 0.10 thick, moves right (feed)</text>
+<rect x="60" y="200" width="70" height="38" fill="#cfd8dc"/><text x="62" y="193" stroke="none" fill="#222">punch guide (9 holes)</text>
+<rect x="60" y="268" width="70" height="30" fill="#b0bec5"/><text x="62" y="316" stroke="none" fill="#222">die plate</text>
+<line x1="80" y1="150" x2="80" y2="236"/><line x1="96" y1="150" x2="96" y2="236"/><text x="40" y="142" stroke="none" fill="#222">8 data pins + 1 feed pin</text>
+<rect x="150" y="262" width="12" height="4" fill="#fc0"/>
+<rect x="200" y="272" width="60" height="20" rx="10" fill="#d4a017"/><text x="190" y="312" stroke="none" fill="#222">brass contact bar (common, at 0 V)</text>
+<path d="M 330 215 L 232 255" stroke="#d4a017" stroke-width="3"/><circle cx="231" cy="256" r="4" fill="#d4a017"/>
+<text x="250" y="205" stroke="none" fill="#222">9 leaf-spring fingers</text>
+<circle cx="380" cy="300" r="26" fill="#cfd8dc"/><rect x="376" y="262" width="5" height="10" fill="#555"/>
+<text x="340" y="350" stroke="none" fill="#222">feed drum: 10 pins at 2.54 mm (8.09 dia)</text>
+<path d="M 405 330 L 440 330 L 440 372" /><rect x="425" y="372" width="30" height="28" fill="#eee"/><text x="355" y="392" stroke="none" fill="#222">ratchet and pawl, solenoid</text>
+</g>
+<!-- circuit -->
+<g stroke="#222" fill="none" stroke-width="1.5">
+<text x="520" y="70" stroke="none" fill="#222" font-weight="bold">Reader channel (8 data + 1 feed hole = 9)</text>
+<line x1="540" y1="100" x2="540" y2="120"/><text x="500" y="98" stroke="none" fill="#222">+4 V (two cells)</text>
+<rect x="525" y="120" width="30" height="50"/><text x="560" y="150" stroke="none" fill="#222">20 ohm</text>
+<line x1="540" y1="170" x2="540" y2="200"/>
+<path d="M 540 200 L 540 212 M 540 212 L 562 232 M 540 244 L 540 256"/><text x="568" y="230" stroke="none" fill="#222">finger + hole + bar</text>
+<line x1="540" y1="256" x2="540" y2="280"/>
+<path d="M 540 280 q 12 6 0 12 q -12 6 0 12 q 12 6 0 12 q -12 6 0 12"/><text x="560" y="310" stroke="none" fill="#222">8 turns on the port cell (D input)</text>
+<line x1="540" y1="328" x2="540" y2="350"/><line x1="522" y1="350" x2="558" y2="350"/><line x1="528" y1="356" x2="552" y2="356"/><line x1="534" y1="362" x2="546" y2="362"/>
+<text x="500" y="392" stroke="none" fill="#222">0.1 A x 8 turns = 0.8 At while a hole is under the finger</text>
+<text x="500" y="412" stroke="none" fill="#222">port cell loaded every tick; CPU read = its output</text>
+<text x="500" y="440" stroke="none" fill="#a00">Not simulated: contact-driven (DC) D input of the register cell</text>
+</g>
+</svg>

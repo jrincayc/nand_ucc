@@ -148,3 +148,6 @@ A mapped netlist cannot hold the driver stages: the mapper folds a buffer (two N
 `netlist_sim ... mem=18` (memory 16 + 2 levels): CPU 4,739 cores (was 4,637 at mem=16), T = 50 levels (was 48), read data at level 23; K1 and K5fast PASS with the mapped `memsel`/`memout`. Time per instruction about 3.8 ms (2.7 ticks of 1.4 ms).
 
 Whole computer: CPU 4,739 + memsel 1,352 + memout 335 + drivers 576 + ROM 4,352 (4,096 word and 256 sense cores) + RAM 2,304 (256 select and 2,048 memory cores) = **13,658, about 13,700 cores**, plus the tape interface. The earlier figure of 15,000 to 16,000 used the first, much larger `memsel`. The switch cores are power cores (larger flux, a few turns on a heavier wire), not logic cores, so 576 understates the winding cost of the drivers; the 40 V batteries and series resistors are not counted.
+
+## Tape port window (2026-12-29, TAPE_MACHINE.md)
+Reads of 0x0FE0 to 0x0FEF are no longer unmapped: 0x0FE0 reads the tape reader row and writes the punch data latch; 0x0FE1 reads status (reader ready, punch ready, tape out) and writes control (strike, punch feed, reader feed). Decode a13..a4 = 0x0FE. The arm window 0x0FF0 to 0x0FFF is unchanged. In the Python model (`isa_additions/tape_device.py`) the window overrides RAM bytes 0x0FE0 to 0x0FEF.

@@ -142,3 +142,16 @@ Earlier text said R5 "fits only with the MDR". More exactly: it fits the in-tick
 | 14 (R2, germanium only) | 48 | 4,726 |
 | 17 (R5 rope budget) | 50 | 4,914 |
 Cost of R5 against R2 in the CPU: **+2 levels of T (about 4 percent slower) and +188 cores**. Rate at 28 us per level and about 3 ticks per instruction (estimate): R2 about 248 instr/s, R5 about 238 instr/s, both above the 180 instr/s the shop needs (SHOP_COMPUTER_NEEDS.md), margin about 32 percent for R5. The ROM itself: R5 about 4,500 cores against about 13,000 for R2, and R2 needs germanium diodes (no Cu2O). So **R5 stands for the in-tick CPU**: net about 8,300 cores fewer in the whole computer for 4 percent speed. The 17-level budget has no spare level in the in-tick design (T already includes it); the stage list in MEMORY_LATENCY.md is the place to trim (byte select 2 levels, 16-group OR 4 levels) if the row driver needs an extra level. If the Cu2O experiment shows the select discs cannot take the pulse, the fall-back R4 (2 KiB ROM plus tape streaming, about 6,650 cores) applies and the read budget must be redone.
+
+## Measured instruction rate (2026-12-29, kernel tick and instruction counts from `netlist_sim/data/K*.prog.txt` and README.md)
+At 28 us per level. MDR wait-tick increases from MEMORY_LATENCY.md (pred rule; K4 uses the exact +84 %, the others are the always-wait-class figures measured per kernel).
+| kernel | ticks | instructions | ticks/instr | in-tick R5 (T 50) instr/s | MDR (T 30) instr/s |
+|---|---|---|---|---|---|
+| K1 | 26,475 | 9,929 | 2.67 | 268 | 240 |
+| K2 | 29,730 | 10,686 | 2.78 | 257 | 227 |
+| K3 | 7,979 | 2,784 | 2.87 | 249 | 220 |
+| K4 | 90,286 | 34,529 | 2.61 | 273 | 247 |
+| K5 | 671,636 | 252,130 | 2.66 | 268 | n/a |
+| K5fast | 220,127 | 80,712 | 2.73 | 262 | 231 |
+
+Ticks per instruction are 2.6 to 2.9, not the 3 assumed before, so the earlier estimates (240 and 215 instr/s) were about 10 percent low. The in-tick R5 CPU runs **249 (K3) to 274 (K4) instr/s**, 38 to 52 percent above the shop's 180; the MDR variant would run about 220 to 247, 22 to 37 percent above. The decision to keep the in-tick CPU stands (the user's call, with more margin than first stated for the MDR). Caveat: kernels are test workloads, not the shop control program (SHOP_COMPUTER_NEEDS.md); the real rate depends on its instruction mix.

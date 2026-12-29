@@ -82,3 +82,11 @@ Hack-vN 4,555 cores, T = 38).
 - Baseline decision 2026-12-29: keep the faster in-tick CPU; MDR (MEMORY_LATENCY.md, STROBE_GATE.md) is an optional core-saving technique only, because the shop needs about 180 instr/s. Open: measure exact ticks per instruction and instr/s from the kernels; revisit the R5 ROM read budget for the in-tick CPU; check the instruction rate against SHOP_COMPUTER_NEEDS.md.
 
 - R5 ROM for the in-tick CPU: DONE as a budget 2026-12-29 (ROM.md, last section): T 50 and 4,914 cores against T 48 and 4,726 for R2, about 238 instr/s, R5 stands; each extra level of the 17-level read budget costs 1 level of T (2 percent). Still open: end-to-end simulation of the read path, Cu2O disc rating.
+
+- Instruction rate measured 2026-12-29 (MEMORY_LATENCY.md, last section): in-tick R5 CPU 249 to 274 instr/s on K1 to K5fast (2.6 to 2.9 ticks per instruction); open: the shop control program's own mix.
+
+- Shop loop measured 2026-12-29 (SHOP_LOOP.md): interpreter 73 instr per command (one unit) or 170 (nine units with a switch per command); option A needs 153 instr/s of the in-tick CPU's 259, and 516 if the tape is Huffman coded (does not fit); option B needs 7 to 48 each. Open: the 180 instr/s in SHOP_COMPUTER_NEEDS.md applies to A only; add homing, probing, error handling and the real tape token format to the mock; a cheaper context switch.
+
+- Direction 2026-12-29: several computers (option B). Open: re-size the per-unit computer on the MDR CPU (SHOP_LOOP.md, last section): ROM per unit, RAM per unit (256 B plane), counters, tape reader per unit or shared.
+
+- Priority 2026-12-29 (Joshua): finish Hack-vN first, with full CAD (CPU from the netlist, memory, I/O, clock and rectifier boards, rack, tape machine), and the tape reader and punch before other items. Tape machine first design DONE (TAPE_MACHINE.md, cad/tape): 125 cores of ports, protocol test passes, 80 instr and 294 ms per row copied. Open: contact-to-core DC input (rung 1 run), output drive stage, real paper tests, lever and ratchet CAD, Rust netlist_sim port model, then CPU CAD generated from the netlist (pockets, per-core winding table, wire list).
