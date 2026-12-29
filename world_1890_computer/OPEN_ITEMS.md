@@ -78,3 +78,7 @@ Hack-vN 4,555 cores, T = 38).
 - Information count (INFO_COUNT.md): one computer 0.14-0.16 Mbit LZMA2, 0.25-0.26 Mbit Huffman; item 19 is done. Open: the ROM image does not exist yet (estimated 22,000-43,000 bits), a structured tape coding of the netlist might halve its Huffman cost (not built). Always report both coders.
 - Housekeeping: `experiments/bom.csv` synced to BOM.md 2026-12-29; `figures/rom_rope_detail.svg` still to redraw; measure the Cu2O disc capacitance and reverse resistance;
   clock distribution network and the real tape reader/writer are not designed; set `rung2.rs` defaults to the recommended demo values.
+
+- Baseline decision 2026-12-29: keep the faster in-tick CPU; MDR (MEMORY_LATENCY.md, STROBE_GATE.md) is an optional core-saving technique only, because the shop needs about 180 instr/s. Open: measure exact ticks per instruction and instr/s from the kernels; revisit the R5 ROM read budget for the in-tick CPU; check the instruction rate against SHOP_COMPUTER_NEEDS.md.
+
+- R5 ROM for the in-tick CPU: DONE as a budget 2026-12-29 (ROM.md, last section): T 50 and 4,914 cores against T 48 and 4,726 for R2, about 238 instr/s, R5 stands; each extra level of the 17-level read budget costs 1 level of T (2 percent). Still open: end-to-end simulation of the read path, Cu2O disc rating.

@@ -80,3 +80,5 @@ Strobe gate built as cores (STROBE_GATE.md): CPU with MDR 3,230 cores at T = 26;
 With the 26-core tick one-shot ring (STROBE_GATE.md): CPU with MDR, strobe gate and one-shot 3,256 cores at T = 26; whole computer about 12,180, plus register cells and strobe trees (about 530) that no variant counts.
 
 **All-in count 2026-12-29 (STROBE_GATE.md, last section): CPU with MDR, strobe gate, tick ring, register cells and strobe trees = 3,853 cores at T = 30; whole computer about 12,770 cores (in-tick CPU: 4,914 at T = 50, whole computer about 13,830). This supersedes the 12,150 above, which left out the cells and trees.**
+
+**Baseline 2026-12-29: in-tick CPU (4,914 cores at T = 50, whole computer about 13,830) stays the reference; the MDR figures (3,853, about 12,770) are the optional saving (see STROBE_GATE.md, last section).**
