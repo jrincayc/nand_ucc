@@ -24,6 +24,7 @@ mod rope;
 mod rung2;
 mod clockdrv;
 mod rung1;
+mod contact;
 mod ring;
 mod net;
 mod netcount;
@@ -229,6 +230,8 @@ fn main() {
         ring::run();
         return;
     }
+    if std::env::args().nth(1).as_deref() == Some("contact") { contact::run_contact_main(); return; }
+    if std::env::args().nth(1).as_deref() == Some("relay") { contact::run_relay_main(); return; }
     if std::env::args().nth(1).as_deref() == Some("rung1") {
         rung1::run();
         return;

@@ -1,0 +1,41 @@
+# sdloop contact and relay results, 2026-12-29 (R2_SIL=5 R2_RP=47 R2_N0=45, silicon diode in the contact loop, CT_NW=4)
+## contact: 4 V, 8 ohm, 4 turns
+  slow corner: worst ONE 0.70, worst ZERO 0.00, wrong 0 of 70 stable cycles
+  fast corner: worst ONE 1.00, worst ZERO 0.01, wrong 0 of 70 stable cycles
+  random builds at 1x book spreads: 8 of 8 correct (worst ONE 1.00, worst ZERO 0.00)
+## contact: 4 V, 20 ohm, 4 turns
+  slow corner: worst ONE 1.00, worst ZERO 0.00, wrong 0 of 70 stable cycles
+  fast corner: worst ONE 1.00, worst ZERO 0.01, wrong 0 of 70 stable cycles
+  random builds at 1x book spreads: 8 of 8 correct (worst ONE 1.00, worst ZERO 0.00)
+## contact: 4 V, 40 ohm, 4 turns
+  slow corner: worst ONE 0.94, worst ZERO 0.00, wrong 0 of 70 stable cycles
+  fast corner: worst ONE 1.00, worst ZERO 0.01, wrong 0 of 70 stable cycles
+  random builds at 1x book spreads: 8 of 8 correct (worst ONE 1.00, worst ZERO 0.00)
+## contact: 4 V, 60 ohm, 4 turns
+  slow corner: worst ONE 0.00, worst ZERO 0.00, wrong 31 of 70 stable cycles
+  fast corner: worst ONE 1.00, worst ZERO 0.01, wrong 0 of 70 stable cycles
+  random builds at 1x book spreads: 1 of 8 correct (worst ONE 0.00, worst ZERO 0.00)
+## contact: 3 V, 20+10 ohm, 4 turns, 1.5x spreads
+  slow corner: worst ONE 0.24, worst ZERO 0.00, wrong 48 of 104 stable cycles
+  fast corner: worst ONE 1.00, worst ZERO 0.01, wrong 0 of 104 stable cycles
+  random builds at 1.5x book spreads: 10 of 10 correct (worst ONE 0.55, worst ZERO 0.00)
+## contact: 8 turns 4 V 20 ohm (fails slow corner: volt-seconds)
+  slow corner: worst ONE 0.21, worst ZERO 0.00, wrong 31 of 70 stable cycles
+  fast corner: worst ONE 1.00, worst ZERO 0.01, wrong 0 of 70 stable cycles
+  random builds at 1x book spreads: 8 of 8 correct (worst ONE 0.73, worst ZERO 0.00)
+## relay: L=0.1 H R=40 ohm N=12
+  slow corner: coil current ONE 31.5 mA (ripple 0.2 mA p-p), ZERO 0.00 mA
+  fast corner: coil current ONE 31.5 mA (ripple 0.2 mA p-p), ZERO 0.00 mA
+  random builds: ONE 28.0 to 34.7 mA, worst ZERO 0.00 mA
+## relay: L=0.5 H R=40 ohm N=12
+  slow corner: coil current ONE 22.0 mA (ripple 3.3 mA p-p), ZERO 0.44 mA
+  fast corner: coil current ONE 22.0 mA (ripple 3.3 mA p-p), ZERO 0.44 mA
+  random builds: ONE 19.5 to 24.2 mA, worst ZERO 0.78 mA
+## relay: L=0.1 H R=100 ohm N=12
+  slow corner: coil current ONE 12.5 mA (ripple 0.0 mA p-p), ZERO 0.00 mA
+  fast corner: coil current ONE 12.5 mA (ripple 0.0 mA p-p), ZERO 0.00 mA
+  random builds: ONE 11.1 to 13.7 mA, worst ZERO 0.00 mA
+## relay: L=0.1 H R=20 ohm N=12
+  slow corner: coil current ONE 60.0 mA (ripple 2.9 mA p-p), ZERO 0.00 mA
+  fast corner: coil current ONE 60.0 mA (ripple 2.9 mA p-p), ZERO 0.00 mA
+  random builds: ONE 53.3 to 66.1 mA, worst ZERO 0.00 mA

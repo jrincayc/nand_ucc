@@ -27,3 +27,6 @@ Chosen here, not simulated or tested: case outside diameter 7.0 mm and wall thic
 | ROM | 16 (one per sense group; word cores only) | 4,096 | 245 x 245 x 213 mm |
 
 So the 8 KiB ROM and the 256 B RAM core planes together fit in about 0.25 m x 0.25 m x 0.33 m before wiring. The ROM's 256 sense cores, the 64 + 64 line drivers and the select matrix are not in the model. The core count of the whole machine (about 14,000) is mostly logic cores in the CPU and decode, which have no CAD yet.
+
+## CPU (cad/cpu/)
+`gen_cpu.py` (build list, winding table, wire list, placement), `cpu_cad.py` (plates, cores, rack; about 20 s), `plate_map.py`, `verify_tables.py`; outputs in `cpu/out/`. See ../CPU_CAD.md. The 4,873 cores are on 30 plates, 449 mm stack; wires and diodes are in the CSV tables, not in the solids.

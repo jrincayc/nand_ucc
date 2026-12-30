@@ -84,3 +84,7 @@ With the 26-core tick one-shot ring (STROBE_GATE.md): CPU with MDR, strobe gate 
 **Baseline 2026-12-29: in-tick CPU (4,914 cores at T = 50, whole computer about 13,830) stays the reference; the MDR figures (3,853, about 12,770) are the optional saving (see STROBE_GATE.md, last section).**
 
 **Tape reader and punch pair (TAPE_MACHINE.md, 2026-12-29): about 125 cores of ports (was 100), plus the mechanics (not counted as cores).**
+
+**Tape ports corrected 2026-12-29 after the contact and relay simulations: about 80 cores per reader and punch pair (TAPE_MACHINE.md).**
+
+**CPU count by explicit build 2026-12-29 (CPU_CAD.md): the in-tick CPU is 4,873 cores at T = 50 (was counted as 4,914): 5,114 loops, 25,570 diodes, 122,394 demo turns.**

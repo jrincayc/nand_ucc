@@ -168,6 +168,25 @@ fn report(b: &Built) {
         let v: Vec<String> = (0..b.net.dff_d.len()).map(|j| format!("{} {}", b.ph.copies[b.net.nin + j].len(), b.ph.cap_levels[j])).collect();
         std::fs::write(f, v.join("\n")).unwrap();
     }
+    if let Ok(f) = std::env::var("NS_PHYS_OUT") {
+        // physical netlist dump for the CAD generator (cad/cpu/gen_cpu.py)
+        let ph = &b.ph;
+        let mut o = String::new();
+        o.push_str(&format!("T {} nin {} nsrc {} nreg {} ncores {}\n", ph.t, b.net.nin, ph.nsrc, b.net.dff_d.len(), ph.cores.len()));
+        for (i, c) in ph.cores.iter().enumerate() {
+            o.push_str(&format!("core {} {:?} {} {} {} {} {}\n", i, c.k, c.a, c.b, c.level, c.is_not as u8, ph.ext_users[i]));
+        }
+        for (s, cs) in ph.copies.iter().enumerate() {
+            let v: Vec<String> = cs.iter().map(|x| x.to_string()).collect();
+            o.push_str(&format!("copies {} {}\n", s, v.join(" ")));
+        }
+        for (j, cs) in ph.capture.iter().enumerate() {
+            let v: Vec<String> = cs.iter().map(|x| x.to_string()).collect();
+            o.push_str(&format!("capture {} {} {}\n", j, ph.cap_levels[j], v.join(" ")));
+        }
+        for (w, c) in ph.taps.iter() { o.push_str(&format!("tap {} {}\n", w, c)); }
+        std::fs::write(f, o).unwrap();
+    }
     for &l in &cl {
         let (regs, copies) = b.ph.cap_levels.iter().enumerate().filter(|(_, &x)| x == l).fold((0, 0), |a, (j, _)| (a.0 + 1, a.1 + b.ph.copies[b.net.nin + j].len()));
         println!("    level {l}: {regs} registers, {copies} register copy cores to write");
