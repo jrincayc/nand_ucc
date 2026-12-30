@@ -56,7 +56,7 @@ def punch_pins(x=-24.0, up=1.5):
     pins = []
     for y in TRACKS:
         pins.append(cq.Workplane("XY").center(x, y).circle(0.9).extrude(14).translate((0, 0, TAPE_T + 0.2 + up)).val())
-    pins.append(cq.Workplane("XY").center(x - FEED_DX, FEED_Y).circle(0.5).extrude(14).translate((0, 0, TAPE_T + 0.2 + up)).val())
+    pins.append(cq.Workplane("XY").center(x - FEED_DX, FEED_Y).circle(0.5).extrude(16.7).translate((0, 0, TAPE_T + 0.2 + up)).val())
     return cq.Workplane("XY").add(cq.Compound.makeCompound(pins))
 def solenoids(x=-24.0):
     """9 coil bodies (dia 14, 22 high) above the guide in two staggered rows each side of the line of pins (levers not modelled)"""
@@ -65,6 +65,37 @@ def solenoids(x=-24.0):
         side = 1 if i % 2 == 0 else -1
         bodies.append(cq.Workplane("XY").center(x + side * 12, y * 1.25).circle(7).extrude(22).translate((0, 0, 20)).val())
     return cq.Workplane("XY").add(cq.Compound.makeCompound(bodies))
+
+def ratchet(x=14.0, y0=14.0, rw=12.0, n=10):
+    """ratchet wheel (10 teeth, tip radius rw) on the drum shaft outside the tape edge (y0 .. y0+4), pawl on its lever, detent leaf"""
+    zc = -DRUM_D / 2
+    pts = []
+    for k in range(n):                       # sawtooth: radial face then ramp
+        a0 = 2 * math.pi * k / n; a1 = 2 * math.pi * (k + 1) / n
+        pts += [(rw * math.cos(a0), rw * math.sin(a0)), (0.72 * rw * math.cos(a0 + 0.02), 0.72 * rw * math.sin(a0 + 0.02))]
+    # tooth k: tip at a0, root at a0 + (small); ramp back to the next tip at a1 (the points above are tip, root pairs)
+    wheel = cq.Workplane("XZ").workplane(offset=-(y0 + 4)).polyline(pts).close().extrude(4).translate((x, 0, zc))
+    shaft = cq.Workplane("XZ").workplane(offset=-(y0 + 4)).center(x, zc).circle(2.0).extrude(y0 + 4 + 4)
+    pawl = cq.Workplane("XY").box(16, 2.0, 1.5, centered=(False, True, True)).translate((x + 4, y0 + 2, zc + rw - 0.5))
+    detent = cq.Workplane("XY").box(14, 2.0, 0.4, centered=(False, True, True)).translate((x - 18, y0 + 2, zc + rw * 0.72 + 0.4))
+    return wheel.union(shaft), pawl, detent
+def levers(x=-24.0):
+    """nine flat levers (1 : 1) from each pin (x, y) to the axis of its coil (x +- 12, 1.25 y); 2.0 wide, 1.5 thick, at z = 16.5 (the feed-hole lever at 18.5, over the others)"""
+    bars = []
+    for i, y in enumerate(TRACKS + [FEED_Y]):
+        side = 1 if i % 2 == 0 else -1
+        xa, ya = (x, y) if i < 8 else (x - FEED_DX, FEED_Y)
+        xb, yb = x + side * 12, y * 1.25
+        L = math.hypot(xb - xa, yb - ya); ang = math.degrees(math.atan2(yb - ya, xb - xa))
+        bar = cq.Workplane("XY").box(L, 2.0, 1.5, centered=(False, True, True)).rotate((0, 0, 0), (0, 0, 1), ang).translate((xa, ya, 16.5 if i < 8 else 18.5))
+        bars.append(bar.val())
+    return cq.Workplane("XY").add(cq.Compound.makeCompound(bars)), bars
+def tape_out_finger():
+    return finger(11.4, 0.0)
+def reels():
+    """supply roll (318 m: 205 mm) is too big for the bench model: drawn as a 236 mm disc 25 mm wide on a 40 mm core at the supply end, take-up as a catch bin box"""
+    sup = cq.Workplane("XZ").workplane(offset=-12.7).center(-110, 118).circle(118).circle(20).extrude(25.4)
+    return sup
 def frame():
     base = cq.Workplane("XY").box(120, 60, 6, centered=True).translate((-4, 0, -22))
     return base
@@ -73,7 +104,8 @@ if __name__ == "__main__":
     os.makedirs(out, exist_ok=True)
     t, bar, comb, drum, fr = tape(), contact_bar(), finger_comb(), feed_drum(), frame()
     die, guide = punch_block(); pins = punch_pins(); sol = solenoids()
-    parts = {"tape": t, "contact_bar": bar, "finger_comb": comb, "feed_drum": drum, "die_plate": die, "guide_plate": guide, "punch_pins": pins, "solenoids": sol, "frame": fr}
+    rat, pawl, det = ratchet(); lev, lev_list = levers(); toff = tape_out_finger()
+    parts = {"tape": t, "contact_bar": bar, "finger_comb": comb, "feed_drum": drum, "die_plate": die, "guide_plate": guide, "punch_pins": pins, "solenoids": sol, "frame": fr, "ratchet_wheel": rat, "pawl": pawl, "detent": det, "levers": lev, "tape_out_finger": toff}
     for name, w in parts.items():
         v = w.val(); print(f"{name}: valid {v.isValid()}, volume {v.Volume():.1f} mm3")
     # checks
@@ -88,6 +120,11 @@ if __name__ == "__main__":
     print("fingers touch the bar through holes of row 0: bits", ''.join(map(str, bits[::-1])), "(expected 10110010)")
     blocked = cq.Workplane("XY").sphere(0.5).translate((0.0, TRACKS[0], TAPE_T + 0.5 - 0.12)).val().intersect(tape(rows=(0,)).translate((-PITCH / 2, 0, 0)).val()).Volume()
     print("finger on an unpunched row presses into the paper (volume %.3f, must be > 0), it cannot reach the bar" % blocked)
+    bad = sum(1 for i in range(len(lev_list)) for j in range(i + 1, len(lev_list)) if lev_list[i].intersect(lev_list[j]).Volume() > 1e-6)
+    print("lever pairs that touch each other:", bad, "(must be 0)")
+    print("levers x coil bodies:", inter(lev, sol), "(must be 0: levers pass under the coils, armature rods not modelled)")
+    print("pawl x ratchet wheel (pawl rests on a tooth):", inter(pawl, rat), "mm3; detent x wheel:", inter(det, rat), "mm3; wheel x tape:", inter(rat, t.translate((14, 0, 0))), "(must be 0: wheel is outside the tape edge)")
+    print("tape-out finger x bar:", inter(toff, bar), "(tip is 0.5 above the paper, reaches the bar only where there is no paper)")
     asm = cq.Workplane("XY").add(cq.Compound.makeCompound([w.val() for w in parts.values()]))
     cq.exporters.export(asm, f"{out}/tape_machine.step"); cq.exporters.export(asm, f"{out}/tape_machine.stl", tolerance=0.03)
     for name in ("feed_drum", "finger_comb", "punch_pins", "tape"):

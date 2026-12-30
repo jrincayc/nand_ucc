@@ -23,6 +23,7 @@ mod rom;
 mod rope;
 mod rung2;
 mod clockdrv;
+mod sinedrv;
 mod rung1;
 mod contact;
 mod ring;
@@ -236,6 +237,7 @@ fn main() {
         rung1::run();
         return;
     }
+    if std::env::args().nth(1).as_deref() == Some("sinedrv") { sinedrv::run(); return; }
     if std::env::args().nth(1).as_deref() == Some("clockdrv") {
         clockdrv::run();
         return;

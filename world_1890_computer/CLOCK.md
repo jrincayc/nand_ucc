@@ -109,3 +109,23 @@ The earlier sections study an LC oscillator and a half-sine drive with the book'
 * **Update (end of 2026-12-28): the CPU run now wants 45 units (5.1 A-turns, 0.51 A at 10 turns)**, with 5 diodes per loop and one loop per inhibit winding; at 34 units some OR and delay cores fall to 0.4-0.75 of full when a sender drives two loops, and at 45 units with 3 diodes ZERO noise appears. The driver of the demo (150 ohm from 100 V gave 0.66 A for a 2x core) must be rechecked for this current, and the loop peak of 0.45-0.5 A is at the 1N4148's 450 mA repetitive rating.
 
 * **Driver check for 0.51 A (2026-12-29, hand estimate, not simulated):** from +100 V with about 8 V lost in the MOSFET, winding and choke, 0.51 A needs about 180 ohm in series (the 56 to 180 ohm set of BOM.md covers it). Dissipation in the resistor is about 47 W while on; at 9 to 12 us on in a 28 us cycle per channel that is about 15 to 20 W average, so use 25 W or more of wirewound resistor or a constant-current stage. The loop peak is still at the 1N4148 repetitive rating, so a CPU build wants diodes rated above 0.45 A (material_matrix/MATERIAL_MATRIX.md).
+
+
+## Energy-recovering drive for long strings (2026-12-30; `sdloop sinedrv`, `sim/sinedrv_results.txt`)
+
+Why: the series-resistor driver (clockdrv.rs) needs 100 V and about 3.5 W per 56-core string, 301 W for the CPU against 142 W of core energy. The sine bus with a choke per string (above) was only sized for 8 to 30 cores; this run does it for the strings of 28 to 70 cores that `gen_cpu.py` now produces.
+
+Model: sine source V sin(2 pi t / 56 us) -> choke Ls -> rectifier disc (0.5 V + 2 ohm) -> NC book cores of 29 turns in series (0.15 ohm of wire per core, 5 uH wiring), cores reset each cycle by the other phase. **Loaded flip law (assumption, not yet checked in the loop simulation):** a core in a working loop flips at Phi / 8 us when the string gives the nominal 5.1 At (45 units), linearly in (F - F0): the loop, not the core, limits the speed. The first version of this model let the cores flip freely at the threshold (0.21 At), which flips them at 0.02 A and says nothing about the loops; it was discarded.
+
+| cores per string | Ls (123 mH / NC) | bus peak | all flipped by | peak current | cores / source energy | source power per string |
+|---|---|---|---|---|---|---|
+| 28 | 4.4 mH | 60 V | 21.3 us | 0.177 A | 0.82 | 0.61 W |
+| 56 | 2.2 mH | 48 V / **60 V** / 72 V | 22.2 / **19.4** / 17.6 us | 0.136 / **0.229** / 0.321 A | 0.91 / **0.83** / 0.75 | 0.94 / **1.21** / 1.50 W |
+| 70 | 1.76 mH | 60 V | 20.1 us | 0.211 A | 0.86 | 1.33 W |
+
+* **About 21 mW per core average at 60 V peak; efficiency 0.8 to 0.86** (series-resistor driver: about 0.46). CPU 4,873 cores: about 102 W (301 W with resistors); all clocked cores of the machine (CPU, memsel, memout, S0 and sense: 6,899) about 145 W; the 122 strings with resistors would be about 430 W.
+* **Amplitude tolerance is tight:** at 48 V peak (minus 20 percent) the string current is 0.10 to 0.13 A, below the 0.176 A nominal; the rule is the bus amplitude within about 10 percent (the whole-CPU analog run tolerated about 11 percent per level on the clock). At 72 V (plus 20 percent) the current is 0.32 A and the efficiency 0.75.
+* Sensitivity at 56 cores, 60 V: wire resistance doubled (0.30 ohm per core) efficiency 0.77, flip by 19.5 us; slower loop flip (12 us instead of 8) by 21.6 us; rectifier 1 V instead of 0.5 V efficiency 0.81; Ls plus or minus 20 percent flip 18.4 to 20.3 us, peak 0.19 to 0.28 A.
+* Flip is complete 19 to 21 us into the 28 us phase, which leaves 7 to 9 us before the next phase; the demo's clock was 14 us per phase with a 2 us rise, so this timing is the book clock of this file (17.9 kHz), not the demo's.
+* Choke: 2.2 mH carrying 0.23 A peak stores about 58 uJ, about the same as the string's cores take per cycle (about 50 uJ): the choke is a real component (iron core with a gap, several hundred turns); one per string, 122 of them; the rectifier disc carries 0.23 A peak (Cu2O experiment gating, as for the select discs).
+* **Not done:** the loop-level check (whole-CPU analog run with this sine waveform, per-string amplitude and flip-time spread, the strings' mutual coupling through the bus), alternator or arc source, bus regulation to 10 percent, starting transients and the phase relation between the two strings.

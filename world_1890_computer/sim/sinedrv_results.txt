@@ -1,0 +1,19 @@
+# sdloop sinedrv scan (book core, DEMO_KPHI=0.0694; loaded flip 8 us at 5.1 At; Rw 0.15 ohm/core, rectifier 0.5 V + 2 ohm; T = 56 us). 2026-12-30
+SD: V 48 Ls 4392 uH C 0 uF NC 28 NT 29 Rw 0.15 Vf 0.5 T 56: flipped 28/28, time to flip 23.9 us, peak I 0.130 A, residual I 0.000 A, Vpk 48 V
+  per cycle: source real 28.4 uJ, cores 24.7 uJ (0.88 uJ each), wire 1.4 uJ, rectifier 2.3 uJ; efficiency cores/source 0.87; source real power per string 0.51 W
+SD: V 60 Ls 4392 uH C 0 uF NC 28 NT 29 Rw 0.15 Vf 0.5 T 56: flipped 28/28, time to flip 21.3 us, peak I 0.177 A, residual I 0.000 A, Vpk 60 V
+  per cycle: source real 34.3 uJ, cores 28.2 uJ (1.01 uJ each), wire 2.5 uJ, rectifier 3.5 uJ; efficiency cores/source 0.82; source real power per string 0.61 W
+SD: V 72 Ls 4392 uH C 0 uF NC 28 NT 29 Rw 0.15 Vf 0.5 T 56: flipped 28/28, time to flip 19.6 us, peak I 0.225 A, residual I 0.000 A, Vpk 72 V
+  per cycle: source real 40.1 uJ, cores 31.2 uJ (1.11 uJ each), wire 4.1 uJ, rectifier 4.8 uJ; efficiency cores/source 0.78; source real power per string 0.72 W
+SD: V 48 Ls 2196 uH C 0 uF NC 56 NT 29 Rw 0.15 Vf 0.5 T 56: flipped 56/56, time to flip 22.2 us, peak I 0.136 A, residual I 0.000 A, Vpk 48 V
+  per cycle: source real 52.8 uJ, cores 47.9 uJ (0.85 uJ each), wire 2.7 uJ, rectifier 2.2 uJ; efficiency cores/source 0.91; source real power per string 0.94 W
+SD: V 60 Ls 2196 uH C 0 uF NC 56 NT 29 Rw 0.15 Vf 0.5 T 56: flipped 56/56, time to flip 19.4 us, peak I 0.229 A, residual I 0.000 A, Vpk 60 V
+  per cycle: source real 67.6 uJ, cores 56.5 uJ (1.01 uJ each), wire 7.0 uJ, rectifier 4.2 uJ; efficiency cores/source 0.83; source real power per string 1.21 W
+SD: V 72 Ls 2196 uH C 0 uF NC 56 NT 29 Rw 0.15 Vf 0.5 T 56: flipped 56/56, time to flip 17.6 us, peak I 0.321 A, residual I 0.000 A, Vpk 72 V
+  per cycle: source real 84.2 uJ, cores 63.4 uJ (1.13 uJ each), wire 13.9 uJ, rectifier 6.9 uJ; efficiency cores/source 0.75; source real power per string 1.50 W
+SD: V 48 Ls 1757 uH C 0 uF NC 70 NT 29 Rw 0.15 Vf 0.5 T 56: flipped 70/70, time to flip 23.6 us, peak I 0.096 A, residual I 0.000 A, Vpk 48 V
+  per cycle: source real 56.5 uJ, cores 52.9 uJ (0.76 uJ each), wire 2.0 uJ, rectifier 1.6 uJ; efficiency cores/source 0.94; source real power per string 1.01 W
+SD: V 60 Ls 1757 uH C 0 uF NC 70 NT 29 Rw 0.15 Vf 0.5 T 56: flipped 70/70, time to flip 20.1 us, peak I 0.211 A, residual I 0.000 A, Vpk 60 V
+  per cycle: source real 74.6 uJ, cores 64.5 uJ (0.92 uJ each), wire 6.7 uJ, rectifier 3.4 uJ; efficiency cores/source 0.86; source real power per string 1.33 W
+SD: V 72 Ls 1757 uH C 0 uF NC 70 NT 29 Rw 0.15 Vf 0.5 T 56: flipped 70/70, time to flip 18.0 us, peak I 0.324 A, residual I 0.000 A, Vpk 72 V
+  per cycle: source real 96.0 uJ, cores 73.7 uJ (1.05 uJ each), wire 15.9 uJ, rectifier 6.3 uJ; efficiency cores/source 0.77; source real power per string 1.71 W

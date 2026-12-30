@@ -176,10 +176,74 @@ fn report(b: &Built) {
     println!("  fan-out legalisation: {} consumer moves in {} passes; structure checked, 12,800 random vectors equal to the NAND netlist", s.bumps, s.iters);
 }
 
+/// Tape reader and punch ports (TAPE_MACHINE.md, port window 0x0FE0-0x0FE1): same behaviour as isa_additions/tape_device.py.
+/// 0x0FE0 R = row under the fingers, W = punch data latch; 0x0FE1 R = status (bit0 reader ready, bit1 punch ready, bit2 reader tape out),
+/// W = control (bit0 strike, bit1 punch feed, bit2 reader feed; a 0 to 1 edge starts the action). A channel goes not-ready 2 ticks after its command.
+struct Tape {
+    src: Vec<u8>,
+    spos: usize,
+    dst: Vec<u8>,
+    latch: u8,
+    ctl: u8,
+    t: [Option<u32>; 2],
+    dur: [u32; 2],
+    d_feed: u32,
+    d_strike: u32,
+    d_pfeed: u32,
+    errors: std::cell::RefCell<Vec<String>>,
+}
+impl Tape {
+    fn new(src: Vec<u8>, tick_ms: f64, feed_ms: f64, strike_ms: f64) -> Tape {
+        let k = 1.0 / tick_ms;
+        Tape { src, spos: 0, dst: vec![], latch: 0, ctl: 0, t: [None, None], dur: [0, 0],
+               d_feed: ((feed_ms + 5.0) * k).round() as u32, d_strike: (strike_ms * k).round() as u32, d_pfeed: (feed_ms * k).round() as u32,
+               errors: Default::default() }
+    }
+    fn tick(&mut self) {
+        for c in 0..2 {
+            if let Some(t) = self.t[c] {
+                self.t[c] = if t + 1 >= 2 + self.dur[c] { None } else { Some(t + 1) };
+            }
+        }
+    }
+    fn ready(&self, c: usize) -> bool { self.t[c].map_or(true, |t| t < 2) }
+    fn read(&self, a: usize) -> u8 {
+        match a {
+            0x0FE0 => {
+                if !self.ready(0) { self.errors.borrow_mut().push("read data while reader moving".into()); return 0xA5; }
+                *self.src.get(self.spos).unwrap_or(&0)
+            }
+            0x0FE1 => (self.ready(0) as u8) | (self.ready(1) as u8) << 1 | ((self.spos >= self.src.len()) as u8) << 2,
+            _ => 0,
+        }
+    }
+    fn write(&mut self, a: usize, v: u8) {
+        if a == 0x0FE0 {
+            if !self.ready(1) { self.errors.borrow_mut().push("data latch changed while punching".into()); }
+            self.latch = v;
+        } else if a == 0x0FE1 {
+            let rise = v & !self.ctl;
+            self.ctl = v;
+            if rise & 1 != 0 {
+                if self.t[1].is_some() { self.errors.borrow_mut().push("strike while punch busy".into()); }
+                else { self.dst.push(self.latch); self.t[1] = Some(0); self.dur[1] = self.d_strike; }
+            }
+            if rise & 2 != 0 {
+                if self.t[1].map_or(false, |t| t >= 2) { self.errors.borrow_mut().push("punch feed while busy".into()); }
+                else { self.t[1] = Some(0); self.dur[1] = self.d_pfeed; }
+            }
+            if rise & 4 != 0 {
+                if self.t[0].map_or(false, |t| t >= 2) { self.errors.borrow_mut().push("reader feed while busy".into()); }
+                else { self.spos += 1; self.t[0] = Some(0); self.dur[0] = self.d_feed; }
+            }
+        }
+    }
+}
 struct Machine {
     ram: Vec<u8>,
     rom: Vec<u8>,
     arm: Vec<(u8, u8)>,
+    tape: Option<Tape>,
 }
 const ARM_BASE: usize = 0x0FF0;
 impl Machine {
@@ -190,6 +254,7 @@ impl Machine {
     }
     fn peek(&self, a: usize) -> u8 {
         let a = a & 0x3FFF;
+        if let Some(t) = &self.tape { if a == 0x0FE0 || a == 0x0FE1 { return t.read(a); } }
         if a < Self::ram_limit() {
             self.ram[a]
         } else if (0x1000..0x3000).contains(&a) {
@@ -200,6 +265,7 @@ impl Machine {
     }
     fn wr(&mut self, a: usize, v: u8) {
         let a = a & 0x3FFF;
+        if let Some(t) = self.tape.as_mut() { if a == 0x0FE0 || a == 0x0FE1 { t.write(a, v); return; } }
         if a < Self::ram_limit() {
             self.ram[a] = v;
         } else if (ARM_BASE..0x1000).contains(&a) {
@@ -372,11 +438,15 @@ struct Prog {
     ticks: usize,
     fram: Vec<u8>,
     arm: Vec<(u8, u8)>,
+    tapesrc: Vec<u8>,
+    tapedst: Vec<u8>,
+    tape_ms: [f64; 3],
+    has_tape: bool,
 }
 
 fn load_prog(path: &str) -> Prog {
     let text = std::fs::read_to_string(path).expect("program");
-    let mut p = Prog { ram: vec![], rom: vec![], ticks: 0, fram: vec![], arm: vec![] };
+    let mut p = Prog { ram: vec![], rom: vec![], ticks: 0, fram: vec![], arm: vec![], tapesrc: vec![], tapedst: vec![], tape_ms: [1.4, 40.0, 30.0], has_tape: false };
     let mut lines = text.lines();
     while let Some(l) = lines.next() {
         let t: Vec<&str> = l.split_whitespace().collect();
@@ -385,6 +455,11 @@ fn load_prog(path: &str) -> Prog {
             "rom" => p.rom = unhex(t[1]),
             "ticks" => p.ticks = t[1].parse().unwrap(),
             "fram" => p.fram = unhex(t[1]),
+            "tapesrc" => { p.tapesrc = unhex(t[1]); p.has_tape = true; }
+            "tapedst" => p.tapedst = if t.len() > 1 { unhex(t[1]) } else { vec![] },
+            "tickms" => p.tape_ms[0] = t[1].parse().unwrap(),
+            "feedms" => p.tape_ms[1] = t[1].parse().unwrap(),
+            "strikems" => p.tape_ms[2] = t[1].parse().unwrap(),
             "arm" => {
                 for _ in 0..t[1].parse::<usize>().unwrap() {
                     let l = lines.next().unwrap();
@@ -409,7 +484,7 @@ fn bus(v: &[u64], ids: &[usize]) -> usize {
 fn run_prog(b: &Built, ifc: &Iface, p: &Prog, mc: Option<&MemCores>) -> (usize, bool, String) {
     let ph = &b.ph;
     let net = &b.net;
-    let mut m = Machine { ram: p.ram.clone(), rom: p.rom.clone(), arm: vec![] };
+    let mut m = Machine { ram: p.ram.clone(), rom: p.rom.clone(), arm: vec![], tape: if p.has_tape { Some(Tape::new(p.tapesrc.clone(), p.tape_ms[0], p.tape_ms[1], p.tape_ms[2])) } else { None } };
     let tap = |w: usize| ph.taps.iter().find(|t| t.0 == w).unwrap().1;
     let addr: Vec<usize> = ifc.outs["addr"].iter().map(|&w| tap(w)).collect();
     let wdata: Vec<usize> = ifc.outs["wdata"].iter().map(|&w| tap(w)).collect();
@@ -513,6 +588,7 @@ fn run_prog(b: &Built, ifc: &Iface, p: &Prog, mc: Option<&MemCores>) -> (usize, 
             mdr_tag = usize::MAX;
             if let Some(mc) = mc { mc.write(a, bus(v, &wdata) as u8, m); } else { m.wr(a, bus(v, &wdata) as u8); }
         }
+        if !rs { if let Some(t) = m.tape.as_mut() { t.tick(); } }
         let gated = std::env::var("NS_GATED").is_ok() && held;
         for j in 0..nreg {
             if gated && j < 57 { continue; }   // ideal gated strobes: the 57 CPU registers do not capture in a wait tick
@@ -546,7 +622,11 @@ fn run_prog(b: &Built, ifc: &Iface, p: &Prog, mc: Option<&MemCores>) -> (usize, 
     }
     let ok_ram = m.ram == p.fram;
     let ok_arm = m.arm == p.arm;
-    (p.ticks, ok_ram && ok_arm, format!("ram {} arm {} ({} writes)", if ok_ram { "equal" } else { "DIFFERENT" }, if ok_arm { "equal" } else { "DIFFERENT" }, m.arm.len()))
+    let (ok_tape, tape_msg) = match &m.tape {
+        Some(t) => { let ne = t.errors.borrow().len(); (t.dst == p.tapedst && ne == 0, format!(" tape: {} rows read, {} punched, {}, {} protocol errors", t.spos, t.dst.len(), if t.dst == p.tapedst { "equal to the reference" } else { "DIFFERENT" }, ne)) }
+        None => (true, String::new()),
+    };
+    (p.ticks, ok_ram && ok_arm && ok_tape, format!("ram {} arm {} ({} writes){}", if ok_ram { "equal" } else { "DIFFERENT" }, if ok_arm { "equal" } else { "DIFFERENT" }, m.arm.len(), tape_msg))
 }
 
 fn main() {
@@ -573,7 +653,7 @@ fn main() {
             let mut mc = if std::env::var("NS_MEMCORES").is_ok() { Some(MemCores::new(&args)) } else { None };
             if let (Some(mc), Ok(t)) = (mc.as_ref(), std::env::var("NS_MEMTEST")) {
                 let p = load_prog(args.iter().find(|x| x.ends_with(".prog.txt")).unwrap());
-                let mut mm = Machine { ram: p.ram.clone(), rom: p.rom.clone(), arm: vec![] };
+                let mut mm = Machine { ram: p.ram.clone(), rom: p.rom.clone(), arm: vec![], tape: None };
                 let _ = t;
                 let mut bad = 0;
                 for a in (0..0x3000usize).filter(|a| *a < 256 || *a >= 0x1000) {

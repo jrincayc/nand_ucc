@@ -84,3 +84,5 @@ The whole machine (13,380 cores) at the book profile is therefore of order 0.3 k
 **Placer.** Simulated annealing (`ITER` moves, default 400,000; 60 percent are guided moves toward the mean position of wired neighbours; cost is the real sum of loop paths) replaced the neighbour-mean heuristic, for CPU, memsel and memout. Results are in the CPU_CAD loop-length bullet above and in MEMORY_CAD.md.
 
 **Analog check of long loops:** `netlist_sim/run_longloop.sh` repeats the whole-CPU analog run with loop resistance raised (NS_AKR) as a bound for 1 m loops; results are in ANALOG.md.
+
+**Clock drive update (2026-12-30):** with series resistors the CPU clock takes about 301 W; the sine bus with a choke per string (CLOCK.md, last section; `sdloop sinedrv`) takes about 102 W (21 mW per core, efficiency 0.8 to 0.86), strings of 28 to 70 cores flip completely in 19 to 21 us of the 28 us phase. The generator summary prints both. Open: loop-level check, bus amplitude within 10 percent.
