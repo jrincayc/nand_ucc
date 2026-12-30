@@ -1,15 +1,16 @@
 """Rebuilds the logic from out/cpu_loops.csv and out/cpu_cores.csv only (names, senders, receivers, inhibit marks) and compares every tap and register
 input with the netlist_sim dump on random vectors: checks that the exported wire list carries the same function as the physical netlist.
-Usage: python3 verify_tables.py [phys_dump]"""
+Usage: [PFX=memsel|memout] python3 verify_tables.py [phys_dump]"""
 import csv, sys, os, random
 HERE = os.path.dirname(os.path.abspath(__file__)); out = os.path.join(HERE, "out")
+PFX = os.environ.get("PFX", "cpu")
 dump = sys.argv[1] if len(sys.argv) > 1 else "/tmp/cpu_phys.txt"
 M = 2**64 - 1
-cores_csv = list(csv.DictReader(open(f"{out}/cpu_cores.csv")))
+cores_csv = list(csv.DictReader(open(f"{out}/{PFX}_cores.csv")))
 kind = {r["name"]: r["kind"] for r in cores_csv}
 level = {r["name"]: int(r["level"]) for r in cores_csv}
 pos, neg = {}, {}
-for r in csv.DictReader(open(f"{out}/cpu_loops.csv")):
+for r in csv.DictReader(open(f"{out}/{PFX}_loops.csv")):
     for t in r["receivers"].split():
         if t.endswith("(-)"): neg.setdefault(t[:-3], []).append(r["sender"])
         elif t in kind: pos.setdefault(t, []).append(r["sender"])

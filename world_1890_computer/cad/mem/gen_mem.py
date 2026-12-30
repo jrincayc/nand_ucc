@@ -114,12 +114,13 @@ strings = []
 for pfx in ("cpu", "memsel", "memout"):
     p = os.path.join(ROOT, "cad", "cpu", "out", f"{pfx}_clock_strings.csv")
     if os.path.exists(p):
-        for r in csv.DictReader(open(p)): strings.append((pfx, int(r["level"]), r["phase"], int(r["cores"])))
-strings.append(("rom-S0", 0, "A", 256)); strings.append(("ram-sense", 0, "A", 40))      # rope and RAM cores are driven by select, set and information lines, not the logic clock
+        for r in csv.DictReader(open(p)): strings.append((pfx, int(r["level"]), r["phase"], int(r["cores"]), int(r["turns_each"])))
+_n0 = strings[0][4]; strings.append(("rom-S0", 0, "A", 256, _n0)); strings.append(("ram-sense", 0, "A", 40, _n0))      # rope and RAM cores are driven by select, set and information lines, not the logic clock
 with open(f"{out}/clock_boards.csv", "w", newline="") as f:
     w = csv.writer(f); w.writerow(["id", "block", "level", "phase", "cores", "turns_each", "mA_per_string_nominal", "driver"])
-    for k, (b, lv, ph, n) in enumerate(strings):
-        w.writerow([k, b, lv, ph, n, 10, 510, "180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)"])
+    for k, (b, lv, ph, n, n0) in enumerate(strings):
+        i_ma = 5100 / n0     # 45 units = 5.1 At per string; series resistor from a 100 V rail (92 V across it), see cpu_summary.md "Clock strings and drivers"
+        w.writerow([k, b, lv, ph, n, n0, f"{i_ma:.0f}", f"{92000 / i_ma:.0f} ohm series resistor, {0.1 * i_ma:.0f} W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"])
 nclk = len(strings)
 
 # ------------------------------------------------------------ assembly envelope (boxes), mm

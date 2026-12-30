@@ -1,0 +1,1282 @@
+plate,1,part,ram,cores,256,with cores
+slot,name,kind,level,row,col,x_mm,y_mm,turns_total,windings
+SLOT,M0.0,MEM,0,0,0,-105.0,-105.0,4,4
+SLOT,M1.0,MEM,0,0,1,-91.0,-105.0,4,4
+SLOT,M2.0,MEM,0,0,2,-77.0,-105.0,4,4
+SLOT,M3.0,MEM,0,0,3,-63.0,-105.0,4,4
+SLOT,M4.0,MEM,0,0,4,-49.0,-105.0,4,4
+SLOT,M5.0,MEM,0,0,5,-35.0,-105.0,4,4
+SLOT,M6.0,MEM,0,0,6,-21.0,-105.0,4,4
+SLOT,M7.0,MEM,0,0,7,-7.0,-105.0,4,4
+SLOT,M8.0,MEM,0,0,8,7.0,-105.0,4,4
+SLOT,M9.0,MEM,0,0,9,21.0,-105.0,4,4
+SLOT,M10.0,MEM,0,0,10,35.0,-105.0,4,4
+SLOT,M11.0,MEM,0,0,11,49.0,-105.0,4,4
+SLOT,M12.0,MEM,0,0,12,63.0,-105.0,4,4
+SLOT,M13.0,MEM,0,0,13,77.0,-105.0,4,4
+SLOT,M14.0,MEM,0,0,14,91.0,-105.0,4,4
+SLOT,M15.0,MEM,0,0,15,105.0,-105.0,4,4
+SLOT,M16.0,MEM,0,1,0,-105.0,-91.0,4,4
+SLOT,M17.0,MEM,0,1,1,-91.0,-91.0,4,4
+SLOT,M18.0,MEM,0,1,2,-77.0,-91.0,4,4
+SLOT,M19.0,MEM,0,1,3,-63.0,-91.0,4,4
+SLOT,M20.0,MEM,0,1,4,-49.0,-91.0,4,4
+SLOT,M21.0,MEM,0,1,5,-35.0,-91.0,4,4
+SLOT,M22.0,MEM,0,1,6,-21.0,-91.0,4,4
+SLOT,M23.0,MEM,0,1,7,-7.0,-91.0,4,4
+SLOT,M24.0,MEM,0,1,8,7.0,-91.0,4,4
+SLOT,M25.0,MEM,0,1,9,21.0,-91.0,4,4
+SLOT,M26.0,MEM,0,1,10,35.0,-91.0,4,4
+SLOT,M27.0,MEM,0,1,11,49.0,-91.0,4,4
+SLOT,M28.0,MEM,0,1,12,63.0,-91.0,4,4
+SLOT,M29.0,MEM,0,1,13,77.0,-91.0,4,4
+SLOT,M30.0,MEM,0,1,14,91.0,-91.0,4,4
+SLOT,M31.0,MEM,0,1,15,105.0,-91.0,4,4
+SLOT,M32.0,MEM,0,2,0,-105.0,-77.0,4,4
+SLOT,M33.0,MEM,0,2,1,-91.0,-77.0,4,4
+SLOT,M34.0,MEM,0,2,2,-77.0,-77.0,4,4
+SLOT,M35.0,MEM,0,2,3,-63.0,-77.0,4,4
+SLOT,M36.0,MEM,0,2,4,-49.0,-77.0,4,4
+SLOT,M37.0,MEM,0,2,5,-35.0,-77.0,4,4
+SLOT,M38.0,MEM,0,2,6,-21.0,-77.0,4,4
+SLOT,M39.0,MEM,0,2,7,-7.0,-77.0,4,4
+SLOT,M40.0,MEM,0,2,8,7.0,-77.0,4,4
+SLOT,M41.0,MEM,0,2,9,21.0,-77.0,4,4
+SLOT,M42.0,MEM,0,2,10,35.0,-77.0,4,4
+SLOT,M43.0,MEM,0,2,11,49.0,-77.0,4,4
+SLOT,M44.0,MEM,0,2,12,63.0,-77.0,4,4
+SLOT,M45.0,MEM,0,2,13,77.0,-77.0,4,4
+SLOT,M46.0,MEM,0,2,14,91.0,-77.0,4,4
+SLOT,M47.0,MEM,0,2,15,105.0,-77.0,4,4
+SLOT,M48.0,MEM,0,3,0,-105.0,-63.0,4,4
+SLOT,M49.0,MEM,0,3,1,-91.0,-63.0,4,4
+SLOT,M50.0,MEM,0,3,2,-77.0,-63.0,4,4
+SLOT,M51.0,MEM,0,3,3,-63.0,-63.0,4,4
+SLOT,M52.0,MEM,0,3,4,-49.0,-63.0,4,4
+SLOT,M53.0,MEM,0,3,5,-35.0,-63.0,4,4
+SLOT,M54.0,MEM,0,3,6,-21.0,-63.0,4,4
+SLOT,M55.0,MEM,0,3,7,-7.0,-63.0,4,4
+SLOT,M56.0,MEM,0,3,8,7.0,-63.0,4,4
+SLOT,M57.0,MEM,0,3,9,21.0,-63.0,4,4
+SLOT,M58.0,MEM,0,3,10,35.0,-63.0,4,4
+SLOT,M59.0,MEM,0,3,11,49.0,-63.0,4,4
+SLOT,M60.0,MEM,0,3,12,63.0,-63.0,4,4
+SLOT,M61.0,MEM,0,3,13,77.0,-63.0,4,4
+SLOT,M62.0,MEM,0,3,14,91.0,-63.0,4,4
+SLOT,M63.0,MEM,0,3,15,105.0,-63.0,4,4
+SLOT,M64.0,MEM,0,4,0,-105.0,-49.0,4,4
+SLOT,M65.0,MEM,0,4,1,-91.0,-49.0,4,4
+SLOT,M66.0,MEM,0,4,2,-77.0,-49.0,4,4
+SLOT,M67.0,MEM,0,4,3,-63.0,-49.0,4,4
+SLOT,M68.0,MEM,0,4,4,-49.0,-49.0,4,4
+SLOT,M69.0,MEM,0,4,5,-35.0,-49.0,4,4
+SLOT,M70.0,MEM,0,4,6,-21.0,-49.0,4,4
+SLOT,M71.0,MEM,0,4,7,-7.0,-49.0,4,4
+SLOT,M72.0,MEM,0,4,8,7.0,-49.0,4,4
+SLOT,M73.0,MEM,0,4,9,21.0,-49.0,4,4
+SLOT,M74.0,MEM,0,4,10,35.0,-49.0,4,4
+SLOT,M75.0,MEM,0,4,11,49.0,-49.0,4,4
+SLOT,M76.0,MEM,0,4,12,63.0,-49.0,4,4
+SLOT,M77.0,MEM,0,4,13,77.0,-49.0,4,4
+SLOT,M78.0,MEM,0,4,14,91.0,-49.0,4,4
+SLOT,M79.0,MEM,0,4,15,105.0,-49.0,4,4
+SLOT,M80.0,MEM,0,5,0,-105.0,-35.0,4,4
+SLOT,M81.0,MEM,0,5,1,-91.0,-35.0,4,4
+SLOT,M82.0,MEM,0,5,2,-77.0,-35.0,4,4
+SLOT,M83.0,MEM,0,5,3,-63.0,-35.0,4,4
+SLOT,M84.0,MEM,0,5,4,-49.0,-35.0,4,4
+SLOT,M85.0,MEM,0,5,5,-35.0,-35.0,4,4
+SLOT,M86.0,MEM,0,5,6,-21.0,-35.0,4,4
+SLOT,M87.0,MEM,0,5,7,-7.0,-35.0,4,4
+SLOT,M88.0,MEM,0,5,8,7.0,-35.0,4,4
+SLOT,M89.0,MEM,0,5,9,21.0,-35.0,4,4
+SLOT,M90.0,MEM,0,5,10,35.0,-35.0,4,4
+SLOT,M91.0,MEM,0,5,11,49.0,-35.0,4,4
+SLOT,M92.0,MEM,0,5,12,63.0,-35.0,4,4
+SLOT,M93.0,MEM,0,5,13,77.0,-35.0,4,4
+SLOT,M94.0,MEM,0,5,14,91.0,-35.0,4,4
+SLOT,M95.0,MEM,0,5,15,105.0,-35.0,4,4
+SLOT,M96.0,MEM,0,6,0,-105.0,-21.0,4,4
+SLOT,M97.0,MEM,0,6,1,-91.0,-21.0,4,4
+SLOT,M98.0,MEM,0,6,2,-77.0,-21.0,4,4
+SLOT,M99.0,MEM,0,6,3,-63.0,-21.0,4,4
+SLOT,M100.0,MEM,0,6,4,-49.0,-21.0,4,4
+SLOT,M101.0,MEM,0,6,5,-35.0,-21.0,4,4
+SLOT,M102.0,MEM,0,6,6,-21.0,-21.0,4,4
+SLOT,M103.0,MEM,0,6,7,-7.0,-21.0,4,4
+SLOT,M104.0,MEM,0,6,8,7.0,-21.0,4,4
+SLOT,M105.0,MEM,0,6,9,21.0,-21.0,4,4
+SLOT,M106.0,MEM,0,6,10,35.0,-21.0,4,4
+SLOT,M107.0,MEM,0,6,11,49.0,-21.0,4,4
+SLOT,M108.0,MEM,0,6,12,63.0,-21.0,4,4
+SLOT,M109.0,MEM,0,6,13,77.0,-21.0,4,4
+SLOT,M110.0,MEM,0,6,14,91.0,-21.0,4,4
+SLOT,M111.0,MEM,0,6,15,105.0,-21.0,4,4
+SLOT,M112.0,MEM,0,7,0,-105.0,-7.0,4,4
+SLOT,M113.0,MEM,0,7,1,-91.0,-7.0,4,4
+SLOT,M114.0,MEM,0,7,2,-77.0,-7.0,4,4
+SLOT,M115.0,MEM,0,7,3,-63.0,-7.0,4,4
+SLOT,M116.0,MEM,0,7,4,-49.0,-7.0,4,4
+SLOT,M117.0,MEM,0,7,5,-35.0,-7.0,4,4
+SLOT,M118.0,MEM,0,7,6,-21.0,-7.0,4,4
+SLOT,M119.0,MEM,0,7,7,-7.0,-7.0,4,4
+SLOT,M120.0,MEM,0,7,8,7.0,-7.0,4,4
+SLOT,M121.0,MEM,0,7,9,21.0,-7.0,4,4
+SLOT,M122.0,MEM,0,7,10,35.0,-7.0,4,4
+SLOT,M123.0,MEM,0,7,11,49.0,-7.0,4,4
+SLOT,M124.0,MEM,0,7,12,63.0,-7.0,4,4
+SLOT,M125.0,MEM,0,7,13,77.0,-7.0,4,4
+SLOT,M126.0,MEM,0,7,14,91.0,-7.0,4,4
+SLOT,M127.0,MEM,0,7,15,105.0,-7.0,4,4
+SLOT,M128.0,MEM,0,8,0,-105.0,7.0,4,4
+SLOT,M129.0,MEM,0,8,1,-91.0,7.0,4,4
+SLOT,M130.0,MEM,0,8,2,-77.0,7.0,4,4
+SLOT,M131.0,MEM,0,8,3,-63.0,7.0,4,4
+SLOT,M132.0,MEM,0,8,4,-49.0,7.0,4,4
+SLOT,M133.0,MEM,0,8,5,-35.0,7.0,4,4
+SLOT,M134.0,MEM,0,8,6,-21.0,7.0,4,4
+SLOT,M135.0,MEM,0,8,7,-7.0,7.0,4,4
+SLOT,M136.0,MEM,0,8,8,7.0,7.0,4,4
+SLOT,M137.0,MEM,0,8,9,21.0,7.0,4,4
+SLOT,M138.0,MEM,0,8,10,35.0,7.0,4,4
+SLOT,M139.0,MEM,0,8,11,49.0,7.0,4,4
+SLOT,M140.0,MEM,0,8,12,63.0,7.0,4,4
+SLOT,M141.0,MEM,0,8,13,77.0,7.0,4,4
+SLOT,M142.0,MEM,0,8,14,91.0,7.0,4,4
+SLOT,M143.0,MEM,0,8,15,105.0,7.0,4,4
+SLOT,M144.0,MEM,0,9,0,-105.0,21.0,4,4
+SLOT,M145.0,MEM,0,9,1,-91.0,21.0,4,4
+SLOT,M146.0,MEM,0,9,2,-77.0,21.0,4,4
+SLOT,M147.0,MEM,0,9,3,-63.0,21.0,4,4
+SLOT,M148.0,MEM,0,9,4,-49.0,21.0,4,4
+SLOT,M149.0,MEM,0,9,5,-35.0,21.0,4,4
+SLOT,M150.0,MEM,0,9,6,-21.0,21.0,4,4
+SLOT,M151.0,MEM,0,9,7,-7.0,21.0,4,4
+SLOT,M152.0,MEM,0,9,8,7.0,21.0,4,4
+SLOT,M153.0,MEM,0,9,9,21.0,21.0,4,4
+SLOT,M154.0,MEM,0,9,10,35.0,21.0,4,4
+SLOT,M155.0,MEM,0,9,11,49.0,21.0,4,4
+SLOT,M156.0,MEM,0,9,12,63.0,21.0,4,4
+SLOT,M157.0,MEM,0,9,13,77.0,21.0,4,4
+SLOT,M158.0,MEM,0,9,14,91.0,21.0,4,4
+SLOT,M159.0,MEM,0,9,15,105.0,21.0,4,4
+SLOT,M160.0,MEM,0,10,0,-105.0,35.0,4,4
+SLOT,M161.0,MEM,0,10,1,-91.0,35.0,4,4
+SLOT,M162.0,MEM,0,10,2,-77.0,35.0,4,4
+SLOT,M163.0,MEM,0,10,3,-63.0,35.0,4,4
+SLOT,M164.0,MEM,0,10,4,-49.0,35.0,4,4
+SLOT,M165.0,MEM,0,10,5,-35.0,35.0,4,4
+SLOT,M166.0,MEM,0,10,6,-21.0,35.0,4,4
+SLOT,M167.0,MEM,0,10,7,-7.0,35.0,4,4
+SLOT,M168.0,MEM,0,10,8,7.0,35.0,4,4
+SLOT,M169.0,MEM,0,10,9,21.0,35.0,4,4
+SLOT,M170.0,MEM,0,10,10,35.0,35.0,4,4
+SLOT,M171.0,MEM,0,10,11,49.0,35.0,4,4
+SLOT,M172.0,MEM,0,10,12,63.0,35.0,4,4
+SLOT,M173.0,MEM,0,10,13,77.0,35.0,4,4
+SLOT,M174.0,MEM,0,10,14,91.0,35.0,4,4
+SLOT,M175.0,MEM,0,10,15,105.0,35.0,4,4
+SLOT,M176.0,MEM,0,11,0,-105.0,49.0,4,4
+SLOT,M177.0,MEM,0,11,1,-91.0,49.0,4,4
+SLOT,M178.0,MEM,0,11,2,-77.0,49.0,4,4
+SLOT,M179.0,MEM,0,11,3,-63.0,49.0,4,4
+SLOT,M180.0,MEM,0,11,4,-49.0,49.0,4,4
+SLOT,M181.0,MEM,0,11,5,-35.0,49.0,4,4
+SLOT,M182.0,MEM,0,11,6,-21.0,49.0,4,4
+SLOT,M183.0,MEM,0,11,7,-7.0,49.0,4,4
+SLOT,M184.0,MEM,0,11,8,7.0,49.0,4,4
+SLOT,M185.0,MEM,0,11,9,21.0,49.0,4,4
+SLOT,M186.0,MEM,0,11,10,35.0,49.0,4,4
+SLOT,M187.0,MEM,0,11,11,49.0,49.0,4,4
+SLOT,M188.0,MEM,0,11,12,63.0,49.0,4,4
+SLOT,M189.0,MEM,0,11,13,77.0,49.0,4,4
+SLOT,M190.0,MEM,0,11,14,91.0,49.0,4,4
+SLOT,M191.0,MEM,0,11,15,105.0,49.0,4,4
+SLOT,M192.0,MEM,0,12,0,-105.0,63.0,4,4
+SLOT,M193.0,MEM,0,12,1,-91.0,63.0,4,4
+SLOT,M194.0,MEM,0,12,2,-77.0,63.0,4,4
+SLOT,M195.0,MEM,0,12,3,-63.0,63.0,4,4
+SLOT,M196.0,MEM,0,12,4,-49.0,63.0,4,4
+SLOT,M197.0,MEM,0,12,5,-35.0,63.0,4,4
+SLOT,M198.0,MEM,0,12,6,-21.0,63.0,4,4
+SLOT,M199.0,MEM,0,12,7,-7.0,63.0,4,4
+SLOT,M200.0,MEM,0,12,8,7.0,63.0,4,4
+SLOT,M201.0,MEM,0,12,9,21.0,63.0,4,4
+SLOT,M202.0,MEM,0,12,10,35.0,63.0,4,4
+SLOT,M203.0,MEM,0,12,11,49.0,63.0,4,4
+SLOT,M204.0,MEM,0,12,12,63.0,63.0,4,4
+SLOT,M205.0,MEM,0,12,13,77.0,63.0,4,4
+SLOT,M206.0,MEM,0,12,14,91.0,63.0,4,4
+SLOT,M207.0,MEM,0,12,15,105.0,63.0,4,4
+SLOT,M208.0,MEM,0,13,0,-105.0,77.0,4,4
+SLOT,M209.0,MEM,0,13,1,-91.0,77.0,4,4
+SLOT,M210.0,MEM,0,13,2,-77.0,77.0,4,4
+SLOT,M211.0,MEM,0,13,3,-63.0,77.0,4,4
+SLOT,M212.0,MEM,0,13,4,-49.0,77.0,4,4
+SLOT,M213.0,MEM,0,13,5,-35.0,77.0,4,4
+SLOT,M214.0,MEM,0,13,6,-21.0,77.0,4,4
+SLOT,M215.0,MEM,0,13,7,-7.0,77.0,4,4
+SLOT,M216.0,MEM,0,13,8,7.0,77.0,4,4
+SLOT,M217.0,MEM,0,13,9,21.0,77.0,4,4
+SLOT,M218.0,MEM,0,13,10,35.0,77.0,4,4
+SLOT,M219.0,MEM,0,13,11,49.0,77.0,4,4
+SLOT,M220.0,MEM,0,13,12,63.0,77.0,4,4
+SLOT,M221.0,MEM,0,13,13,77.0,77.0,4,4
+SLOT,M222.0,MEM,0,13,14,91.0,77.0,4,4
+SLOT,M223.0,MEM,0,13,15,105.0,77.0,4,4
+SLOT,M224.0,MEM,0,14,0,-105.0,91.0,4,4
+SLOT,M225.0,MEM,0,14,1,-91.0,91.0,4,4
+SLOT,M226.0,MEM,0,14,2,-77.0,91.0,4,4
+SLOT,M227.0,MEM,0,14,3,-63.0,91.0,4,4
+SLOT,M228.0,MEM,0,14,4,-49.0,91.0,4,4
+SLOT,M229.0,MEM,0,14,5,-35.0,91.0,4,4
+SLOT,M230.0,MEM,0,14,6,-21.0,91.0,4,4
+SLOT,M231.0,MEM,0,14,7,-7.0,91.0,4,4
+SLOT,M232.0,MEM,0,14,8,7.0,91.0,4,4
+SLOT,M233.0,MEM,0,14,9,21.0,91.0,4,4
+SLOT,M234.0,MEM,0,14,10,35.0,91.0,4,4
+SLOT,M235.0,MEM,0,14,11,49.0,91.0,4,4
+SLOT,M236.0,MEM,0,14,12,63.0,91.0,4,4
+SLOT,M237.0,MEM,0,14,13,77.0,91.0,4,4
+SLOT,M238.0,MEM,0,14,14,91.0,91.0,4,4
+SLOT,M239.0,MEM,0,14,15,105.0,91.0,4,4
+SLOT,M240.0,MEM,0,15,0,-105.0,105.0,4,4
+SLOT,M241.0,MEM,0,15,1,-91.0,105.0,4,4
+SLOT,M242.0,MEM,0,15,2,-77.0,105.0,4,4
+SLOT,M243.0,MEM,0,15,3,-63.0,105.0,4,4
+SLOT,M244.0,MEM,0,15,4,-49.0,105.0,4,4
+SLOT,M245.0,MEM,0,15,5,-35.0,105.0,4,4
+SLOT,M246.0,MEM,0,15,6,-21.0,105.0,4,4
+SLOT,M247.0,MEM,0,15,7,-7.0,105.0,4,4
+SLOT,M248.0,MEM,0,15,8,7.0,105.0,4,4
+SLOT,M249.0,MEM,0,15,9,21.0,105.0,4,4
+SLOT,M250.0,MEM,0,15,10,35.0,105.0,4,4
+SLOT,M251.0,MEM,0,15,11,49.0,105.0,4,4
+SLOT,M252.0,MEM,0,15,12,63.0,105.0,4,4
+SLOT,M253.0,MEM,0,15,13,77.0,105.0,4,4
+SLOT,M254.0,MEM,0,15,14,91.0,105.0,4,4
+SLOT,M255.0,MEM,0,15,15,105.0,105.0,4,4
+WINDING,M0.0,word,word loop 0,1
+WINDING,M0.0,sense,sense line bit 0,1
+WINDING,M0.0,info+,information line 0,1
+WINDING,M0.0,info-,information line 1,1
+WINDING,M1.0,word,word loop 1,1
+WINDING,M1.0,sense,sense line bit 0,1
+WINDING,M1.0,info+,information line 0,1
+WINDING,M1.0,info-,information line 1,1
+WINDING,M2.0,word,word loop 2,1
+WINDING,M2.0,sense,sense line bit 0,1
+WINDING,M2.0,info+,information line 0,1
+WINDING,M2.0,info-,information line 1,1
+WINDING,M3.0,word,word loop 3,1
+WINDING,M3.0,sense,sense line bit 0,1
+WINDING,M3.0,info+,information line 0,1
+WINDING,M3.0,info-,information line 1,1
+WINDING,M4.0,word,word loop 4,1
+WINDING,M4.0,sense,sense line bit 0,1
+WINDING,M4.0,info+,information line 0,1
+WINDING,M4.0,info-,information line 1,1
+WINDING,M5.0,word,word loop 5,1
+WINDING,M5.0,sense,sense line bit 0,1
+WINDING,M5.0,info+,information line 0,1
+WINDING,M5.0,info-,information line 1,1
+WINDING,M6.0,word,word loop 6,1
+WINDING,M6.0,sense,sense line bit 0,1
+WINDING,M6.0,info+,information line 0,1
+WINDING,M6.0,info-,information line 1,1
+WINDING,M7.0,word,word loop 7,1
+WINDING,M7.0,sense,sense line bit 0,1
+WINDING,M7.0,info+,information line 0,1
+WINDING,M7.0,info-,information line 1,1
+WINDING,M8.0,word,word loop 8,1
+WINDING,M8.0,sense,sense line bit 0,1
+WINDING,M8.0,info+,information line 0,1
+WINDING,M8.0,info-,information line 1,1
+WINDING,M9.0,word,word loop 9,1
+WINDING,M9.0,sense,sense line bit 0,1
+WINDING,M9.0,info+,information line 0,1
+WINDING,M9.0,info-,information line 1,1
+WINDING,M10.0,word,word loop 10,1
+WINDING,M10.0,sense,sense line bit 0,1
+WINDING,M10.0,info+,information line 0,1
+WINDING,M10.0,info-,information line 1,1
+WINDING,M11.0,word,word loop 11,1
+WINDING,M11.0,sense,sense line bit 0,1
+WINDING,M11.0,info+,information line 0,1
+WINDING,M11.0,info-,information line 1,1
+WINDING,M12.0,word,word loop 12,1
+WINDING,M12.0,sense,sense line bit 0,1
+WINDING,M12.0,info+,information line 0,1
+WINDING,M12.0,info-,information line 1,1
+WINDING,M13.0,word,word loop 13,1
+WINDING,M13.0,sense,sense line bit 0,1
+WINDING,M13.0,info+,information line 0,1
+WINDING,M13.0,info-,information line 1,1
+WINDING,M14.0,word,word loop 14,1
+WINDING,M14.0,sense,sense line bit 0,1
+WINDING,M14.0,info+,information line 0,1
+WINDING,M14.0,info-,information line 1,1
+WINDING,M15.0,word,word loop 15,1
+WINDING,M15.0,sense,sense line bit 0,1
+WINDING,M15.0,info+,information line 0,1
+WINDING,M15.0,info-,information line 1,1
+WINDING,M16.0,word,word loop 16,1
+WINDING,M16.0,sense,sense line bit 0,1
+WINDING,M16.0,info+,information line 0,1
+WINDING,M16.0,info-,information line 1,1
+WINDING,M17.0,word,word loop 17,1
+WINDING,M17.0,sense,sense line bit 0,1
+WINDING,M17.0,info+,information line 0,1
+WINDING,M17.0,info-,information line 1,1
+WINDING,M18.0,word,word loop 18,1
+WINDING,M18.0,sense,sense line bit 0,1
+WINDING,M18.0,info+,information line 0,1
+WINDING,M18.0,info-,information line 1,1
+WINDING,M19.0,word,word loop 19,1
+WINDING,M19.0,sense,sense line bit 0,1
+WINDING,M19.0,info+,information line 0,1
+WINDING,M19.0,info-,information line 1,1
+WINDING,M20.0,word,word loop 20,1
+WINDING,M20.0,sense,sense line bit 0,1
+WINDING,M20.0,info+,information line 0,1
+WINDING,M20.0,info-,information line 1,1
+WINDING,M21.0,word,word loop 21,1
+WINDING,M21.0,sense,sense line bit 0,1
+WINDING,M21.0,info+,information line 0,1
+WINDING,M21.0,info-,information line 1,1
+WINDING,M22.0,word,word loop 22,1
+WINDING,M22.0,sense,sense line bit 0,1
+WINDING,M22.0,info+,information line 0,1
+WINDING,M22.0,info-,information line 1,1
+WINDING,M23.0,word,word loop 23,1
+WINDING,M23.0,sense,sense line bit 0,1
+WINDING,M23.0,info+,information line 0,1
+WINDING,M23.0,info-,information line 1,1
+WINDING,M24.0,word,word loop 24,1
+WINDING,M24.0,sense,sense line bit 0,1
+WINDING,M24.0,info+,information line 0,1
+WINDING,M24.0,info-,information line 1,1
+WINDING,M25.0,word,word loop 25,1
+WINDING,M25.0,sense,sense line bit 0,1
+WINDING,M25.0,info+,information line 0,1
+WINDING,M25.0,info-,information line 1,1
+WINDING,M26.0,word,word loop 26,1
+WINDING,M26.0,sense,sense line bit 0,1
+WINDING,M26.0,info+,information line 0,1
+WINDING,M26.0,info-,information line 1,1
+WINDING,M27.0,word,word loop 27,1
+WINDING,M27.0,sense,sense line bit 0,1
+WINDING,M27.0,info+,information line 0,1
+WINDING,M27.0,info-,information line 1,1
+WINDING,M28.0,word,word loop 28,1
+WINDING,M28.0,sense,sense line bit 0,1
+WINDING,M28.0,info+,information line 0,1
+WINDING,M28.0,info-,information line 1,1
+WINDING,M29.0,word,word loop 29,1
+WINDING,M29.0,sense,sense line bit 0,1
+WINDING,M29.0,info+,information line 0,1
+WINDING,M29.0,info-,information line 1,1
+WINDING,M30.0,word,word loop 30,1
+WINDING,M30.0,sense,sense line bit 0,1
+WINDING,M30.0,info+,information line 0,1
+WINDING,M30.0,info-,information line 1,1
+WINDING,M31.0,word,word loop 31,1
+WINDING,M31.0,sense,sense line bit 0,1
+WINDING,M31.0,info+,information line 0,1
+WINDING,M31.0,info-,information line 1,1
+WINDING,M32.0,word,word loop 32,1
+WINDING,M32.0,sense,sense line bit 0,1
+WINDING,M32.0,info+,information line 0,1
+WINDING,M32.0,info-,information line 1,1
+WINDING,M33.0,word,word loop 33,1
+WINDING,M33.0,sense,sense line bit 0,1
+WINDING,M33.0,info+,information line 0,1
+WINDING,M33.0,info-,information line 1,1
+WINDING,M34.0,word,word loop 34,1
+WINDING,M34.0,sense,sense line bit 0,1
+WINDING,M34.0,info+,information line 0,1
+WINDING,M34.0,info-,information line 1,1
+WINDING,M35.0,word,word loop 35,1
+WINDING,M35.0,sense,sense line bit 0,1
+WINDING,M35.0,info+,information line 0,1
+WINDING,M35.0,info-,information line 1,1
+WINDING,M36.0,word,word loop 36,1
+WINDING,M36.0,sense,sense line bit 0,1
+WINDING,M36.0,info+,information line 0,1
+WINDING,M36.0,info-,information line 1,1
+WINDING,M37.0,word,word loop 37,1
+WINDING,M37.0,sense,sense line bit 0,1
+WINDING,M37.0,info+,information line 0,1
+WINDING,M37.0,info-,information line 1,1
+WINDING,M38.0,word,word loop 38,1
+WINDING,M38.0,sense,sense line bit 0,1
+WINDING,M38.0,info+,information line 0,1
+WINDING,M38.0,info-,information line 1,1
+WINDING,M39.0,word,word loop 39,1
+WINDING,M39.0,sense,sense line bit 0,1
+WINDING,M39.0,info+,information line 0,1
+WINDING,M39.0,info-,information line 1,1
+WINDING,M40.0,word,word loop 40,1
+WINDING,M40.0,sense,sense line bit 0,1
+WINDING,M40.0,info+,information line 0,1
+WINDING,M40.0,info-,information line 1,1
+WINDING,M41.0,word,word loop 41,1
+WINDING,M41.0,sense,sense line bit 0,1
+WINDING,M41.0,info+,information line 0,1
+WINDING,M41.0,info-,information line 1,1
+WINDING,M42.0,word,word loop 42,1
+WINDING,M42.0,sense,sense line bit 0,1
+WINDING,M42.0,info+,information line 0,1
+WINDING,M42.0,info-,information line 1,1
+WINDING,M43.0,word,word loop 43,1
+WINDING,M43.0,sense,sense line bit 0,1
+WINDING,M43.0,info+,information line 0,1
+WINDING,M43.0,info-,information line 1,1
+WINDING,M44.0,word,word loop 44,1
+WINDING,M44.0,sense,sense line bit 0,1
+WINDING,M44.0,info+,information line 0,1
+WINDING,M44.0,info-,information line 1,1
+WINDING,M45.0,word,word loop 45,1
+WINDING,M45.0,sense,sense line bit 0,1
+WINDING,M45.0,info+,information line 0,1
+WINDING,M45.0,info-,information line 1,1
+WINDING,M46.0,word,word loop 46,1
+WINDING,M46.0,sense,sense line bit 0,1
+WINDING,M46.0,info+,information line 0,1
+WINDING,M46.0,info-,information line 1,1
+WINDING,M47.0,word,word loop 47,1
+WINDING,M47.0,sense,sense line bit 0,1
+WINDING,M47.0,info+,information line 0,1
+WINDING,M47.0,info-,information line 1,1
+WINDING,M48.0,word,word loop 48,1
+WINDING,M48.0,sense,sense line bit 0,1
+WINDING,M48.0,info+,information line 0,1
+WINDING,M48.0,info-,information line 1,1
+WINDING,M49.0,word,word loop 49,1
+WINDING,M49.0,sense,sense line bit 0,1
+WINDING,M49.0,info+,information line 0,1
+WINDING,M49.0,info-,information line 1,1
+WINDING,M50.0,word,word loop 50,1
+WINDING,M50.0,sense,sense line bit 0,1
+WINDING,M50.0,info+,information line 0,1
+WINDING,M50.0,info-,information line 1,1
+WINDING,M51.0,word,word loop 51,1
+WINDING,M51.0,sense,sense line bit 0,1
+WINDING,M51.0,info+,information line 0,1
+WINDING,M51.0,info-,information line 1,1
+WINDING,M52.0,word,word loop 52,1
+WINDING,M52.0,sense,sense line bit 0,1
+WINDING,M52.0,info+,information line 0,1
+WINDING,M52.0,info-,information line 1,1
+WINDING,M53.0,word,word loop 53,1
+WINDING,M53.0,sense,sense line bit 0,1
+WINDING,M53.0,info+,information line 0,1
+WINDING,M53.0,info-,information line 1,1
+WINDING,M54.0,word,word loop 54,1
+WINDING,M54.0,sense,sense line bit 0,1
+WINDING,M54.0,info+,information line 0,1
+WINDING,M54.0,info-,information line 1,1
+WINDING,M55.0,word,word loop 55,1
+WINDING,M55.0,sense,sense line bit 0,1
+WINDING,M55.0,info+,information line 0,1
+WINDING,M55.0,info-,information line 1,1
+WINDING,M56.0,word,word loop 56,1
+WINDING,M56.0,sense,sense line bit 0,1
+WINDING,M56.0,info+,information line 0,1
+WINDING,M56.0,info-,information line 1,1
+WINDING,M57.0,word,word loop 57,1
+WINDING,M57.0,sense,sense line bit 0,1
+WINDING,M57.0,info+,information line 0,1
+WINDING,M57.0,info-,information line 1,1
+WINDING,M58.0,word,word loop 58,1
+WINDING,M58.0,sense,sense line bit 0,1
+WINDING,M58.0,info+,information line 0,1
+WINDING,M58.0,info-,information line 1,1
+WINDING,M59.0,word,word loop 59,1
+WINDING,M59.0,sense,sense line bit 0,1
+WINDING,M59.0,info+,information line 0,1
+WINDING,M59.0,info-,information line 1,1
+WINDING,M60.0,word,word loop 60,1
+WINDING,M60.0,sense,sense line bit 0,1
+WINDING,M60.0,info+,information line 0,1
+WINDING,M60.0,info-,information line 1,1
+WINDING,M61.0,word,word loop 61,1
+WINDING,M61.0,sense,sense line bit 0,1
+WINDING,M61.0,info+,information line 0,1
+WINDING,M61.0,info-,information line 1,1
+WINDING,M62.0,word,word loop 62,1
+WINDING,M62.0,sense,sense line bit 0,1
+WINDING,M62.0,info+,information line 0,1
+WINDING,M62.0,info-,information line 1,1
+WINDING,M63.0,word,word loop 63,1
+WINDING,M63.0,sense,sense line bit 0,1
+WINDING,M63.0,info+,information line 0,1
+WINDING,M63.0,info-,information line 1,1
+WINDING,M64.0,word,word loop 64,1
+WINDING,M64.0,sense,sense line bit 0,1
+WINDING,M64.0,info+,information line 0,1
+WINDING,M64.0,info-,information line 1,1
+WINDING,M65.0,word,word loop 65,1
+WINDING,M65.0,sense,sense line bit 0,1
+WINDING,M65.0,info+,information line 0,1
+WINDING,M65.0,info-,information line 1,1
+WINDING,M66.0,word,word loop 66,1
+WINDING,M66.0,sense,sense line bit 0,1
+WINDING,M66.0,info+,information line 0,1
+WINDING,M66.0,info-,information line 1,1
+WINDING,M67.0,word,word loop 67,1
+WINDING,M67.0,sense,sense line bit 0,1
+WINDING,M67.0,info+,information line 0,1
+WINDING,M67.0,info-,information line 1,1
+WINDING,M68.0,word,word loop 68,1
+WINDING,M68.0,sense,sense line bit 0,1
+WINDING,M68.0,info+,information line 0,1
+WINDING,M68.0,info-,information line 1,1
+WINDING,M69.0,word,word loop 69,1
+WINDING,M69.0,sense,sense line bit 0,1
+WINDING,M69.0,info+,information line 0,1
+WINDING,M69.0,info-,information line 1,1
+WINDING,M70.0,word,word loop 70,1
+WINDING,M70.0,sense,sense line bit 0,1
+WINDING,M70.0,info+,information line 0,1
+WINDING,M70.0,info-,information line 1,1
+WINDING,M71.0,word,word loop 71,1
+WINDING,M71.0,sense,sense line bit 0,1
+WINDING,M71.0,info+,information line 0,1
+WINDING,M71.0,info-,information line 1,1
+WINDING,M72.0,word,word loop 72,1
+WINDING,M72.0,sense,sense line bit 0,1
+WINDING,M72.0,info+,information line 0,1
+WINDING,M72.0,info-,information line 1,1
+WINDING,M73.0,word,word loop 73,1
+WINDING,M73.0,sense,sense line bit 0,1
+WINDING,M73.0,info+,information line 0,1
+WINDING,M73.0,info-,information line 1,1
+WINDING,M74.0,word,word loop 74,1
+WINDING,M74.0,sense,sense line bit 0,1
+WINDING,M74.0,info+,information line 0,1
+WINDING,M74.0,info-,information line 1,1
+WINDING,M75.0,word,word loop 75,1
+WINDING,M75.0,sense,sense line bit 0,1
+WINDING,M75.0,info+,information line 0,1
+WINDING,M75.0,info-,information line 1,1
+WINDING,M76.0,word,word loop 76,1
+WINDING,M76.0,sense,sense line bit 0,1
+WINDING,M76.0,info+,information line 0,1
+WINDING,M76.0,info-,information line 1,1
+WINDING,M77.0,word,word loop 77,1
+WINDING,M77.0,sense,sense line bit 0,1
+WINDING,M77.0,info+,information line 0,1
+WINDING,M77.0,info-,information line 1,1
+WINDING,M78.0,word,word loop 78,1
+WINDING,M78.0,sense,sense line bit 0,1
+WINDING,M78.0,info+,information line 0,1
+WINDING,M78.0,info-,information line 1,1
+WINDING,M79.0,word,word loop 79,1
+WINDING,M79.0,sense,sense line bit 0,1
+WINDING,M79.0,info+,information line 0,1
+WINDING,M79.0,info-,information line 1,1
+WINDING,M80.0,word,word loop 80,1
+WINDING,M80.0,sense,sense line bit 0,1
+WINDING,M80.0,info+,information line 0,1
+WINDING,M80.0,info-,information line 1,1
+WINDING,M81.0,word,word loop 81,1
+WINDING,M81.0,sense,sense line bit 0,1
+WINDING,M81.0,info+,information line 0,1
+WINDING,M81.0,info-,information line 1,1
+WINDING,M82.0,word,word loop 82,1
+WINDING,M82.0,sense,sense line bit 0,1
+WINDING,M82.0,info+,information line 0,1
+WINDING,M82.0,info-,information line 1,1
+WINDING,M83.0,word,word loop 83,1
+WINDING,M83.0,sense,sense line bit 0,1
+WINDING,M83.0,info+,information line 0,1
+WINDING,M83.0,info-,information line 1,1
+WINDING,M84.0,word,word loop 84,1
+WINDING,M84.0,sense,sense line bit 0,1
+WINDING,M84.0,info+,information line 0,1
+WINDING,M84.0,info-,information line 1,1
+WINDING,M85.0,word,word loop 85,1
+WINDING,M85.0,sense,sense line bit 0,1
+WINDING,M85.0,info+,information line 0,1
+WINDING,M85.0,info-,information line 1,1
+WINDING,M86.0,word,word loop 86,1
+WINDING,M86.0,sense,sense line bit 0,1
+WINDING,M86.0,info+,information line 0,1
+WINDING,M86.0,info-,information line 1,1
+WINDING,M87.0,word,word loop 87,1
+WINDING,M87.0,sense,sense line bit 0,1
+WINDING,M87.0,info+,information line 0,1
+WINDING,M87.0,info-,information line 1,1
+WINDING,M88.0,word,word loop 88,1
+WINDING,M88.0,sense,sense line bit 0,1
+WINDING,M88.0,info+,information line 0,1
+WINDING,M88.0,info-,information line 1,1
+WINDING,M89.0,word,word loop 89,1
+WINDING,M89.0,sense,sense line bit 0,1
+WINDING,M89.0,info+,information line 0,1
+WINDING,M89.0,info-,information line 1,1
+WINDING,M90.0,word,word loop 90,1
+WINDING,M90.0,sense,sense line bit 0,1
+WINDING,M90.0,info+,information line 0,1
+WINDING,M90.0,info-,information line 1,1
+WINDING,M91.0,word,word loop 91,1
+WINDING,M91.0,sense,sense line bit 0,1
+WINDING,M91.0,info+,information line 0,1
+WINDING,M91.0,info-,information line 1,1
+WINDING,M92.0,word,word loop 92,1
+WINDING,M92.0,sense,sense line bit 0,1
+WINDING,M92.0,info+,information line 0,1
+WINDING,M92.0,info-,information line 1,1
+WINDING,M93.0,word,word loop 93,1
+WINDING,M93.0,sense,sense line bit 0,1
+WINDING,M93.0,info+,information line 0,1
+WINDING,M93.0,info-,information line 1,1
+WINDING,M94.0,word,word loop 94,1
+WINDING,M94.0,sense,sense line bit 0,1
+WINDING,M94.0,info+,information line 0,1
+WINDING,M94.0,info-,information line 1,1
+WINDING,M95.0,word,word loop 95,1
+WINDING,M95.0,sense,sense line bit 0,1
+WINDING,M95.0,info+,information line 0,1
+WINDING,M95.0,info-,information line 1,1
+WINDING,M96.0,word,word loop 96,1
+WINDING,M96.0,sense,sense line bit 0,1
+WINDING,M96.0,info+,information line 0,1
+WINDING,M96.0,info-,information line 1,1
+WINDING,M97.0,word,word loop 97,1
+WINDING,M97.0,sense,sense line bit 0,1
+WINDING,M97.0,info+,information line 0,1
+WINDING,M97.0,info-,information line 1,1
+WINDING,M98.0,word,word loop 98,1
+WINDING,M98.0,sense,sense line bit 0,1
+WINDING,M98.0,info+,information line 0,1
+WINDING,M98.0,info-,information line 1,1
+WINDING,M99.0,word,word loop 99,1
+WINDING,M99.0,sense,sense line bit 0,1
+WINDING,M99.0,info+,information line 0,1
+WINDING,M99.0,info-,information line 1,1
+WINDING,M100.0,word,word loop 100,1
+WINDING,M100.0,sense,sense line bit 0,1
+WINDING,M100.0,info+,information line 0,1
+WINDING,M100.0,info-,information line 1,1
+WINDING,M101.0,word,word loop 101,1
+WINDING,M101.0,sense,sense line bit 0,1
+WINDING,M101.0,info+,information line 0,1
+WINDING,M101.0,info-,information line 1,1
+WINDING,M102.0,word,word loop 102,1
+WINDING,M102.0,sense,sense line bit 0,1
+WINDING,M102.0,info+,information line 0,1
+WINDING,M102.0,info-,information line 1,1
+WINDING,M103.0,word,word loop 103,1
+WINDING,M103.0,sense,sense line bit 0,1
+WINDING,M103.0,info+,information line 0,1
+WINDING,M103.0,info-,information line 1,1
+WINDING,M104.0,word,word loop 104,1
+WINDING,M104.0,sense,sense line bit 0,1
+WINDING,M104.0,info+,information line 0,1
+WINDING,M104.0,info-,information line 1,1
+WINDING,M105.0,word,word loop 105,1
+WINDING,M105.0,sense,sense line bit 0,1
+WINDING,M105.0,info+,information line 0,1
+WINDING,M105.0,info-,information line 1,1
+WINDING,M106.0,word,word loop 106,1
+WINDING,M106.0,sense,sense line bit 0,1
+WINDING,M106.0,info+,information line 0,1
+WINDING,M106.0,info-,information line 1,1
+WINDING,M107.0,word,word loop 107,1
+WINDING,M107.0,sense,sense line bit 0,1
+WINDING,M107.0,info+,information line 0,1
+WINDING,M107.0,info-,information line 1,1
+WINDING,M108.0,word,word loop 108,1
+WINDING,M108.0,sense,sense line bit 0,1
+WINDING,M108.0,info+,information line 0,1
+WINDING,M108.0,info-,information line 1,1
+WINDING,M109.0,word,word loop 109,1
+WINDING,M109.0,sense,sense line bit 0,1
+WINDING,M109.0,info+,information line 0,1
+WINDING,M109.0,info-,information line 1,1
+WINDING,M110.0,word,word loop 110,1
+WINDING,M110.0,sense,sense line bit 0,1
+WINDING,M110.0,info+,information line 0,1
+WINDING,M110.0,info-,information line 1,1
+WINDING,M111.0,word,word loop 111,1
+WINDING,M111.0,sense,sense line bit 0,1
+WINDING,M111.0,info+,information line 0,1
+WINDING,M111.0,info-,information line 1,1
+WINDING,M112.0,word,word loop 112,1
+WINDING,M112.0,sense,sense line bit 0,1
+WINDING,M112.0,info+,information line 0,1
+WINDING,M112.0,info-,information line 1,1
+WINDING,M113.0,word,word loop 113,1
+WINDING,M113.0,sense,sense line bit 0,1
+WINDING,M113.0,info+,information line 0,1
+WINDING,M113.0,info-,information line 1,1
+WINDING,M114.0,word,word loop 114,1
+WINDING,M114.0,sense,sense line bit 0,1
+WINDING,M114.0,info+,information line 0,1
+WINDING,M114.0,info-,information line 1,1
+WINDING,M115.0,word,word loop 115,1
+WINDING,M115.0,sense,sense line bit 0,1
+WINDING,M115.0,info+,information line 0,1
+WINDING,M115.0,info-,information line 1,1
+WINDING,M116.0,word,word loop 116,1
+WINDING,M116.0,sense,sense line bit 0,1
+WINDING,M116.0,info+,information line 0,1
+WINDING,M116.0,info-,information line 1,1
+WINDING,M117.0,word,word loop 117,1
+WINDING,M117.0,sense,sense line bit 0,1
+WINDING,M117.0,info+,information line 0,1
+WINDING,M117.0,info-,information line 1,1
+WINDING,M118.0,word,word loop 118,1
+WINDING,M118.0,sense,sense line bit 0,1
+WINDING,M118.0,info+,information line 0,1
+WINDING,M118.0,info-,information line 1,1
+WINDING,M119.0,word,word loop 119,1
+WINDING,M119.0,sense,sense line bit 0,1
+WINDING,M119.0,info+,information line 0,1
+WINDING,M119.0,info-,information line 1,1
+WINDING,M120.0,word,word loop 120,1
+WINDING,M120.0,sense,sense line bit 0,1
+WINDING,M120.0,info+,information line 0,1
+WINDING,M120.0,info-,information line 1,1
+WINDING,M121.0,word,word loop 121,1
+WINDING,M121.0,sense,sense line bit 0,1
+WINDING,M121.0,info+,information line 0,1
+WINDING,M121.0,info-,information line 1,1
+WINDING,M122.0,word,word loop 122,1
+WINDING,M122.0,sense,sense line bit 0,1
+WINDING,M122.0,info+,information line 0,1
+WINDING,M122.0,info-,information line 1,1
+WINDING,M123.0,word,word loop 123,1
+WINDING,M123.0,sense,sense line bit 0,1
+WINDING,M123.0,info+,information line 0,1
+WINDING,M123.0,info-,information line 1,1
+WINDING,M124.0,word,word loop 124,1
+WINDING,M124.0,sense,sense line bit 0,1
+WINDING,M124.0,info+,information line 0,1
+WINDING,M124.0,info-,information line 1,1
+WINDING,M125.0,word,word loop 125,1
+WINDING,M125.0,sense,sense line bit 0,1
+WINDING,M125.0,info+,information line 0,1
+WINDING,M125.0,info-,information line 1,1
+WINDING,M126.0,word,word loop 126,1
+WINDING,M126.0,sense,sense line bit 0,1
+WINDING,M126.0,info+,information line 0,1
+WINDING,M126.0,info-,information line 1,1
+WINDING,M127.0,word,word loop 127,1
+WINDING,M127.0,sense,sense line bit 0,1
+WINDING,M127.0,info+,information line 0,1
+WINDING,M127.0,info-,information line 1,1
+WINDING,M128.0,word,word loop 128,1
+WINDING,M128.0,sense,sense line bit 0,1
+WINDING,M128.0,info+,information line 0,1
+WINDING,M128.0,info-,information line 1,1
+WINDING,M129.0,word,word loop 129,1
+WINDING,M129.0,sense,sense line bit 0,1
+WINDING,M129.0,info+,information line 0,1
+WINDING,M129.0,info-,information line 1,1
+WINDING,M130.0,word,word loop 130,1
+WINDING,M130.0,sense,sense line bit 0,1
+WINDING,M130.0,info+,information line 0,1
+WINDING,M130.0,info-,information line 1,1
+WINDING,M131.0,word,word loop 131,1
+WINDING,M131.0,sense,sense line bit 0,1
+WINDING,M131.0,info+,information line 0,1
+WINDING,M131.0,info-,information line 1,1
+WINDING,M132.0,word,word loop 132,1
+WINDING,M132.0,sense,sense line bit 0,1
+WINDING,M132.0,info+,information line 0,1
+WINDING,M132.0,info-,information line 1,1
+WINDING,M133.0,word,word loop 133,1
+WINDING,M133.0,sense,sense line bit 0,1
+WINDING,M133.0,info+,information line 0,1
+WINDING,M133.0,info-,information line 1,1
+WINDING,M134.0,word,word loop 134,1
+WINDING,M134.0,sense,sense line bit 0,1
+WINDING,M134.0,info+,information line 0,1
+WINDING,M134.0,info-,information line 1,1
+WINDING,M135.0,word,word loop 135,1
+WINDING,M135.0,sense,sense line bit 0,1
+WINDING,M135.0,info+,information line 0,1
+WINDING,M135.0,info-,information line 1,1
+WINDING,M136.0,word,word loop 136,1
+WINDING,M136.0,sense,sense line bit 0,1
+WINDING,M136.0,info+,information line 0,1
+WINDING,M136.0,info-,information line 1,1
+WINDING,M137.0,word,word loop 137,1
+WINDING,M137.0,sense,sense line bit 0,1
+WINDING,M137.0,info+,information line 0,1
+WINDING,M137.0,info-,information line 1,1
+WINDING,M138.0,word,word loop 138,1
+WINDING,M138.0,sense,sense line bit 0,1
+WINDING,M138.0,info+,information line 0,1
+WINDING,M138.0,info-,information line 1,1
+WINDING,M139.0,word,word loop 139,1
+WINDING,M139.0,sense,sense line bit 0,1
+WINDING,M139.0,info+,information line 0,1
+WINDING,M139.0,info-,information line 1,1
+WINDING,M140.0,word,word loop 140,1
+WINDING,M140.0,sense,sense line bit 0,1
+WINDING,M140.0,info+,information line 0,1
+WINDING,M140.0,info-,information line 1,1
+WINDING,M141.0,word,word loop 141,1
+WINDING,M141.0,sense,sense line bit 0,1
+WINDING,M141.0,info+,information line 0,1
+WINDING,M141.0,info-,information line 1,1
+WINDING,M142.0,word,word loop 142,1
+WINDING,M142.0,sense,sense line bit 0,1
+WINDING,M142.0,info+,information line 0,1
+WINDING,M142.0,info-,information line 1,1
+WINDING,M143.0,word,word loop 143,1
+WINDING,M143.0,sense,sense line bit 0,1
+WINDING,M143.0,info+,information line 0,1
+WINDING,M143.0,info-,information line 1,1
+WINDING,M144.0,word,word loop 144,1
+WINDING,M144.0,sense,sense line bit 0,1
+WINDING,M144.0,info+,information line 0,1
+WINDING,M144.0,info-,information line 1,1
+WINDING,M145.0,word,word loop 145,1
+WINDING,M145.0,sense,sense line bit 0,1
+WINDING,M145.0,info+,information line 0,1
+WINDING,M145.0,info-,information line 1,1
+WINDING,M146.0,word,word loop 146,1
+WINDING,M146.0,sense,sense line bit 0,1
+WINDING,M146.0,info+,information line 0,1
+WINDING,M146.0,info-,information line 1,1
+WINDING,M147.0,word,word loop 147,1
+WINDING,M147.0,sense,sense line bit 0,1
+WINDING,M147.0,info+,information line 0,1
+WINDING,M147.0,info-,information line 1,1
+WINDING,M148.0,word,word loop 148,1
+WINDING,M148.0,sense,sense line bit 0,1
+WINDING,M148.0,info+,information line 0,1
+WINDING,M148.0,info-,information line 1,1
+WINDING,M149.0,word,word loop 149,1
+WINDING,M149.0,sense,sense line bit 0,1
+WINDING,M149.0,info+,information line 0,1
+WINDING,M149.0,info-,information line 1,1
+WINDING,M150.0,word,word loop 150,1
+WINDING,M150.0,sense,sense line bit 0,1
+WINDING,M150.0,info+,information line 0,1
+WINDING,M150.0,info-,information line 1,1
+WINDING,M151.0,word,word loop 151,1
+WINDING,M151.0,sense,sense line bit 0,1
+WINDING,M151.0,info+,information line 0,1
+WINDING,M151.0,info-,information line 1,1
+WINDING,M152.0,word,word loop 152,1
+WINDING,M152.0,sense,sense line bit 0,1
+WINDING,M152.0,info+,information line 0,1
+WINDING,M152.0,info-,information line 1,1
+WINDING,M153.0,word,word loop 153,1
+WINDING,M153.0,sense,sense line bit 0,1
+WINDING,M153.0,info+,information line 0,1
+WINDING,M153.0,info-,information line 1,1
+WINDING,M154.0,word,word loop 154,1
+WINDING,M154.0,sense,sense line bit 0,1
+WINDING,M154.0,info+,information line 0,1
+WINDING,M154.0,info-,information line 1,1
+WINDING,M155.0,word,word loop 155,1
+WINDING,M155.0,sense,sense line bit 0,1
+WINDING,M155.0,info+,information line 0,1
+WINDING,M155.0,info-,information line 1,1
+WINDING,M156.0,word,word loop 156,1
+WINDING,M156.0,sense,sense line bit 0,1
+WINDING,M156.0,info+,information line 0,1
+WINDING,M156.0,info-,information line 1,1
+WINDING,M157.0,word,word loop 157,1
+WINDING,M157.0,sense,sense line bit 0,1
+WINDING,M157.0,info+,information line 0,1
+WINDING,M157.0,info-,information line 1,1
+WINDING,M158.0,word,word loop 158,1
+WINDING,M158.0,sense,sense line bit 0,1
+WINDING,M158.0,info+,information line 0,1
+WINDING,M158.0,info-,information line 1,1
+WINDING,M159.0,word,word loop 159,1
+WINDING,M159.0,sense,sense line bit 0,1
+WINDING,M159.0,info+,information line 0,1
+WINDING,M159.0,info-,information line 1,1
+WINDING,M160.0,word,word loop 160,1
+WINDING,M160.0,sense,sense line bit 0,1
+WINDING,M160.0,info+,information line 0,1
+WINDING,M160.0,info-,information line 1,1
+WINDING,M161.0,word,word loop 161,1
+WINDING,M161.0,sense,sense line bit 0,1
+WINDING,M161.0,info+,information line 0,1
+WINDING,M161.0,info-,information line 1,1
+WINDING,M162.0,word,word loop 162,1
+WINDING,M162.0,sense,sense line bit 0,1
+WINDING,M162.0,info+,information line 0,1
+WINDING,M162.0,info-,information line 1,1
+WINDING,M163.0,word,word loop 163,1
+WINDING,M163.0,sense,sense line bit 0,1
+WINDING,M163.0,info+,information line 0,1
+WINDING,M163.0,info-,information line 1,1
+WINDING,M164.0,word,word loop 164,1
+WINDING,M164.0,sense,sense line bit 0,1
+WINDING,M164.0,info+,information line 0,1
+WINDING,M164.0,info-,information line 1,1
+WINDING,M165.0,word,word loop 165,1
+WINDING,M165.0,sense,sense line bit 0,1
+WINDING,M165.0,info+,information line 0,1
+WINDING,M165.0,info-,information line 1,1
+WINDING,M166.0,word,word loop 166,1
+WINDING,M166.0,sense,sense line bit 0,1
+WINDING,M166.0,info+,information line 0,1
+WINDING,M166.0,info-,information line 1,1
+WINDING,M167.0,word,word loop 167,1
+WINDING,M167.0,sense,sense line bit 0,1
+WINDING,M167.0,info+,information line 0,1
+WINDING,M167.0,info-,information line 1,1
+WINDING,M168.0,word,word loop 168,1
+WINDING,M168.0,sense,sense line bit 0,1
+WINDING,M168.0,info+,information line 0,1
+WINDING,M168.0,info-,information line 1,1
+WINDING,M169.0,word,word loop 169,1
+WINDING,M169.0,sense,sense line bit 0,1
+WINDING,M169.0,info+,information line 0,1
+WINDING,M169.0,info-,information line 1,1
+WINDING,M170.0,word,word loop 170,1
+WINDING,M170.0,sense,sense line bit 0,1
+WINDING,M170.0,info+,information line 0,1
+WINDING,M170.0,info-,information line 1,1
+WINDING,M171.0,word,word loop 171,1
+WINDING,M171.0,sense,sense line bit 0,1
+WINDING,M171.0,info+,information line 0,1
+WINDING,M171.0,info-,information line 1,1
+WINDING,M172.0,word,word loop 172,1
+WINDING,M172.0,sense,sense line bit 0,1
+WINDING,M172.0,info+,information line 0,1
+WINDING,M172.0,info-,information line 1,1
+WINDING,M173.0,word,word loop 173,1
+WINDING,M173.0,sense,sense line bit 0,1
+WINDING,M173.0,info+,information line 0,1
+WINDING,M173.0,info-,information line 1,1
+WINDING,M174.0,word,word loop 174,1
+WINDING,M174.0,sense,sense line bit 0,1
+WINDING,M174.0,info+,information line 0,1
+WINDING,M174.0,info-,information line 1,1
+WINDING,M175.0,word,word loop 175,1
+WINDING,M175.0,sense,sense line bit 0,1
+WINDING,M175.0,info+,information line 0,1
+WINDING,M175.0,info-,information line 1,1
+WINDING,M176.0,word,word loop 176,1
+WINDING,M176.0,sense,sense line bit 0,1
+WINDING,M176.0,info+,information line 0,1
+WINDING,M176.0,info-,information line 1,1
+WINDING,M177.0,word,word loop 177,1
+WINDING,M177.0,sense,sense line bit 0,1
+WINDING,M177.0,info+,information line 0,1
+WINDING,M177.0,info-,information line 1,1
+WINDING,M178.0,word,word loop 178,1
+WINDING,M178.0,sense,sense line bit 0,1
+WINDING,M178.0,info+,information line 0,1
+WINDING,M178.0,info-,information line 1,1
+WINDING,M179.0,word,word loop 179,1
+WINDING,M179.0,sense,sense line bit 0,1
+WINDING,M179.0,info+,information line 0,1
+WINDING,M179.0,info-,information line 1,1
+WINDING,M180.0,word,word loop 180,1
+WINDING,M180.0,sense,sense line bit 0,1
+WINDING,M180.0,info+,information line 0,1
+WINDING,M180.0,info-,information line 1,1
+WINDING,M181.0,word,word loop 181,1
+WINDING,M181.0,sense,sense line bit 0,1
+WINDING,M181.0,info+,information line 0,1
+WINDING,M181.0,info-,information line 1,1
+WINDING,M182.0,word,word loop 182,1
+WINDING,M182.0,sense,sense line bit 0,1
+WINDING,M182.0,info+,information line 0,1
+WINDING,M182.0,info-,information line 1,1
+WINDING,M183.0,word,word loop 183,1
+WINDING,M183.0,sense,sense line bit 0,1
+WINDING,M183.0,info+,information line 0,1
+WINDING,M183.0,info-,information line 1,1
+WINDING,M184.0,word,word loop 184,1
+WINDING,M184.0,sense,sense line bit 0,1
+WINDING,M184.0,info+,information line 0,1
+WINDING,M184.0,info-,information line 1,1
+WINDING,M185.0,word,word loop 185,1
+WINDING,M185.0,sense,sense line bit 0,1
+WINDING,M185.0,info+,information line 0,1
+WINDING,M185.0,info-,information line 1,1
+WINDING,M186.0,word,word loop 186,1
+WINDING,M186.0,sense,sense line bit 0,1
+WINDING,M186.0,info+,information line 0,1
+WINDING,M186.0,info-,information line 1,1
+WINDING,M187.0,word,word loop 187,1
+WINDING,M187.0,sense,sense line bit 0,1
+WINDING,M187.0,info+,information line 0,1
+WINDING,M187.0,info-,information line 1,1
+WINDING,M188.0,word,word loop 188,1
+WINDING,M188.0,sense,sense line bit 0,1
+WINDING,M188.0,info+,information line 0,1
+WINDING,M188.0,info-,information line 1,1
+WINDING,M189.0,word,word loop 189,1
+WINDING,M189.0,sense,sense line bit 0,1
+WINDING,M189.0,info+,information line 0,1
+WINDING,M189.0,info-,information line 1,1
+WINDING,M190.0,word,word loop 190,1
+WINDING,M190.0,sense,sense line bit 0,1
+WINDING,M190.0,info+,information line 0,1
+WINDING,M190.0,info-,information line 1,1
+WINDING,M191.0,word,word loop 191,1
+WINDING,M191.0,sense,sense line bit 0,1
+WINDING,M191.0,info+,information line 0,1
+WINDING,M191.0,info-,information line 1,1
+WINDING,M192.0,word,word loop 192,1
+WINDING,M192.0,sense,sense line bit 0,1
+WINDING,M192.0,info+,information line 0,1
+WINDING,M192.0,info-,information line 1,1
+WINDING,M193.0,word,word loop 193,1
+WINDING,M193.0,sense,sense line bit 0,1
+WINDING,M193.0,info+,information line 0,1
+WINDING,M193.0,info-,information line 1,1
+WINDING,M194.0,word,word loop 194,1
+WINDING,M194.0,sense,sense line bit 0,1
+WINDING,M194.0,info+,information line 0,1
+WINDING,M194.0,info-,information line 1,1
+WINDING,M195.0,word,word loop 195,1
+WINDING,M195.0,sense,sense line bit 0,1
+WINDING,M195.0,info+,information line 0,1
+WINDING,M195.0,info-,information line 1,1
+WINDING,M196.0,word,word loop 196,1
+WINDING,M196.0,sense,sense line bit 0,1
+WINDING,M196.0,info+,information line 0,1
+WINDING,M196.0,info-,information line 1,1
+WINDING,M197.0,word,word loop 197,1
+WINDING,M197.0,sense,sense line bit 0,1
+WINDING,M197.0,info+,information line 0,1
+WINDING,M197.0,info-,information line 1,1
+WINDING,M198.0,word,word loop 198,1
+WINDING,M198.0,sense,sense line bit 0,1
+WINDING,M198.0,info+,information line 0,1
+WINDING,M198.0,info-,information line 1,1
+WINDING,M199.0,word,word loop 199,1
+WINDING,M199.0,sense,sense line bit 0,1
+WINDING,M199.0,info+,information line 0,1
+WINDING,M199.0,info-,information line 1,1
+WINDING,M200.0,word,word loop 200,1
+WINDING,M200.0,sense,sense line bit 0,1
+WINDING,M200.0,info+,information line 0,1
+WINDING,M200.0,info-,information line 1,1
+WINDING,M201.0,word,word loop 201,1
+WINDING,M201.0,sense,sense line bit 0,1
+WINDING,M201.0,info+,information line 0,1
+WINDING,M201.0,info-,information line 1,1
+WINDING,M202.0,word,word loop 202,1
+WINDING,M202.0,sense,sense line bit 0,1
+WINDING,M202.0,info+,information line 0,1
+WINDING,M202.0,info-,information line 1,1
+WINDING,M203.0,word,word loop 203,1
+WINDING,M203.0,sense,sense line bit 0,1
+WINDING,M203.0,info+,information line 0,1
+WINDING,M203.0,info-,information line 1,1
+WINDING,M204.0,word,word loop 204,1
+WINDING,M204.0,sense,sense line bit 0,1
+WINDING,M204.0,info+,information line 0,1
+WINDING,M204.0,info-,information line 1,1
+WINDING,M205.0,word,word loop 205,1
+WINDING,M205.0,sense,sense line bit 0,1
+WINDING,M205.0,info+,information line 0,1
+WINDING,M205.0,info-,information line 1,1
+WINDING,M206.0,word,word loop 206,1
+WINDING,M206.0,sense,sense line bit 0,1
+WINDING,M206.0,info+,information line 0,1
+WINDING,M206.0,info-,information line 1,1
+WINDING,M207.0,word,word loop 207,1
+WINDING,M207.0,sense,sense line bit 0,1
+WINDING,M207.0,info+,information line 0,1
+WINDING,M207.0,info-,information line 1,1
+WINDING,M208.0,word,word loop 208,1
+WINDING,M208.0,sense,sense line bit 0,1
+WINDING,M208.0,info+,information line 0,1
+WINDING,M208.0,info-,information line 1,1
+WINDING,M209.0,word,word loop 209,1
+WINDING,M209.0,sense,sense line bit 0,1
+WINDING,M209.0,info+,information line 0,1
+WINDING,M209.0,info-,information line 1,1
+WINDING,M210.0,word,word loop 210,1
+WINDING,M210.0,sense,sense line bit 0,1
+WINDING,M210.0,info+,information line 0,1
+WINDING,M210.0,info-,information line 1,1
+WINDING,M211.0,word,word loop 211,1
+WINDING,M211.0,sense,sense line bit 0,1
+WINDING,M211.0,info+,information line 0,1
+WINDING,M211.0,info-,information line 1,1
+WINDING,M212.0,word,word loop 212,1
+WINDING,M212.0,sense,sense line bit 0,1
+WINDING,M212.0,info+,information line 0,1
+WINDING,M212.0,info-,information line 1,1
+WINDING,M213.0,word,word loop 213,1
+WINDING,M213.0,sense,sense line bit 0,1
+WINDING,M213.0,info+,information line 0,1
+WINDING,M213.0,info-,information line 1,1
+WINDING,M214.0,word,word loop 214,1
+WINDING,M214.0,sense,sense line bit 0,1
+WINDING,M214.0,info+,information line 0,1
+WINDING,M214.0,info-,information line 1,1
+WINDING,M215.0,word,word loop 215,1
+WINDING,M215.0,sense,sense line bit 0,1
+WINDING,M215.0,info+,information line 0,1
+WINDING,M215.0,info-,information line 1,1
+WINDING,M216.0,word,word loop 216,1
+WINDING,M216.0,sense,sense line bit 0,1
+WINDING,M216.0,info+,information line 0,1
+WINDING,M216.0,info-,information line 1,1
+WINDING,M217.0,word,word loop 217,1
+WINDING,M217.0,sense,sense line bit 0,1
+WINDING,M217.0,info+,information line 0,1
+WINDING,M217.0,info-,information line 1,1
+WINDING,M218.0,word,word loop 218,1
+WINDING,M218.0,sense,sense line bit 0,1
+WINDING,M218.0,info+,information line 0,1
+WINDING,M218.0,info-,information line 1,1
+WINDING,M219.0,word,word loop 219,1
+WINDING,M219.0,sense,sense line bit 0,1
+WINDING,M219.0,info+,information line 0,1
+WINDING,M219.0,info-,information line 1,1
+WINDING,M220.0,word,word loop 220,1
+WINDING,M220.0,sense,sense line bit 0,1
+WINDING,M220.0,info+,information line 0,1
+WINDING,M220.0,info-,information line 1,1
+WINDING,M221.0,word,word loop 221,1
+WINDING,M221.0,sense,sense line bit 0,1
+WINDING,M221.0,info+,information line 0,1
+WINDING,M221.0,info-,information line 1,1
+WINDING,M222.0,word,word loop 222,1
+WINDING,M222.0,sense,sense line bit 0,1
+WINDING,M222.0,info+,information line 0,1
+WINDING,M222.0,info-,information line 1,1
+WINDING,M223.0,word,word loop 223,1
+WINDING,M223.0,sense,sense line bit 0,1
+WINDING,M223.0,info+,information line 0,1
+WINDING,M223.0,info-,information line 1,1
+WINDING,M224.0,word,word loop 224,1
+WINDING,M224.0,sense,sense line bit 0,1
+WINDING,M224.0,info+,information line 0,1
+WINDING,M224.0,info-,information line 1,1
+WINDING,M225.0,word,word loop 225,1
+WINDING,M225.0,sense,sense line bit 0,1
+WINDING,M225.0,info+,information line 0,1
+WINDING,M225.0,info-,information line 1,1
+WINDING,M226.0,word,word loop 226,1
+WINDING,M226.0,sense,sense line bit 0,1
+WINDING,M226.0,info+,information line 0,1
+WINDING,M226.0,info-,information line 1,1
+WINDING,M227.0,word,word loop 227,1
+WINDING,M227.0,sense,sense line bit 0,1
+WINDING,M227.0,info+,information line 0,1
+WINDING,M227.0,info-,information line 1,1
+WINDING,M228.0,word,word loop 228,1
+WINDING,M228.0,sense,sense line bit 0,1
+WINDING,M228.0,info+,information line 0,1
+WINDING,M228.0,info-,information line 1,1
+WINDING,M229.0,word,word loop 229,1
+WINDING,M229.0,sense,sense line bit 0,1
+WINDING,M229.0,info+,information line 0,1
+WINDING,M229.0,info-,information line 1,1
+WINDING,M230.0,word,word loop 230,1
+WINDING,M230.0,sense,sense line bit 0,1
+WINDING,M230.0,info+,information line 0,1
+WINDING,M230.0,info-,information line 1,1
+WINDING,M231.0,word,word loop 231,1
+WINDING,M231.0,sense,sense line bit 0,1
+WINDING,M231.0,info+,information line 0,1
+WINDING,M231.0,info-,information line 1,1
+WINDING,M232.0,word,word loop 232,1
+WINDING,M232.0,sense,sense line bit 0,1
+WINDING,M232.0,info+,information line 0,1
+WINDING,M232.0,info-,information line 1,1
+WINDING,M233.0,word,word loop 233,1
+WINDING,M233.0,sense,sense line bit 0,1
+WINDING,M233.0,info+,information line 0,1
+WINDING,M233.0,info-,information line 1,1
+WINDING,M234.0,word,word loop 234,1
+WINDING,M234.0,sense,sense line bit 0,1
+WINDING,M234.0,info+,information line 0,1
+WINDING,M234.0,info-,information line 1,1
+WINDING,M235.0,word,word loop 235,1
+WINDING,M235.0,sense,sense line bit 0,1
+WINDING,M235.0,info+,information line 0,1
+WINDING,M235.0,info-,information line 1,1
+WINDING,M236.0,word,word loop 236,1
+WINDING,M236.0,sense,sense line bit 0,1
+WINDING,M236.0,info+,information line 0,1
+WINDING,M236.0,info-,information line 1,1
+WINDING,M237.0,word,word loop 237,1
+WINDING,M237.0,sense,sense line bit 0,1
+WINDING,M237.0,info+,information line 0,1
+WINDING,M237.0,info-,information line 1,1
+WINDING,M238.0,word,word loop 238,1
+WINDING,M238.0,sense,sense line bit 0,1
+WINDING,M238.0,info+,information line 0,1
+WINDING,M238.0,info-,information line 1,1
+WINDING,M239.0,word,word loop 239,1
+WINDING,M239.0,sense,sense line bit 0,1
+WINDING,M239.0,info+,information line 0,1
+WINDING,M239.0,info-,information line 1,1
+WINDING,M240.0,word,word loop 240,1
+WINDING,M240.0,sense,sense line bit 0,1
+WINDING,M240.0,info+,information line 0,1
+WINDING,M240.0,info-,information line 1,1
+WINDING,M241.0,word,word loop 241,1
+WINDING,M241.0,sense,sense line bit 0,1
+WINDING,M241.0,info+,information line 0,1
+WINDING,M241.0,info-,information line 1,1
+WINDING,M242.0,word,word loop 242,1
+WINDING,M242.0,sense,sense line bit 0,1
+WINDING,M242.0,info+,information line 0,1
+WINDING,M242.0,info-,information line 1,1
+WINDING,M243.0,word,word loop 243,1
+WINDING,M243.0,sense,sense line bit 0,1
+WINDING,M243.0,info+,information line 0,1
+WINDING,M243.0,info-,information line 1,1
+WINDING,M244.0,word,word loop 244,1
+WINDING,M244.0,sense,sense line bit 0,1
+WINDING,M244.0,info+,information line 0,1
+WINDING,M244.0,info-,information line 1,1
+WINDING,M245.0,word,word loop 245,1
+WINDING,M245.0,sense,sense line bit 0,1
+WINDING,M245.0,info+,information line 0,1
+WINDING,M245.0,info-,information line 1,1
+WINDING,M246.0,word,word loop 246,1
+WINDING,M246.0,sense,sense line bit 0,1
+WINDING,M246.0,info+,information line 0,1
+WINDING,M246.0,info-,information line 1,1
+WINDING,M247.0,word,word loop 247,1
+WINDING,M247.0,sense,sense line bit 0,1
+WINDING,M247.0,info+,information line 0,1
+WINDING,M247.0,info-,information line 1,1
+WINDING,M248.0,word,word loop 248,1
+WINDING,M248.0,sense,sense line bit 0,1
+WINDING,M248.0,info+,information line 0,1
+WINDING,M248.0,info-,information line 1,1
+WINDING,M249.0,word,word loop 249,1
+WINDING,M249.0,sense,sense line bit 0,1
+WINDING,M249.0,info+,information line 0,1
+WINDING,M249.0,info-,information line 1,1
+WINDING,M250.0,word,word loop 250,1
+WINDING,M250.0,sense,sense line bit 0,1
+WINDING,M250.0,info+,information line 0,1
+WINDING,M250.0,info-,information line 1,1
+WINDING,M251.0,word,word loop 251,1
+WINDING,M251.0,sense,sense line bit 0,1
+WINDING,M251.0,info+,information line 0,1
+WINDING,M251.0,info-,information line 1,1
+WINDING,M252.0,word,word loop 252,1
+WINDING,M252.0,sense,sense line bit 0,1
+WINDING,M252.0,info+,information line 0,1
+WINDING,M252.0,info-,information line 1,1
+WINDING,M253.0,word,word loop 253,1
+WINDING,M253.0,sense,sense line bit 0,1
+WINDING,M253.0,info+,information line 0,1
+WINDING,M253.0,info-,information line 1,1
+WINDING,M254.0,word,word loop 254,1
+WINDING,M254.0,sense,sense line bit 0,1
+WINDING,M254.0,info+,information line 0,1
+WINDING,M254.0,info-,information line 1,1
+WINDING,M255.0,word,word loop 255,1
+WINDING,M255.0,sense,sense line bit 0,1
+WINDING,M255.0,info+,information line 0,1
+WINDING,M255.0,info-,information line 1,1

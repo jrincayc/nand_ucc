@@ -1,71 +1,123 @@
 id,block,level,phase,cores,turns_each,mA_per_string_nominal,driver
-0,cpu,-1,B,114,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-1,cpu,0,A,59,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-2,cpu,1,B,61,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-3,cpu,2,A,76,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-4,cpu,3,B,94,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-5,cpu,4,A,111,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-6,cpu,5,B,123,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-7,cpu,6,A,131,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-8,cpu,7,B,146,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-9,cpu,8,A,150,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-10,cpu,9,B,148,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-11,cpu,10,A,137,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-12,cpu,11,B,133,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-13,cpu,12,A,132,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-14,cpu,13,B,132,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-15,cpu,14,A,132,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-16,cpu,15,B,130,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-17,cpu,16,A,131,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-18,cpu,17,B,114,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-19,cpu,18,A,107,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-20,cpu,19,B,102,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-21,cpu,20,A,102,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-22,cpu,21,B,105,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-23,cpu,22,A,134,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-24,cpu,23,B,140,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-25,cpu,24,A,126,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-26,cpu,25,B,135,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-27,cpu,26,A,122,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-28,cpu,27,B,117,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-29,cpu,28,A,114,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-30,cpu,29,B,110,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-31,cpu,30,A,115,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-32,cpu,31,B,120,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-33,cpu,32,A,136,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-34,cpu,33,B,68,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-35,cpu,34,A,66,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-36,cpu,35,B,61,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-37,cpu,36,A,62,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-38,cpu,37,B,57,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-39,cpu,38,A,56,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-40,cpu,39,B,52,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-41,cpu,40,A,52,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-42,cpu,41,B,51,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-43,cpu,42,A,49,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-44,cpu,43,B,45,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-45,cpu,44,A,41,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-46,cpu,45,B,37,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-47,cpu,46,A,36,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-48,cpu,47,B,37,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-49,cpu,48,A,45,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-50,cpu,49,B,10,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-51,cpu,50,A,9,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-52,memsel,0,A,175,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-53,memsel,1,B,192,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-54,memsel,2,A,191,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-55,memsel,3,B,178,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-56,memsel,4,A,148,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-57,memsel,5,B,122,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-58,memsel,6,A,92,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-59,memsel,7,B,32,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-60,memout,0,A,265,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-61,memout,1,B,137,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-62,memout,2,A,74,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-63,memout,3,B,44,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-64,memout,4,A,32,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-65,memout,5,B,24,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-66,memout,6,A,16,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-67,memout,7,B,8,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-68,rom-S0,0,A,256,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
-69,ram-sense,0,A,40,10,510,180 ohm 25 W wirewound + switch (CLOCK.md hand estimate)
+0,cpu,-1,B,57,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+1,cpu,-1,B,57,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+2,cpu,0,A,59,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+3,cpu,1,B,61,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+4,cpu,2,A,38,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+5,cpu,2,A,38,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+6,cpu,3,B,47,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+7,cpu,3,B,47,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+8,cpu,4,A,55,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+9,cpu,4,A,56,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+10,cpu,5,B,61,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+11,cpu,5,B,62,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+12,cpu,6,A,65,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+13,cpu,6,A,66,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+14,cpu,7,B,48,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+15,cpu,7,B,49,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+16,cpu,7,B,49,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+17,cpu,8,A,50,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+18,cpu,8,A,50,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+19,cpu,8,A,50,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+20,cpu,9,B,49,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+21,cpu,9,B,49,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+22,cpu,9,B,50,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+23,cpu,10,A,68,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+24,cpu,10,A,69,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+25,cpu,11,B,66,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+26,cpu,11,B,67,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+27,cpu,12,A,66,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+28,cpu,12,A,66,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+29,cpu,13,B,66,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+30,cpu,13,B,66,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+31,cpu,14,A,66,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+32,cpu,14,A,66,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+33,cpu,15,B,65,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+34,cpu,15,B,65,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+35,cpu,16,A,65,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+36,cpu,16,A,66,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+37,cpu,17,B,57,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+38,cpu,17,B,57,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+39,cpu,18,A,53,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+40,cpu,18,A,54,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+41,cpu,19,B,51,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+42,cpu,19,B,51,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+43,cpu,20,A,51,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+44,cpu,20,A,51,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+45,cpu,21,B,52,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+46,cpu,21,B,53,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+47,cpu,22,A,67,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+48,cpu,22,A,67,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+49,cpu,23,B,70,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+50,cpu,23,B,70,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+51,cpu,24,A,63,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+52,cpu,24,A,63,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+53,cpu,25,B,67,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+54,cpu,25,B,68,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+55,cpu,26,A,61,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+56,cpu,26,A,61,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+57,cpu,27,B,58,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+58,cpu,27,B,59,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+59,cpu,28,A,57,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+60,cpu,28,A,57,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+61,cpu,29,B,55,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+62,cpu,29,B,55,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+63,cpu,30,A,57,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+64,cpu,30,A,58,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+65,cpu,31,B,60,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+66,cpu,31,B,60,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+67,cpu,32,A,68,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+68,cpu,32,A,68,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+69,cpu,33,B,68,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+70,cpu,34,A,66,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+71,cpu,35,B,61,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+72,cpu,36,A,62,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+73,cpu,37,B,57,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+74,cpu,38,A,56,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+75,cpu,39,B,52,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+76,cpu,40,A,52,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+77,cpu,41,B,51,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+78,cpu,42,A,49,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+79,cpu,43,B,45,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+80,cpu,44,A,41,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+81,cpu,45,B,37,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+82,cpu,46,A,36,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+83,cpu,47,B,37,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+84,cpu,48,A,45,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+85,cpu,49,B,10,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+86,cpu,50,A,9,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+87,memsel,0,A,58,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+88,memsel,0,A,58,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+89,memsel,0,A,59,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+90,memsel,1,B,64,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+91,memsel,1,B,64,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+92,memsel,1,B,64,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+93,memsel,2,A,63,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+94,memsel,2,A,64,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+95,memsel,2,A,64,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+96,memsel,3,B,59,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+97,memsel,3,B,59,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+98,memsel,3,B,60,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+99,memsel,4,A,49,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+100,memsel,4,A,49,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+101,memsel,4,A,50,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+102,memsel,5,B,61,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+103,memsel,5,B,61,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+104,memsel,6,A,46,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+105,memsel,6,A,46,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+106,memsel,7,B,32,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+107,memout,0,A,66,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+108,memout,0,A,66,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+109,memout,0,A,66,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+110,memout,0,A,67,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+111,memout,1,B,68,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+112,memout,1,B,69,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+113,memout,2,A,37,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+114,memout,2,A,37,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+115,memout,3,B,44,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+116,memout,4,A,32,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+117,memout,5,B,24,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+118,memout,6,A,16,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+119,memout,7,B,8,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+120,rom-S0,0,A,256,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"
+121,ram-sense,0,A,40,29,176,"523 ohm series resistor, 18 W while on, 100 V rail + switch (clockdrv.rs model; placeholder)"

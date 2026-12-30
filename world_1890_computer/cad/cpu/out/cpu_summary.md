@@ -1,4 +1,4 @@
-# CPU build data (demo turns: clock 10, output 12, data in 2, inhibit in 3, write 10)
+# CPU build data (book turns: clock 29, output 31, data in 6, inhibit in 8, write 10)
 Source: physical netlist dump `cpu_phys.txt`, T = 50 levels, 57 registers.
 
 ## Cores
@@ -24,13 +24,20 @@ Counted before (STROBE_GATE.md): 4,914 at T = 50. The explicit build differs for
 
 ## Loops, turns, diodes, wire
 * Loops: 5114 (717 with two receivers, 4397 with one); diodes 25570 (5 per loop).
-* Turns: 122394 total: clock 48730, output 61368, data in 10396, inhibit in 1890, write 10.
+* Turns: 336089 total: clock 141317, output 158534, data in 31188, inhibit in 5040, write 10.
 * Winding operations (one winding on one core): 15816.
-* Winding wire (8 mm per turn): 979 m. Loop wire (estimated routes plus 65 mm per loop for the diode stack and leads): 1461 m. Clock strings (52 strings, one per level): 161 m.
-* Loop length (path plus 65 mm): median 205 mm, 90th percentile 513 mm, longest 1241 mm; loops longer than 300 mm: 1655. Placement is a neighbour-mean heuristic, not optimised: a better placer would shorten the long tail.
+* Winding wire (8 mm per turn): 2689 m. Loop wire (estimated routes plus 65 mm per loop for the diode stack and leads): 878 m. Clock strings: see below.
+
+## Clock strings and drivers (sim/src/clockdrv.rs: series-resistor driver, flip time about n x N0 x flux / (V - 8 V))
+* Core flux 0.32 uWb (book core), N0 = 29 turns, clock 5.1 A-turns (45 units) = 0.176 A, rail 100 V, flat top 9 us.
+* **At most 71 cores per series string** (0.8 of the volt-second limit). The 52 levels need **87 strings** (35 more than one per level): longest 70 cores, mean 56; string wire 190 m.
+* Driver per string: series resistor 523 ohm, 18 W while on, about 3.5 W average (flat top about 11 us of a 56 us cycle); 87 strings: **301 W average from the rail**.
+* Energy the cores themselves need if every core flips every cycle (5.1 At x 0.32 uWb = 1.6 uJ each): 142 W for this block. The rest of the rail power is lost in the series resistors.
+* Loop length (path plus 65 mm): median 121 mm, 90th percentile 289 mm, longest 1045 mm; loops longer than 300 mm: 491. Placement: annealing on the real loop length (see the placement section).
 * Cores with more than two loops out: 0.
 
 ## Placement
+Annealing on the real loop path length (3,000,000 moves of a core to a free or occupied slot in its level's column, 60 percent of them next to the mean position of its neighbours): total loop path 1125 m before, 542 m after.
 4873 cores on 30 plates of 16 x 16 (14 mm pitch, 245 mm square), stacked at 14 mm: stack height about 423 mm. Register banks (cell + reader tree + readers) and the strobe ring and trees fill plates 19 to 20 in order (the middle of the stack). The logic uses one column per level, 16 levels per plate group, 16 ranks per plate (rank = position after 60 neighbour-mean sweeps), so a delay chain runs along a row from level to level. Slots used 4873 of 7680 (63 percent).
 
 ## Strobe trees (LD leaves, depth, ring stage feeding the root)

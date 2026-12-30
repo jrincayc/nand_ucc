@@ -1,0 +1,4 @@
+
+## Long loops (CAD placement), 2026-12-30
+
+The CPU CAD placement has loops up to 1.05 m (median 121 mm). `run_longloop.sh` repeats the closed-loop K1 run (8 sampled ticks, one loop per inhibit winding, 45-unit clock, 5 diodes) with the loop resistance scaled by NS_AKR (default 1.6 = 2.8 ohm; 3.0 = 5.3 ohm; 4.5 = 7.9 ohm, about 4 m of extra wire for EVERY loop) and one run with L = 75 uH. Results in `runs/longloop_*.txt`: all six runs PASS (RAM and ARM equal, 0 wrong reads of 27,000+); weakest ONE 0.84 (default slow corner), 0.81 (5.3 ohm), 0.77 (7.9 ohm); fast corner and random builds (seed 1 with 75 uH, seed 2 at 5.3 ohm) 0.81-0.90. So loop length from placement is not what limits the design; the 1 m loops cost about 0.03 to 0.07 of margin at the slow corner. Not covered: the 1.5x spreads, which fail without long loops already.

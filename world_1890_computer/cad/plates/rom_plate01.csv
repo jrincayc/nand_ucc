@@ -1,0 +1,530 @@
+plate,1,part,rom,cores,256,with cores
+slot,name,kind,level,row,col,x_mm,y_mm,turns_total,windings
+SLOT,W256,ROPE,0,0,0,-105.0,-105.0,10,10
+SLOT,W257,ROPE,0,0,4,-49.0,-105.0,5,5
+SLOT,W258,ROPE,0,0,8,7.0,-105.0,13,13
+SLOT,W259,ROPE,0,0,12,63.0,-105.0,5,5
+SLOT,W260,ROPE,0,1,0,-105.0,-91.0,10,10
+SLOT,W261,ROPE,0,1,4,-49.0,-91.0,6,6
+SLOT,W262,ROPE,0,1,8,7.0,-91.0,9,9
+SLOT,W263,ROPE,0,1,12,63.0,-91.0,3,3
+SLOT,W264,ROPE,0,2,0,-105.0,-77.0,5,5
+SLOT,W265,ROPE,0,2,4,-49.0,-77.0,9,9
+SLOT,W266,ROPE,0,2,8,7.0,-77.0,3,3
+SLOT,W267,ROPE,0,2,12,63.0,-77.0,13,13
+SLOT,W268,ROPE,0,3,0,-105.0,-63.0,4,4
+SLOT,W269,ROPE,0,3,4,-49.0,-63.0,5,5
+SLOT,W270,ROPE,0,3,8,7.0,-63.0,10,10
+SLOT,W271,ROPE,0,3,12,63.0,-63.0,5,5
+SLOT,W272,ROPE,0,4,0,-105.0,-49.0,9,9
+SLOT,W273,ROPE,0,4,4,-49.0,-49.0,4,4
+SLOT,W274,ROPE,0,4,8,7.0,-49.0,13,13
+SLOT,W275,ROPE,0,4,12,63.0,-49.0,10,10
+SLOT,W276,ROPE,0,5,0,-105.0,-35.0,7,7
+SLOT,W277,ROPE,0,5,4,-49.0,-35.0,10,10
+SLOT,W278,ROPE,0,5,8,7.0,-35.0,5,5
+SLOT,W279,ROPE,0,5,12,63.0,-35.0,13,13
+SLOT,W280,ROPE,0,6,0,-105.0,-21.0,5,5
+SLOT,W281,ROPE,0,6,4,-49.0,-21.0,10,10
+SLOT,W282,ROPE,0,6,8,7.0,-21.0,7,7
+SLOT,W283,ROPE,0,6,12,63.0,-21.0,9,9
+SLOT,W284,ROPE,0,7,0,-105.0,-7.0,3,3
+SLOT,W285,ROPE,0,7,4,-49.0,-7.0,5,5
+SLOT,W286,ROPE,0,7,8,7.0,-7.0,9,9
+SLOT,W287,ROPE,0,7,12,63.0,-7.0,3,3
+SLOT,W288,ROPE,0,8,0,-105.0,7.0,13,13
+SLOT,W289,ROPE,0,8,4,-49.0,7.0,4,4
+SLOT,W290,ROPE,0,8,8,7.0,7.0,9,9
+SLOT,W291,ROPE,0,8,12,63.0,7.0,3,3
+SLOT,W292,ROPE,0,9,0,-105.0,21.0,5,5
+SLOT,W293,ROPE,0,9,4,-49.0,21.0,9,9
+SLOT,W294,ROPE,0,9,8,7.0,21.0,5,5
+SLOT,W295,ROPE,0,9,12,63.0,21.0,10,10
+SLOT,W296,ROPE,0,10,0,-105.0,35.0,4,4
+SLOT,W297,ROPE,0,10,4,-49.0,35.0,9,9
+SLOT,W298,ROPE,0,10,8,7.0,35.0,6,6
+SLOT,W299,ROPE,0,10,12,63.0,35.0,10,10
+SLOT,W300,ROPE,0,11,0,-105.0,49.0,5,5
+SLOT,W301,ROPE,0,11,4,-49.0,49.0,9,9
+SLOT,W302,ROPE,0,11,8,7.0,49.0,4,4
+SLOT,W303,ROPE,0,11,12,63.0,49.0,10,10
+SLOT,W304,ROPE,0,12,0,-105.0,63.0,8,8
+SLOT,W305,ROPE,0,12,4,-49.0,63.0,10,10
+SLOT,W306,ROPE,0,12,8,7.0,63.0,5,5
+SLOT,W307,ROPE,0,12,12,63.0,63.0,10,10
+SLOT,W308,ROPE,0,13,0,-105.0,77.0,8,8
+SLOT,W309,ROPE,0,13,4,-49.0,77.0,9,9
+SLOT,W310,ROPE,0,13,8,7.0,77.0,6,6
+SLOT,W311,ROPE,0,13,12,63.0,77.0,13,13
+SLOT,W312,ROPE,0,14,0,-105.0,91.0,7,7
+SLOT,W313,ROPE,0,14,4,-49.0,91.0,10,10
+SLOT,W314,ROPE,0,14,8,7.0,91.0,6,6
+SLOT,W315,ROPE,0,14,12,63.0,91.0,9,9
+SLOT,W316,ROPE,0,15,0,-105.0,105.0,4,4
+SLOT,W317,ROPE,0,15,4,-49.0,105.0,10,10
+SLOT,W318,ROPE,0,15,8,7.0,105.0,11,11
+SLOT,W319,ROPE,0,15,12,63.0,105.0,10,10
+SLOT,W320,ROPE,0,0,1,-91.0,-105.0,9,9
+SLOT,W321,ROPE,0,0,5,-35.0,-105.0,12,12
+SLOT,W322,ROPE,0,0,9,21.0,-105.0,4,4
+SLOT,W323,ROPE,0,0,13,77.0,-105.0,5,5
+SLOT,W324,ROPE,0,1,1,-91.0,-91.0,10,10
+SLOT,W325,ROPE,0,1,5,-35.0,-91.0,5,5
+SLOT,W326,ROPE,0,1,9,21.0,-91.0,9,9
+SLOT,W327,ROPE,0,1,13,77.0,-91.0,4,4
+SLOT,W328,ROPE,0,2,1,-91.0,-77.0,13,13
+SLOT,W329,ROPE,0,2,5,-35.0,-77.0,10,10
+SLOT,W330,ROPE,0,2,9,21.0,-77.0,9,9
+SLOT,W331,ROPE,0,2,13,77.0,-77.0,10,10
+SLOT,W332,ROPE,0,3,1,-91.0,-63.0,5,5
+SLOT,W333,ROPE,0,3,5,-35.0,-63.0,13,13
+SLOT,W334,ROPE,0,3,9,21.0,-63.0,5,5
+SLOT,W335,ROPE,0,3,13,77.0,-63.0,10,10
+SLOT,W336,ROPE,0,4,1,-91.0,-49.0,7,7
+SLOT,W337,ROPE,0,4,5,-35.0,-49.0,10,10
+SLOT,W338,ROPE,0,4,9,21.0,-49.0,3,3
+SLOT,W339,ROPE,0,4,13,77.0,-49.0,9,9
+SLOT,W340,ROPE,0,5,1,-91.0,-35.0,4,4
+SLOT,W341,ROPE,0,5,5,-35.0,-35.0,5,5
+SLOT,W342,ROPE,0,5,9,21.0,-35.0,10,10
+SLOT,W343,ROPE,0,5,13,77.0,-35.0,5,5
+SLOT,W344,ROPE,0,6,1,-91.0,-21.0,9,9
+SLOT,W345,ROPE,0,6,5,-35.0,-21.0,4,4
+SLOT,W346,ROPE,0,6,9,21.0,-21.0,13,13
+SLOT,W347,ROPE,0,6,13,77.0,-21.0,10,10
+SLOT,W348,ROPE,0,7,1,-91.0,-7.0,7,7
+SLOT,W349,ROPE,0,7,5,-35.0,-7.0,10,10
+SLOT,W350,ROPE,0,7,9,21.0,-7.0,5,5
+SLOT,W351,ROPE,0,7,13,77.0,-7.0,13,13
+SLOT,W352,ROPE,0,8,1,-91.0,7.0,5,5
+SLOT,W353,ROPE,0,8,5,-35.0,7.0,10,10
+SLOT,W354,ROPE,0,8,9,21.0,7.0,3,3
+SLOT,W355,ROPE,0,8,13,77.0,7.0,5,5
+SLOT,W356,ROPE,0,9,1,-91.0,21.0,9,9
+SLOT,W357,ROPE,0,9,5,-35.0,21.0,11,11
+SLOT,W358,ROPE,0,9,9,21.0,21.0,12,12
+SLOT,W359,ROPE,0,9,13,77.0,21.0,4,4
+SLOT,W360,ROPE,0,10,1,-91.0,35.0,5,5
+SLOT,W361,ROPE,0,10,5,-35.0,35.0,10,10
+SLOT,W362,ROPE,0,10,9,21.0,35.0,5,5
+SLOT,W363,ROPE,0,10,13,77.0,35.0,9,9
+SLOT,W364,ROPE,0,11,1,-91.0,49.0,4,4
+SLOT,W365,ROPE,0,11,5,-35.0,49.0,13,13
+SLOT,W366,ROPE,0,11,9,21.0,49.0,10,10
+SLOT,W367,ROPE,0,11,13,77.0,49.0,10,10
+SLOT,W368,ROPE,0,12,1,-91.0,63.0,10,10
+SLOT,W369,ROPE,0,12,5,-35.0,63.0,5,5
+SLOT,W370,ROPE,0,12,9,21.0,63.0,13,13
+SLOT,W371,ROPE,0,12,13,77.0,63.0,5,5
+SLOT,W372,ROPE,0,13,1,-91.0,77.0,10,10
+SLOT,W373,ROPE,0,13,5,-35.0,77.0,13,13
+SLOT,W374,ROPE,0,13,9,21.0,77.0,9,9
+SLOT,W375,ROPE,0,13,13,77.0,77.0,4,4
+SLOT,W376,ROPE,0,14,1,-91.0,91.0,9,9
+SLOT,W377,ROPE,0,14,5,-35.0,91.0,14,14
+SLOT,W378,ROPE,0,14,9,21.0,91.0,9,9
+SLOT,W379,ROPE,0,14,13,77.0,91.0,11,11
+SLOT,W380,ROPE,0,15,1,-91.0,105.0,12,12
+SLOT,W381,ROPE,0,15,5,-35.0,105.0,4,4
+SLOT,W382,ROPE,0,15,9,21.0,105.0,5,5
+SLOT,W383,ROPE,0,15,13,77.0,105.0,10,10
+SLOT,W384,ROPE,0,0,2,-77.0,-105.0,5,5
+SLOT,W385,ROPE,0,0,6,-21.0,-105.0,9,9
+SLOT,W386,ROPE,0,0,10,35.0,-105.0,4,4
+SLOT,W387,ROPE,0,0,14,91.0,-105.0,13,13
+SLOT,W388,ROPE,0,1,2,-77.0,-91.0,10,10
+SLOT,W389,ROPE,0,1,6,-21.0,-91.0,8,8
+SLOT,W390,ROPE,0,1,10,35.0,-91.0,10,10
+SLOT,W391,ROPE,0,1,14,91.0,-91.0,5,5
+SLOT,W392,ROPE,0,2,2,-77.0,-77.0,13,13
+SLOT,W393,ROPE,0,2,6,-21.0,-77.0,5,5
+SLOT,W394,ROPE,0,2,10,35.0,-77.0,10,10
+SLOT,W395,ROPE,0,2,14,91.0,-77.0,4,4
+SLOT,W396,ROPE,0,3,2,-77.0,-63.0,10,10
+SLOT,W397,ROPE,0,3,6,-21.0,-63.0,14,14
+SLOT,W398,ROPE,0,3,10,35.0,-63.0,9,9
+SLOT,W399,ROPE,0,3,14,91.0,-63.0,4,4
+SLOT,W400,ROPE,0,4,2,-77.0,-49.0,10,10
+SLOT,W401,ROPE,0,4,6,-21.0,-49.0,11,11
+SLOT,W402,ROPE,0,4,10,35.0,-49.0,10,10
+SLOT,W403,ROPE,0,4,14,91.0,-49.0,10,10
+SLOT,W404,ROPE,0,5,2,-77.0,-35.0,12,12
+SLOT,W405,ROPE,0,5,6,-21.0,-35.0,5,5
+SLOT,W406,ROPE,0,5,10,35.0,-35.0,10,10
+SLOT,W407,ROPE,0,5,14,91.0,-35.0,14,14
+SLOT,W408,ROPE,0,6,2,-77.0,-21.0,9,9
+SLOT,W409,ROPE,0,6,6,-21.0,-21.0,6,6
+SLOT,W410,ROPE,0,6,10,35.0,-21.0,10,10
+SLOT,W411,ROPE,0,6,14,91.0,-21.0,15,15
+SLOT,W412,ROPE,0,7,2,-77.0,-7.0,9,9
+SLOT,W413,ROPE,0,7,6,-21.0,-7.0,10,10
+SLOT,W414,ROPE,0,7,10,35.0,-7.0,12,12
+SLOT,W415,ROPE,0,7,14,91.0,-7.0,4,4
+SLOT,W416,ROPE,0,8,2,-77.0,7.0,10,10
+SLOT,W417,ROPE,0,8,6,-21.0,7.0,4,4
+SLOT,W418,ROPE,0,8,10,35.0,7.0,5,5
+SLOT,W419,ROPE,0,8,14,91.0,7.0,9,9
+SLOT,W420,ROPE,0,9,2,-77.0,21.0,4,4
+SLOT,W421,ROPE,0,9,6,-21.0,21.0,13,13
+SLOT,W422,ROPE,0,9,10,35.0,21.0,10,10
+SLOT,W423,ROPE,0,9,14,91.0,21.0,10,10
+SLOT,W424,ROPE,0,10,2,-77.0,35.0,10,10
+SLOT,W425,ROPE,0,10,6,-21.0,35.0,5,5
+SLOT,W426,ROPE,0,10,10,35.0,35.0,13,13
+SLOT,W427,ROPE,0,10,14,91.0,35.0,5,5
+SLOT,W428,ROPE,0,11,2,-77.0,49.0,10,10
+SLOT,W429,ROPE,0,11,6,-21.0,49.0,4,4
+SLOT,W430,ROPE,0,11,10,35.0,49.0,5,5
+SLOT,W431,ROPE,0,11,14,91.0,49.0,9,9
+SLOT,W432,ROPE,0,12,2,-77.0,63.0,4,4
+SLOT,W433,ROPE,0,12,6,-21.0,63.0,13,13
+SLOT,W434,ROPE,0,12,10,35.0,63.0,10,10
+SLOT,W435,ROPE,0,12,14,91.0,63.0,11,11
+SLOT,W436,ROPE,0,13,2,-77.0,77.0,10,10
+SLOT,W437,ROPE,0,13,6,-21.0,77.0,5,5
+SLOT,W438,ROPE,0,13,10,35.0,77.0,13,13
+SLOT,W439,ROPE,0,13,14,91.0,77.0,5,5
+SLOT,W440,ROPE,0,14,2,-77.0,91.0,10,10
+SLOT,W441,ROPE,0,14,6,-21.0,91.0,4,4
+SLOT,W442,ROPE,0,14,10,35.0,91.0,5,5
+SLOT,W443,ROPE,0,14,14,91.0,91.0,9,9
+SLOT,W444,ROPE,0,15,2,-77.0,105.0,4,4
+SLOT,W445,ROPE,0,15,6,-21.0,105.0,13,13
+SLOT,W446,ROPE,0,15,10,35.0,105.0,10,10
+SLOT,W447,ROPE,0,15,14,91.0,105.0,9,9
+SLOT,W448,ROPE,0,0,3,-63.0,-105.0,10,10
+SLOT,W449,ROPE,0,0,7,-7.0,-105.0,5,5
+SLOT,W450,ROPE,0,0,11,49.0,-105.0,13,13
+SLOT,W451,ROPE,0,0,15,105.0,-105.0,6,6
+SLOT,W452,ROPE,0,1,3,-63.0,-91.0,10,10
+SLOT,W453,ROPE,0,1,7,-7.0,-91.0,4,4
+SLOT,W454,ROPE,0,1,11,49.0,-91.0,5,5
+SLOT,W455,ROPE,0,1,15,105.0,-91.0,9,9
+SLOT,W456,ROPE,0,2,3,-63.0,-77.0,4,4
+SLOT,W457,ROPE,0,2,7,-7.0,-77.0,13,13
+SLOT,W458,ROPE,0,2,11,49.0,-77.0,10,10
+SLOT,W459,ROPE,0,2,15,105.0,-77.0,11,11
+SLOT,W460,ROPE,0,3,3,-63.0,-63.0,10,10
+SLOT,W461,ROPE,0,3,7,-7.0,-63.0,5,5
+SLOT,W462,ROPE,0,3,11,49.0,-63.0,13,13
+SLOT,W463,ROPE,0,3,15,105.0,-63.0,4,4
+SLOT,W464,ROPE,0,4,3,-63.0,-49.0,10,10
+SLOT,W465,ROPE,0,4,7,-7.0,-49.0,6,6
+SLOT,W466,ROPE,0,4,11,49.0,-49.0,10,10
+SLOT,W467,ROPE,0,4,15,105.0,-49.0,11,11
+SLOT,W468,ROPE,0,5,3,-63.0,-35.0,10,10
+SLOT,W469,ROPE,0,5,7,-7.0,-35.0,4,4
+SLOT,W470,ROPE,0,5,11,49.0,-35.0,9,9
+SLOT,W471,ROPE,0,5,15,105.0,-35.0,4,4
+SLOT,W472,ROPE,0,6,3,-63.0,-21.0,9,9
+SLOT,W473,ROPE,0,6,7,-7.0,-21.0,3,3
+SLOT,W474,ROPE,0,6,11,49.0,-21.0,9,9
+SLOT,W475,ROPE,0,6,15,105.0,-21.0,5,5
+SLOT,W476,ROPE,0,7,3,-63.0,-7.0,9,9
+SLOT,W477,ROPE,0,7,7,-7.0,-7.0,4,4
+SLOT,W478,ROPE,0,7,11,49.0,-7.0,5,5
+SLOT,W479,ROPE,0,7,15,105.0,-7.0,10,10
+SLOT,W480,ROPE,0,8,3,-63.0,7.0,4,4
+SLOT,W481,ROPE,0,8,7,-7.0,7.0,9,9
+SLOT,W482,ROPE,0,8,11,49.0,7.0,4,4
+SLOT,W483,ROPE,0,8,15,105.0,7.0,13,13
+SLOT,W484,ROPE,0,9,3,-63.0,21.0,10,10
+SLOT,W485,ROPE,0,9,7,-7.0,21.0,10,10
+SLOT,W486,ROPE,0,9,11,49.0,21.0,10,10
+SLOT,W487,ROPE,0,9,15,105.0,21.0,5,5
+SLOT,W488,ROPE,0,10,3,-63.0,35.0,13,13
+SLOT,W489,ROPE,0,10,7,-7.0,35.0,4,4
+SLOT,W490,ROPE,0,10,11,49.0,35.0,5,5
+SLOT,W491,ROPE,0,10,15,105.0,35.0,10,10
+SLOT,W492,ROPE,0,11,3,-63.0,49.0,5,5
+SLOT,W493,ROPE,0,11,7,-7.0,49.0,9,9
+SLOT,W494,ROPE,0,11,11,49.0,49.0,4,4
+SLOT,W495,ROPE,0,11,15,105.0,49.0,13,13
+SLOT,W496,ROPE,0,12,3,-63.0,63.0,10,10
+SLOT,W497,ROPE,0,12,7,-7.0,63.0,11,11
+SLOT,W498,ROPE,0,12,11,49.0,63.0,10,10
+SLOT,W499,ROPE,0,12,15,105.0,63.0,5,5
+SLOT,W500,ROPE,0,13,3,-63.0,77.0,13,13
+SLOT,W501,ROPE,0,13,7,-7.0,77.0,4,4
+SLOT,W502,ROPE,0,13,11,49.0,77.0,5,5
+SLOT,W503,ROPE,0,13,15,105.0,77.0,10,10
+SLOT,W504,ROPE,0,14,3,-63.0,91.0,5,5
+SLOT,W505,ROPE,0,14,7,-7.0,91.0,9,9
+SLOT,W506,ROPE,0,14,11,49.0,91.0,4,4
+SLOT,W507,ROPE,0,14,15,105.0,91.0,13,13
+SLOT,W508,ROPE,0,15,3,-63.0,105.0,10,10
+SLOT,W509,ROPE,0,15,7,-7.0,105.0,6,6
+SLOT,W510,ROPE,0,15,11,49.0,105.0,10,10
+SLOT,W511,ROPE,0,15,15,105.0,105.0,5,5
+DISC,D256,row 0 col 0,row line 0 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D257,row 0 col 4,row line 1 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D258,row 0 col 8,row line 2 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D259,row 0 col 12,row line 3 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D260,row 1 col 0,row line 4 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D261,row 1 col 4,row line 5 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D262,row 1 col 8,row line 6 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D263,row 1 col 12,row line 7 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D264,row 2 col 0,row line 8 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D265,row 2 col 4,row line 9 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D266,row 2 col 8,row line 10 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D267,row 2 col 12,row line 11 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D268,row 3 col 0,row line 12 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D269,row 3 col 4,row line 13 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D270,row 3 col 8,row line 14 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D271,row 3 col 12,row line 15 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D272,row 4 col 0,row line 16 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D273,row 4 col 4,row line 17 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D274,row 4 col 8,row line 18 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D275,row 4 col 12,row line 19 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D276,row 5 col 0,row line 20 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D277,row 5 col 4,row line 21 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D278,row 5 col 8,row line 22 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D279,row 5 col 12,row line 23 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D280,row 6 col 0,row line 24 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D281,row 6 col 4,row line 25 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D282,row 6 col 8,row line 26 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D283,row 6 col 12,row line 27 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D284,row 7 col 0,row line 28 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D285,row 7 col 4,row line 29 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D286,row 7 col 8,row line 30 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D287,row 7 col 12,row line 31 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D288,row 8 col 0,row line 32 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D289,row 8 col 4,row line 33 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D290,row 8 col 8,row line 34 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D291,row 8 col 12,row line 35 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D292,row 9 col 0,row line 36 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D293,row 9 col 4,row line 37 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D294,row 9 col 8,row line 38 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D295,row 9 col 12,row line 39 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D296,row 10 col 0,row line 40 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D297,row 10 col 4,row line 41 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D298,row 10 col 8,row line 42 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D299,row 10 col 12,row line 43 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D300,row 11 col 0,row line 44 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D301,row 11 col 4,row line 45 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D302,row 11 col 8,row line 46 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D303,row 11 col 12,row line 47 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D304,row 12 col 0,row line 48 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D305,row 12 col 4,row line 49 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D306,row 12 col 8,row line 50 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D307,row 12 col 12,row line 51 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D308,row 13 col 0,row line 52 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D309,row 13 col 4,row line 53 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D310,row 13 col 8,row line 54 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D311,row 13 col 12,row line 55 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D312,row 14 col 0,row line 56 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D313,row 14 col 4,row line 57 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D314,row 14 col 8,row line 58 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D315,row 14 col 12,row line 59 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D316,row 15 col 0,row line 60 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D317,row 15 col 4,row line 61 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D318,row 15 col 8,row line 62 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D319,row 15 col 12,row line 63 / col line 4,0.5 to 1 cm2 Cu2O
+DISC,D320,row 0 col 1,row line 0 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D321,row 0 col 5,row line 1 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D322,row 0 col 9,row line 2 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D323,row 0 col 13,row line 3 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D324,row 1 col 1,row line 4 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D325,row 1 col 5,row line 5 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D326,row 1 col 9,row line 6 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D327,row 1 col 13,row line 7 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D328,row 2 col 1,row line 8 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D329,row 2 col 5,row line 9 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D330,row 2 col 9,row line 10 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D331,row 2 col 13,row line 11 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D332,row 3 col 1,row line 12 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D333,row 3 col 5,row line 13 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D334,row 3 col 9,row line 14 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D335,row 3 col 13,row line 15 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D336,row 4 col 1,row line 16 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D337,row 4 col 5,row line 17 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D338,row 4 col 9,row line 18 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D339,row 4 col 13,row line 19 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D340,row 5 col 1,row line 20 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D341,row 5 col 5,row line 21 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D342,row 5 col 9,row line 22 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D343,row 5 col 13,row line 23 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D344,row 6 col 1,row line 24 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D345,row 6 col 5,row line 25 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D346,row 6 col 9,row line 26 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D347,row 6 col 13,row line 27 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D348,row 7 col 1,row line 28 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D349,row 7 col 5,row line 29 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D350,row 7 col 9,row line 30 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D351,row 7 col 13,row line 31 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D352,row 8 col 1,row line 32 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D353,row 8 col 5,row line 33 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D354,row 8 col 9,row line 34 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D355,row 8 col 13,row line 35 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D356,row 9 col 1,row line 36 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D357,row 9 col 5,row line 37 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D358,row 9 col 9,row line 38 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D359,row 9 col 13,row line 39 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D360,row 10 col 1,row line 40 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D361,row 10 col 5,row line 41 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D362,row 10 col 9,row line 42 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D363,row 10 col 13,row line 43 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D364,row 11 col 1,row line 44 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D365,row 11 col 5,row line 45 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D366,row 11 col 9,row line 46 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D367,row 11 col 13,row line 47 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D368,row 12 col 1,row line 48 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D369,row 12 col 5,row line 49 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D370,row 12 col 9,row line 50 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D371,row 12 col 13,row line 51 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D372,row 13 col 1,row line 52 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D373,row 13 col 5,row line 53 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D374,row 13 col 9,row line 54 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D375,row 13 col 13,row line 55 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D376,row 14 col 1,row line 56 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D377,row 14 col 5,row line 57 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D378,row 14 col 9,row line 58 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D379,row 14 col 13,row line 59 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D380,row 15 col 1,row line 60 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D381,row 15 col 5,row line 61 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D382,row 15 col 9,row line 62 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D383,row 15 col 13,row line 63 / col line 5,0.5 to 1 cm2 Cu2O
+DISC,D384,row 0 col 2,row line 0 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D385,row 0 col 6,row line 1 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D386,row 0 col 10,row line 2 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D387,row 0 col 14,row line 3 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D388,row 1 col 2,row line 4 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D389,row 1 col 6,row line 5 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D390,row 1 col 10,row line 6 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D391,row 1 col 14,row line 7 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D392,row 2 col 2,row line 8 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D393,row 2 col 6,row line 9 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D394,row 2 col 10,row line 10 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D395,row 2 col 14,row line 11 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D396,row 3 col 2,row line 12 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D397,row 3 col 6,row line 13 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D398,row 3 col 10,row line 14 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D399,row 3 col 14,row line 15 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D400,row 4 col 2,row line 16 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D401,row 4 col 6,row line 17 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D402,row 4 col 10,row line 18 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D403,row 4 col 14,row line 19 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D404,row 5 col 2,row line 20 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D405,row 5 col 6,row line 21 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D406,row 5 col 10,row line 22 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D407,row 5 col 14,row line 23 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D408,row 6 col 2,row line 24 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D409,row 6 col 6,row line 25 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D410,row 6 col 10,row line 26 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D411,row 6 col 14,row line 27 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D412,row 7 col 2,row line 28 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D413,row 7 col 6,row line 29 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D414,row 7 col 10,row line 30 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D415,row 7 col 14,row line 31 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D416,row 8 col 2,row line 32 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D417,row 8 col 6,row line 33 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D418,row 8 col 10,row line 34 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D419,row 8 col 14,row line 35 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D420,row 9 col 2,row line 36 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D421,row 9 col 6,row line 37 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D422,row 9 col 10,row line 38 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D423,row 9 col 14,row line 39 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D424,row 10 col 2,row line 40 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D425,row 10 col 6,row line 41 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D426,row 10 col 10,row line 42 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D427,row 10 col 14,row line 43 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D428,row 11 col 2,row line 44 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D429,row 11 col 6,row line 45 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D430,row 11 col 10,row line 46 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D431,row 11 col 14,row line 47 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D432,row 12 col 2,row line 48 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D433,row 12 col 6,row line 49 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D434,row 12 col 10,row line 50 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D435,row 12 col 14,row line 51 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D436,row 13 col 2,row line 52 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D437,row 13 col 6,row line 53 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D438,row 13 col 10,row line 54 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D439,row 13 col 14,row line 55 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D440,row 14 col 2,row line 56 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D441,row 14 col 6,row line 57 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D442,row 14 col 10,row line 58 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D443,row 14 col 14,row line 59 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D444,row 15 col 2,row line 60 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D445,row 15 col 6,row line 61 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D446,row 15 col 10,row line 62 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D447,row 15 col 14,row line 63 / col line 6,0.5 to 1 cm2 Cu2O
+DISC,D448,row 0 col 3,row line 0 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D449,row 0 col 7,row line 1 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D450,row 0 col 11,row line 2 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D451,row 0 col 15,row line 3 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D452,row 1 col 3,row line 4 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D453,row 1 col 7,row line 5 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D454,row 1 col 11,row line 6 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D455,row 1 col 15,row line 7 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D456,row 2 col 3,row line 8 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D457,row 2 col 7,row line 9 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D458,row 2 col 11,row line 10 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D459,row 2 col 15,row line 11 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D460,row 3 col 3,row line 12 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D461,row 3 col 7,row line 13 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D462,row 3 col 11,row line 14 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D463,row 3 col 15,row line 15 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D464,row 4 col 3,row line 16 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D465,row 4 col 7,row line 17 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D466,row 4 col 11,row line 18 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D467,row 4 col 15,row line 19 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D468,row 5 col 3,row line 20 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D469,row 5 col 7,row line 21 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D470,row 5 col 11,row line 22 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D471,row 5 col 15,row line 23 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D472,row 6 col 3,row line 24 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D473,row 6 col 7,row line 25 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D474,row 6 col 11,row line 26 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D475,row 6 col 15,row line 27 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D476,row 7 col 3,row line 28 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D477,row 7 col 7,row line 29 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D478,row 7 col 11,row line 30 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D479,row 7 col 15,row line 31 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D480,row 8 col 3,row line 32 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D481,row 8 col 7,row line 33 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D482,row 8 col 11,row line 34 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D483,row 8 col 15,row line 35 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D484,row 9 col 3,row line 36 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D485,row 9 col 7,row line 37 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D486,row 9 col 11,row line 38 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D487,row 9 col 15,row line 39 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D488,row 10 col 3,row line 40 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D489,row 10 col 7,row line 41 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D490,row 10 col 11,row line 42 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D491,row 10 col 15,row line 43 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D492,row 11 col 3,row line 44 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D493,row 11 col 7,row line 45 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D494,row 11 col 11,row line 46 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D495,row 11 col 15,row line 47 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D496,row 12 col 3,row line 48 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D497,row 12 col 7,row line 49 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D498,row 12 col 11,row line 50 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D499,row 12 col 15,row line 51 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D500,row 13 col 3,row line 52 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D501,row 13 col 7,row line 53 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D502,row 13 col 11,row line 54 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D503,row 13 col 15,row line 55 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D504,row 14 col 3,row line 56 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D505,row 14 col 7,row line 57 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D506,row 14 col 11,row line 58 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D507,row 14 col 15,row line 59 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D508,row 15 col 3,row line 60 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D509,row 15 col 7,row line 61 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D510,row 15 col 11,row line 62 / col line 7,0.5 to 1 cm2 Cu2O
+DISC,D511,row 15 col 15,row line 63 / col line 7,0.5 to 1 cm2 Cu2O
+WIRE,G1B0,48 cores,3734,0.0 0.3 0.4 0.5 0.7 0.15 1.14 1.10 2.13 3.7 3.3 3.1 4.10 5.8 5.4 5.3 5.2 6.6 6.8 6.14 6.15 7.10 7.9 7.5 8.4 9.15 9.11 9.9 10.2 10.6 10.14 11.3 12.1 12.4 12.5 12.11 12.15 13.13 13.8 13.6 13.2 14.0 14.5 14.8 15.15 15.12 15.11 15.1
+WIRE,G1B1,63 cores,3734,0.5 0.7 0.15 1.7 1.6 1.4 2.3 2.15 3.15 3.7 3.6 4.6 4.14 4.15 5.15 5.14 5.6 5.2 6.6 6.8 6.14 6.15 7.10 7.7 7.6 8.6 8.11 9.15 9.14 9.9 9.8 9.7 9.5 9.2 10.6 10.7 10.8 11.13 11.11 11.6 11.0 12.2 12.4 12.7 12.8 12.14 12.15 13.14 13.8 13.7 13.6 14.0 14.3 14.6 14.8 14.11 14.13 15.15 15.14 15.8 15.7 15.2 15.1
+WIRE,G1B2,84 cores,3734,0.0 0.2 0.3 0.4 0.5 0.9 0.10 0.12 0.15 1.14 1.13 1.10 1.5 1.4 2.6 2.9 2.13 2.15 3.12 3.9 3.6 3.3 3.1 3.0 4.4 4.6 4.7 4.10 4.14 5.14 5.13 5.8 5.6 5.4 5.3 5.2 5.1 6.0 6.5 6.6 6.8 6.14 7.14 7.10 7.9 7.5 8.1 8.3 9.14 9.13 9.11 9.9 9.8 9.5 10.2 10.8 10.9 10.14 11.13 11.3 11.1 11.0 12.1 12.5 12.8 12.11 12.13 12.14 13.14 13.8 13.5 13.4 13.2 14.0 14.3 14.5 14.8 14.13 15.14 15.12 15.11 15.8 15.5 15.1
+WIRE,G1B3,90 cores,3734,0.1 0.2 0.6 0.8 0.11 0.12 0.14 1.15 1.9 1.8 1.5 1.4 2.1 2.2 2.4 2.6 2.7 2.9 2.12 2.15 3.14 3.12 3.11 3.10 3.9 3.6 3.5 4.0 4.6 4.8 4.13 4.14 4.15 5.14 5.13 5.12 6.0 6.1 6.2 6.3 6.8 6.9 6.12 6.14 7.13 7.8 7.6 7.3 7.2 8.0 8.1 8.7 8.14 8.15 9.6 9.5 9.4 9.1 10.3 10.4 10.8 10.9 10.10 10.13 11.15 11.14 11.7 11.5 11.4 12.6 12.7 12.9 12.13 12.14 13.12 13.10 13.9 13.5 13.3 14.0 14.5 14.7 14.9 14.12 14.13 14.14 14.15 15.8 15.6 15.0
+WIRE,G1B4,71 cores,3734,0.1 1.6 1.3 1.2 1.1 1.0 2.5 2.9 2.10 2.11 2.15 3.13 3.8 3.6 3.2 4.1 4.2 4.3 4.5 4.6 4.11 4.12 4.14 4.15 5.14 5.11 5.10 5.9 5.0 6.4 6.10 6.11 6.13 6.14 7.15 7.6 8.2 8.5 8.8 9.14 9.12 9.10 9.7 9.5 9.3 10.0 10.5 10.12 10.15 11.12 11.9 11.8 11.2 12.0 12.3 12.10 12.12 13.15 13.5 13.1 13.0 14.1 14.2 14.4 14.5 14.13 15.13 15.10 15.8 15.4 15.3
+WIRE,G1B5,20 cores,3734,0.1 3.6 4.1 4.6 4.7 4.15 5.14 5.0 6.14 7.6 9.5 11.13 12.0 12.7 12.14 13.5 13.0 14.5 14.13 15.8
+WIRE,G1B6,47 cores,3734,0.1 0.8 0.11 0.14 2.1 2.2 2.7 2.12 3.11 3.6 3.5 3.2 4.1 4.5 4.7 4.8 4.11 5.14 5.12 5.7 6.9 6.14 7.13 7.1 8.0 8.15 9.14 9.7 9.6 10.3 10.10 11.15 11.13 11.5 12.0 12.6 12.7 12.9 12.14 13.12 13.10 13.5 13.3 13.0 14.5 14.15 15.6
+WIRE,G1B7,50 cores,3734,0.5 0.8 0.11 0.14 2.1 2.2 2.7 2.9 2.12 2.14 2.15 3.11 3.6 3.5 4.1 4.8 4.11 4.15 5.14 5.12 5.2 6.9 6.14 7.13 7.10 7.1 8.0 8.15 9.9 9.7 9.6 10.3 10.10 11.15 11.13 11.5 11.4 12.6 12.7 12.9 13.12 13.10 13.5 13.3 14.5 14.12 14.15 15.14 15.6 15.1
+WIRE,G1B8,93 cores,3734,0.0 0.3 0.6 0.8 0.11 0.14 1.15 1.10 1.9 1.8 1.6 2.1 2.2 2.4 2.7 2.12 2.13 2.15 3.11 3.10 3.6 3.5 3.3 3.2 4.0 4.5 4.6 4.8 4.10 4.13 4.14 4.15 5.14 5.12 5.4 5.3 6.1 6.2 6.3 6.9 6.12 6.14 7.13 7.8 7.6 7.5 7.3 7.2 8.0 8.7 8.14 8.15 9.14 9.11 9.7 9.6 9.5 9.4 9.1 10.2 10.3 10.4 10.10 10.13 11.15 11.14 11.7 11.5 12.1 12.4 12.6 12.7 12.9 12.11 12.14 13.12 13.10 13.9 13.5 13.4 13.3 13.2 14.5 14.7 14.9 14.13 14.14 14.15 15.14 15.12 15.11 15.8 15.6
+WIRE,G1B9,76 cores,3734,0.0 0.1 0.3 0.5 0.6 1.15 1.10 1.9 1.8 1.6 2.4 2.9 2.13 2.15 3.10 3.6 3.3 4.0 4.6 4.10 4.13 4.14 4.15 5.14 5.4 5.3 5.2 5.0 6.1 6.2 6.3 6.12 6.14 7.10 7.8 7.6 7.5 7.3 7.2 7.1 8.7 8.14 9.14 9.11 9.9 9.7 9.5 9.4 9.1 10.2 10.4 10.13 11.14 11.13 11.7 12.0 12.1 12.4 12.7 12.11 12.14 13.9 13.5 13.4 13.2 13.0 14.5 14.7 14.9 14.13 14.14 15.14 15.12 15.11 15.8 15.1
+WIRE,G1B10,80 cores,3734,0.8 0.11 0.14 1.3 1.2 1.1 1.0 2.1 2.2 2.5 2.7 2.10 2.11 2.12 3.13 3.11 3.8 3.6 3.5 3.2 4.2 4.3 4.5 4.8 4.11 4.12 5.14 5.12 5.11 5.10 5.9 6.4 6.9 6.10 6.11 6.13 6.14 7.15 7.13 8.0 8.2 8.5 8.8 8.15 9.12 9.10 9.6 9.3 10.3 10.5 10.10 10.12 10.15 11.15 11.12 11.9 11.5 11.2 12.3 12.6 12.9 12.10 12.12 13.15 13.12 13.10 13.5 13.3 13.1 14.1 14.2 14.4 14.5 14.15 15.13 15.10 15.7 15.6 15.4 15.3
+WIRE,G1B11,81 cores,3734,0.5 0.8 0.11 0.14 1.3 1.2 1.1 1.0 2.1 2.2 2.5 2.7 2.10 2.11 2.12 3.13 3.11 3.8 3.6 3.5 4.2 4.3 4.8 4.12 5.14 5.12 5.11 5.10 5.9 5.2 6.4 6.9 6.10 6.11 6.13 6.14 7.15 7.13 7.10 8.0 8.2 8.5 8.8 8.15 9.12 9.10 9.9 9.6 9.3 10.3 10.5 10.10 10.12 10.15 11.15 11.12 11.9 11.5 11.2 12.3 12.6 12.9 12.10 12.12 13.15 13.12 13.10 13.5 13.3 13.1 14.1 14.2 14.4 14.5 14.15 15.13 15.10 15.6 15.4 15.3 15.1
+WIRE,G1B12,91 cores,3734,0.1 0.8 0.11 0.14 1.6 1.3 1.2 1.1 1.0 2.1 2.2 2.5 2.7 2.9 2.10 2.11 2.12 2.15 3.13 3.11 3.8 3.5 4.2 4.3 4.6 4.8 4.12 4.14 4.15 5.12 5.10 5.9 5.0 6.4 6.9 6.10 6.13 7.15 7.13 7.6 7.1 8.0 8.2 8.5 8.15 9.14 9.12 9.10 9.7 9.6 9.5 9.3 10.3 10.5 10.10 10.12 10.15 11.15 11.13 11.12 11.9 11.5 11.4 11.2 12.0 12.3 12.6 12.7 12.9 12.10 12.12 12.14 13.15 13.12 13.10 13.3 13.1 13.0 14.2 14.4 14.12 14.13 14.15 15.14 15.13 15.10 15.8 15.7 15.6 15.4 15.3
+WIRE,G1B13,126 cores,3734,0.0 0.3 0.5 0.6 0.8 0.11 0.14 1.15 1.10 1.9 1.8 1.3 1.2 1.1 1.0 2.1 2.2 2.4 2.5 2.7 2.10 2.11 2.12 2.13 3.13 3.11 3.10 3.8 3.5 3.3 3.2 4.0 4.2 4.3 4.5 4.8 4.10 4.11 4.12 4.13 5.12 5.11 5.10 5.9 5.4 5.3 5.2 6.1 6.2 6.3 6.4 6.9 6.10 6.11 6.12 6.13 7.15 7.13 7.10 7.8 7.5 7.3 7.2 8.0 8.2 8.5 8.7 8.8 8.14 8.15 9.12 9.11 9.10 9.9 9.6 9.4 9.3 9.1 10.2 10.3 10.4 10.5 10.10 10.12 10.13 10.15 11.15 11.14 11.12 11.9 11.7 11.5 11.4 11.2 12.1 12.3 12.4 12.6 12.9 12.10 12.11 12.12 13.15 13.12 13.10 13.9 13.4 13.3 13.2 13.1 14.1 14.2 14.4 14.7 14.9 14.12 14.14 14.15 15.13 15.12 15.11 15.10 15.6 15.4 15.3 15.1
+WIRE,G1B14,142 cores,3734,0.0 0.3 0.5 0.6 0.8 0.11 0.13 0.14 1.15 1.11 1.10 1.9 1.8 1.3 1.2 1.1 1.0 2.0 2.1 2.2 2.4 2.5 2.7 2.10 2.11 2.12 2.13 3.13 3.11 3.10 3.8 3.5 3.4 3.3 3.2 4.0 4.2 4.3 4.5 4.8 4.10 4.11 4.12 4.13 5.12 5.11 5.10 5.9 5.5 5.4 5.3 5.2 6.1 6.2 6.3 6.4 6.9 6.10 6.11 6.12 6.13 7.15 7.13 7.11 7.10 7.8 7.5 7.4 7.3 7.2 8.0 8.2 8.5 8.7 8.8 8.10 8.13 8.14 8.15 9.12 9.11 9.10 9.9 9.6 9.4 9.3 9.1 9.0 10.1 10.2 10.3 10.4 10.5 10.10 10.11 10.12 10.13 10.15 11.15 11.14 11.12 11.10 11.9 11.7 11.5 11.4 11.2 12.1 12.3 12.4 12.6 12.9 12.10 12.11 12.12 13.15 13.12 13.11 13.10 13.9 13.4 13.3 13.2 13.1 14.1 14.2 14.4 14.7 14.9 14.10 14.12 14.14 14.15 15.13 15.12 15.11 15.10 15.9 15.6 15.4 15.3 15.1
+WIRE,G1B15,142 cores,3734,0.0 0.3 0.5 0.6 0.8 0.11 0.13 0.14 1.15 1.11 1.10 1.9 1.8 1.3 1.2 1.1 1.0 2.0 2.1 2.2 2.4 2.5 2.7 2.10 2.11 2.12 2.13 3.13 3.11 3.10 3.8 3.5 3.4 3.3 3.2 4.0 4.2 4.3 4.5 4.8 4.10 4.11 4.12 4.13 5.12 5.11 5.10 5.9 5.5 5.4 5.3 5.2 6.1 6.2 6.3 6.4 6.9 6.10 6.11 6.12 6.13 7.15 7.13 7.11 7.10 7.8 7.5 7.4 7.3 7.2 8.0 8.2 8.5 8.7 8.8 8.10 8.13 8.14 8.15 9.12 9.11 9.10 9.9 9.6 9.4 9.3 9.1 9.0 10.1 10.2 10.3 10.4 10.5 10.10 10.11 10.12 10.13 10.15 11.15 11.14 11.12 11.10 11.9 11.7 11.5 11.4 11.2 12.1 12.3 12.4 12.6 12.9 12.10 12.11 12.12 13.15 13.12 13.11 13.10 13.9 13.4 13.3 13.2 13.1 14.1 14.2 14.4 14.7 14.9 14.10 14.12 14.14 14.15 15.13 15.12 15.11 15.10 15.9 15.6 15.4 15.3 15.1

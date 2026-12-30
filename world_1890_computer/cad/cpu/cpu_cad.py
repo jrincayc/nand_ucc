@@ -10,7 +10,7 @@ from dims import *
 from core import core
 from plate import plate
 out = os.path.join(HERE, "out")
-pl_json = json.load(open(f"{out}/placement.json"))
+pl_json = json.load(open(f"{out}/cpu_placement.json"))
 slots = {int(k): v for k, v in pl_json["slot"].items()}
 nplates = pl_json["nplates"]
 o = -(N - 1) * PITCH / 2

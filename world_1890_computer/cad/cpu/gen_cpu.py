@@ -259,6 +259,7 @@ for sweep in range(SWEEPS):
             return sum(ps) / len(ps) if ps else u[i]
         lvl_groups[lv].sort(key=key)
         for k, i in enumerate(lvl_groups[lv]): u[i] = (k + 0.5) / len(lvl_groups[lv])
+region_of_level = {}
 PACK = os.environ.get("LAYOUT") == "pack"          # small blocks: fill plates in (level, rank) order instead of one column per level
 if PACK:
     for lv in sorted(lvl_groups): order += lvl_groups[lv]
@@ -289,6 +290,7 @@ if not PACK:
         for lv in members:
             for k, i in enumerate(lvl_groups[lv]):
                 slot[i] = (off + k // N_SIDE, k % N_SIDE, lv % N_SIDE)
+        for lv in members: region_of_level[lv] = (off, bands)
         off += bands
 
 if not PACK:
@@ -301,6 +303,76 @@ def dist(a, b):
     xa, ya, za = xyz(a); xb, yb, zb = xyz(b)
     return abs(xa - xb) + abs(ya - yb) + abs(za - zb)
 
+# ---------------------------------------------------------------- placement refinement: annealing on the real loop length
+import time
+ITER = int(os.environ.get("ITER", "400000"))
+movable = [i for lv in lvl_groups for i in lvl_groups[lv]]
+if PACK: movable = list(order)
+incident = defaultdict(list)
+for lp in loops:
+    for x in [lp["sender"]] + [r for r, _ in lp["recv"] if r in nodes]: incident[x].append(lp)
+def looplen(lp):
+    pts = [lp["sender"]] + [r for r, pol in lp["recv"] if r in nodes]
+    if len(pts) == 1: return 0.0
+    return sum(dist(pts[k], pts[k + 1]) for k in range(len(pts) - 1)) + dist(pts[-1], pts[0])
+def region_slots(i):
+    if PACK:
+        return [(p, r, c) for p in range(nplates) for r in range(N_SIDE) for c in range(N_SIDE)]
+    off_, bands = region_of_level[nodes[i]["level"]]
+    c = nodes[i]["level"] % N_SIDE
+    return [(p, r, c) for p in range(off_, off_ + bands) for r in range(N_SIDE)]
+reg_cache = {}
+def region_of(i):
+    key = (None if PACK else nodes[i]["level"])
+    if key not in reg_cache: reg_cache[key] = region_slots(i)
+    return reg_cache[key]
+set_cache = {}
+def region_set(i):
+    key = (None if PACK else nodes[i]["level"])
+    if key not in set_cache: set_cache[key] = set(region_of(i))
+    return set_cache[key]
+occ = {slot[i]: i for i in slot}
+def total_len(): return sum(looplen(lp) for lp in loops)
+L0 = total_len()
+random.seed(3)
+t0 = time.time()
+Temp0, Temp1 = 30.0, 0.5
+acc = 0
+for it in range(ITER):
+    Temp = Temp0 * (Temp1 / Temp0) ** (it / ITER)
+    n = random.choice(movable)
+    src = slot[n]
+    if random.random() < 0.6:
+        # guided move: next to the mean position of the cores it is wired to
+        ns = [slot[x] for x in nbr[n] if x in slot]
+        if not ns: continue
+        ps = sum(x[0] for x in ns) / len(ns); rs = sum(x[1] for x in ns) / len(ns); cs_ = sum(x[2] for x in ns) / len(ns)
+        if PACK:
+            tgt = (min(max(int(round(ps)) + random.randint(-1, 1), 0), nplates - 1), min(max(int(round(rs)) + random.randint(-3, 3), 0), N_SIDE - 1), min(max(int(round(cs_)) + random.randint(-3, 3), 0), N_SIDE - 1))
+        else:
+            off_, bands = region_of_level[nodes[n]["level"]]
+            tgt = (min(max(int(round(ps)) + random.randint(-1, 1), off_), off_ + bands - 1), min(max(int(round(rs)) + random.randint(-3, 3), 0), N_SIDE - 1), nodes[n]["level"] % N_SIDE)
+    else:
+        tgt = random.choice(region_of(n))
+    if tgt == src: continue
+    m = occ.get(tgt)
+    if m is not None and src not in region_set(m): continue
+    aff = {id(lp): lp for x in ([n] + ([m] if m is not None else [])) for lp in incident[x]}.values()
+    before = sum(looplen(lp) for lp in aff)
+    slot[n] = tgt
+    if m is not None: slot[m] = src
+    after = sum(looplen(lp) for lp in aff)
+    d = after - before
+    if d <= 0 or random.random() < math.exp(-d / Temp):
+        occ[tgt] = n
+        if m is not None: occ[src] = m
+        else: del occ[src]
+        acc += 1
+    else:
+        slot[n] = src
+        if m is not None: slot[m] = tgt
+L1 = total_len()
+print(f"placement annealing: loop path length {L0/1000:.0f} m -> {L1/1000:.0f} m in {ITER} moves ({acc} accepted, {time.time()-t0:.0f} s)")
 # ---------------------------------------------------------------- wire list
 LEAD = 25.0 + 40.0     # mm per loop for the diode stack (5 diodes in a row, about 40 mm) and two leads
 TURN_MM = 8.0
@@ -309,11 +381,27 @@ for lp in loops:
     ln = sum(dist(pts[k], pts[k + 1]) for k in range(len(pts) - 1)) + (dist(pts[-1], pts[0]) if len(pts) > 1 else 0)
     if len(pts) == 1 and lp["recv"] and lp["recv"][0][1] == "x": ln = 150.0     # external loop to the memory (guess)
     lp["len"] = ln + LEAD
-clock_str = defaultdict(list)
-for i in order: clock_str[nodes[i]["level"]].append(i)
+# clock strings: a series string can only hold as many cores as can flip within the flat top of the pulse (volt-seconds, sim/src/clockdrv.rs):
+# n x N0 x flux <= (V_rail - 8 V) x t_flat.  The rail and the flat top are CHOICES; 0.8 is a margin.
+CORE_FLUX = 0.32 if BOOK else 4.6          # uWb per core: book core, or the demo's ribbon core (14.4 x)
+CLOCK_AT, V_RAIL, T_FLAT, T_CYCLE = 5.1, float(os.environ.get("VRAIL", "100")), 9.0, 56.0      # A-turns (45 units), V, us, us (two 28 us phases)
+I_CLK = CLOCK_AT / N0
+NMAX = int(os.environ.get("NMAX", int(0.8 * T_FLAT * (V_RAIL - 8) / (N0 * CORE_FLUX))))
+by_level = defaultdict(list)
+for i in order: by_level[nodes[i]["level"]].append(i)
+strings = []      # (level, [cores])
+for lv in sorted(by_level):
+    mem = sorted(by_level[lv], key=lambda i: slot[i])
+    k = math.ceil(len(mem) / NMAX)
+    for j in range(k): strings.append((lv, mem[j * len(mem) // k:(j + 1) * len(mem) // k]))
 clock_len = 0.0
-for lv, mem in clock_str.items():
-    clock_len += sum(dist(mem[k], mem[k + 1]) for k in range(len(mem) - 1)) + 100.0   # 100 mm to the driver and back
+string_len = []
+for sid, (lv, mem) in enumerate(strings):
+    ln = sum(dist(mem[k], mem[k + 1]) for k in range(len(mem) - 1)) + 100.0   # 100 mm to the driver and back
+    string_len.append(ln); clock_len += ln
+    for i in mem: wind[i][0] = ("clock", f"CK{sid}", N0)
+clock_str = defaultdict(list)
+for sid, (lv, mem) in enumerate(strings): clock_str[sid] = mem
 
 # ---------------------------------------------------------------- write CSV
 with open(f"{out}/{PFX}_cores.csv", "w", newline="") as f:
@@ -330,8 +418,8 @@ with open(f"{out}/{PFX}_loops.csv", "w", newline="") as f:
     for lp in loops:
         w.writerow([f"L{lp['id']}", nodes[lp["sender"]]["name"], " ".join((nodes[r]["name"] if r in nodes else str(r)) + ("(-)" if pol == "i" else "") for r, pol in lp["recv"]), DIODES_PER_LOOP, f"{lp['len']:.0f}"])
 with open(f"{out}/{PFX}_clock_strings.csv", "w", newline="") as f:
-    w = csv.writer(f); w.writerow(["level", "phase", "cores", "turns_each", "members"])
-    for lv in sorted(clock_str): w.writerow([lv, phase(lv), len(clock_str[lv]), N0, " ".join(nodes[i]["name"] for i in clock_str[lv])])
+    w = csv.writer(f); w.writerow(["string", "level", "phase", "cores", "turns_each", "length_mm", "members"])
+    for sid, (lv, mem) in enumerate(strings): w.writerow([f"CK{sid}", lv, phase(lv), len(mem), N0, f"{string_len[sid]:.0f}", " ".join(nodes[i]["name"] for i in mem)])
 
 # ---------------------------------------------------------------- summary
 kinds = Counter(nd["kind"] for nd in nodes.values())
@@ -361,12 +449,20 @@ P("## Loops, turns, diodes, wire")
 P(f"* Loops: {nl} ({shared} with two receivers, {nl - shared} with one); diodes {nl * DIODES_PER_LOOP} ({DIODES_PER_LOOP} per loop).")
 P(f"* Turns: {tot_turns} total: clock {tr['clock']}, output {tr['out']}, data in {tr['in']}, inhibit in {tr['inh']}, write {tr['write']}.")
 P(f"* Winding operations (one winding on one core): {sum(len(w) for w in wind.values())}.")
-P(f"* Winding wire (8 mm per turn): {wire_turns_m:.0f} m. Loop wire (estimated routes plus 65 mm per loop for the diode stack and leads): {loop_m:.0f} m. Clock strings ({len(clock_str)} strings, one per level): {clock_len/1000:.0f} m.")
+P(f"* Winding wire (8 mm per turn): {wire_turns_m:.0f} m. Loop wire (estimated routes plus 65 mm per loop for the diode stack and leads): {loop_m:.0f} m. Clock strings: see below.")
+ns_ = len(strings); ncores_ = len(nodes)
+P("")
+P("## Clock strings and drivers (sim/src/clockdrv.rs: series-resistor driver, flip time about n x N0 x flux / (V - 8 V))")
+P(f"* Core flux {CORE_FLUX} uWb ({'book core' if BOOK else 'demo ribbon core, 14.4 x the book core'}), N0 = {N0} turns, clock {CLOCK_AT} A-turns (45 units) = {I_CLK:.3f} A, rail {V_RAIL:.0f} V, flat top {T_FLAT:.0f} us.")
+P(f"* **At most {NMAX} cores per series string** (0.8 of the volt-second limit). The {len(by_level)} levels need **{ns_} strings** ({ns_ - len(by_level)} more than one per level): longest {max(len(m) for _, m in strings)} cores, mean {ncores_ / ns_:.0f}; string wire {clock_len/1000:.0f} m.")
+P(f"* Driver per string: series resistor {(V_RAIL - 8) / I_CLK:.0f} ohm, {V_RAIL * I_CLK:.0f} W while on, about {V_RAIL * I_CLK * 11 / T_CYCLE:.1f} W average (flat top about 11 us of a {T_CYCLE:.0f} us cycle); {ns_} strings: **{ns_ * V_RAIL * I_CLK * 11 / T_CYCLE:.0f} W average from the rail**.")
+P(f"* Energy the cores themselves need if every core flips every cycle ({CLOCK_AT} At x {CORE_FLUX} uWb = {CLOCK_AT * CORE_FLUX:.1f} uJ each): {ncores_ * CLOCK_AT * CORE_FLUX / T_CYCLE:.0f} W for this block. The rest of the rail power is lost in the series resistors.")
 ls = sorted(lp["len"] for lp in loops)
-P(f"* Loop length (path plus 65 mm): median {ls[len(ls)//2]:.0f} mm, 90th percentile {ls[int(len(ls)*0.9)]:.0f} mm, longest {ls[-1]:.0f} mm; loops longer than 300 mm: {sum(1 for x in ls if x > 300)}. Placement is a neighbour-mean heuristic, not optimised: a better placer would shorten the long tail.")
+P(f"* Loop length (path plus 65 mm): median {ls[len(ls)//2]:.0f} mm, 90th percentile {ls[int(len(ls)*0.9)]:.0f} mm, longest {ls[-1]:.0f} mm; loops longer than 300 mm: {sum(1 for x in ls if x > 300)}. Placement: annealing on the real loop length (see the placement section).")
 P(f"* Cores with more than two loops out: {len(over)}.")
 P("")
 P("## Placement")
+P(f"Annealing on the real loop path length ({ITER:,} moves of a core to a free or occupied slot in its level's column, 60 percent of them next to the mean position of its neighbours): total loop path {L0/1000:.0f} m before, {L1/1000:.0f} m after.")
 P(f"{len(order)} cores on {nplates} plates of 16 x 16 (14 mm pitch, 245 mm square), stacked at {STACK_PITCH:.0f} mm: stack height about {nplates * STACK_PITCH + 3:.0f} mm. "
   f"{'Register banks (cell + reader tree + readers) and the strobe ring and trees fill plates ' + str(bank_off) + ' to ' + str(bank_off + base - 1) + ' in order (the middle of the stack). ' if nreg else ''}{'Cores fill the plates in (level, rank) order (small block).' if PACK else 'The logic uses one column per level, 16 levels per plate group, 16 ranks per plate (rank = position after ' + str(SWEEPS) + ' neighbour-mean sweeps), so a delay chain runs along a row from level to level.'} Slots used {len(order)} of {nplates * PLATE_CAP} ({100 * len(order) / (nplates * PLATE_CAP):.0f} percent).")
 P("")
