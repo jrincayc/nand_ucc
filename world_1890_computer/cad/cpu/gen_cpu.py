@@ -19,8 +19,16 @@ out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "out")
 os.makedirs(out, exist_ok=True)
 BOOK = os.environ.get("BOOK") == "1"
 PFX = os.environ.get("PFX", "cpu")      # output file prefix (memsel, memout for the memory-side blocks)
-N0, N1, N2, NI, NW = (29, 31, 6, 8, 10) if BOOK else (10, 12, 2, 3, 10)   # clock, output, data in, inhibit in, write (demo rung 1)
-DIODES_PER_LOOP = 5
+# PROFILE (env): demo (default), book (BOOK=1), orthonol, ferrite.  The last two are rows of the material matrix (MATERIAL_MATRIX.md, CORE_PATHS.md):
+#   orthonol: Orthonol 12.7 um tape core z = 1 (4.608 uWb), 2 cm2 Cu2O disc per diode, 5 diodes... see matrix.csv: turns 11 clock (0.4 A), 12/2/3 signal, clock 4.368 At, status WORKS
+#   ferrite:  Mg-Mn memory-core ferrite z = 0.5 (2.304 uWb), 2 cm2 Cu2O disc, turns 95 clock, 24/4/6 signal, clock 37.7 At, status WORKS OVER RATING
+PROFILE = os.environ.get("PROFILE", "book" if BOOK else "demo")
+_P = {"demo": ((10, 12, 2, 3, 10), 4.6, 5.1, "demo ribbon core (Metglas-class, 14.4 x the book core)"),
+      "book": ((29, 31, 6, 8, 10), 0.32, 5.1, "book core (0.32 uWb; not in the material matrix)"),
+      "orthonol": ((16, 12, 2, 3, 10), 4.608, 6.3, "Orthonol 12.7 um tape core, ONE 4 cm2 Cu2O disc per loop; clock 6.3 At, 16 turns at 0.39 A (whole-CPU analog run, CORE_PATHS.md; the matrix value 4.368 At fails there)"),
+      "ferrite": ((95, 24, 4, 6, 10), 2.304, 37.7, "Mg-Mn ferrite memory core z = 0.5, 2 cm2 Cu2O disc (matrix: WORKS OVER RATING)")}
+(N0, N1, N2, NI, NW), CORE_FLUX, CLOCK_AT, PROFILE_DESC = _P[PROFILE]
+DIODES_PER_LOOP = 1 if os.environ.get("PROFILE") == "orthonol" else 5     # orthonol: one 4 cm2 Cu2O disc per loop (matrix row)
 PITCH, N_SIDE = 14.0, 16
 PLATE_CAP = N_SIDE * N_SIDE
 STACK_PITCH = 14.0
@@ -383,8 +391,7 @@ for lp in loops:
     lp["len"] = ln + LEAD
 # clock strings: a series string can only hold as many cores as can flip within the flat top of the pulse (volt-seconds, sim/src/clockdrv.rs):
 # n x N0 x flux <= (V_rail - 8 V) x t_flat.  The rail and the flat top are CHOICES; 0.8 is a margin.
-CORE_FLUX = 0.32 if BOOK else 4.6          # uWb per core: book core, or the demo's ribbon core (14.4 x)
-CLOCK_AT, V_RAIL, T_FLAT, T_CYCLE = 5.1, float(os.environ.get("VRAIL", "100")), 9.0, 56.0      # A-turns (45 units), V, us, us (two 28 us phases)
+V_RAIL, T_FLAT, T_CYCLE = float(os.environ.get("VRAIL", "100")), 9.0, 56.0      # A-turns (45 units), V, us, us (two 28 us phases)
 I_CLK = CLOCK_AT / N0
 NMAX = int(os.environ.get("NMAX", int(0.8 * T_FLAT * (V_RAIL - 8) / (N0 * CORE_FLUX))))
 by_level = defaultdict(list)
@@ -433,7 +440,7 @@ for i in wind:
     for t, ref, n in wind[i]: tr[t] += n
 lines = []
 P = lines.append
-P(f"# CPU build data ({'book' if BOOK else 'demo'} turns: clock {N0}, output {N1}, data in {N2}, inhibit in {NI}, write {NW})")
+P(f"# CPU build data (profile {PROFILE}: {PROFILE_DESC}; turns: clock {N0}, output {N1}, data in {N2}, inhibit in {NI}, write {NW})")
 P(f"Source: physical netlist dump `{os.path.basename(dump)}`, {'T = ' + str(T) + ' levels, ' + str(nreg) + ' registers' if nreg else 'combinational block, no registers'}.")
 P("")
 P("## Cores")
@@ -453,12 +460,12 @@ P(f"* Winding wire (8 mm per turn): {wire_turns_m:.0f} m. Loop wire (estimated r
 ns_ = len(strings); ncores_ = len(nodes)
 P("")
 P("## Clock strings and drivers (sim/src/clockdrv.rs: series-resistor driver, flip time about n x N0 x flux / (V - 8 V))")
-P(f"* Core flux {CORE_FLUX} uWb ({'book core' if BOOK else 'demo ribbon core, 14.4 x the book core'}), N0 = {N0} turns, clock {CLOCK_AT} A-turns (45 units) = {I_CLK:.3f} A, rail {V_RAIL:.0f} V, flat top {T_FLAT:.0f} us.")
+P(f"* Core flux {CORE_FLUX} uWb ({PROFILE_DESC}), N0 = {N0} turns, clock {CLOCK_AT} A-turns (45 units) = {I_CLK:.3f} A, rail {V_RAIL:.0f} V, flat top {T_FLAT:.0f} us.")
 P(f"* **At most {NMAX} cores per series string** (0.8 of the volt-second limit). The {len(by_level)} levels need **{ns_} strings** ({ns_ - len(by_level)} more than one per level): longest {max(len(m) for _, m in strings)} cores, mean {ncores_ / ns_:.0f}; string wire {clock_len/1000:.0f} m.")
 P(f"* Driver per string: series resistor {(V_RAIL - 8) / I_CLK:.0f} ohm, {V_RAIL * I_CLK:.0f} W while on, about {V_RAIL * I_CLK * 11 / T_CYCLE:.1f} W average (flat top about 11 us of a {T_CYCLE:.0f} us cycle); {ns_} strings: **{ns_ * V_RAIL * I_CLK * 11 / T_CYCLE:.0f} W average from the rail**.")
-if BOOK:
+if PROFILE == 'book':
     p_sine = ncores_ * 0.021
-    P(f"* **Energy-recovering alternative (`sdloop sinedrv`, sim/sinedrv_results.txt)**: one 17.9 kHz sine bus of 60 V peak feeds every string through its own choke Ls = 123 mH / (cores in the string) (about 2.2 mH for 56 cores) and a rectifier disc; the choke returns its energy to the source in the reverse half-cycle. Strings of 28 to 70 cores flip completely in 19 to 21 us of the 28 us phase at peak currents 0.18 to 0.23 A; efficiency cores/source 0.82 to 0.86, about 21 mW per core: **{p_sine:.0f} W for this block instead of {ns_ * V_RAIL * I_CLK * 11 / T_CYCLE:.0f} W with series resistors**. Bus amplitude must hold within about 10 percent (at 48 V peak the current is 0.10 to 0.13 A, below the 0.176 A nominal). Loaded-flip law is an assumption (8 us per core at 5.1 At) and is not yet in the whole-CPU analog run.")
+    P(f"* **Energy-recovering alternative (`sdloop sinedrv`, sim/sinedrv_results.txt)**: one 17.9 kHz sine bus of 60 V peak feeds every string through its own choke Ls = 3.5 mH for up to 14 cores, falling by 36 uH per further core (2.0 mH for 56, 1.5 mH for 70; the whole-CPU analog run showed that Ls = 123 mH / cores overdrives short strings) and a rectifier disc; the choke returns its energy to the source in the reverse half-cycle. Strings of 28 to 70 cores flip completely in 19 to 21 us of the 28 us phase at peak currents 0.18 to 0.23 A; efficiency cores/source 0.82 to 0.86, about 21 mW per core: **{p_sine:.0f} W for this block instead of {ns_ * V_RAIL * I_CLK * 11 / T_CYCLE:.0f} W with series resistors**. Bus amplitude must hold within about 10 percent (at 48 V peak the current is 0.10 to 0.13 A, below the 0.176 A nominal). Loaded-flip law is an assumption (8 us per core at 5.1 At) and is not yet in the whole-CPU analog run.")
 P(f"* Energy the cores themselves need if every core flips every cycle ({CLOCK_AT} At x {CORE_FLUX} uWb = {CLOCK_AT * CORE_FLUX:.1f} uJ each): {ncores_ * CLOCK_AT * CORE_FLUX / T_CYCLE:.0f} W for this block. The rest of the rail power is lost in the series resistors.")
 ls = sorted(lp["len"] for lp in loops)
 P(f"* Loop length (path plus 65 mm): median {ls[len(ls)//2]:.0f} mm, 90th percentile {ls[int(len(ls)*0.9)]:.0f} mm, longest {ls[-1]:.0f} mm; loops longer than 300 mm: {sum(1 for x in ls if x > 300)}. Placement: annealing on the real loop length (see the placement section).")

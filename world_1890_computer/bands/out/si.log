@@ -1,0 +1,14 @@
+
+WARN: Even tempered Gaussians are generated as DF auxbasis for  Si
+
+converged SCF energy = -7.84039569988154
+
+WARN: DF integrals for band k-points were not found /tmp/tmpvags2xqo. DF integrals will be rebuilt to include band k-points.
+
+
+WARN: Even tempered Gaussians are generated as DF auxbasis for  Si
+
+
+WARN: File /tmp/tmpvags2xqo (specified by ._cderi) is overwritten by GDF initialization.
+
+RESULT si: basis gth-dzvp kmesh 3: VBM at path index 12 (G), CBM at 22 ([0.41666667 0.         0.41666667]), indirect gap 0.578 eV, minimum direct gap on the path 2.568 eV, valence top width etc in out/si_bands.csv

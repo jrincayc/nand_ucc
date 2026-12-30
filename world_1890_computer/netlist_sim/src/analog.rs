@@ -98,6 +98,8 @@ pub struct Analog {
     taps: Vec<usize>,
     pub peak_i: f64,
     pub n_loops: usize,
+    sine: Option<[f64; 7]>,       // NS_ASINE: [bus peak V, clock turns, max cores per string, wire ohm per core, rectifier V, rectifier ohm, choke spread]
+    sine_stat: (f64, f64, usize),  // min and max peak string current (A), strings simulated
     pub out: Vec<(usize, bool)>,
     pub closed: bool,
     pub diverged: usize,
@@ -220,7 +222,7 @@ impl Analog {
                     k,
                     r: MID[5] * kr * (1.0 + BOOK[5] * pick(1.0)),
                     l: l * (1.0 + 0.15 * pick(0.0)),
-                    cap: 4.0e-6 / sil,
+                    cap: { let a = envf("NS_ACUOX", 0.0); if a > 0.0 { 0.02 * a } else { 4.0e-6 / sil } },   // uF: Cu2O disc 0.02 uF per cm2 (MATERIAL_MATRIX.md)
                     i: 0.0,
                     v: 0.0,
                     pi: 0.0,
@@ -238,18 +240,24 @@ impl Analog {
         }
         let amp = (0..=tmax).map(|_| n0eq * MID[3] * (1.0 + BOOK[3] * pick(-1.0))).collect();
         let rise = if mode == Mode::Fast { 1.0 } else { 2.0 };
-        let phase = envf("NS_APHASE", 14.0);
+        let phase = envf("NS_APHASE", if envf("NS_ASINE", 0.0) > 0.5 { 28.0 } else { 14.0 });
         let dt = envf("NS_ADT", 0.05);
         let kinds = KNAMES.iter().map(|s| (s.to_string(), KindStat { min_one: 9.0, ..Default::default() })).collect();
         let n_loops = loops.len();
         Analog {
             cores, phi: vec![0.0; nt], psi: vec![0.0; nt], loops, level, by_level, send_by_level, amp, rise, phase, dt,
             ph_n: nphys, ling: vec![], kinds, ticks: 0, ticks_bad_core: 0, ticks_bad_out: 0, first_bad: vec![], reg_pairs, taps,
-            peak_i: 0.0, n_loops, out: vec![], closed: envf("NS_ACLOSED", 0.0) > 0.5, diverged: 0,
+            peak_i: 0.0, n_loops, sine: if envf("NS_ASINE", 0.0) > 0.5 { Some([envf("NS_ASV", 60.0), envf("NS_ASN0", 29.0), envf("NS_ASNMAX", 70.0), envf("NS_ASRW", 0.15), envf("NS_ASVF", 0.5), envf("NS_ASRD", 2.0), envf("NS_ASSPREAD", 0.1)]) } else { None }, sine_stat: (9.0, 0.0, 0), out: vec![], closed: envf("NS_ACLOSED", 0.0) > 0.5, diverged: 0,
         }
     }
 
     fn diode_v(x: f64, k: f64) -> f64 {
+        // NS_ACUOX = disc area in cm2: Cu2O disc (knee 0.43 V, 1.1 ohm.cm2 slope, reverse 11000 ohm.cm2, cuox.rs NOMINAL) instead of silicon; k scales it
+        static CUOX: std::sync::OnceLock<f64> = std::sync::OnceLock::new();
+        let a = *CUOX.get_or_init(|| envf("NS_ACUOX", 0.0));
+        if a > 0.0 {
+            return if x > 0.0 { k * (0.43 * (1.0 - (-x / (0.005 * a)).exp()) + x * 1.1 / a) } else { x * 11000.0 / a };
+        }
         if x > 0.0 { k * (1.752 * 0.02585 * (1.0 + x / 2.52e-9).ln() + x * 0.568) } else { x * 1e7 }
     }
 
@@ -356,14 +364,37 @@ impl Analog {
             touched.dedup();
             let amp = self.amp[s];
             let dt = self.dt;
+            // sine drive (CLOCK.md): strings of at most nmax cores, each with its own choke Ls = 123 mH / cores (spread), current state i_s
+            let mut strs: Vec<(Vec<usize>, f64, f64)> = vec![];   // members, Ls (uH), current (A)
+            if let Some(sc) = self.sine {
+                let n = driven.len();
+                if n > 0 {
+                    let k = (n as f64 / sc[2]).ceil() as usize;
+                    let mut seed = (tick_no as u64 + 1) * 0x9E3779B97F4A7C15 ^ (s as u64 + 7) * 0xD1B54A32D192ED03;
+                    for j in 0..k {
+                        let mem: Vec<usize> = driven[j * n / k..(j + 1) * n / k].to_vec();
+                        seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17;
+                        let u = (seed >> 11) as f64 / (1u64 << 53) as f64 * 2.0 - 1.0;
+                        let ls = (3500.0 - 35.7 * (mem.len() as f64 - 14.0)).clamp(1500.0, 3500.0) * (1.0 + sc[6] * u);   // sinedrv scan: peak 0.25 A, flipped by 18-19.5 us
+                        strs.push((mem, ls, 0.0));
+                    }
+                }
+            }
+            let mut str_pk: Vec<f64> = vec![0.0; strs.len()];
             for st in 0..steps {
                 let t = (st as f64 + 0.5) * dt;
                 let pulse = (t / self.rise).min(1.0).min((ton - t).max(0.0));
                 for &c in &touched {
                     mmf[c] = 0.0;
                 }
-                for &c in driven {
-                    mmf[c] -= amp * pulse;
+                if let Some(sc) = self.sine {
+                    for (mem, _, is) in strs.iter() {
+                        for &c in mem { mmf[c] -= sc[1] * is; }
+                    }
+                } else {
+                    for &c in driven {
+                        mmf[c] -= amp * pulse;
+                    }
                 }
                 for &m in &act {
                     let lp = &self.loops[m];
@@ -409,10 +440,23 @@ impl Analog {
                     }
                     if change < 2e-4 { break; }
                 }
+                let old_tot: Vec<f64> = if self.sine.is_some() { driven.iter().map(|&c| self.phi[c] + self.psi[c]).collect() } else { vec![] };
                 for &c in &touched {
                     let core = self.cores[c];
                     self.phi[c] = core.switched(self.phi[c], mmf[c], dt);
                     self.psi[c] = core.reversible(mmf[c]);
+                }
+                if let Some(sc) = self.sine {
+                    // string circuit: Vs sin -> choke -> rectifier -> N cores (emf = -N0 d(flux)/dt, cores at the clock level only)
+                    let vs = sc[0] * (2.0 * std::f64::consts::PI * t / (2.0 * self.phase)).sin();
+                    let pos: std::collections::HashMap<usize, usize> = driven.iter().enumerate().map(|(i, &c)| (c, i)).collect();
+                    for (k, (mem, ls, is)) in strs.iter_mut().enumerate() {
+                        let emf: f64 = mem.iter().map(|&c| { let i = pos[&c]; -sc[1] * ((self.phi[c] + self.psi[c]) - old_tot[i]) / dt }).sum();
+                        let r = sc[3] * mem.len() as f64 + sc[5];
+                        let vd = vs - sc[4] - emf - *is * r;
+                        if *is > 0.0 || vd > 0.0 { *is = (*is + vd / (*ls + 5.0) * dt).max(0.0); }
+                        if *is > str_pk[k] { str_pk[k] = *is; }
+                    }
                 }
                 for &m in &act {
                     self.loops[m].pi = self.loops[m].i;
@@ -421,6 +465,7 @@ impl Analog {
                     if a > self.peak_i { self.peak_i = a; }
                 }
             }
+            if self.sine.is_some() { for &p in &str_pk { self.sine_stat.0 = self.sine_stat.0.min(p); self.sine_stat.1 = self.sine_stat.1.max(p); self.sine_stat.2 += 1; } }
             // loops that still carry current continue into the next step
             let mut next: Vec<usize> = vec![];
             for &m in &act {
@@ -461,6 +506,7 @@ impl Analog {
         println!("  ticks with any wrong core before its read: {} ; ticks with a wrong register capture: {}", self.ticks_bad_core, self.ticks_bad_out);
         if self.closed { println!("  closed loop: analog register state replaced the digital one; {} register bits differed from the reference in {} ticks", self.diverged, self.ticks_bad_out); }
         println!("  peak loop current {:.3} A", self.peak_i);
+        if self.sine.is_some() { println!("  sine clock: {} string drives; peak string current min {:.3} A, max {:.3} A (nominal 0.176 A at 29 turns)", self.sine_stat.2, self.sine_stat.0, self.sine_stat.1); }
         println!("  kind              reads   wrong  weakest ONE  strongest ZERO");
         for (n, s) in &self.kinds {
             if s.n > 0 {

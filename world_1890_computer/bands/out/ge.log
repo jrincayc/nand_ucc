@@ -1,0 +1,2 @@
+converged SCF energy = -7.82763714713524
+RESULT ge: basis gth-dzvp kmesh 3: VBM at path index 12 (G), CBM at 12 (G), indirect gap 0.063 eV, minimum direct gap on the path 0.063 eV, valence top width etc in out/ge_bands.csv

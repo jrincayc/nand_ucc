@@ -120,7 +120,7 @@ with open(f"{out}/clock_boards.csv", "w", newline="") as f:
     w = csv.writer(f); w.writerow(["id", "block", "level", "phase", "cores", "turns_each", "mA_per_string_nominal", "driver"])
     for k, (b, lv, ph, n, n0) in enumerate(strings):
         i_ma = 5100 / n0     # 45 units = 5.1 At per string; series resistor from a 100 V rail (92 V across it), see cpu_summary.md "Clock strings and drivers"
-        w.writerow([k, b, lv, ph, n, n0, f"{i_ma:.0f}", (f"choke {123000 / n / 1000:.1f} mH + rectifier disc from the 60 V peak 17.9 kHz sine bus, about {0.021 * n:.1f} W average (sinedrv.rs; placeholder)" if n0 == 29 else f"{92000 / i_ma:.0f} ohm series resistor from a 100 V rail (clockdrv.rs model; placeholder)")])
+        w.writerow([k, b, lv, ph, n, n0, f"{i_ma:.0f}", (f"choke {min(3.5, max(1.5, (3500 - 35.7 * (n - 14)) / 1000)):.1f} mH + rectifier disc from the 60 V peak 17.9 kHz sine bus, about {0.021 * n:.1f} W average (sinedrv.rs; placeholder)" if n0 == 29 else f"{92000 / i_ma:.0f} ohm series resistor from a 100 V rail (clockdrv.rs model; placeholder)")])
 nclk = len(strings)
 
 # ------------------------------------------------------------ assembly envelope (boxes), mm

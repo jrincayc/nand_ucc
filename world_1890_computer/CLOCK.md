@@ -117,7 +117,7 @@ Why: the series-resistor driver (clockdrv.rs) needs 100 V and about 3.5 W per 56
 
 Model: sine source V sin(2 pi t / 56 us) -> choke Ls -> rectifier disc (0.5 V + 2 ohm) -> NC book cores of 29 turns in series (0.15 ohm of wire per core, 5 uH wiring), cores reset each cycle by the other phase. **Loaded flip law (assumption, not yet checked in the loop simulation):** a core in a working loop flips at Phi / 8 us when the string gives the nominal 5.1 At (45 units), linearly in (F - F0): the loop, not the core, limits the speed. The first version of this model let the cores flip freely at the threshold (0.21 At), which flips them at 0.02 A and says nothing about the loops; it was discarded.
 
-| cores per string | Ls (123 mH / NC) | bus peak | all flipped by | peak current | cores / source energy | source power per string |
+| cores per string | Ls (first rule: 123 mH / NC; replaced below) | bus peak | all flipped by | peak current | cores / source energy | source power per string |
 |---|---|---|---|---|---|---|
 | 28 | 4.4 mH | 60 V | 21.3 us | 0.177 A | 0.82 | 0.61 W |
 | 56 | 2.2 mH | 48 V / **60 V** / 72 V | 22.2 / **19.4** / 17.6 us | 0.136 / **0.229** / 0.321 A | 0.91 / **0.83** / 0.75 | 0.94 / **1.21** / 1.50 W |
@@ -129,3 +129,23 @@ Model: sine source V sin(2 pi t / 56 us) -> choke Ls -> rectifier disc (0.5 V + 
 * Flip is complete 19 to 21 us into the 28 us phase, which leaves 7 to 9 us before the next phase; the demo's clock was 14 us per phase with a 2 us rise, so this timing is the book clock of this file (17.9 kHz), not the demo's.
 * Choke: 2.2 mH carrying 0.23 A peak stores about 58 uJ, about the same as the string's cores take per cycle (about 50 uJ): the choke is a real component (iron core with a gap, several hundred turns); one per string, 122 of them; the rectifier disc carries 0.23 A peak (Cu2O experiment gating, as for the select discs).
 * **Not done:** the loop-level check (whole-CPU analog run with this sine waveform, per-string amplitude and flip-time spread, the strings' mutual coupling through the bus), alternator or arc source, bus regulation to 10 percent, starting transients and the phase relation between the two strings.
+
+### Whole-CPU analog run with the sine drive (2026-12-30; `netlist_sim/run_sine*.sh`, `NS_ASINE=1`, `runs/sine*_*.txt`)
+`analog.rs` can now drive each level's cores from a sine bus instead of the ideal mmf pulse: per level the cores are split into strings of at most 70, each with a choke, a rectifier (0.5 V, 2 ohm) and wire (0.15 ohm per core); the string current follows `Vs - emf - i R` with the real emf of the cores' flux change; chokes spread +-10 percent per string and tick; phase 28 us; 4 ticks of K1 (levels of about 95 cores give 2 strings). **Core and loop: the book core (0.32 uWb, 29/31/6/8 turns) with the loop scaled as DEMO.md describes (loop R, L and diode drop 14.4 times lower: 0.3 ohm, 4.9 uH, one diode drop of about 0.24 V at the loop current).** With the unscaled demo loop (5 silicon diodes, 70 uH) the book core does not work at all (weakest ONE 0.04; the loop emf 31 x 0.32 uWb over 8 us is about 1.2 V against a 3.5 V diode stack): **the 1890 loop needs a rectifier that drops about 0.24 V at 0.15 A, which no silicon or Cu2O stack in the matrix gives; this is a pre-existing gap, not caused by the sine drive.**
+
+| clock | corner | result (2 to 4 sampled ticks) |
+|---|---|---|
+| ideal pulse, 45 units, 14 us phase | slow | **fails** (weakest ONE 0.36 to 0.39, 394 wrong reads of 13,700 in 4 ticks): too short for the book loop |
+| ideal pulse, 45 units, 28 us phase | slow | **0 wrong**, weakest ONE 0.71 |
+| ideal pulse, 28 us | fast / random 1 / random 2 | 2 ticks with wrong reads each (30 to 46 wrong reads of 6,800; ZEROs read as ONE, strongest ZERO 0.9 to 1.0) |
+| **sine, 60 V, first choke rule (123 mH / cores)** | slow | 0 wrong, weakest ONE 0.86; but string peak currents 0.07 to 0.47 A |
+| sine, 54 V / 72 V, first rule | slow | 0 wrong (weakest ONE 0.69 / 0.86 delay) |
+| sine, 48 V, first rule | slow | 2 wrong (weakest ONE 0.53 to 0.60): **minus 20 percent amplitude fails** |
+| sine, 60 V, first rule | fast, random 1 | 2 ticks wrong each (34 and 12 wrong reads), like the ideal pulse |
+| sine, choke at least 6 mH | slow | **fails** (strings underdriven, peak 0.17 A, weakest ONE 0.0 to 0.2): too much choke for short strings |
+| **sine, 60 V, second rule: Ls 3.5 mH up to 14 cores, minus 36 uH per further core (1.5 mH at 70)** | slow | **0 wrong**, weakest ONE 1.00 NOT / 1.00 inhibit / 1.00 OR / 1.00 delay, strongest ZERO 0.20; string peaks 0.26 to 0.53 A |
+| second rule, 66 V | slow | 0 wrong, same weakest ONE |
+| second rule, 60 V | fast, random 1, random 2 | 2 ticks wrong in each (fast 27 wrong reads, random 1 8, random 2 4) |
+
+Reading: (1) **the sine clock works as well as an ideal constant pulse of the same strength and phase, in this model**: slow corner clean, and the fast and random builds show the same kind of wrong reads with the ideal pulse (the scaled book loop itself has too little margin at the fast corner: that is a loop-tuning problem, not a clock-drive problem). (2) The first choke rule (123 mH / cores) over-drives short strings; the rule above holds the peak at 0.25 A in `sinedrv` and 0.26 to 0.53 A in the whole CPU (the larger values come from strings of 50 to 70 cores with the +10 percent spread and the loops loading the cores). (3) 54 V to 72 V all clean at the slow corner with the first rule; minus 20 percent (48 V) fails. (4) The 28 us phase is essential; the 14 us phase of the demo does not give the book loop enough time.
+Not done: fast-corner and random-build tuning of the scaled book loop; string current spread (0.26 to 0.53 A) could be narrower with a per-string choke trim; whole-machine coupling through the shared bus; more than 2 to 4 sampled ticks per run (a tick takes 2 to 4 minutes with this model).

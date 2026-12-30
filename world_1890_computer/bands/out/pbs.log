@@ -1,0 +1,2 @@
+converged SCF energy = -13.8268486238617
+RESULT pbs: basis gth-dzvp-molopt-sr kmesh 3: VBM at path index 0 (L), CBM at 0 (L), indirect gap 0.377 eV, minimum direct gap on the path 0.377 eV, valence top width etc in out/pbs_bands.csv
