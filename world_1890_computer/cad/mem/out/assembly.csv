@@ -1,0 +1,8 @@
+part,x_mm,y_mm,dx_mm,dy_mm,dz_mm
+CPU stack,0,0,245,245,451
+memsel (address decode) stack,305,0,245,245,101
+memout (read-out) stack,610,0,245,245,73
+ROM rope stack (16 groups + S0 plate),0,305,245,245,405
+"RAM stack (select, 8 planes, sense chains)",305,305,245,245,171
+line-driver board,0,610,480,300,60
+clock-driver board,540,610,600,700,60

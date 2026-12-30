@@ -18,6 +18,7 @@ dump = sys.argv[1] if len(sys.argv) > 1 else "/tmp/cpu_phys.txt"
 out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "out")
 os.makedirs(out, exist_ok=True)
 BOOK = os.environ.get("BOOK") == "1"
+PFX = os.environ.get("PFX", "cpu")      # output file prefix (memsel, memout for the memory-side blocks)
 N0, N1, N2, NI, NW = (29, 31, 6, 8, 10) if BOOK else (10, 12, 2, 3, 10)   # clock, output, data in, inhibit in, write (demo rung 1)
 DIODES_PER_LOOP = 5
 PITCH, N_SIDE = 14.0, 16
@@ -39,7 +40,8 @@ for l in open(dump):
         capture[int(p[1])] = (int(p[2]), [int(x) for x in p[3:]])
     elif p[0] == "tap":
         taps[int(p[1])] = int(p[2])
-assert T and cores
+assert cores
+TT = T if T else 10**6           # combinational blocks (nreg = 0) have no tick: no wrap-around
 
 # ---------------------------------------------------------------- prune: keep what feeds a tap or the first capture core of a register
 def inputs(i):
@@ -135,8 +137,8 @@ for j in range(nreg):
     assert nodes[layer[0]]["level"] == 1 or cnt == 1
 
 # strobe ring (one stage per clock phase) and strobe trees to the LD cores
-ring = [new(f"RING{s}", "RING", s) for s in range(T)]
-for s in range(T): edges.append((ring[s], ring[(s + 1) % T], "p"))
+ring = [new(f"RING{s}", "RING", s) for s in range(T)] if nreg else []
+for s in range(len(ring)): edges.append((ring[s], ring[(s + 1) % T], "p"))
 stb_nodes = 0
 groups = defaultdict(list)
 for j, ci in cellinfo.items(): groups[ci["cap"]].append(ci["ld"])
@@ -177,7 +179,7 @@ for s, r, pol in edges:
         ds = (nodes[r]["level"] - nodes[s]["level"]) % 2          # inside the cell only the clock phase is defined (the loop recirculates)
         ok = ds == 1
     else:
-        ds = (nodes[r]["level"] - nodes[s]["level"]) % T
+        ds = (nodes[r]["level"] - nodes[s]["level"]) % TT
         ok = ds == 1
     if nodes[s]["kind"] != "ONE" and not ok:
         bad += 1
@@ -208,7 +210,7 @@ for lp in loops:
             wind[r].append(("in" if pol == "p" else "inh", f"L{lp['id']}", N2 if pol == "p" else NI))
 for i in src_in:
     wind[i].append(("in", "memory", N2))
-wind[ring[0]].append(("write", "start", NW))
+if ring: wind[ring[0]].append(("write", "start", NW))
 for j, ci in cellinfo.items():
     pass
 turns = {i: sum(t for _, _, t in w) for i, w in wind.items()}
@@ -257,27 +259,40 @@ for sweep in range(SWEEPS):
             return sum(ps) / len(ps) if ps else u[i]
         lvl_groups[lv].sort(key=key)
         for k, i in enumerate(lvl_groups[lv]): u[i] = (k + 0.5) / len(lvl_groups[lv])
-slot = {}
-base = math.ceil(len(order) / PLATE_CAP)
-groups_l = sorted(set(lv // N_SIDE for lv in lvl_groups))
-off = 0
-bank_off = None
-for gi, g in enumerate(groups_l):
-    if gi == 2:                                   # the register banks, strobe ring and strobe trees sit in the middle of the stack
-        bank_off = off
-        for k, i in enumerate(order):
-            pl, w = divmod(k, PLATE_CAP)
-            r, c = divmod(w, N_SIDE)
-            if r % 2 == 1: c = N_SIDE - 1 - c
-            slot[i] = (bank_off + pl, r, c)
-        off += base
-    members = [lv for lv in lvl_groups if lv // N_SIDE == g]
-    bands = max(math.ceil(len(lvl_groups[lv]) / N_SIDE) for lv in members)
-    for lv in members:
-        for k, i in enumerate(lvl_groups[lv]):
-            slot[i] = (off + k // N_SIDE, k % N_SIDE, lv % N_SIDE)
-    off += bands
-for lv in sorted(lvl_groups): order += lvl_groups[lv]
+PACK = os.environ.get("LAYOUT") == "pack"          # small blocks: fill plates in (level, rank) order instead of one column per level
+if PACK:
+    for lv in sorted(lvl_groups): order += lvl_groups[lv]
+    slot = {}
+    for k, i in enumerate(order):
+        pl, w = divmod(k, PLATE_CAP); r, c = divmod(w, N_SIDE)
+        if r % 2 == 1: c = N_SIDE - 1 - c
+        slot[i] = (pl, r, c)
+    base = 0; bank_off = 0; off = math.ceil(len(order) / PLATE_CAP)
+    groups_l = []
+if not PACK:
+    slot = {}
+    base = math.ceil(len(order) / PLATE_CAP)
+    groups_l = sorted(set(lv // N_SIDE for lv in lvl_groups))
+    off = 0
+    bank_off = None
+    for gi, g in enumerate(groups_l):
+        if gi == 2:                                   # the register banks, strobe ring and strobe trees sit in the middle of the stack
+            bank_off = off
+            for k, i in enumerate(order):
+                pl, w = divmod(k, PLATE_CAP)
+                r, c = divmod(w, N_SIDE)
+                if r % 2 == 1: c = N_SIDE - 1 - c
+                slot[i] = (bank_off + pl, r, c)
+            off += base
+        members = [lv for lv in lvl_groups if lv // N_SIDE == g]
+        bands = max(math.ceil(len(lvl_groups[lv]) / N_SIDE) for lv in members)
+        for lv in members:
+            for k, i in enumerate(lvl_groups[lv]):
+                slot[i] = (off + k // N_SIDE, k % N_SIDE, lv % N_SIDE)
+        off += bands
+
+if not PACK:
+    for lv in sorted(lvl_groups): order += lvl_groups[lv]
 nplates = off
 def xyz(i):
     pl, r, c = slot[i]
@@ -301,20 +316,20 @@ for lv, mem in clock_str.items():
     clock_len += sum(dist(mem[k], mem[k + 1]) for k in range(len(mem) - 1)) + 100.0   # 100 mm to the driver and back
 
 # ---------------------------------------------------------------- write CSV
-with open(f"{out}/cpu_cores.csv", "w", newline="") as f:
+with open(f"{out}/{PFX}_cores.csv", "w", newline="") as f:
     w = csv.writer(f); w.writerow(["id", "name", "kind", "level", "phase", "plate", "row", "col", "x_mm", "y_mm", "z_mm", "turns_total", "windings"])
     for i in order:
         pl, r, c = slot[i]; x, y, z = xyz(i)
         w.writerow([i, nodes[i]["name"], nodes[i]["kind"], nodes[i]["level"], phase(nodes[i]["level"]), pl, r, c, f"{x:.1f}", f"{y:.1f}", f"{z:.1f}", turns[i], len(wind[i])])
-with open(f"{out}/cpu_windings.csv", "w", newline="") as f:
+with open(f"{out}/{PFX}_windings.csv", "w", newline="") as f:
     w = csv.writer(f); w.writerow(["core", "name", "winding", "ref", "turns"])
     for i in order:
         for t, ref, n in wind[i]: w.writerow([i, nodes[i]["name"], t, ref, n])
-with open(f"{out}/cpu_loops.csv", "w", newline="") as f:
+with open(f"{out}/{PFX}_loops.csv", "w", newline="") as f:
     w = csv.writer(f); w.writerow(["loop", "sender", "receivers", "diodes", "length_mm"])
     for lp in loops:
         w.writerow([f"L{lp['id']}", nodes[lp["sender"]]["name"], " ".join((nodes[r]["name"] if r in nodes else str(r)) + ("(-)" if pol == "i" else "") for r, pol in lp["recv"]), DIODES_PER_LOOP, f"{lp['len']:.0f}"])
-with open(f"{out}/cpu_clock_strings.csv", "w", newline="") as f:
+with open(f"{out}/{PFX}_clock_strings.csv", "w", newline="") as f:
     w = csv.writer(f); w.writerow(["level", "phase", "cores", "turns_each", "members"])
     for lv in sorted(clock_str): w.writerow([lv, phase(lv), len(clock_str[lv]), N0, " ".join(nodes[i]["name"] for i in clock_str[lv])])
 
@@ -331,7 +346,7 @@ for i in wind:
 lines = []
 P = lines.append
 P(f"# CPU build data ({'book' if BOOK else 'demo'} turns: clock {N0}, output {N1}, data in {N2}, inhibit in {NI}, write {NW})")
-P(f"Source: physical netlist dump `{os.path.basename(dump)}`, T = {T} levels, {nreg} registers.")
+P(f"Source: physical netlist dump `{os.path.basename(dump)}`, {'T = ' + str(T) + ' levels, ' + str(nreg) + ' registers' if nreg else 'combinational block, no registers'}.")
 P("")
 P("## Cores")
 P("| kind | count |"); P("|---|---|")
@@ -353,18 +368,17 @@ P(f"* Cores with more than two loops out: {len(over)}.")
 P("")
 P("## Placement")
 P(f"{len(order)} cores on {nplates} plates of 16 x 16 (14 mm pitch, 245 mm square), stacked at {STACK_PITCH:.0f} mm: stack height about {nplates * STACK_PITCH + 3:.0f} mm. "
-  f"Register banks (cell + reader tree + readers) and the strobe ring and trees fill plates {bank_off} to {bank_off + base - 1} in order (the middle of the stack). The logic uses one column per level, 16 levels per plate group, 16 ranks per plate "
-  f"(rank = position after {SWEEPS} neighbour-mean sweeps), so a delay chain runs along a row from level to level. Slots used {len(order)} of {nplates * PLATE_CAP} ({100 * len(order) / (nplates * PLATE_CAP):.0f} percent).")
+  f"{'Register banks (cell + reader tree + readers) and the strobe ring and trees fill plates ' + str(bank_off) + ' to ' + str(bank_off + base - 1) + ' in order (the middle of the stack). ' if nreg else ''}{'Cores fill the plates in (level, rank) order (small block).' if PACK else 'The logic uses one column per level, 16 levels per plate group, 16 ranks per plate (rank = position after ' + str(SWEEPS) + ' neighbour-mean sweeps), so a delay chain runs along a row from level to level.'} Slots used {len(order)} of {nplates * PLATE_CAP} ({100 * len(order) / (nplates * PLATE_CAP):.0f} percent).")
 P("")
 P("## Strobe trees (LD leaves, depth, ring stage feeding the root)")
 for cap_lv, (n, d, st) in strobe_info.items(): P(f"* level {cap_lv}: {n} LD cores, depth {d}, ring stage {st}")
 P("")
 P("## Checks")
 P(f"* Pruned netlist equals the full one on every tap and register input (50 x 64 random vectors).")
-P(f"* Receivers exactly one level above their senders (mod {T}): {bad} mismatches.")
+P(f"* Receivers exactly one level above their senders (mod {TT}): {bad} mismatches.")
 P(f"* Cores with more than two loops: {len(over)}.")
-open(f"{out}/summary.md", "w").write("\n".join(lines) + "\n")
+open(f"{out}/{PFX}_summary.md", "w").write("\n".join(lines) + "\n")
 print("\n".join(lines))
 # for the CAD script
 import json
-json.dump({"order": order, "slot": {str(i): slot[i] for i in order}, "kind": {str(i): nodes[i]["kind"] for i in order}, "level": {str(i): nodes[i]["level"] for i in order}, "nplates": nplates}, open(f"{out}/placement.json", "w"))
+json.dump({"order": order, "slot": {str(i): slot[i] for i in order}, "kind": {str(i): nodes[i]["kind"] for i in order}, "level": {str(i): nodes[i]["level"] for i in order}, "nplates": nplates}, open(f"{out}/{PFX}_placement.json", "w"))

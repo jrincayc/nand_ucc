@@ -1,0 +1,241 @@
+id,name,group,stage,source
+0,RAM row 0,RAM row,"0.73 A current source, 10 V + 13 ohm, PMA power core switch",RAM_LSM.md
+1,RAM row 1,RAM row,"0.73 A current source, 10 V + 13 ohm, PMA power core switch",RAM_LSM.md
+2,RAM row 2,RAM row,"0.73 A current source, 10 V + 13 ohm, PMA power core switch",RAM_LSM.md
+3,RAM row 3,RAM row,"0.73 A current source, 10 V + 13 ohm, PMA power core switch",RAM_LSM.md
+4,RAM row 4,RAM row,"0.73 A current source, 10 V + 13 ohm, PMA power core switch",RAM_LSM.md
+5,RAM row 5,RAM row,"0.73 A current source, 10 V + 13 ohm, PMA power core switch",RAM_LSM.md
+6,RAM row 6,RAM row,"0.73 A current source, 10 V + 13 ohm, PMA power core switch",RAM_LSM.md
+7,RAM row 7,RAM row,"0.73 A current source, 10 V + 13 ohm, PMA power core switch",RAM_LSM.md
+8,RAM row 8,RAM row,"0.73 A current source, 10 V + 13 ohm, PMA power core switch",RAM_LSM.md
+9,RAM row 9,RAM row,"0.73 A current source, 10 V + 13 ohm, PMA power core switch",RAM_LSM.md
+10,RAM row 10,RAM row,"0.73 A current source, 10 V + 13 ohm, PMA power core switch",RAM_LSM.md
+11,RAM row 11,RAM row,"0.73 A current source, 10 V + 13 ohm, PMA power core switch",RAM_LSM.md
+12,RAM row 12,RAM row,"0.73 A current source, 10 V + 13 ohm, PMA power core switch",RAM_LSM.md
+13,RAM row 13,RAM row,"0.73 A current source, 10 V + 13 ohm, PMA power core switch",RAM_LSM.md
+14,RAM row 14,RAM row,"0.73 A current source, 10 V + 13 ohm, PMA power core switch",RAM_LSM.md
+15,RAM row 15,RAM row,"0.73 A current source, 10 V + 13 ohm, PMA power core switch",RAM_LSM.md
+16,RAM column 0,RAM column,"0.73 A current source, opposing, 'read AND NOT column' decode",RAM_LSM.md
+17,RAM column 1,RAM column,"0.73 A current source, opposing, 'read AND NOT column' decode",RAM_LSM.md
+18,RAM column 2,RAM column,"0.73 A current source, opposing, 'read AND NOT column' decode",RAM_LSM.md
+19,RAM column 3,RAM column,"0.73 A current source, opposing, 'read AND NOT column' decode",RAM_LSM.md
+20,RAM column 4,RAM column,"0.73 A current source, opposing, 'read AND NOT column' decode",RAM_LSM.md
+21,RAM column 5,RAM column,"0.73 A current source, opposing, 'read AND NOT column' decode",RAM_LSM.md
+22,RAM column 6,RAM column,"0.73 A current source, opposing, 'read AND NOT column' decode",RAM_LSM.md
+23,RAM column 7,RAM column,"0.73 A current source, opposing, 'read AND NOT column' decode",RAM_LSM.md
+24,RAM column 8,RAM column,"0.73 A current source, opposing, 'read AND NOT column' decode",RAM_LSM.md
+25,RAM column 9,RAM column,"0.73 A current source, opposing, 'read AND NOT column' decode",RAM_LSM.md
+26,RAM column 10,RAM column,"0.73 A current source, opposing, 'read AND NOT column' decode",RAM_LSM.md
+27,RAM column 11,RAM column,"0.73 A current source, opposing, 'read AND NOT column' decode",RAM_LSM.md
+28,RAM column 12,RAM column,"0.73 A current source, opposing, 'read AND NOT column' decode",RAM_LSM.md
+29,RAM column 13,RAM column,"0.73 A current source, opposing, 'read AND NOT column' decode",RAM_LSM.md
+30,RAM column 14,RAM column,"0.73 A current source, opposing, 'read AND NOT column' decode",RAM_LSM.md
+31,RAM column 15,RAM column,"0.73 A current source, opposing, 'read AND NOT column' decode",RAM_LSM.md
+32,RAM information 0,RAM information,bipolar 0.09 A per line (2 per plane),RAM_LSM.md
+33,RAM information 1,RAM information,bipolar 0.09 A per line (2 per plane),RAM_LSM.md
+34,RAM information 2,RAM information,bipolar 0.09 A per line (2 per plane),RAM_LSM.md
+35,RAM information 3,RAM information,bipolar 0.09 A per line (2 per plane),RAM_LSM.md
+36,RAM information 4,RAM information,bipolar 0.09 A per line (2 per plane),RAM_LSM.md
+37,RAM information 5,RAM information,bipolar 0.09 A per line (2 per plane),RAM_LSM.md
+38,RAM information 6,RAM information,bipolar 0.09 A per line (2 per plane),RAM_LSM.md
+39,RAM information 7,RAM information,bipolar 0.09 A per line (2 per plane),RAM_LSM.md
+40,RAM information 8,RAM information,bipolar 0.09 A per line (2 per plane),RAM_LSM.md
+41,RAM information 9,RAM information,bipolar 0.09 A per line (2 per plane),RAM_LSM.md
+42,RAM information 10,RAM information,bipolar 0.09 A per line (2 per plane),RAM_LSM.md
+43,RAM information 11,RAM information,bipolar 0.09 A per line (2 per plane),RAM_LSM.md
+44,RAM information 12,RAM information,bipolar 0.09 A per line (2 per plane),RAM_LSM.md
+45,RAM information 13,RAM information,bipolar 0.09 A per line (2 per plane),RAM_LSM.md
+46,RAM information 14,RAM information,bipolar 0.09 A per line (2 per plane),RAM_LSM.md
+47,RAM information 15,RAM information,bipolar 0.09 A per line (2 per plane),RAM_LSM.md
+48,ROM row select 0,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+49,ROM row select 1,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+50,ROM row select 2,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+51,ROM row select 3,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+52,ROM row select 4,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+53,ROM row select 5,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+54,ROM row select 6,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+55,ROM row select 7,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+56,ROM row select 8,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+57,ROM row select 9,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+58,ROM row select 10,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+59,ROM row select 11,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+60,ROM row select 12,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+61,ROM row select 13,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+62,ROM row select 14,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+63,ROM row select 15,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+64,ROM row select 16,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+65,ROM row select 17,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+66,ROM row select 18,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+67,ROM row select 19,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+68,ROM row select 20,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+69,ROM row select 21,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+70,ROM row select 22,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+71,ROM row select 23,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+72,ROM row select 24,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+73,ROM row select 25,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+74,ROM row select 26,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+75,ROM row select 27,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+76,ROM row select 28,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+77,ROM row select 29,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+78,ROM row select 30,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+79,ROM row select 31,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+80,ROM row select 32,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+81,ROM row select 33,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+82,ROM row select 34,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+83,ROM row select 35,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+84,ROM row select 36,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+85,ROM row select 37,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+86,ROM row select 38,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+87,ROM row select 39,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+88,ROM row select 40,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+89,ROM row select 41,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+90,ROM row select 42,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+91,ROM row select 43,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+92,ROM row select 44,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+93,ROM row select 45,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+94,ROM row select 46,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+95,ROM row select 47,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+96,ROM row select 48,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+97,ROM row select 49,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+98,ROM row select 50,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+99,ROM row select 51,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+100,ROM row select 52,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+101,ROM row select 53,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+102,ROM row select 54,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+103,ROM row select 55,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+104,ROM row select 56,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+105,ROM row select 57,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+106,ROM row select 58,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+107,ROM row select 59,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+108,ROM row select 60,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+109,ROM row select 61,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+110,ROM row select 62,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+111,ROM row select 63,ROM row select,"push-pull voltage line, 1.6 V, 0.5 to 0.85 A for 12 us, drives Cu2O discs of that row","ROM.md, MATRIX.md"
+112,ROM column select 0,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+113,ROM column select 1,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+114,ROM column select 2,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+115,ROM column select 3,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+116,ROM column select 4,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+117,ROM column select 5,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+118,ROM column select 6,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+119,ROM column select 7,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+120,ROM column select 8,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+121,ROM column select 9,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+122,ROM column select 10,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+123,ROM column select 11,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+124,ROM column select 12,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+125,ROM column select 13,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+126,ROM column select 14,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+127,ROM column select 15,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+128,ROM column select 16,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+129,ROM column select 17,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+130,ROM column select 18,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+131,ROM column select 19,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+132,ROM column select 20,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+133,ROM column select 21,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+134,ROM column select 22,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+135,ROM column select 23,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+136,ROM column select 24,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+137,ROM column select 25,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+138,ROM column select 26,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+139,ROM column select 27,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+140,ROM column select 28,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+141,ROM column select 29,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+142,ROM column select 30,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+143,ROM column select 31,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+144,ROM column select 32,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+145,ROM column select 33,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+146,ROM column select 34,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+147,ROM column select 35,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+148,ROM column select 36,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+149,ROM column select 37,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+150,ROM column select 38,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+151,ROM column select 39,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+152,ROM column select 40,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+153,ROM column select 41,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+154,ROM column select 42,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+155,ROM column select 43,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+156,ROM column select 44,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+157,ROM column select 45,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+158,ROM column select 46,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+159,ROM column select 47,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+160,ROM column select 48,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+161,ROM column select 49,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+162,ROM column select 50,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+163,ROM column select 51,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+164,ROM column select 52,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+165,ROM column select 53,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+166,ROM column select 54,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+167,ROM column select 55,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+168,ROM column select 56,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+169,ROM column select 57,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+170,ROM column select 58,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+171,ROM column select 59,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+172,ROM column select 60,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+173,ROM column select 61,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+174,ROM column select 62,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+175,ROM column select 63,ROM column select,"push-pull voltage line, as above","ROM.md, MATRIX.md"
+176,ROM restore (set) 0,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+177,ROM restore (set) 1,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+178,ROM restore (set) 2,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+179,ROM restore (set) 3,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+180,ROM restore (set) 4,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+181,ROM restore (set) 5,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+182,ROM restore (set) 6,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+183,ROM restore (set) 7,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+184,ROM restore (set) 8,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+185,ROM restore (set) 9,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+186,ROM restore (set) 10,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+187,ROM restore (set) 11,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+188,ROM restore (set) 12,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+189,ROM restore (set) 13,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+190,ROM restore (set) 14,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+191,ROM restore (set) 15,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+192,ROM restore (set) 16,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+193,ROM restore (set) 17,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+194,ROM restore (set) 18,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+195,ROM restore (set) 19,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+196,ROM restore (set) 20,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+197,ROM restore (set) 21,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+198,ROM restore (set) 22,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+199,ROM restore (set) 23,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+200,ROM restore (set) 24,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+201,ROM restore (set) 25,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+202,ROM restore (set) 26,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+203,ROM restore (set) 27,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+204,ROM restore (set) 28,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+205,ROM restore (set) 29,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+206,ROM restore (set) 30,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+207,ROM restore (set) 31,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+208,ROM restore (set) 32,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+209,ROM restore (set) 33,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+210,ROM restore (set) 34,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+211,ROM restore (set) 35,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+212,ROM restore (set) 36,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+213,ROM restore (set) 37,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+214,ROM restore (set) 38,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+215,ROM restore (set) 39,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+216,ROM restore (set) 40,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+217,ROM restore (set) 41,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+218,ROM restore (set) 42,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+219,ROM restore (set) 43,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+220,ROM restore (set) 44,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+221,ROM restore (set) 45,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+222,ROM restore (set) 46,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+223,ROM restore (set) 47,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+224,ROM restore (set) 48,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+225,ROM restore (set) 49,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+226,ROM restore (set) 50,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+227,ROM restore (set) 51,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+228,ROM restore (set) 52,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+229,ROM restore (set) 53,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+230,ROM restore (set) 54,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+231,ROM restore (set) 55,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+232,ROM restore (set) 56,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+233,ROM restore (set) 57,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+234,ROM restore (set) 58,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+235,ROM restore (set) 59,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+236,ROM restore (set) 60,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+237,ROM restore (set) 61,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+238,ROM restore (set) 62,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md
+239,ROM restore (set) 63,ROM restore (set),1.0 A for 12 us in the one-turn set winding of a row,ROM.md

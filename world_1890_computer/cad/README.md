@@ -30,3 +30,6 @@ So the 8 KiB ROM and the 256 B RAM core planes together fit in about 0.25 m x 0.
 
 ## CPU (cad/cpu/)
 `gen_cpu.py` (build list, winding table, wire list, placement), `cpu_cad.py` (plates, cores, rack; about 20 s), `plate_map.py`, `verify_tables.py`; outputs in `cpu/out/`. See ../CPU_CAD.md. The 4,873 cores are on 30 plates, 449 mm stack; wires and diodes are in the CSV tables, not in the solids.
+
+## Memory side and one plate
+`mem/gen_mem.py`, `mem/mem_cad.py` (ROM rope stack with disc boards, RAM stack, memsel and memout stacks, driver and clock boards, assembly envelope), `plate_out.py PART PLATE [--bare] [--discs]` for a single plate of any part (STEP, STL, CSV, SVG). See ../MEMORY_CAD.md.

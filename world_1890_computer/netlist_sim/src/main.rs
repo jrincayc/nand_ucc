@@ -168,25 +168,7 @@ fn report(b: &Built) {
         let v: Vec<String> = (0..b.net.dff_d.len()).map(|j| format!("{} {}", b.ph.copies[b.net.nin + j].len(), b.ph.cap_levels[j])).collect();
         std::fs::write(f, v.join("\n")).unwrap();
     }
-    if let Ok(f) = std::env::var("NS_PHYS_OUT") {
-        // physical netlist dump for the CAD generator (cad/cpu/gen_cpu.py)
-        let ph = &b.ph;
-        let mut o = String::new();
-        o.push_str(&format!("T {} nin {} nsrc {} nreg {} ncores {}\n", ph.t, b.net.nin, ph.nsrc, b.net.dff_d.len(), ph.cores.len()));
-        for (i, c) in ph.cores.iter().enumerate() {
-            o.push_str(&format!("core {} {:?} {} {} {} {} {}\n", i, c.k, c.a, c.b, c.level, c.is_not as u8, ph.ext_users[i]));
-        }
-        for (s, cs) in ph.copies.iter().enumerate() {
-            let v: Vec<String> = cs.iter().map(|x| x.to_string()).collect();
-            o.push_str(&format!("copies {} {}\n", s, v.join(" ")));
-        }
-        for (j, cs) in ph.capture.iter().enumerate() {
-            let v: Vec<String> = cs.iter().map(|x| x.to_string()).collect();
-            o.push_str(&format!("capture {} {} {}\n", j, ph.cap_levels[j], v.join(" ")));
-        }
-        for (w, c) in ph.taps.iter() { o.push_str(&format!("tap {} {}\n", w, c)); }
-        std::fs::write(f, o).unwrap();
-    }
+    if let Ok(f) = std::env::var("NS_PHYS_OUT") { dump_phys(&b.ph, b.net.nin, b.net.dff_d.len(), &f); }
     for &l in &cl {
         let (regs, copies) = b.ph.cap_levels.iter().enumerate().filter(|(_, &x)| x == l).fold((0, 0), |a, (j, _)| (a.0 + 1, a.1 + b.ph.copies[b.net.nin + j].len()));
         println!("    level {l}: {regs} registers, {copies} register copy cores to write");
@@ -261,6 +243,25 @@ fn inject(ph: &mut Phys, salt: u64) -> (usize, f64) {
 /// Memory built from cores (Layer 3): `memsel` decode and `memout` read-out run as physical core networks; ROM is a core rope
 /// (a stored 1 is a sense wire threaded through the word core), RAM is a word-organised plane. Behavioural parts: the
 /// rope/RAM cores themselves (one bit per word core per wire), which are not yet faulted.
+/// Physical netlist dump for the CAD generators (cad/cpu/gen_cpu.py): cores, copies, captures, taps.
+fn dump_phys(ph: &Phys, nin: usize, nreg: usize, f: &str) {
+    let mut o = String::new();
+    o.push_str(&format!("T {} nin {} nsrc {} nreg {} ncores {}\n", ph.t, nin, ph.nsrc, nreg, ph.cores.len()));
+    for (i, c) in ph.cores.iter().enumerate() {
+        o.push_str(&format!("core {} {:?} {} {} {} {} {}\n", i, c.k, c.a, c.b, c.level, c.is_not as u8, ph.ext_users[i]));
+    }
+    for (s, cs) in ph.copies.iter().enumerate() {
+        let v: Vec<String> = cs.iter().map(|x| x.to_string()).collect();
+        o.push_str(&format!("copies {} {}\n", s, v.join(" ")));
+    }
+    for (j, cs) in ph.capture.iter().enumerate() {
+        let v: Vec<String> = cs.iter().map(|x| x.to_string()).collect();
+        o.push_str(&format!("capture {} {} {}\n", j, ph.cap_levels[j], v.join(" ")));
+    }
+    for (w, c) in ph.taps.iter() { o.push_str(&format!("tap {} {}\n", w, c)); }
+    std::fs::write(f, o).unwrap();
+}
+
 struct CombBlock {
     ph: Phys,
     ifc: Iface,
@@ -279,6 +280,10 @@ impl CombBlock {
         let m = mapper::map_logic(&net, &lib, k, w, true, &arr, &pen);
         let taps: Vec<(usize, bool)> = roots.iter().map(|&x| (x, false)).collect();
         let ph = phys::build(&net, &m, &lv, &taps);
+        if let Ok(dir) = std::env::var("NS_MEMDUMP") {
+            let name = std::path::Path::new(nl).file_name().unwrap().to_string_lossy().replace(".netlist.txt", "");
+            dump_phys(&ph, net.nin, 0, &format!("{dir}/{name}.phys.txt"));
+        }
         CombBlock { ph, ifc }
     }
     fn run(&self, ins: &[(&str, Vec<u64>)]) -> HashMap<String, Vec<u64>> {

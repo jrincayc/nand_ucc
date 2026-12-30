@@ -1,0 +1,7 @@
+wire,count,route,length_each_mm
+word loop,256,"S output winding 8 turns, then 1 turn through each of the 8 cores at the same (x, y) on plates 1 to 8; swamp 3.5 ohm",232.0
+row winding,16,"10 turns on each of the 16 select cores of row x, in series; row driver 0.73 A",1704.0
+column winding,16,"10 turns on each of the 16 select cores of column y, in series, opposite sense; column driver 0.73 A",1704.0
+bias winding,1,"5 turns on all 256 select cores in series, 0.5 A",12432.0
+sense line,8,"1 turn through each of the 256 cores of plane b, at least 2 ohm in the loop, to a 5-core sense chain",3884.0
+information line,16,"2 per plane (aiding and opposing, bipolar), through all 256 cores of the plane",3884.0
