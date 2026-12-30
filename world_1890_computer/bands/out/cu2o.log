@@ -1,0 +1,2 @@
+converged SCF energy = -224.443238715861
+RESULT cu2o: basis gth-szv-molopt-sr kmesh 2: VBM at path index 0 (G), CBM at 36 (G), indirect gap 1.019 eV, minimum direct gap on the path 1.019 eV, valence top width etc in out/cu2o_bands.csv
