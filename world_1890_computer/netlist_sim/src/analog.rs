@@ -256,7 +256,7 @@ impl Analog {
         static CUOX: std::sync::OnceLock<f64> = std::sync::OnceLock::new();
         let a = *CUOX.get_or_init(|| envf("NS_ACUOX", 0.0));
         if a > 0.0 {
-            return if x > 0.0 { k * (0.43 * (1.0 - (-x / (0.005 * a)).exp()) + x * 1.1 / a) } else { x * 11000.0 / a };
+            return if x > 0.0 { k * (0.43 * (1.0 - (-x / (0.005 * a)).exp()) + x * 1.1 / a) } else { x * envf("NS_ACUREV", 11000.0) / a };
         }
         if x > 0.0 { k * (1.752 * 0.02585 * (1.0 + x / 2.52e-9).ln() + x * 0.568) } else { x * 1e7 }
     }
