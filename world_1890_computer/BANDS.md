@@ -25,3 +25,11 @@ What this does and does not tell us about the diodes:
 
 ## Cu2O convergence
 szv, 2x2x2: 1.02 eV. dzvp, 3x3x3: 0.46 eV (file names `cu2o_dzvp_k3*`; in the repository the same data is still committed as `cu2o_dzvp_k2*` until renamed). Not yet run: dzvp at 2x2x2 (k-mesh convergence), a larger basis (tzvp), a hybrid functional. PBE gives 0.46 against 2.17 measured; this is the expected size of the PBE error for this oxide, not an error in the run. Band structure still would not give the junction knee, leakage or pulse rating.
+
+## Interface step (2026-12-30): copper work function and Cu2O ionization potential
+Question (Joshua): can the interface be computed from the band structure of the other material (copper)? Partly: bulk bands alone cannot give the alignment (the surface dipole is missing), so the plan is two slab calculations and a Schottky-Mott estimate.
+* `bands/cu_metal.py slab`: Cu(111), 5 layers, 12 A vacuum, PBE, Gaussian smearing; work function = vacuum level (plane-averaged Hartree plus local pseudopotential with G=0 removed, the zero of pyscf's eigenvalues) minus the Fermi level. **Check: it must give about 4.9 eV (measured 4.94); if it does not, the vacuum-level construction is wrong and nothing downstream counts.** `cu_metal.py bulk`: Cu bands relative to the Fermi level (d-band top, s-band bottom).
+* `bands/cu2o_slab.py`: Cu2O (110), 2 layers (8 Cu + 4 O, stoichiometric as built by ase; the surface termination is an assumption), ionization potential = vacuum level minus VBM. Not run, not validated.
+* Estimate: hole barrier of an ideal p-type Cu2O/Cu contact = IP(Cu2O) - work function(Cu). Compare with the knee of 0.43 V in `cuox.rs`. It is an ideal Schottky-Mott number: no interface states, no Fermi-level pinning, no graded oxide. Expect it to be good to a few tenths of an eV at best, about the size of the knee.
+* Status: **none of the three has produced a result.** On the 2-core build machine the copper bulk run did not finish in 17 minutes (4x4x4 k mesh, Cu with 11 valence electrons, 1e-6 precision), so all three are meant for your 8-core machine: `cd bands && ./run_interface.sh`. The copper slab runs first, so the validation comes before the Cu2O number.
+* Heavier next step (not scripted): an explicit Cu(111)/Cu2O(111) interface supercell, 100 or more atoms.
