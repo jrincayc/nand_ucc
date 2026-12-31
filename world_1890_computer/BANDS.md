@@ -12,7 +12,7 @@ Question (Joshua): can we calculate the real electronic band structure of the se
 | Si | 1.12 indirect | 0.83 indirect; CBM at 0.855 of Gamma-X (measured about 0.85); G15c 3.42 (measured 3.4); valence bottom -12.6 (measured -12.5) | 0.59 indirect; CBM at 0.83 of Gamma-X | Delta line, valence top Gamma |
 | Ge | 0.66 indirect (L), 0.80 direct (Gamma) | 0.95 at L, 1.22 at Gamma; CBM at L as measured but the gap is 0.3 eV too large | 0.06 (CBM at Gamma: wrong ordering, the well-known PBE failure for Ge) | |
 | PbS (galena, simulation only) | 0.41 direct at L | not done (needs non-local and spin-orbit terms) | 0.38 direct at L (agreement with 0.41 is partly luck: PBE underestimates and spin-orbit lowers the gap) | L |
-| Cu2O | 2.17 direct at Gamma | not applicable | **run not finished** (6 atoms with Cu 3d; the first density-fitted run did not finish in 45 minutes and a plane-wave-density run ran out of memory at 2x2x2 k with the larger basis; now gth-szv-molopt-sr, precision 1e-5, 2x2x2 k). Expect PBE to give about 0.5 eV, far below 2.17 | |
+| Cu2O | 2.17 direct at Gamma | not applicable | **0.46 direct at Gamma** (gth-dzvp-molopt-sr basis, 3x3x3 k, SCF energy -224.5128 Ha; run by Joshua; his command had a typo, so the file he named k2 is this 3x3x3 run). The minimal-basis (gth-szv-molopt-sr, 2x2x2) run gave 1.02 eV, so most of that value was basis error. The 0.46 eV is the PBE underestimate of the measured gap by about 1.7 eV. | Gamma (valence top and conduction bottom) |
 
 What this does and does not tell us about the diodes:
 * The band gap sets the scale of a junction's forward knee (Ge about 0.2 V, Si about 0.6 V in practice), but **the knee of a Cu2O/copper rectifier (0.43 V in the model) is a barrier height set by the interface, not by the bulk gap**, and the band structure does not give it. What it does give: the gap, effective masses (mobility, hence the series resistance 1.1 ohm.cm2 used in the model) and which valleys matter.
@@ -21,3 +21,7 @@ What this does and does not tell us about the diodes:
 
 ## Files
 `out/si_bands.csv`, `ge_bands.csv`, `pbs_bands.csv`, `cu2o_bands.csv` (DFT, 6 valence plus 6 conduction bands around the gap where available), `si_epm.csv`, `ge_epm.csv` (8 bands), logs. Rerun: `cd bands/epm && cargo build --release && ./target/release/epm si > ../out/si_epm.csv`; `cd bands && KMESH=3 BASIS=gth-dzvp python3 bands_dft.py si`.
+
+
+## Cu2O convergence
+szv, 2x2x2: 1.02 eV. dzvp, 3x3x3: 0.46 eV (file names `cu2o_dzvp_k3*`; in the repository the same data is still committed as `cu2o_dzvp_k2*` until renamed). Not yet run: dzvp at 2x2x2 (k-mesh convergence), a larger basis (tzvp), a hybrid functional. PBE gives 0.46 against 2.17 measured; this is the expected size of the PBE error for this oxide, not an error in the run. Band structure still would not give the junction knee, leakage or pulse rating.
