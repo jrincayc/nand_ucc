@@ -59,3 +59,15 @@ The analog model had given the Cu2O disc about 4 pF; it now uses 0.02 uF per cm2
 The disc capacitance did not change the result. **Orthonol + one 4 cm2 Cu2O disc per loop, clock 6.3 At, passes all four corners inside the assumed rating** (one sampled tick; weakest inhibit ONE 0.52 at the slow corner is the thin spot).
 
 `gen_cpu.py PROFILE=orthonol` now means this design (16 clock turns, 6.3 At, 1 disc per loop). CPU: 5,114 loops = 5,114 discs; 151,632 turns (1.2 km winding wire); strings of at most 8 cores, 635 strings, 4.9 kW from the rail with series resistors (cores 2.5 kW); memsel 144 strings (1.1 kW), memout 78 strings (0.6 kW): **about 6.6 kW from the rail for the clocked logic with resistor drive.** **Oxide area: 4 cm2 x about 7,100 logic loops (CPU 5,114, memsel 1,357, memout 600) = about 2.8 m2 of copper oxide for the loops alone** (the ROM select discs are separate); this is now the main manufacturing cost of the profile, against 35,355 smaller diodes before. The sine drive for 8-core strings of 16 turns is not sized yet.
+
+
+### Disc capacitance 0.2 uF/cm2 (barrier of tens of nanometres, Kuznetsov 1960), 2026-12-31
+
+Same Orthonol design (6.3 At, 4 cm2 disc, 28 us phase, one K1 tick): with 0.2 uF/cm2 (0.8 uF per disc) instead of 0.02 uF/cm2 the design **fails**:
+| corner | wrong reads | weakest ONE (inhibit / OR) | loop peak |
+|---|---|---|---|
+| slow | 13 (11 inhibit, 2 OR) | 0.43 / 0.47 | 0.435 A |
+| fast | 2 (inhibit) | 0.97 | 0.563 A |
+| random 1 | 0 | 0.64 / 0.78 | 0.556 A |
+| random 2 | 1 (OR) | 0.52 / 0.42 | 0.556 A |
+At 0.02 uF/cm2 all four corners had 0 wrong reads. So the Orthonol 4 cm2 result depends on the disc capacitance, and the barrier thickness (30 nm against 0.34 um) is the quantity that decides it. A thinner barrier needs a different design point (a larger clock, a smaller disc, or both; the smaller disc is over the rating), not yet searched. **Priority for the Cu2O experiment: measure the capacitance per cm2.**

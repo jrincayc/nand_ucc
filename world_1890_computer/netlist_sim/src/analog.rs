@@ -222,7 +222,7 @@ impl Analog {
                     k,
                     r: MID[5] * kr * (1.0 + BOOK[5] * pick(1.0)),
                     l: l * (1.0 + 0.15 * pick(0.0)),
-                    cap: { let a = envf("NS_ACUOX", 0.0); if a > 0.0 { 0.02 * a } else { 4.0e-6 / sil } },   // uF: Cu2O disc 0.02 uF per cm2 (MATERIAL_MATRIX.md)
+                    cap: { let a = envf("NS_ACUOX", 0.0); if a > 0.0 { envf("NS_ACUCAP", 0.02) * a } else { 4.0e-6 / sil } },   // uF: Cu2O disc 0.02 uF per cm2 (MATERIAL_MATRIX.md)
                     i: 0.0,
                     v: 0.0,
                     pi: 0.0,
