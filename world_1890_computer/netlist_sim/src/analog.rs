@@ -55,6 +55,7 @@ struct ALoop {
     v: f64,
     pi: f64,
     pv: f64,
+    peak: f64,
 }
 
 struct Rng(u64);
@@ -76,6 +77,7 @@ pub struct KindStat {
 }
 
 pub struct Analog {
+    reg_pre: std::collections::HashMap<usize, f64>,
     cores: Vec<ACore>,
     phi: Vec<f64>,
     psi: Vec<f64>,
@@ -227,6 +229,7 @@ impl Analog {
                     v: 0.0,
                     pi: 0.0,
                     pv: 0.0,
+                    peak: 0.0,
                 });
             }
         }
@@ -246,7 +249,7 @@ impl Analog {
         let n_loops = loops.len();
         Analog {
             cores, phi: vec![0.0; nt], psi: vec![0.0; nt], loops, level, by_level, send_by_level, amp, rise, phase, dt,
-            ph_n: nphys, ling: vec![], kinds, ticks: 0, ticks_bad_core: 0, ticks_bad_out: 0, first_bad: vec![], reg_pairs, taps,
+            reg_pre: Default::default(), ph_n: nphys, ling: vec![], kinds, ticks: 0, ticks_bad_core: 0, ticks_bad_out: 0, first_bad: vec![], reg_pairs, taps,
             peak_i: 0.0, n_loops, sine: if envf("NS_ASINE", 0.0) > 0.5 { Some([envf("NS_ASV", 60.0), envf("NS_ASN0", 29.0), envf("NS_ASNMAX", 70.0), envf("NS_ASRW", 0.15), envf("NS_ASVF", 0.5), envf("NS_ASRD", 2.0), envf("NS_ASSPREAD", 0.1)]) } else { None }, sine_stat: (9.0, 0.0, 0), out: vec![], closed: envf("NS_ACLOSED", 0.0) > 0.5, diverged: 0,
         }
     }
@@ -277,8 +280,11 @@ impl Analog {
             lp.v = 0.0;
             lp.pi = 0.0;
             lp.pv = 0.0;
+            lp.peak = 0.0;
         }
         self.ling.clear();
+        self.reg_pre.clear();
+        for &(_, rc) in &self.reg_pairs { self.reg_pre.insert(rc, self.phi[rc] / self.cores[rc].flux); }
         let mut bad_core = false;
         let mut first: Option<String> = None;
         let tmax = self.by_level.len() - 1;
@@ -440,6 +446,21 @@ impl Analog {
                     }
                     if change < 2e-4 { break; }
                 }
+                if let Ok(tr) = std::env::var("NS_ATRACE") {
+                    let ids: Vec<usize> = tr.split(',').filter_map(|x| x.trim().parse().ok()).collect();
+                    if st % ((steps / 6).max(1)) == 0 || st + 1 == steps {
+                        let mut line = String::new();
+                        for &c in &ids {
+                            if touched.binary_search(&c).is_ok() {
+                                line += &format!(" c{c}: phi {:.2} mmf {:+.3}", self.phi[c] / self.cores[c].flux, mmf[c]);
+                            }
+                        }
+                        if !line.is_empty() {
+                            let li: Vec<String> = act.iter().filter(|&&m| self.loops[m].w.iter().any(|&(c, _)| ids.contains(&c))).map(|&m| format!("L{m}:{:+.3}A", self.loops[m].i)).collect();
+                            eprintln!("TR lvl {s} t {:.1}us{} | {}", t, line, li.join(" "));
+                        }
+                    }
+                }
                 let old_tot: Vec<f64> = if self.sine.is_some() { driven.iter().map(|&c| self.phi[c] + self.psi[c]).collect() } else { vec![] };
                 for &c in &touched {
                     let core = self.cores[c];
@@ -462,6 +483,7 @@ impl Analog {
                     self.loops[m].pi = self.loops[m].i;
                     self.loops[m].pv = self.loops[m].v;
                     let a = self.loops[m].i.abs();
+                    if a > self.loops[m].peak { self.loops[m].peak = a; }
                     if a > self.peak_i { self.peak_i = a; }
                 }
             }
@@ -486,6 +508,14 @@ impl Analog {
         for &(cc, rc) in &self.reg_pairs.clone() {
             let frac = self.phi[rc] / self.cores[rc].flux;
             let want = (v[cc] & 1) == 1;
+            if std::env::var("NS_AREGDBG").is_ok() {
+                eprintln!("REG cap {cc} (lvl {}, kind {:?}) -> copy {rc} (lvl {}, kind {:?}, loops from it {}) pre-capture {:.2} final {:.2} want {}", self.level[cc], ph.cores[cc].k, if rc < nphys { self.level[rc] } else { 99 }, if rc < nphys { format!("{:?}", ph.cores[rc].k) } else { "ext".into() }, self.loops.iter().filter(|l| l.sender == rc).count(), self.reg_pre.get(&rc).copied().unwrap_or(-1.0), frac, want as u8);
+            }
+            if std::env::var("NS_AREGDBG").is_ok() && (frac > 0.5) != want {
+                for (m, lp) in self.loops.iter().enumerate().filter(|(_, l)| l.w.iter().skip(1).any(|&(c, _)| c == rc)) {
+                    eprintln!("   LOOP {m} sender {} lvl {} k {:.2} r {:.2} l {:.0} peak {:.3} A  w {:?}", lp.sender, lp.level, lp.k, lp.r, lp.l, lp.peak, lp.w);
+                }
+            }
             self.out.push((cc, frac > 0.5));
             let st = &mut self.kinds[0].1;
             if want { if frac < st.min_one { st.min_one = frac; } } else if frac > st.max_zero { st.max_zero = frac; }

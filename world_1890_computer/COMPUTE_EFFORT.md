@@ -27,3 +27,7 @@ Conclusion for the debate: simulations of this size cannot be run on any plausib
 | Orthonol whole-CPU analog run, 4 cm2 discs, 0.2 uF/cm2 and reverse 1,100 ohm.cm2 (NS_ACUREV), 4 runs on 2 cores | not finished after 2 h 18 min wall (about 70 CPU-min each; stopped) | <10 MB | The same four runs with reverse 11,000 ohm.cm2 took about 35 min, so the stiffer leakage slowed the solver by more than 4x. Result for this case: none. |
 
 | Orthonol analog, one tick, slow pattern, 1 run per core, dt 0.2 us | phase 28 us: 25 min; 56 us: 42 min; 112 us: 84 min | <10 MB | Run time scales with phase length, not with dt (dt 0.1 vs 0.2 changed time by 3%). |
+
+| Orthonol multi-tick analog (run_multi.sh), 2 runs on 2 cores | 14 us x 4 ticks: 24 min; 28 us x 3 ticks: 23.5 min | <10 MB | Cost depends on the digital run time, not strongly on ticks or phase here. |
+
+| Orthonol multi-tick analog, longer phases | 56 us x 4 ticks: 76 min; 112 us x 3 ticks: 66 min (2 runs in parallel on 2 cores) | <10 MB | |
