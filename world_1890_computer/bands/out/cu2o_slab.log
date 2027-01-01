@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/home/jjc/software/nandgen/nandgen/world_1890_computer/bands/cu2o_slab.py", line 8, in <module>
+    from ase.spacegroup import crystal
+ModuleNotFoundError: No module named 'ase'
