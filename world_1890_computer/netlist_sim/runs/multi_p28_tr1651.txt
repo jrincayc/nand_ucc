@@ -1,0 +1,151 @@
+physical netlist: 3610 cores = gates 754 + NOT 69 + ONE 35 + delay chain 2371 + fan-out copies 381
+  (core list holds 3561 entries incl. 66 sources)
+  T = 38 levels (even), address ready at level 5, read data enters at level 11 (memory 6 levels)
+  register write strobes at 3 distinct levels: [16, 32, 38]
+  register copies (readers) per register: {1: 44, 2: 6, 3: 1, 4: 1, 5: 1, 7: 3, 8: 1}
+    level 16: 36 registers, 70 register copy cores to write
+    level 32: 14 registers, 20 register copy cores to write
+    level 38: 7 registers, 7 register copy cores to write
+  fan-out legalisation: 108 consumer moves in 6 passes; structure checked, 12,800 random vectors equal to the NAND netlist
+analog: 10 source/ONE cores feed consumers at different levels (read at the earliest)
+TR lvl 19 t 0.1us c1651: phi 0.00 mmf +0.021 | L1857:+0.005A L1859:+0.005A
+TR lvl 19 t 4.7us c1651: phi 0.00 mmf +0.054 | L1857:+0.013A L1859:+0.014A
+TR lvl 19 t 9.3us c1651: phi 0.00 mmf +0.003 | L1857:+0.001A L1859:+0.001A
+TR lvl 19 t 13.9us c1651: phi 0.00 mmf -0.003 | L1857:-0.001A L1859:-0.001A
+TR lvl 19 t 18.5us c1651: phi 0.00 mmf +0.001 | L1857:+0.000A L1859:+0.000A
+TR lvl 19 t 23.1us c1651: phi 0.00 mmf +0.002 | L1857:+0.000A L1859:+0.000A
+TR lvl 19 t 27.7us c1651: phi 0.00 mmf -0.085 | L1857:-0.021A L1859:-0.021A
+TR lvl 19 t 27.9us c1651: phi 0.00 mmf -0.078 | L1857:-0.020A L1859:-0.020A
+TR lvl 20 t 0.1us c1651: phi 0.00 mmf -0.247 | L1860:+0.004A L1861:+0.004A L1857:-0.017A L1859:-0.017A
+TR lvl 20 t 4.7us c1651: phi 0.00 mmf -2.645 | L1860:+0.120A L1861:+0.120A L1857:+0.019A L1859:+0.019A
+TR lvl 20 t 9.3us c1651: phi 0.00 mmf -3.030 | L1860:+0.105A L1861:+0.105A L1857:+0.009A L1859:+0.011A
+TR lvl 20 t 13.9us c1651: phi 0.00 mmf -4.342 | L1860:+0.052A L1861:+0.052A L1857:+0.001A L1859:+0.002A
+TR lvl 20 t 18.5us c1651: phi 0.00 mmf -5.204 | L1860:+0.017A L1861:+0.017A L1857:-0.000A L1859:-0.000A
+TR lvl 20 t 23.1us c1651: phi 0.00 mmf -5.578 | L1860:+0.001A L1861:+0.001A L1857:-0.000A L1859:-0.000A
+TR lvl 20 t 27.7us c1651: phi 0.00 mmf -0.490 | L1860:-0.020A L1861:-0.020A L1857:-0.006A L1859:-0.003A
+TR lvl 20 t 27.9us c1651: phi 0.00 mmf -0.462 | L1860:-0.019A L1861:-0.019A L1857:-0.005A L1859:-0.002A
+TR lvl 21 t 0.1us c1651: phi 0.00 mmf -0.452 | L1860:-0.018A L1861:-0.018A L1857:-0.005A L1859:-0.002A
+TR lvl 21 t 4.7us c1651: phi 0.00 mmf -0.878 | L1860:-0.031A L1861:-0.043A L1857:+0.003A L1859:+0.001A
+TR lvl 21 t 9.3us c1651: phi 0.14 mmf +0.388 | L1860:+0.007A L1861:+0.029A L1857:-0.010A L1859:-0.013A
+TR lvl 21 t 13.9us c1651: phi 0.35 mmf +0.370 | L1860:+0.020A L1861:+0.011A L1857:-0.002A L1859:+0.000A
+TR lvl 21 t 18.5us c1651: phi 0.48 mmf +0.352 | L1860:+0.019A L1861:+0.007A L1857:+0.012A L1859:+0.013A
+TR lvl 21 t 23.1us c1651: phi 0.55 mmf +0.335 | L1860:+0.007A L1861:+0.020A L1857:+0.004A L1859:+0.004A
+TR lvl 21 t 27.7us c1651: phi 0.57 mmf +0.275 | L1860:+0.010A L1861:+0.013A L1857:-0.001A L1859:-0.001A
+TR lvl 21 t 27.9us c1651: phi 0.57 mmf +0.266 | L1860:+0.010A L1861:+0.013A L1857:-0.001A L1859:-0.001A
+TR lvl 22 t 0.1us c1651: phi 0.57 mmf +0.257 | L1860:+0.009A L1861:+0.012A L1857:-0.001A L1859:-0.001A
+TR lvl 22 t 4.7us c1651: phi 0.57 mmf +0.203 | L1860:+0.005A L1861:+0.012A L1857:-0.000A L1859:+0.000A
+TR lvl 22 t 9.3us c1651: phi 0.57 mmf +0.071 | L1860:+0.001A L1861:+0.004A L1857:+0.001A L1859:+0.001A
+TR lvl 22 t 13.9us c1651: phi 0.57 mmf +0.012 | L1860:+0.000A L1861:+0.001A L1857:+0.000A L1859:+0.000A
+TR lvl 22 t 18.5us c1651: phi 0.57 mmf -0.007 | L1860:-0.000A L1861:-0.001A L1857:-0.000A L1859:+0.000A
+TR lvl 22 t 23.1us c1651: phi 0.57 mmf -0.009 | L1860:-0.001A L1861:-0.000A L1857:+0.000A L1859:-0.000A
+TR lvl 22 t 27.7us c1651: phi 0.57 mmf -0.013 | L1860:-0.000A L1861:-0.001A L1857:+0.000A L1859:-0.000A
+TR lvl 22 t 27.9us c1651: phi 0.57 mmf -0.010 | L1860:-0.000A L1861:-0.000A L1857:-0.000A L1859:-0.000A
+TR lvl 23 t 0.1us c1651: phi 0.57 mmf -0.007 | L1860:-0.000A L1861:-0.000A L1859:-0.000A
+TR lvl 23 t 4.7us c1651: phi 0.57 mmf +0.039 | L1860:+0.001A L1861:+0.002A L1859:-0.000A
+TR lvl 23 t 9.3us c1651: phi 0.57 mmf +0.015 | L1860:+0.001A L1861:+0.000A L1859:-0.000A
+TR lvl 23 t 13.9us c1651: phi 0.57 mmf -0.005 | L1860:-0.000A L1861:-0.000A L1859:+0.000A
+TR lvl 23 t 18.5us c1651: phi 0.57 mmf -0.007 | L1860:-0.000A L1861:-0.000A L1859:+0.000A
+TR lvl 23 t 23.1us c1651: phi 0.57 mmf -0.001 | L1860:-0.000A L1861:+0.000A L1859:+0.000A
+TR lvl 23 t 27.7us c1651: phi 0.57 mmf +0.001 | L1860:-0.000A L1861:+0.000A L1859:+0.000A
+TR lvl 23 t 27.9us c1651: phi 0.57 mmf +0.001 | L1860:-0.000A L1861:+0.000A L1859:+0.000A
+TR lvl 24 t 0.1us c1651: phi 0.57 mmf +0.001 | L1861:+0.000A L1859:+0.000A
+TR lvl 24 t 4.7us c1651: phi 0.57 mmf +0.001 | L1861:+0.000A L1859:+0.000A
+TR lvl 24 t 9.3us c1651: phi 0.57 mmf +0.001 | L1861:+0.000A L1859:+0.000A
+TR lvl 24 t 13.9us c1651: phi 0.57 mmf +0.000 | L1861:-0.000A L1859:+0.000A
+TR lvl 24 t 18.5us c1651: phi 0.57 mmf +0.000 | L1861:-0.000A L1859:+0.000A
+TR lvl 24 t 23.1us c1651: phi 0.57 mmf -0.001 | L1861:-0.000A L1859:-0.000A
+TR lvl 24 t 27.7us c1651: phi 0.57 mmf -0.001 | L1861:-0.000A L1859:-0.000A
+TR lvl 24 t 27.9us c1651: phi 0.57 mmf -0.001 | L1861:-0.000A L1859:-0.000A
+TR lvl 25 t 0.1us c1651: phi 0.57 mmf -0.001 | L1861:-0.000A
+TR lvl 25 t 4.7us c1651: phi 0.57 mmf -0.001 | L1861:-0.000A
+TR lvl 25 t 9.3us c1651: phi 0.57 mmf -0.000 | L1861:-0.000A
+TR lvl 25 t 13.9us c1651: phi 0.57 mmf -0.000 | L1861:-0.000A
+TR lvl 25 t 18.5us c1651: phi 0.57 mmf -0.000 | L1861:-0.000A
+TR lvl 25 t 23.1us c1651: phi 0.57 mmf -0.000 | L1861:-0.000A
+TR lvl 25 t 27.7us c1651: phi 0.57 mmf +0.000 | L1861:+0.000A
+TR lvl 25 t 27.9us c1651: phi 0.57 mmf +0.000 | L1861:+0.000A
+TR lvl 26 t 0.1us c1651: phi 0.57 mmf +0.000 | L1861:+0.000A
+TR lvl 26 t 4.7us c1651: phi 0.57 mmf +0.001 | L1861:+0.000A
+TR lvl 26 t 9.3us c1651: phi 0.57 mmf +0.001 | L1861:+0.000A
+TR lvl 26 t 13.9us c1651: phi 0.57 mmf +0.001 | L1861:+0.000A
+TR lvl 26 t 18.5us c1651: phi 0.57 mmf +0.001 | L1861:+0.000A
+TR lvl 26 t 23.1us c1651: phi 0.57 mmf +0.001 | L1861:+0.000A
+TR lvl 26 t 27.7us c1651: phi 0.57 mmf +0.001 | L1861:+0.000A
+TR lvl 26 t 27.9us c1651: phi 0.57 mmf +0.001 | L1861:+0.000A
+TR lvl 27 t 0.1us c1651: phi 0.57 mmf +0.001 | L1861:+0.000A
+TR lvl 27 t 4.7us c1651: phi 0.57 mmf +0.001 | L1861:+0.000A
+TR lvl 27 t 9.3us c1651: phi 0.57 mmf -0.000 | L1861:-0.000A
+TR lvl 27 t 13.9us c1651: phi 0.57 mmf -0.000 | L1861:-0.000A
+TR lvl 27 t 18.5us c1651: phi 0.57 mmf -0.000 | L1861:-0.000A
+TR lvl 27 t 23.1us c1651: phi 0.57 mmf -0.000 | L1861:-0.000A
+TR lvl 27 t 27.7us c1651: phi 0.57 mmf -0.000 | L1861:-0.000A
+TR lvl 27 t 27.9us c1651: phi 0.57 mmf -0.000 | L1861:-0.000A
+TR lvl 19 t 0.1us c1651: phi 0.57 mmf +0.021 | L1857:+0.005A L1859:+0.005A
+TR lvl 19 t 4.7us c1651: phi 0.57 mmf +0.054 | L1857:+0.013A L1859:+0.014A
+TR lvl 19 t 9.3us c1651: phi 0.57 mmf +0.003 | L1857:+0.001A L1859:+0.001A
+TR lvl 19 t 13.9us c1651: phi 0.57 mmf -0.003 | L1857:-0.001A L1859:-0.001A
+TR lvl 19 t 18.5us c1651: phi 0.57 mmf +0.001 | L1857:+0.000A L1859:+0.000A
+TR lvl 19 t 23.1us c1651: phi 0.57 mmf +0.002 | L1857:+0.000A L1859:+0.000A
+TR lvl 19 t 27.7us c1651: phi 0.57 mmf -0.084 | L1857:-0.021A L1859:-0.021A
+TR lvl 19 t 27.9us c1651: phi 0.57 mmf -0.078 | L1857:-0.020A L1859:-0.020A
+TR lvl 20 t 0.1us c1651: phi 0.00 mmf -0.247 | L1860:+0.004A L1861:+0.004A L1857:-0.017A L1859:-0.017A
+TR lvl 20 t 4.7us c1651: phi 0.00 mmf -2.646 | L1860:+0.120A L1861:+0.120A L1857:+0.019A L1859:+0.019A
+TR lvl 20 t 9.3us c1651: phi 0.00 mmf -3.043 | L1860:+0.106A L1861:+0.104A L1857:+0.009A L1859:+0.011A
+TR lvl 20 t 13.9us c1651: phi 0.00 mmf -4.353 | L1860:+0.053A L1861:+0.051A L1857:+0.001A L1859:+0.002A
+TR lvl 20 t 18.5us c1651: phi 0.00 mmf -5.210 | L1860:+0.017A L1861:+0.016A L1857:-0.000A L1859:-0.000A
+TR lvl 20 t 23.1us c1651: phi 0.00 mmf -5.580 | L1860:+0.001A L1861:+0.001A L1857:-0.000A L1859:-0.000A
+TR lvl 20 t 27.7us c1651: phi 0.00 mmf -0.488 | L1860:-0.020A L1861:-0.020A L1857:-0.005A L1859:-0.003A
+TR lvl 20 t 27.9us c1651: phi 0.00 mmf -0.460 | L1860:-0.019A L1861:-0.019A L1857:-0.005A L1859:-0.003A
+TR lvl 21 t 0.1us c1651: phi 0.00 mmf -0.450 | L1860:-0.018A L1861:-0.018A L1857:-0.005A L1859:-0.002A
+TR lvl 21 t 4.7us c1651: phi 0.00 mmf -0.809 | L1860:-0.026A L1861:-0.042A L1857:+0.003A L1859:+0.001A
+TR lvl 21 t 9.3us c1651: phi 0.13 mmf +0.385 | L1860:+0.005A L1861:+0.031A L1857:-0.010A L1859:-0.012A
+TR lvl 21 t 13.9us c1651: phi 0.33 mmf +0.368 | L1860:+0.020A L1861:+0.011A L1857:-0.002A L1859:+0.000A
+TR lvl 21 t 18.5us c1651: phi 0.46 mmf +0.351 | L1860:+0.020A L1861:+0.005A L1857:+0.011A L1859:+0.013A
+TR lvl 21 t 23.1us c1651: phi 0.52 mmf +0.334 | L1860:+0.006A L1861:+0.020A L1857:+0.004A L1859:+0.004A
+TR lvl 21 t 27.7us c1651: phi 0.54 mmf +0.267 | L1860:+0.009A L1861:+0.013A L1857:-0.000A L1859:-0.001A
+TR lvl 21 t 27.9us c1651: phi 0.54 mmf +0.257 | L1860:+0.009A L1861:+0.013A L1857:-0.000A L1859:-0.001A
+TR lvl 22 t 0.1us c1651: phi 0.54 mmf +0.248 | L1860:+0.009A L1861:+0.012A L1857:-0.000A L1859:-0.001A
+TR lvl 22 t 4.7us c1651: phi 0.54 mmf +0.205 | L1860:+0.004A L1861:+0.013A L1857:-0.000A L1859:+0.000A
+TR lvl 22 t 9.3us c1651: phi 0.54 mmf +0.073 | L1860:+0.001A L1861:+0.005A L1857:+0.001A L1859:+0.001A
+TR lvl 22 t 13.9us c1651: phi 0.54 mmf +0.013 | L1860:+0.000A L1861:+0.001A L1857:+0.000A L1859:+0.000A
+TR lvl 22 t 18.5us c1651: phi 0.54 mmf -0.007 | L1860:-0.000A L1861:-0.000A L1857:-0.000A L1859:+0.000A
+TR lvl 22 t 23.1us c1651: phi 0.54 mmf -0.010 | L1860:-0.001A L1861:-0.000A L1857:-0.000A L1859:-0.000A
+TR lvl 22 t 27.7us c1651: phi 0.54 mmf -0.013 | L1860:-0.000A L1861:-0.001A L1857:+0.000A L1859:-0.000A
+TR lvl 22 t 27.9us c1651: phi 0.54 mmf -0.010 | L1860:-0.000A L1861:-0.000A L1857:+0.000A L1859:-0.000A
+TR lvl 23 t 0.1us c1651: phi 0.54 mmf -0.007 | L1860:-0.000A L1861:-0.000A L1857:+0.000A L1859:-0.000A
+TR lvl 23 t 4.7us c1651: phi 0.54 mmf +0.039 | L1860:+0.001A L1861:+0.002A L1857:+0.000A L1859:-0.000A
+TR lvl 23 t 9.3us c1651: phi 0.54 mmf +0.015 | L1860:+0.001A L1861:+0.001A L1857:+0.000A L1859:-0.000A
+TR lvl 23 t 13.9us c1651: phi 0.54 mmf -0.004 | L1860:-0.000A L1861:-0.000A L1857:+0.000A L1859:+0.000A
+TR lvl 23 t 18.5us c1651: phi 0.54 mmf -0.006 | L1860:-0.000A L1861:-0.000A L1857:-0.000A L1859:+0.000A
+TR lvl 23 t 23.1us c1651: phi 0.54 mmf -0.000 | L1860:-0.000A L1861:+0.000A L1857:-0.000A L1859:+0.000A
+TR lvl 23 t 27.7us c1651: phi 0.54 mmf +0.002 | L1860:-0.000A L1861:+0.000A L1857:-0.000A L1859:+0.000A
+TR lvl 23 t 27.9us c1651: phi 0.54 mmf +0.002 | L1860:-0.000A L1861:+0.000A L1857:-0.000A L1859:+0.000A
+TR lvl 24 t 0.1us c1651: phi 0.54 mmf +0.002 | L1861:+0.000A L1857:-0.000A L1859:+0.000A
+TR lvl 24 t 4.7us c1651: phi 0.54 mmf -0.001 | L1861:-0.000A L1857:-0.000A L1859:+0.000A
+TR lvl 24 t 9.3us c1651: phi 0.54 mmf -0.001 | L1861:-0.000A L1857:-0.000A L1859:+0.000A
+TR lvl 24 t 13.9us c1651: phi 0.54 mmf -0.001 | L1861:-0.000A L1857:-0.000A L1859:+0.000A
+TR lvl 24 t 18.5us c1651: phi 0.54 mmf -0.000 | L1861:-0.000A L1857:+0.000A L1859:+0.000A
+TR lvl 24 t 23.1us c1651: phi 0.54 mmf -0.001 | L1861:-0.000A L1857:+0.000A L1859:-0.000A
+TR lvl 24 t 27.7us c1651: phi 0.54 mmf -0.001 | L1861:-0.000A L1857:+0.000A L1859:-0.000A
+TR lvl 24 t 27.9us c1651: phi 0.54 mmf -0.001 | L1861:-0.000A L1857:+0.000A L1859:-0.000A
+TR lvl 25 t 0.1us c1651: phi 0.54 mmf -0.001 | L1861:-0.000A L1857:+0.000A
+TR lvl 25 t 4.7us c1651: phi 0.54 mmf -0.001 | L1861:-0.000A L1857:+0.000A
+TR lvl 25 t 9.3us c1651: phi 0.54 mmf -0.000 | L1861:-0.000A L1857:+0.000A
+TR lvl 25 t 13.9us c1651: phi 0.54 mmf -0.000 | L1861:-0.000A L1857:+0.000A
+TR lvl 25 t 18.5us c1651: phi 0.54 mmf +0.000 | L1861:-0.000A L1857:+0.000A
+TR lvl 25 t 23.1us c1651: phi 0.54 mmf +0.000 | L1861:-0.000A L1857:+0.000A
+TR lvl 25 t 27.7us c1651: phi 0.54 mmf -0.000 | L1861:-0.000A L1857:-0.000A
+TR lvl 25 t 27.9us c1651: phi 0.54 mmf -0.000 | L1861:-0.000A L1857:-0.000A
+analog layer 2: 3561 cores, 3787 loops, 2 ticks run
+  ticks with any wrong core before its read: 1 ; ticks with a wrong register capture: 2
+  peak loop current 0.448 A
+  kind              reads   wrong  weakest ONE  strongest ZERO
+  source/register       236       0       1.00       0.81
+  ONE                    70       0       1.00       0.00
+  NOT                   138       0       0.87       0.23
+  inhibit               900       0       0.52       0.32
+  OR                    608       1       1.00       0.57
+  delay                5170       0       1.00       0.48
+  first problems: tick 100 register copy 380 wants 0 got 0.80 (tick 100)
+  first problems: tick 101 level 20 core 1651 (OR) wants 0 flux 0.57 (tick 101)
+data/K1.prog.txt: 26475 ticks, ram equal arm equal (1200 writes) (990.8s) -> PASS

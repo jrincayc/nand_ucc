@@ -10,7 +10,7 @@ Why this file exists (Joshua, 2026-12-31): (1) someone replicating the work shou
 | Ge DFT, same settings | 2 cores | a few minutes (not timed) | not measured | |
 | PbS DFT, gth-dzvp-molopt-sr, 3x3x3 k | 2 cores | about 7 min | not measured | |
 | Cu2O DFT, gth-szv-molopt-sr, 2x2x2 k, precision 1e-5 | Joshua's 8-core machine | about 22 min (170 CPU-minutes) | 3.5 GB | 2 cores here did not finish in 30 min |
-| Cu2O DFT, gth-dzvp-molopt-sr, 3x3x3 k, precision 1e-6 | Joshua's 8-core, 32 GB machine | (wall time to be added by Joshua) | (to be added) | gap 0.46 eV |
+| Cu2O DFT, gth-dzvp-molopt-sr, 3x3x3 k, precision 1e-6 | Joshua's 8-core, 32 GB machine (Fedora, /usr/bin/time -v) | 4 h 20 min 42 s wall; 760 % CPU; 110,532 s user + 8,350 s system (about 33 CPU-hours) | 7.0 GB peak resident (7,034,756 kB) | gap 0.46 eV; no swapping. On 2 cores this would take about 17 h wall and needs the same 7 GB. |
 | Cu2O DFT, density fitting, gth-dzvp-molopt-sr, 2x2x2 k | 2 cores | did not finish in 45 min | about 2 to 3 GB | stopped |
 | Cu bulk DFT, 4x4x4 k, gth-dzvp-molopt-sr, 1e-6 | 2 cores | did not finish in 17 min | 3.9 GB | stopped; Cu has 11 valence electrons |
 | whole-CPU analog run, one sampled K1 tick, 28 us phase, dt 0.1 us (netlist_sim) | 1 core | 160 s | not measured | one tick of 26,475 |

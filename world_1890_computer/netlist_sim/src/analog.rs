@@ -290,6 +290,8 @@ impl Analog {
         let tmax = self.by_level.len() - 1;
         let steps = (self.phase / self.dt) as usize;
         let ton = self.phase - 2.0;
+        let fall = envf("NS_AFALL", 1.0);
+        let bias = envf("NS_ABIAS", 0.0);   // At of DC reset bias held on every core (negative = toward ZERO)
         let mut mmf = vec![0.0f64; self.cores.len()];
         let mut pre = vec![-1.0f64; self.cores.len()];
         let cons_n: Vec<usize> = (0..self.cores.len()).map(|i| self.loops.iter().filter(|l| l.sender == i).count()).collect();
@@ -389,9 +391,9 @@ impl Analog {
             let mut str_pk: Vec<f64> = vec![0.0; strs.len()];
             for st in 0..steps {
                 let t = (st as f64 + 0.5) * dt;
-                let pulse = (t / self.rise).min(1.0).min((ton - t).max(0.0));
+                let pulse = (t / self.rise).min(1.0).min(((ton - t) / fall).max(0.0));
                 for &c in &touched {
-                    mmf[c] = 0.0;
+                    mmf[c] = -bias;
                 }
                 if let Some(sc) = self.sine {
                     for (mem, _, is) in strs.iter() {

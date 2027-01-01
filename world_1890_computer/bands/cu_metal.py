@@ -25,9 +25,18 @@ kpts = cell.make_kpts(km)
 mf = dft.KRKS(cell, kpts); mf.xc = "pbe"
 mf = mf.smearing(sigma=sig, method="gaussian") if hasattr(mf, "smearing") else dft.addons.smearing_(mf, sigma=sig, method="gaussian")
 mf.conv_tol = 1e-7; mf.max_cycle = 80
+mf.chkfile = f"out/cu_{mode}.chk"   # so a failure after the SCF does not cost the SCF again (pyscf: mf.update(chkfile) reloads the density)
 mf.kernel()
-print("converged", mf.converged, "E", mf.e_tot, "Fermi level (Ha, eigenvalue zero)", mf.mu, flush=True)
-EF = mf.mu * HARTREE2EV
+# Fermi level: computed here from the converged eigenvalues (Gaussian smearing, same sigma, electron count = cell.nelectron) so that it does not depend on
+# which attribute pyscf versions use ('mu' older, 'mu0' in 2.15); pyscf's own value, if present, is printed for comparison.
+from scipy.special import erfc
+from scipy.optimize import brentq
+eks = np.array([np.asarray(e) for e in mf.mo_energy_kpts]) if hasattr(mf, "mo_energy_kpts") else np.array([np.asarray(e) for e in mf.mo_energy])
+nk = len(eks)
+mu = brentq(lambda m: 2.0 * np.sum(0.5 * erfc((eks - m) / sig)) / nk - cell.nelectron, eks.min() - 1.0, eks.max() + 1.0)
+print("pyscf mu:", getattr(mf, "mu", None), "mu0:", getattr(mf, "mu0", None), "recomputed:", mu, flush=True)
+print("converged", mf.converged, "E", mf.e_tot, "Fermi level (Ha, eigenvalue zero)", mu, flush=True)
+EF = mu * HARTREE2EV
 if mode == "bulk":
     pts = [("L", [.5,.5,.5]), ("G", [0,0,0]), ("X", [.5,0,.5]), ("W", [.5,.25,.75]), ("K", [.375,.375,.75]), ("G", [0,0,0])]
     kl, lab = [], []

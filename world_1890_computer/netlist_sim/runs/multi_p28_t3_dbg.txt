@@ -1,0 +1,108 @@
+physical netlist: 3610 cores = gates 754 + NOT 69 + ONE 35 + delay chain 2371 + fan-out copies 381
+  (core list holds 3561 entries incl. 66 sources)
+  T = 38 levels (even), address ready at level 5, read data enters at level 11 (memory 6 levels)
+  register write strobes at 3 distinct levels: [16, 32, 38]
+  register copies (readers) per register: {1: 44, 2: 6, 3: 1, 4: 1, 5: 1, 7: 3, 8: 1}
+    level 16: 36 registers, 70 register copy cores to write
+    level 32: 14 registers, 20 register copy cores to write
+    level 38: 7 registers, 7 register copy cores to write
+  fan-out legalisation: 108 consumer moves in 6 passes; structure checked, 12,800 random vectors equal to the NAND netlist
+analog: 10 source/ONE cores feed consumers at different levels (read at the earliest)
+WEAK 0.55 lvl 10 core 951 Inh a=789 pre 1.00 (ref 1) b=915 pre 0.00 (ref 0) fan a/b loops: 2/2
+      loop k=1.15 r=4.00 l=70: 789:Dly:12:ref1:lvl9  951:Inh:2:ref1:lvl10
+      loop k=1.15 r=4.00 l=70: 915:Inh:12:ref0:lvl9  951:Inh:-3:ref1:lvl10
+WEAK 0.55 lvl 11 core 969 Inh a=844 pre 1.00 (ref 1) b=932 pre 0.00 (ref 0) fan a/b loops: 2/2
+      loop k=1.15 r=4.00 l=70: 844:Dly:12:ref1:lvl10  969:Inh:2:ref1:lvl11
+      loop k=1.15 r=4.00 l=70: 932:Inh:12:ref0:lvl10  969:Inh:-3:ref1:lvl11
+WEAK 0.55 lvl 17 core 1579 Inh a=1425 pre 1.00 (ref 1) b=1157 pre 0.00 (ref 0) fan a/b loops: 2/1
+      loop k=1.15 r=4.00 l=70: 1157:Dly:12:ref0:lvl16  1579:Inh:-3:ref1:lvl17
+      loop k=1.15 r=4.00 l=70: 1425:Inh:12:ref1:lvl16  1579:Inh:2:ref1:lvl17
+WEAK 0.55 lvl 17 core 1583 Inh a=1428 pre 1.00 (ref 1) b=1175 pre 0.00 (ref 0) fan a/b loops: 2/1
+      loop k=1.15 r=4.00 l=70: 1175:Dly:12:ref0:lvl16  1583:Inh:-3:ref1:lvl17
+      loop k=1.15 r=4.00 l=70: 1428:Inh:12:ref1:lvl16  1583:Inh:2:ref1:lvl17
+WEAK 0.55 lvl 17 core 1588 Inh a=1431 pre 1.00 (ref 1) b=1193 pre 0.00 (ref 0) fan a/b loops: 2/1
+      loop k=1.15 r=4.00 l=70: 1193:Dly:12:ref0:lvl16  1588:Inh:-3:ref1:lvl17
+      loop k=1.15 r=4.00 l=70: 1431:Inh:12:ref1:lvl16  1588:Inh:2:ref1:lvl17
+WEAK 0.55 lvl 17 core 1597 Inh a=1434 pre 1.00 (ref 1) b=1211 pre 0.00 (ref 0) fan a/b loops: 2/1
+      loop k=1.15 r=4.00 l=70: 1211:Dly:12:ref0:lvl16  1597:Inh:-3:ref1:lvl17
+      loop k=1.15 r=4.00 l=70: 1434:Inh:12:ref1:lvl16  1597:Inh:2:ref1:lvl17
+WEAK 0.55 lvl 17 core 1606 Inh a=1437 pre 1.00 (ref 1) b=1229 pre 0.00 (ref 0) fan a/b loops: 2/1
+      loop k=1.15 r=4.00 l=70: 1229:Dly:12:ref0:lvl16  1606:Inh:-3:ref1:lvl17
+      loop k=1.15 r=4.00 l=70: 1437:Inh:12:ref1:lvl16  1606:Inh:2:ref1:lvl17
+WEAK 0.55 lvl 17 core 1617 Inh a=1440 pre 1.00 (ref 1) b=1247 pre 0.00 (ref 0) fan a/b loops: 2/1
+      loop k=1.15 r=4.00 l=70: 1247:Dly:12:ref0:lvl16  1617:Inh:-3:ref1:lvl17
+      loop k=1.15 r=4.00 l=70: 1440:Inh:12:ref1:lvl16  1617:Inh:2:ref1:lvl17
+WEAK 0.55 lvl 17 core 1626 Inh a=1443 pre 1.00 (ref 1) b=1265 pre 0.00 (ref 0) fan a/b loops: 2/1
+      loop k=1.15 r=4.00 l=70: 1265:Dly:12:ref0:lvl16  1626:Inh:-3:ref1:lvl17
+      loop k=1.15 r=4.00 l=70: 1443:Inh:12:ref1:lvl16  1626:Inh:2:ref1:lvl17
+WEAK 0.55 lvl 21 core 1808 Inh a=1713 pre 1.00 (ref 1) b=416 pre 0.00 (ref 0) fan a/b loops: 2/1
+      loop k=1.15 r=4.00 l=70: 416:Dly:12:ref0:lvl20  1808:Inh:-3:ref1:lvl21
+      loop k=1.15 r=4.00 l=70: 1713:Inh:12:ref1:lvl20  1808:Inh:2:ref1:lvl21
+WEAK 0.52 lvl 23 core 1708 Inh a=1680 pre 1.00 (ref 1) b=1694 pre 0.00 (ref 0) fan a/b loops: 2/1
+      loop k=1.15 r=4.00 l=70: 1680:Or:12:ref1:lvl22  1708:Inh:2:ref1:lvl23
+      loop k=1.15 r=4.00 l=70: 1694:Dly:12:ref0:lvl22  1708:Inh:-3:ref1:lvl23
+WEAK 0.54 lvl 6 core 936 Inh a=741 pre 1.00 (ref 1) b=749 pre 0.01 (ref 0) fan a/b loops: 2/2
+      loop k=1.15 r=4.00 l=70: 741:Inh:12:ref1:lvl5  936:Inh:2:ref1:lvl6
+      loop k=1.15 r=4.00 l=70: 749:Inh:12:ref0:lvl5  936:Inh:-3:ref1:lvl6
+WEAK 0.57 lvl 10 core 951 Inh a=789 pre 1.00 (ref 1) b=915 pre 0.00 (ref 0) fan a/b loops: 2/2
+      loop k=1.15 r=4.00 l=70: 789:Dly:12:ref1:lvl9  951:Inh:2:ref1:lvl10
+      loop k=1.15 r=4.00 l=70: 915:Inh:12:ref0:lvl9  951:Inh:-3:ref1:lvl10
+WEAK 0.57 lvl 11 core 969 Inh a=844 pre 1.00 (ref 1) b=932 pre 0.00 (ref 0) fan a/b loops: 2/2
+      loop k=1.15 r=4.00 l=70: 844:Dly:12:ref1:lvl10  969:Inh:2:ref1:lvl11
+      loop k=1.15 r=4.00 l=70: 932:Inh:12:ref0:lvl10  969:Inh:-3:ref1:lvl11
+WEAK 0.74 lvl 17 core 1579 Inh a=1425 pre 1.00 (ref 1) b=1157 pre 0.32 (ref 0) fan a/b loops: 2/1
+      loop k=1.15 r=4.00 l=70: 1157:Dly:12:ref0:lvl16  1579:Inh:-3:ref1:lvl17
+      loop k=1.15 r=4.00 l=70: 1425:Inh:12:ref1:lvl16  1579:Inh:2:ref1:lvl17
+WEAK 0.58 lvl 17 core 1583 Inh a=1428 pre 1.00 (ref 1) b=1175 pre 0.24 (ref 0) fan a/b loops: 2/1
+      loop k=1.15 r=4.00 l=70: 1175:Dly:12:ref0:lvl16  1583:Inh:-3:ref1:lvl17
+      loop k=1.15 r=4.00 l=70: 1428:Inh:12:ref1:lvl16  1583:Inh:2:ref1:lvl17
+WEAK 0.82 lvl 17 core 1588 Inh a=1431 pre 1.00 (ref 1) b=1193 pre 0.32 (ref 0) fan a/b loops: 2/1
+      loop k=1.15 r=4.00 l=70: 1193:Dly:12:ref0:lvl16  1588:Inh:-3:ref1:lvl17
+      loop k=1.15 r=4.00 l=70: 1431:Inh:12:ref1:lvl16  1588:Inh:2:ref1:lvl17
+WEAK 0.59 lvl 17 core 1597 Inh a=1434 pre 1.00 (ref 1) b=1211 pre 0.24 (ref 0) fan a/b loops: 2/1
+      loop k=1.15 r=4.00 l=70: 1211:Dly:12:ref0:lvl16  1597:Inh:-3:ref1:lvl17
+      loop k=1.15 r=4.00 l=70: 1434:Inh:12:ref1:lvl16  1597:Inh:2:ref1:lvl17
+WEAK 0.58 lvl 17 core 1617 Inh a=1440 pre 1.00 (ref 1) b=1247 pre 0.24 (ref 0) fan a/b loops: 2/1
+      loop k=1.15 r=4.00 l=70: 1247:Dly:12:ref0:lvl16  1617:Inh:-3:ref1:lvl17
+      loop k=1.15 r=4.00 l=70: 1440:Inh:12:ref1:lvl16  1617:Inh:2:ref1:lvl17
+WEAK 0.67 lvl 17 core 1626 Inh a=1443 pre 1.00 (ref 1) b=1265 pre 0.24 (ref 0) fan a/b loops: 2/1
+      loop k=1.15 r=4.00 l=70: 1265:Dly:12:ref0:lvl16  1626:Inh:-3:ref1:lvl17
+      loop k=1.15 r=4.00 l=70: 1443:Inh:12:ref1:lvl16  1626:Inh:2:ref1:lvl17
+DBG own 0.57 tick 101 lvl 20 core 1651 Or a=1648 (lvl 19, ref 0, pre 0.00) b=1650 (lvl 19, ref 0, pre 0.00) want 0
+WEAK 0.54 lvl 23 core 1708 Inh a=1680 pre 1.00 (ref 1) b=1694 pre 0.24 (ref 0) fan a/b loops: 2/1
+      loop k=1.15 r=4.00 l=70: 1680:Or:12:ref1:lvl22  1708:Inh:2:ref1:lvl23
+      loop k=1.15 r=4.00 l=70: 1694:Dly:12:ref0:lvl22  1708:Inh:-3:ref1:lvl23
+DBG own 0.70 tick 102 lvl 3 core 1947 Or a=1943 (lvl 2, ref 0, pre 0.00) b=1946 (lvl 2, ref 0, pre 0.00) want 0
+DBG own 0.58 tick 102 lvl 3 core 1948 Or a=1943 (lvl 2, ref 0, pre 0.00) b=1946 (lvl 2, ref 0, pre 0.00) want 0
+WEAK 0.57 lvl 6 core 937 Inh a=749 pre 1.00 (ref 1) b=740 pre 0.32 (ref 0) fan a/b loops: 2/2
+      loop k=1.15 r=4.00 l=70: 740:Inh:12:ref0:lvl5  937:Inh:-3:ref1:lvl6
+      loop k=1.15 r=4.00 l=70: 749:Inh:12:ref1:lvl5  937:Inh:2:ref1:lvl6
+WEAK 0.59 lvl 10 core 951 Inh a=789 pre 1.00 (ref 1) b=915 pre 0.00 (ref 0) fan a/b loops: 2/2
+      loop k=1.15 r=4.00 l=70: 789:Dly:12:ref1:lvl9  951:Inh:2:ref1:lvl10
+      loop k=1.15 r=4.00 l=70: 915:Inh:12:ref0:lvl9  951:Inh:-3:ref1:lvl10
+WEAK 0.59 lvl 11 core 969 Inh a=844 pre 1.00 (ref 1) b=932 pre 0.00 (ref 0) fan a/b loops: 2/2
+      loop k=1.15 r=4.00 l=70: 844:Dly:12:ref1:lvl10  969:Inh:2:ref1:lvl11
+      loop k=1.15 r=4.00 l=70: 932:Inh:12:ref0:lvl10  969:Inh:-3:ref1:lvl11
+WEAK 0.76 lvl 17 core 1579 Inh a=1425 pre 1.00 (ref 1) b=1157 pre 0.30 (ref 0) fan a/b loops: 2/1
+      loop k=1.15 r=4.00 l=70: 1157:Dly:12:ref0:lvl16  1579:Inh:-3:ref1:lvl17
+      loop k=1.15 r=4.00 l=70: 1425:Inh:12:ref1:lvl16  1579:Inh:2:ref1:lvl17
+WEAK 0.61 lvl 17 core 1597 Inh a=1434 pre 1.00 (ref 1) b=1211 pre 0.22 (ref 0) fan a/b loops: 2/1
+      loop k=1.15 r=4.00 l=70: 1211:Dly:12:ref0:lvl16  1597:Inh:-3:ref1:lvl17
+      loop k=1.15 r=4.00 l=70: 1434:Inh:12:ref1:lvl16  1597:Inh:2:ref1:lvl17
+WEAK 0.53 lvl 19 core 1719 Inh a=1580 pre 1.00 (ref 1) b=1462 pre 0.32 (ref 0) fan a/b loops: 2/2
+      loop k=1.15 r=4.00 l=70: 1462:Dly:12:ref0:lvl18  1719:Inh:-3:ref1:lvl19
+      loop k=1.15 r=4.00 l=70: 1580:Or:12:ref1:lvl18  1719:Inh:2:ref1:lvl19
+analog layer 2: 3561 cores, 3787 loops, 3 ticks run
+  ticks with any wrong core before its read: 2 ; ticks with a wrong register capture: 3
+  peak loop current 0.448 A
+  kind              reads   wrong  weakest ONE  strongest ZERO
+  source/register       354       0       1.00       0.81
+  ONE                   105       0       1.00       0.00
+  NOT                   207       0       0.87       0.25
+  inhibit              1350       0       0.52       0.33
+  OR                    912       3       1.00       0.70
+  delay                7755       0       1.00       0.48
+  first problems: tick 100 register copy 380 wants 0 got 0.80 (tick 100)
+  first problems: tick 101 level 20 core 1651 (OR) wants 0 flux 0.57 (tick 101)
+  first problems: tick 102 level 3 core 1947 (OR) wants 0 flux 0.70 (tick 102)
+data/K1.prog.txt: 26475 ticks, ram equal arm equal (1200 writes) (1573.6s) -> PASS
