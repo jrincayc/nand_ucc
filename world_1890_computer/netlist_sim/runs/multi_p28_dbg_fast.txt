@@ -1,0 +1,48 @@
+physical netlist: 3610 cores = gates 754 + NOT 69 + ONE 35 + delay chain 2371 + fan-out copies 381
+  (core list holds 3561 entries incl. 66 sources)
+  T = 38 levels (even), address ready at level 5, read data enters at level 11 (memory 6 levels)
+  register write strobes at 3 distinct levels: [16, 32, 38]
+  register copies (readers) per register: {1: 44, 2: 6, 3: 1, 4: 1, 5: 1, 7: 3, 8: 1}
+    level 16: 36 registers, 70 register copy cores to write
+    level 32: 14 registers, 20 register copy cores to write
+    level 38: 7 registers, 7 register copy cores to write
+  fan-out legalisation: 108 consumer moves in 6 passes; structure checked, 12,800 random vectors equal to the NAND netlist
+analog: 10 source/ONE cores feed consumers at different levels (read at the earliest)
+DBG own 1.00 tick 100 lvl 5 core 740 Inh a=730 (lvl 4, ref 1, pre 1.00) b=732 (lvl 4, ref 1, pre 1.00) want 0
+DBG own 1.00 tick 100 lvl 5 core 741 Inh a=729 (lvl 4, ref 1, pre 1.00) b=732 (lvl 4, ref 1, pre 1.00) want 0
+DBG own 0.78 tick 100 lvl 5 core 748 Inh a=745 (lvl 4, ref 1, pre 1.00) b=747 (lvl 4, ref 1, pre 1.00) want 0
+DBG own 0.78 tick 100 lvl 5 core 749 Inh a=745 (lvl 4, ref 1, pre 1.00) b=747 (lvl 4, ref 1, pre 1.00) want 0
+DBG own 0.79 tick 100 lvl 5 core 761 Inh a=759 (lvl 4, ref 1, pre 1.00) b=760 (lvl 4, ref 1, pre 1.00) want 0
+DBG own 0.79 tick 100 lvl 5 core 762 Inh a=759 (lvl 4, ref 1, pre 1.00) b=760 (lvl 4, ref 1, pre 1.00) want 0
+DBG own 1.00 tick 101 lvl 1 core 2990 Inh a=2988 (lvl 0, ref 1, pre 1.00) b=364 (lvl 0, ref 1, pre 1.00) want 0
+DBG own 1.00 tick 101 lvl 1 core 2992 Inh a=2991 (lvl 0, ref 1, pre 1.00) b=364 (lvl 0, ref 1, pre 1.00) want 0
+DBG own 0.52 tick 101 lvl 16 core 1157 Dly a=1156 (lvl 15, ref 0, pre 0.02) b=1156 (lvl 15, ref 0, pre 0.02) want 0
+DBG own 0.53 tick 101 lvl 16 core 1193 Dly a=1192 (lvl 15, ref 0, pre 0.02) b=1192 (lvl 15, ref 0, pre 0.02) want 0
+DBG own 0.54 tick 101 lvl 16 core 1229 Dly a=1228 (lvl 15, ref 0, pre 0.02) b=1228 (lvl 15, ref 0, pre 0.02) want 0
+DBG own 0.82 tick 101 lvl 18 core 1460 Dly a=1459 (lvl 17, ref 0, pre 0.04) b=1459 (lvl 17, ref 0, pre 0.04) want 0
+DBG own 0.54 tick 101 lvl 20 core 416 Dly a=415 (lvl 19, ref 0, pre 0.02) b=415 (lvl 19, ref 0, pre 0.02) want 0
+DBG own 1.00 tick 101 lvl 20 core 1651 Or a=1648 (lvl 19, ref 0, pre 0.01) b=1650 (lvl 19, ref 0, pre 0.00) want 0
+DBG own 0.56 tick 102 lvl 1 core 190 Dly a=189 (lvl 0, ref 0, pre 0.00) b=189 (lvl 0, ref 0, pre 0.00) want 0
+DBG own 1.00 tick 102 lvl 1 core 2990 Inh a=2988 (lvl 0, ref 1, pre 1.00) b=364 (lvl 0, ref 1, pre 1.00) want 0
+DBG own 1.00 tick 102 lvl 1 core 2992 Inh a=2991 (lvl 0, ref 1, pre 1.00) b=364 (lvl 0, ref 1, pre 1.00) want 0
+DBG own 1.00 tick 102 lvl 3 core 1947 Or a=1943 (lvl 2, ref 0, pre 0.00) b=1946 (lvl 2, ref 0, pre 0.00) want 0
+DBG own 0.89 tick 102 lvl 3 core 1948 Or a=1943 (lvl 2, ref 0, pre 0.00) b=1946 (lvl 2, ref 0, pre 0.00) want 0
+DBG own 1.00 tick 102 lvl 6 core 858 Inh a=857 (lvl 5, ref 1, pre 1.00) b=750 (lvl 5, ref 1, pre 1.00) want 0
+DBG own 0.89 tick 102 lvl 6 core 859 Inh a=857 (lvl 5, ref 1, pre 1.00) b=750 (lvl 5, ref 1, pre 1.00) want 0
+DBG own 0.63 tick 102 lvl 18 core 1584 Or a=1582 (lvl 17, ref 0, pre 0.03) b=1583 (lvl 17, ref 0, pre 0.27) want 0
+DBG own 0.65 tick 102 lvl 18 core 1618 Or a=1616 (lvl 17, ref 0, pre 0.03) b=1617 (lvl 17, ref 0, pre 0.27) want 0
+DBG own 0.58 tick 102 lvl 20 core 1639 Or a=1636 (lvl 19, ref 0, pre 0.15) b=1638 (lvl 19, ref 0, pre 1.00) want 0
+analog layer 2: 3561 cores, 3787 loops, 3 ticks run
+  ticks with any wrong core before its read: 3 ; ticks with a wrong register capture: 3
+  peak loop current 0.633 A
+  kind              reads   wrong  weakest ONE  strongest ZERO
+  source/register       354       0       1.00       1.00
+  ONE                   105       0       1.00       0.00
+  NOT                   207       6       1.00       1.00
+  inhibit              1350      78       0.88       1.00
+  OR                    912      12       1.00       1.00
+  delay                7755      23       1.00       0.82
+  first problems: tick 100 level 5 core 740 (inhibit) wants 0 flux 1.00 (tick 100)
+  first problems: tick 101 level 1 core 2990 (NOT) wants 0 flux 1.00 (tick 101)
+  first problems: tick 102 level 1 core 190 (delay) wants 0 flux 0.56 (tick 102)
+data/K1.prog.txt: 26475 ticks, ram equal arm equal (1200 writes) (1926.2s) -> PASS

@@ -31,3 +31,6 @@ Conclusion for the debate: simulations of this size cannot be run on any plausib
 | Orthonol multi-tick analog (run_multi.sh), 2 runs on 2 cores | 14 us x 4 ticks: 24 min; 28 us x 3 ticks: 23.5 min | <10 MB | Cost depends on the digital run time, not strongly on ticks or phase here. |
 
 | Orthonol multi-tick analog, longer phases | 56 us x 4 ticks: 76 min; 112 us x 3 ticks: 66 min (2 runs in parallel on 2 cores) | <10 MB | |
+
+| Orthonol multi-tick analog at 56 us, 3 ticks, 2 runs in parallel | fast 48 min, random1 52 min | <10 MB | at 28 us: 24-28 min |
+| Orthonol 28 µs x3 ticks, random1/fast, L35, cap 0.005 or 0.02 | 21-29 min each, 2 in parallel on 2 cores | small |

@@ -211,7 +211,10 @@ impl Analog {
         for s in 0..nphys {
             // a loop with an inhibit (negative) winding carries only that winding: two inhibit receivers in one loop add their
             // emf in the idle ZERO sender's loop and choke each other (netlist_sim/ANALOG.md); a core drives at most two loops anyway
-            let split = envf("NS_ASPLIT", 0.0) > 0.5 && cons[s].iter().any(|&(_, n)| n < 0.0);
+            let sp = envf("NS_ASPLIT", 0.0);
+            // NS_ASPLIT=1: any inhibit winding gets its own loop (every receiver of that sender gets its own loop); =2: only when the sender has two or more inhibit windings
+            let nneg = cons[s].iter().filter(|&&(_, n)| n < 0.0).count();
+            let split = (sp > 0.5 && sp < 1.5 && nneg >= 1) || (sp > 1.5 && nneg >= 2);
             let chunks: Vec<Vec<(usize, f64)>> = if split { cons[s].iter().map(|&x| vec![x]).collect() } else { cons[s].chunks(2).map(|c| c.to_vec()).collect() };
             for chunk in chunks.iter() {
                 let mut w = vec![(s, n1)];
@@ -247,6 +250,19 @@ impl Analog {
         let dt = envf("NS_ADT", 0.05);
         let kinds = KNAMES.iter().map(|s| (s.to_string(), KindStat { min_one: 9.0, ..Default::default() })).collect();
         let n_loops = loops.len();
+        if std::env::var("NS_ADUMP").is_ok() {
+            // structure of every physical core: kind, level, loops it sends (receivers per loop), inputs
+            let mut sent: Vec<Vec<usize>> = vec![vec![]; nt];
+            for (m, lp) in loops.iter().enumerate() { sent[lp.sender].push(m); }
+            let kname = |k: &PK| match k { PK::Src => "SRC", PK::One => "ONE", PK::Dly => "DLY", PK::Or => "OR", PK::Inh => "INH" };
+            for i in 0..nphys {
+                let c = &ph.cores[i];
+                let shape: Vec<String> = sent[i].iter().map(|&m| format!("{}", loops[m].w.len() - 1)).collect();
+                let rc = reg_pairs.iter().filter(|&&(cc, _)| cc == i).count();
+                let isc = reg_pairs.iter().any(|&(_, r)| r == i);
+                println!("DUMP core {i} {} lvl {} a {} b {} loops {} recv [{}] capture_of_copies {} is_copy {}", kname(&c.k), level[i], c.a, c.b, sent[i].len(), shape.join(","), rc, isc);
+            }
+        }
         Analog {
             cores, phi: vec![0.0; nt], psi: vec![0.0; nt], loops, level, by_level, send_by_level, amp, rise, phase, dt,
             reg_pre: Default::default(), ph_n: nphys, ling: vec![], kinds, ticks: 0, ticks_bad_core: 0, ticks_bad_out: 0, first_bad: vec![], reg_pairs, taps,
@@ -282,6 +298,8 @@ impl Analog {
             lp.pv = 0.0;
             lp.peak = 0.0;
         }
+        let carry: Vec<f64> = (0..self.cores.len()).map(|i| self.phi[i] / self.cores[i].flux).collect();
+        let mut left: Vec<(f64, usize, f64, usize)> = vec![];   // (pre-read flux, core, carried-in flux, level) for ZERO-reference cores
         self.ling.clear();
         self.reg_pre.clear();
         for &(_, rc) in &self.reg_pairs { self.reg_pre.insert(rc, self.phi[rc] / self.cores[rc].flux); }
@@ -305,6 +323,7 @@ impl Analog {
                 let frac = self.phi[c] / self.cores[c].flux;
                 pre[c] = frac;
                 let want = (v[c] & 1) == 1;
+                if !want && frac > 0.3 { left.push((frac, c, carry[c], s)); }
                 let st = &mut self.kinds[kd].1;
                 st.n += 1;
                 if want {
@@ -524,6 +543,15 @@ impl Analog {
             if (frac > 0.5) != want {
                 bad_out = true;
                 if first.is_none() { first = Some(format!("tick {tick_no} register copy {rc} wants {} got {:.2}", want as u8, frac)); }
+            }
+        }
+        if std::env::var("NS_ALEFT").is_ok() {
+            left.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap());
+            eprintln!("LEFT tick {tick_no}: {} ZERO-reference cores read above 0.3 (pre-read flux; carried-in = flux at the start of the tick = what the previous tick left)", left.len());
+            for &(f, c, ca, lv) in left.iter().take(40) {
+                let nl = self.loops.iter().filter(|l| l.sender == c).count();
+                let nr: Vec<usize> = self.loops.iter().filter(|l| l.sender == c).map(|l| l.w.len() - 1).collect();
+                eprintln!("LEFT  core {c} {:?} lvl {lv} pre {f:.2} carried-in {ca:.2} added-this-tick {:.2} loops {nl} recv {:?}", ph.cores[c].k, f - ca, nr);
             }
         }
         let _ = &self.taps;
