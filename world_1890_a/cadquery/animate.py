@@ -10,7 +10,7 @@ finite differences of the real part builders (all of these are pure translations
 drawn in its first position).  The wrist roll and the gripper opening are fixed per picture, so the tool is built for
 each of them once.  The turned stock is revolved from the cutting path every frame.
 Shown: the lathe with the thread gearbox, spindle drive, half-nut rod, conductor bars and shoes and the selector (as `view.py --gearbox --drive --power`). Not shown: the tailstock and steady, the conductor wires, the tool stands.
-The path is checked: `--exact 2` runs an OpenCascade clash test of the moving arm, tool, gripped bar or part and the chuck-held bar or part against the lathe and stations at every 2nd arm frame (255 frames, about 10 minutes); the last run (README step 119) found no clash, including the pick-up from the station vees, the load, the unload and the put-down. A clash lasting less than 2 frames could be missed. The arm frames with the saddle cutting are not tested (the arm is parked then). The gripper has the bar pad jaws and takes the d95 bar straight from the station vees at its centre, closes on the d70 turned part at the same place, and puts the part into the output station (turntable the long way round, to -270).
+The path is checked: `--exact 2` runs an OpenCascade clash test of the moving arm, tool, gripped bar or part and the chuck-held bar or part against the lathe and stations at every 2nd arm frame (255 frames, about 10 minutes); the last run (README step 119) found no clash, including the pick-up from the station vees, the load, the unload and the put-down. A clash lasting less than 2 frames could be missed. The frames with the saddle cutting are left out there (the arm is parked then); `--cut 8` tests the carriage, turret and bar in those (README step 128). The gripper has the bar pad jaws and takes the d95 bar straight from the station vees at its centre, closes on the d70 turned part at the same place, and puts the part into the output station (turntable the long way round, to -270).
 """
 import argparse, math, os, pickle, subprocess, sys
 sys.dont_write_bytecode = True
@@ -29,6 +29,7 @@ p.add_argument("--focus", default="330,0,-300", help="point looked at, lathe x,y
 p.add_argument("--dist", type=float, default=3300, help="camera distance")
 p.add_argument("--check", type=int, metavar="STEP", help="screen every STEP-th frame for bounding-box contacts of the moving arm, cradle and stock with the lathe and stations, then stop")
 p.add_argument("--exact", type=int, metavar="STEP", help="exact (OpenCascade) clash check of the moving arm, tool, cradle and bar against the lathe and stations every STEP-th arm frame, then stop")
+p.add_argument("--cut", type=int, metavar="STEP", help="exact clash check of the carriage, turret and bar against the lathe in every STEP-th frame with the saddle away from its parking place, then stop")
 p.add_argument("--rebuild", action="store_true", help="ignore the cache")
 p.add_argument("--list", action="store_true", help="print the frame table and stop")
 a = p.parse_args()
@@ -38,10 +39,10 @@ os.makedirs(a.out, exist_ok=True)
 # ---------------------------------------------------------------- the motion script
 BAR_D, BAR_ZC = 95.0, -242.0            # bar diameter, centre z (chuck_load.py used -228: its bar end, z -43, is 13 mm inside the jaws' inner step, which fills z -56..-42 at radius 25.5; the free outer step is only z -68..-56, so the bar end is put at z -57): free end at z -427
 Z_END = BAR_ZC-185
-TIP_DZ = -3.0                           # tool tip z = saddle zc + TIP_DZ ; tool tip radius = 10 + c   (turning_holder bounding box)
+TIP_DZ = 90.0                           # tool tip z = saddle zc + TIP_DZ ; tool tip radius = 10 + c   (nose of `bit` in lathe.turret(); it was -3, the back of turning_holder, until README step 128)
 PASS_R = (43.0, 39.0, 35.0)             # cutting radii, three passes
 C_CLEAR = 40.0
-FEED = (-430.0, -167.0)                 # saddle zc at the start and end of a cut
+FEED = (-523.0, -260.0)                 # saddle zc at the start and end of a cut (tool tip z -433 to -170; the bar's free end is at z -427)
 PARK_Z = -620.0
 R_OPEN, R_SHUT = 50.0, 45.5            # jaw pin radius: open limit; closed on d95 (outer step face at R_p + 2 = bar radius, CHUCK.md)
 PHI_O = -270.0                           # the output station (turntable +90) reached the long way round, so the wrist roll (tracking -180 - phi) goes from -12 to +90 and stays inside +-180
@@ -443,6 +444,22 @@ def exact(step):
     print("TOTAL pairs in clash:", {k: (v[0][0], v[-1][0], max(x for _, x in v)) for k, v in bad.items()})
 if a.exact:
     exact(a.exact); sys.exit()
+
+def cut_check(step):
+    """carriage, turret and the bar as cut so far against the lathe, with the saddle away from its parking place; pairs that also touch when it is parked are the known ones of lathe.py"""
+    import lathe
+    def hits(f):
+        it = lathe.items(f["zc"], f["c"], False, f["r"]); it["stock"] = stock_solid(f["cut"], f["zc"], f["active"])
+        return [o for o in lathe.overlaps(it, {"stock"} | lathe.MOVING)]
+    todo = [i for i, f in enumerate(frames) if f["zc"] != PARK_Z]
+    known = {o[:2] for o in hits(dict(frames[todo[0]-1], active=False))}; n = 0
+    print("known pairs with the saddle parked:", sorted(known))
+    for i in sorted(set(todo[::step]+[todo[-1]]+[j for j in todo if frames[j]["active"] != frames[j-1]["active"]])):       # with the first frame of every cut and of every retreat
+        f = frames[i]; new = [o for o in hits(f) if o[:2] not in known]; n += len(new)
+        print(f"frame {i} zc {f['zc']:.0f} c {f['c']:.1f} tip z {f['zc']+TIP_DZ:.0f} r {f['c']+10:.1f} {'cutting' if f['active'] else ''} clashes {new}"); sys.stdout.flush()
+    print("TOTAL new clashes:", n)
+if a.cut:
+    cut_check(a.cut); sys.exit()
 
 todo = [int(v) for v in a.frames.split(",")] if a.frames else range(len(frames))
 for i in todo:
