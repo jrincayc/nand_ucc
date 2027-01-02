@@ -55,6 +55,7 @@ Output of `tools/shifter_check.py` (worst face gap 2 mm everywhere; clusters end
 
 **Rules that follow.**
 - Shift only with the spindle (or the thread train) stopped, then jog the input by half a tooth if the first push meets tooth-on-tooth: the module's slip clutch lets the fork wait, and the controller turns the drive a few degrees. Tooth ends are chamfered 45 degrees (about 1.5 mm).
+- **Both pairs are in mesh during most of a shift (found 2027-01-01, README step 128).** The next pair meets after 2 mm, but the present pair only parts after a full face width: together for 10 of the 14 mm of a thread stage shift, and 18 of the 22 mm in the spindle drive. Two pairs of different ratio lock the two shafts, so the cluster only slides through where the teeth of both pairs line up. **Before a shift, with the present pair in mesh, turn the shafts to such an angle, then slide without turning.** The half tooth jog above is not enough by itself: once both pairs are in mesh the shafts cannot turn. `tools/shifter_check.py` prints how often the pairs line up; `cadquery/animate_lathe.py` (`shift_angle()`) finds the nearest angle and jogs to it. Open: how the controller knows the shaft angles, how much misfit the backlash and the 45 degree chamfers forgive, or a wider cluster travel with a true neutral between the pairs (OPEN_ITEMS.md).
 - Time per shift about 10 s; three modules (9 kg) replace seven clutches.
 - Loads in LATHE_ELECTRICAL.md change from seven coils to three armatures plus three limit/pulse inputs: not yet edited there.
 
